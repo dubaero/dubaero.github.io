@@ -620,7 +620,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('gh2')||'{}')}catch(e){}
 S.b=S.b??0;S.p=S.p??0;
 function save(){try{localStorage.setItem('gh2',JSON.stringify(S))}catch(e){}}
 const B=()=>BIZ[S.b]||BIZ[0];
-const P=()=>{const b=B();return b.n==='기타'?(S.custom||'[사업·프로그램]'):(b.p[S.p]||b.p[0])};
+const P=()=>{const b=B(),n=String(S.pname||'').trim();return n||(b.n==='기타'?(S.custom||'[사업·프로그램]'):(b.p[S.p]||b.p[0]))};
 const BN=()=>B().n==='기타'?(S.custom||'[사업명]'):B().n;
 const V=k=>(S[k]||'').trim();
 const F=(k,d)=>V(k)||('['+(d||FIELDS[k]||k)+']');
