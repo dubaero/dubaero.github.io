@@ -141,10 +141,18 @@
   .gh-nav a.gh-ai,.gh-nav a.gh-wc{min-height:35px;padding:5px 2px}
 }
 
-/* 2026.11.27 새 로고: 디지털이음연구소 가로형 + 이서정 · 오늘두AI */
-.gh-logo-lock{display:block;height:46px;width:auto;flex-shrink:0}
+/* 2026.11.29 새 로고: 이음에듀온 가로형 (550×140) + 이서정 · 오늘두AI */
+.gh-logo-lock{display:block;height:36px;width:auto;max-width:100%;flex-shrink:0}
 .gh-logo-sub{font-size:12.5px;font-weight:600;color:#3B4A5C;border-left:1px solid #CBD3DD;padding-left:9px;white-space:nowrap}
-@media (max-width:760px){.gh-logo-lock{height:40px}.gh-logo-sub{font-size:11.5px;padding-left:7px}}
+@media (max-width:760px){.gh-logo-lock{height:30px}.gh-logo-sub{font-size:11.5px;padding-left:7px}}
+/* 2026.11.29 가로형 로고 + 오늘두AI·이서정 + 6탭이 761~900px(태블릿)에서 겹치지 않게 한 단계 축소 */
+@media (min-width:761px) and (max-width:900px){
+  .gh-in{padding:8px 20px;gap:12px}
+  .gh-logo-lock{height:32px}
+  .gh-logo-sub{font-size:11px;padding-left:7px}
+  .gh-nav{font-size:12px;gap:4px}
+  .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc),.gh-nav a.gh-ai,.gh-nav a.gh-wc{padding:4px 8px}
+}
 
 /* 2026.11.27 메뉴 탭 테두리 진하게 + 강의 문의 탭 + 워드클라우드 노랑 통일 */
 .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc){border:1.5px solid #9DB8DE}
