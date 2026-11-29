@@ -235,7 +235,7 @@
     for (var i = 0; i < ths.length; i++) {
       y += (ths[i].offsetHeight || 30);
       /* 왼쪽 마지막 줄은 아래 테두리가 없으므로 오른쪽도 긋지 않습니다 */
-      if (i < ths.length - 1) html += '<i style="top:' + (y - 1) + 'px"></i>';
+      if (i < ths.length - 1) html += '<i style="top:' + y + 'px"></i>';
     }
     layer.innerHTML = html;
   }
