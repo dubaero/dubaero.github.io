@@ -179,3 +179,28 @@
 .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc),.gh-nav a.gh-ai,.gh-nav a.gh-wc{background:#fff;color:#1E3A6E;border:1.5px solid #24497F;font-weight:600}
 .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc):hover,.gh-nav a.gh-ai:hover,.gh-nav a.gh-wc:hover{background:#F2F6FC;color:#17304F;border-color:#1A3A6B}
 .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc)[aria-current="page"],.gh-nav a.gh-ai[aria-current="page"],.gh-nav a.gh-wc[aria-current="page"]{background:#E8EFFA;color:#17304F;border:2px solid #1A3A6B;font-weight:700}
+
+/* 2026.11.29 서정님 피드백: 이음에듀온 로고는 작게, 메뉴 탭 글자는 크게 */
+/* 데스크톱(901px~): 로고 36px → 25px, 탭 15.5px(fs.js로 표시 14.5px) */
+.gh-in{padding:7px 32px}
+.gh-logo-lock{height:25px}
+.gh-nav{font-size:15.5px;gap:6px}
+.gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc),
+.gh-nav a.gh-ai,.gh-nav a.gh-wc{padding:6px 11px}
+/* 태블릿(761~900px): 로고 23px, 탭 13px */
+@media (min-width:761px) and (max-width:900px){
+  .gh-in{padding:6px 20px;gap:12px}
+  .gh-logo-lock{height:23px}
+  .gh-logo-sub{font-size:11px;padding-left:7px}
+  .gh-nav{font-size:13px;gap:5px}
+  .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc),.gh-nav a.gh-ai,.gh-nav a.gh-wc{padding:5px 8px}
+}
+/* 모바일(≤760px): 로고 22px, 탭 14.5px, 400px 이하 14px */
+@media (max-width:760px){
+  .gh-logo-lock{height:22px}
+  .gh-logo-sub{font-size:11px;padding-left:7px}
+  .gh-nav{font-size:14.5px}
+}
+@media (max-width:400px){
+  .gh-nav{font-size:14px}
+}
