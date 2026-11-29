@@ -62,12 +62,15 @@ img{display:block;max-width:100%}
 .hero-bn .bn-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
 .hero-bn .bn-slide.on{opacity:1}
 .hero-bn .bn-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:none!important;transition:none!important}
-.hero-bn .bn-foot{display:flex;flex:0 0 auto;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 16px 11px;background:var(--cream2);border-top:1px solid var(--line)}
+.hero-bn .bn-foot{display:flex;flex-direction:row;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 11px;background:var(--cream2);border-top:1px solid var(--line)}
 .hero-bn .bn-info{min-width:0;flex:1 1 auto}
 .hero-bn .bn-info small{display:block;font-size:10.5px;font-weight:700;color:var(--blue);letter-spacing:.02em;line-height:1.5}
 .hero-bn .bn-info b{display:block;margin-top:1px;font-size:13.5px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-bn .bn-kw{display:-webkit-box;margin-top:4px;font-size:11.8px;font-weight:500;color:var(--sub);letter-spacing:-.01em;line-height:1.45;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hero-bn .bn-dots{display:none}
+.hero-bn .bn-dots{display:flex;flex:0 0 auto;align-items:center;gap:5px;padding:0}
+.hero-bn .bn-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#CFC5B5;cursor:pointer;transition:width .3s ease,background .3s ease}
+.hero-bn .bn-dots button:hover{background:#AC9F8B}
+.hero-bn .bn-dots button.on{width:22px;background:var(--navy)}
 .hero-bn .bn-cap{display:none!important}
 
 .block{padding:26px 0 4px;border-top:1px solid var(--line2)}
@@ -81,6 +84,13 @@ img{display:block;max-width:100%}
 .pa ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin:0;padding:0}
 .pa li{position:relative;padding-left:14px;font-size:15px;line-height:1.45;color:var(--sub)}
 .pa li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+
+/* 홈 강의 분야 — 세부 불릿 없이 슬림 카드(제목 + 자세히 보기 →) : 2026.11.29 */
+.pa-grid.slim{gap:14px}
+.pa.slim{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:104px;padding:20px 24px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.pa.slim:hover{border-color:#D8CDBB;box-shadow:0 6px 16px rgba(23,48,79,.07)}
+.pa.slim h3{margin:0;font-size:19px;line-height:1.42}
+.slim .pa-go{font-size:13.5px;font-weight:700;color:var(--orange);letter-spacing:-.02em}
 
 /* 강의 자료실 카드 (홈 최근 출강 · 자료실) — 기관 로고만, 사진 없음, 배지 없음, 콤팩트 5칸 */
 .lc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px 12px}
@@ -388,6 +398,13 @@ img{display:block;max-width:100%}
   .pa-grid{grid-template-columns:1fr;gap:10px}
   .pa{padding:13px 16px}
   .pa h3{font-size:17px;margin:2px 0 7px}
+  .pa.slim{min-height:0;padding:15px 18px;gap:5px}
+  .pa.slim h3{font-size:16.5px;margin:0}
+  .slim .pa-go{font-size:12.5px}
+  .hero-bn .bn-foot{flex-direction:column;align-items:stretch;gap:7px;padding:9px 12px 10px}
+  .hero-bn .bn-dots{justify-content:flex-start;gap:4px;flex-wrap:wrap}
+  .hero-bn .bn-dots button{width:6px;height:6px}
+  .hero-bn .bn-dots button.on{width:17px}
   .pa li{font-size:14.5px}
   .lc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
   .lc{padding:8px 9px;border-left-width:4px;gap:0}

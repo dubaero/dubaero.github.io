@@ -19,7 +19,8 @@
     var kw=s.getAttribute('data-kw');if(kw)t.appendChild(el('span','bn-kw',kw));info.appendChild(t);}
   function show(i){var s=slides(),d=dots();if(!s.length)return;idx=(i+s.length)%s.length;
     s.forEach(function(x,k){x.classList.toggle('on',k===idx);});d.forEach(function(x,k){x.classList.toggle('on',k===idx);});syncInfo();}
-  function start(){stop();if(reduce||slides().length<2)return;timer=setInterval(function(){show(idx+1);},2500);}
+  /* 한 장씩 천천히(3.9초) — 부드러운 페이드, 확대·흔들림 없음 */
+  function start(){stop();if(reduce||slides().length<2)return;timer=setInterval(function(){show(idx+1);},3900);}
   function stop(){if(timer)clearInterval(timer);timer=null;}
   function bindDots(){dots().forEach(function(b,k){b.addEventListener('click',function(){show(k);start();});});}
   stage.addEventListener('mouseenter',stop);stage.addEventListener('mouseleave',start);
