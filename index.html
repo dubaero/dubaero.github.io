@@ -52,11 +52,12 @@
 #bn .bn-dots button:focus-visible,#home-du-pause:focus-visible,#home-fx .lfx-row:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .home-du-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #home-du-pause:not([hidden]){display:inline-block;background:#fff;border:1px solid var(--line);border-radius:7px;color:var(--sub);padding:5px 9px;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
-#home-fx{margin:2px 0 0}
+#home-fx{margin:2px 0 0;--home-review-inset:11px}
 #home-fx .lfx-row{scroll-snap-type:none}
 #home-fx .lfx-track{gap:0}
 #home-fx .lfx-item{margin-right:8px}
-#home-fx .lfx-body{padding-inline:11px}
+#home-fx .lfx-body{padding-inline:var(--home-review-inset)}
+#home-fx .lfx-item > img{width:calc(100% - var(--home-review-inset) - var(--home-review-inset));margin-inline:var(--home-review-inset);object-fit:fill}
 #home-fx .lfx-meta{color:#536779}
 #home-fx .lfx-item.home-du-photo-cover img{object-fit:cover;object-position:center 42%}
 #home-fx .lfx-rows::before,#home-fx .lfx-rows::after{width:20px}
@@ -66,7 +67,7 @@
   #bn .home-du-pair img:first-child{object-position:20% 40%}
   #bn .bn-info{min-height:61px}
   .home-du-actions{gap:6px}
-  #home-fx .lfx-body{padding-inline:8px}
+  #home-fx{--home-review-inset:8px}
   #home-fx .lfx-rows::before,#home-fx .lfx-rows::after{width:12px}
 }
 @media(max-width:620px){
