@@ -13,8 +13,10 @@
   function slides(){return Array.prototype.slice.call(stage.querySelectorAll('.bn-slide'));}
   function dots(){return Array.prototype.slice.call(dotsBox.querySelectorAll('button'));}
   var info=document.getElementById('bn-info');
+  /* 사진 아래 글자 영역: 날짜 · 기관/교육명 · 교육 핵심 키워드(data-kw) */
   function syncInfo(){if(!info)return;var s=slides()[idx];if(!s)return;var sm=s.querySelector('.bn-cap small'),b=s.querySelector('.bn-cap b');
-    info.innerHTML='';var t=el('span','bn-t');t.appendChild(el('small',null,sm?sm.textContent:''));t.appendChild(el('b',null,b?b.textContent:''));info.appendChild(t);}
+    info.innerHTML='';var t=el('span','bn-t');t.appendChild(el('small',null,sm?sm.textContent:''));t.appendChild(el('b',null,b?b.textContent:''));
+    var kw=s.getAttribute('data-kw');if(kw)t.appendChild(el('span','bn-kw',kw));info.appendChild(t);}
   function show(i){var s=slides(),d=dots();if(!s.length)return;idx=(i+s.length)%s.length;
     s.forEach(function(x,k){x.classList.toggle('on',k===idx);});d.forEach(function(x,k){x.classList.toggle('on',k===idx);});syncInfo();}
   function start(){stop();if(reduce||slides().length<2)return;timer=setInterval(function(){show(idx+1);},2500);}

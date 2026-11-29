@@ -184,16 +184,28 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   function shortOrg(o){return o.replace(/\s*\((대구테크노파크|국가인적자원개발컨소시엄)\)/,function(m,a){return a==='대구테크노파크'?' 마이 AI랩':'';});}
   var RCOL=['#24497F','#24497F','#24497F'];
   var STC={'예정':'st-plan','진행 중':'st-now','완료':'st-done'};
+  function logoOf(org){
+    var key=window.LOGO_ORG&&window.LOGO_ORG[org];
+    if(key&&window.LOGO_IMG&&window.LOGO_IMG[key])return window.LOGO_IMG[key];
+    if(LOGO[org])return '/img/logo/'+LOGO[org]+'.png';
+    return LIMG[org]||'';
+  }
+  window.dubaeroLogo=logoOf;
+  window.dubaeroShortDate=shortDate;
   function mkCard(L,i){
     var a=el('button','rc');a.type='button';a.setAttribute('aria-label',L.org+' 강의 자료실 열기');
     a.addEventListener('click',function(){openGate(L);});
-    var top=el('div','rc-top');
-    top.appendChild(el('span','rc-date',L.date));
-    top.appendChild(el('span','st '+(STC[L.st]||'st-done'),L.st||'완료'));
-    a.appendChild(top);
-    a.appendChild(el('div','rc-org',shortOrg(L.org)));
-    a.appendChild(el('div','rc-edu',L.edu));
-    a.appendChild(el('span','rc-go','자료실 들어가기 →'));
+    if(L.img){var th=el('span','rc-th'),ti=document.createElement('img');ti.src=L.img;ti.alt='';ti.loading='lazy';th.appendChild(ti);a.appendChild(th);}
+    var bd=el('span','rc-bd');
+    var top=el('span','rc-top');
+    top.appendChild(el('span','rc-date',shortDate(L.date)));
+    var LG=logoOf(L.org);
+    if(LG){var lw=el('span','rc-lg'),li=document.createElement('img');li.src=LG;li.alt='';li.loading='lazy';lw.appendChild(li);top.appendChild(lw);}
+    bd.appendChild(top);
+    bd.appendChild(el('span','rc-org',shortOrg(L.org)));
+    bd.appendChild(el('span','rc-edu',L.edu));
+    bd.appendChild(el('span','rc-go','자료실 들어가기 →'));
+    a.appendChild(bd);
     return a;}
   /* 2026.11.20 강의 자료실 배너: 넓은 화면은 6개씩 — 첫 줄은 고정, 아래는 표지 배너 2줄(#lec-fx)이 흐름 */
   var rollT=null,rollWide=null;
