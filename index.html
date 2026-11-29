@@ -79,6 +79,26 @@
  #bn .bn-stage .bn-slide.home-du-enter{animation:none}
  #bn .bn-info .home-du-note{transition:none}
 }
+/* Equal-width repeated sets keep the loop identical at both ends. */
+#home-fx.home-du-roll .lfx-row{overflow:hidden}
+#home-fx.home-du-roll .lfx-track{animation:home-du-drift 220s linear infinite;will-change:transform}
+#home-fx.home-du-roll .lfx-row:nth-child(2) .lfx-track{animation-direction:reverse}
+#home-fx.home-du-paused .lfx-track{animation-play-state:paused}
+@keyframes home-du-drift{
+ from{transform:translate3d(0,0,0)}
+ to{transform:translate3d(-50%,0,0)}
+}
+#home-fx.home-du-roll .lfx-row.home-du-manual{overflow-x:auto}
+#home-fx.home-du-roll .home-du-manual .lfx-track{animation:none;will-change:auto}
+#home-fx .home-du-manual .lfx-item[aria-hidden="true"]{display:none}
+@media(max-width:620px){
+ #home-fx.home-du-roll .lfx-track{animation-duration:180s}
+}
+@media(prefers-reduced-motion:reduce){
+ #home-fx.home-du-roll .lfx-row{overflow-x:auto}
+ #home-fx.home-du-roll .lfx-track{animation:none;will-change:auto}
+ #home-fx .lfx-item[aria-hidden="true"]{display:none}
+}
 </style>
 </head>
 <body><script src="/js/fs.js?v=1"></script>
@@ -123,36 +143,36 @@
 
 <section class="block block-fx"><div class="wrap">
   <div class="sec-h"><div><span class="kick">REVIEW</span><h2>강의 후기</h2></div><div class="home-du-actions"><button id="home-du-pause" type="button" hidden>자동 이동 멈춤</button><a class="more" href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그에서 전체 보기 →</a></div></div>
-  <div id="home-reviews"><div class="lfx4" id="home-fx"><div class="lfx-rows"><div class="lfx-row" role="region" aria-label="강의 후기 첫째 줄" tabindex="0"><div class="lfx-track"><a class="lfx-item" href="https://blog.naver.com/ricewitch/224494728888" target="_blank" rel="noopener" aria-label="생성형 AI 업무 실무 · 전북특별자치도 가족센터 후기 보기"><img src="/img/banner/home-jeonbuk-review.webp" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 업무 실무</b><span class="lfx-meta">전북특별자치도 가족센터</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224460261100" target="_blank" rel="noopener" aria-label="프로그램 기획·홍보 실무 · 함양군사회복지사협회 후기 보기"><img src="/img/banners/cover-02.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">프로그램 기획·홍보 실무</b><span class="lfx-meta">함양군사회복지사협회</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224459554659" target="_blank" rel="noopener" aria-label="종사자 생성형 AI 교육 · 지역아동센터부산지원단 후기 보기"><img src="/img/banners/cover-04.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">종사자 생성형 AI 교육</b><span class="lfx-meta">지역아동센터부산지원단</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224445240503" target="_blank" rel="noopener" aria-label="우리 센터 AI 비서함 · 장애인공동생활가정 시설장 후기 보기"><img src="/img/banners/cover-06.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">우리 센터 AI 비서함</b><span class="lfx-meta">장애인공동생활가정 시설장</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224444410383" target="_blank" rel="noopener" aria-label="시각장애인 AI 교육 · 대한안마사협회 후기 보기"><img src="/img/banners/cover-07.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">시각장애인 AI 교육</b><span class="lfx-meta">대한안마사협회</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224438038106" target="_blank" rel="noopener" aria-label="가을, 다시 만나는 나 · 온라인 LIVE 특강 후기 보기"><img src="/img/banners/cover-09.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">가을, 다시 만나는 나</b><span class="lfx-meta">온라인 LIVE 특강</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224421761799" target="_blank" rel="noopener" aria-label="AI 영상 교육 · 계명문화대학교 후기 보기"><img src="/img/banners/cover-11.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI 영상 교육</b><span class="lfx-meta">계명문화대학교</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224415292488" target="_blank" rel="noopener" aria-label="4급 승진자 생성형 AI 교육 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-17.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 생성형 AI 교육</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224412234758" target="_blank" rel="noopener" aria-label="PK밸브 생산·기술직 AI 교육 · 현대로템 창원공장 기술교육원 후기 보기"><img src="/img/banners/cover-19.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">PK밸브 생산·기술직 AI 교육</b><span class="lfx-meta">현대로템 창원공장 기술교육원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224402541528" target="_blank" rel="noopener" aria-label="시니어 생성형 AI 교육 (120명) · 부산 시니어 후기 보기"><img src="/img/banners/cover-21.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">시니어 생성형 AI 교육 (120명)</b><span class="lfx-meta">부산 시니어</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224398941167" target="_blank" rel="noopener" aria-label="2급 리더십 과정 AI 교육 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-24.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">2급 리더십 과정 AI 교육</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395298774" target="_blank" rel="noopener" aria-label="1급 기관장 솔선리더십 과정 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-27.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">1급 기관장 솔선리더십 과정</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395039013" target="_blank" rel="noopener" aria-label="주민센터 AI 교육 · 화곡6동 주민센터 후기 보기"><img src="/img/banners/cover-30.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">주민센터 AI 교육</b><span class="lfx-meta">화곡6동 주민센터</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224386181286" target="_blank" rel="noopener" aria-label="AI 바이브코딩 실습 · 서울시교육청 후기 보기"><img src="/img/banners/cover-34.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI 바이브코딩 실습</b><span class="lfx-meta">서울시교육청</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224384787239" target="_blank" rel="noopener" aria-label="AI로 마을 홍보하기 · 밀양 백산금빛마을 후기 보기"><img src="/img/banners/cover-36.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI로 마을 홍보하기</b><span class="lfx-meta">밀양 백산금빛마을</span></span></a></div></div>
-<div class="lfx-row" role="region" aria-label="강의 후기 둘째 줄" tabindex="0"><div class="lfx-track"><a class="lfx-item" href="https://blog.naver.com/ricewitch/224459591369" target="_blank" rel="noopener" aria-label="4급 승진자 AI 창의력 교육 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-03.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 AI 창의력 교육</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224420592995" target="_blank" rel="noopener" aria-label="PK밸브 생성형 AI 교육 · 현대로템 후기 보기"><img src="/img/banners/cover-12.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">PK밸브 생성형 AI 교육</b><span class="lfx-meta">현대로템</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224438239524" target="_blank" rel="noopener" aria-label="생성형 AI 자격과정 · 계명문화대학교 후기 보기"><img src="/img/banners/cover-08.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 자격과정</b><span class="lfx-meta">계명문화대학교</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224481629598" target="_blank" rel="noopener" aria-label="구직자 AI 취업 실습 · 마산여성새로일하기센터 후기 보기"><img src="/img/banners/cover-01.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">구직자 AI 취업 실습</b><span class="lfx-meta">마산여성새로일하기센터</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224446184051" target="_blank" rel="noopener" aria-label="지역·기업 AI 멘토링 · 마이 AI랩 후기 보기"><img src="/img/banners/cover-05.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">지역·기업 AI 멘토링</b><span class="lfx-meta">마이 AI랩</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224426169428" target="_blank" rel="noopener" aria-label="캡컷 영상 편집 · 계명문화대학교 후기 보기"><img src="/img/banners/cover-10.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">캡컷 영상 편집</b><span class="lfx-meta">계명문화대학교</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224404900949" target="_blank" rel="noopener" aria-label="제조업 챗GPT 교육 · 현대로템 국가인적자원개발컨소시엄 후기 보기"><img src="/img/banners/cover-20.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">제조업 챗GPT 교육</b><span class="lfx-meta">현대로템 국가인적자원개발컨소시엄</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224401403700" target="_blank" rel="noopener" aria-label="4급 승진자 창의적 사고력 향상 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-22.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 창의적 사고력 향상</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224398066596" target="_blank" rel="noopener" aria-label="생성형 AI 정책제안 · 사천시 여성정책아카데미 후기 보기"><img src="/img/banners/cover-25.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 정책제안</b><span class="lfx-meta">사천시 여성정책아카데미</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224398059766" target="_blank" rel="noopener" aria-label="생활 속 불편이 정책제안서로 · 사천시 여성정책아카데미 후기 보기"><img src="/img/banners/cover-26.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생활 속 불편이 정책제안서로</b><span class="lfx-meta">사천시 여성정책아카데미</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395087411" target="_blank" rel="noopener" aria-label="업무별 생성형 AI 비교 활용 · 궁능유적본부 후기 보기"><img src="/img/banners/cover-29.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">업무별 생성형 AI 비교 활용</b><span class="lfx-meta">궁능유적본부</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395008053" target="_blank" rel="noopener" aria-label="생성형 AI로 리더의 업무 경쟁력 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-31.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI로 리더의 업무 경쟁력</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224394872383" target="_blank" rel="noopener" aria-label="신임직원 AI 활용 교육 · 한국환경공단 후기 보기"><img src="/img/banners/cover-32.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">신임직원 AI 활용 교육</b><span class="lfx-meta">한국환경공단</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224389021812" target="_blank" rel="noopener" aria-label="여성정책아카데미 · 사천시 후기 보기"><img src="/img/banners/cover-33.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">여성정책아카데미</b><span class="lfx-meta">사천시</span></span></a>
-<a class="lfx-item" href="https://blog.naver.com/ricewitch/224385066041" target="_blank" rel="noopener" aria-label="Genspark AI 교육 · 한국투자공사 후기 보기"><img src="/img/banners/cover-35.jpg" alt="" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">Genspark AI 교육</b><span class="lfx-meta">한국투자공사</span></span></a></div></div></div></div></div>
+  <div id="home-reviews"><div class="lfx4" id="home-fx"><div class="lfx-rows"><div class="lfx-row" role="region" aria-label="강의 후기 첫째 줄" tabindex="0"><div class="lfx-track"><a class="lfx-item" href="https://blog.naver.com/ricewitch/224494728888" target="_blank" rel="noopener" aria-label="생성형 AI 업무 실무 · 전북특별자치도 가족센터 후기 보기"><img src="/img/banner/home-jeonbuk-review.webp" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 업무 실무</b><span class="lfx-meta">전북특별자치도 가족센터</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224460261100" target="_blank" rel="noopener" aria-label="프로그램 기획·홍보 실무 · 함양군사회복지사협회 후기 보기"><img src="/img/banners/cover-02.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">프로그램 기획·홍보 실무</b><span class="lfx-meta">함양군사회복지사협회</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224459554659" target="_blank" rel="noopener" aria-label="종사자 생성형 AI 교육 · 지역아동센터부산지원단 후기 보기"><img src="/img/banners/cover-04.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">종사자 생성형 AI 교육</b><span class="lfx-meta">지역아동센터부산지원단</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224445240503" target="_blank" rel="noopener" aria-label="우리 센터 AI 비서함 · 장애인공동생활가정 시설장 후기 보기"><img src="/img/banners/cover-06.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">우리 센터 AI 비서함</b><span class="lfx-meta">장애인공동생활가정 시설장</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224444410383" target="_blank" rel="noopener" aria-label="시각장애인 AI 교육 · 대한안마사협회 후기 보기"><img src="/img/banners/cover-07.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">시각장애인 AI 교육</b><span class="lfx-meta">대한안마사협회</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224438038106" target="_blank" rel="noopener" aria-label="가을, 다시 만나는 나 · 온라인 LIVE 특강 후기 보기"><img src="/img/banners/cover-09.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">가을, 다시 만나는 나</b><span class="lfx-meta">온라인 LIVE 특강</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224421761799" target="_blank" rel="noopener" aria-label="AI 영상 교육 · 계명문화대학교 후기 보기"><img src="/img/banners/cover-11.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI 영상 교육</b><span class="lfx-meta">계명문화대학교</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224415292488" target="_blank" rel="noopener" aria-label="4급 승진자 생성형 AI 교육 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-17.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 생성형 AI 교육</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224412234758" target="_blank" rel="noopener" aria-label="PK밸브 생산·기술직 AI 교육 · 현대로템 창원공장 기술교육원 후기 보기"><img src="/img/banners/cover-19.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">PK밸브 생산·기술직 AI 교육</b><span class="lfx-meta">현대로템 창원공장 기술교육원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224402541528" target="_blank" rel="noopener" aria-label="시니어 생성형 AI 교육 (120명) · 부산 시니어 후기 보기"><img src="/img/banners/cover-21.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">시니어 생성형 AI 교육 (120명)</b><span class="lfx-meta">부산 시니어</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224398941167" target="_blank" rel="noopener" aria-label="2급 리더십 과정 AI 교육 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-24.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">2급 리더십 과정 AI 교육</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395298774" target="_blank" rel="noopener" aria-label="1급 기관장 솔선리더십 과정 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-27.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">1급 기관장 솔선리더십 과정</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395039013" target="_blank" rel="noopener" aria-label="주민센터 AI 교육 · 화곡6동 주민센터 후기 보기"><img src="/img/banners/cover-30.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">주민센터 AI 교육</b><span class="lfx-meta">화곡6동 주민센터</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224386181286" target="_blank" rel="noopener" aria-label="AI 바이브코딩 실습 · 서울시교육청 후기 보기"><img src="/img/banners/cover-34.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI 바이브코딩 실습</b><span class="lfx-meta">서울시교육청</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224384787239" target="_blank" rel="noopener" aria-label="AI로 마을 홍보하기 · 밀양 백산금빛마을 후기 보기"><img src="/img/banners/cover-36.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI로 마을 홍보하기</b><span class="lfx-meta">밀양 백산금빛마을</span></span></a></div></div>
+<div class="lfx-row" role="region" aria-label="강의 후기 둘째 줄" tabindex="0"><div class="lfx-track"><a class="lfx-item" href="https://blog.naver.com/ricewitch/224459591369" target="_blank" rel="noopener" aria-label="4급 승진자 AI 창의력 교육 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-03.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 AI 창의력 교육</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224420592995" target="_blank" rel="noopener" aria-label="PK밸브 생성형 AI 교육 · 현대로템 후기 보기"><img src="/img/banners/cover-12.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">PK밸브 생성형 AI 교육</b><span class="lfx-meta">현대로템</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224438239524" target="_blank" rel="noopener" aria-label="생성형 AI 자격과정 · 계명문화대학교 후기 보기"><img src="/img/banners/cover-08.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 자격과정</b><span class="lfx-meta">계명문화대학교</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224481629598" target="_blank" rel="noopener" aria-label="구직자 AI 취업 실습 · 마산여성새로일하기센터 후기 보기"><img src="/img/banners/cover-01.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">구직자 AI 취업 실습</b><span class="lfx-meta">마산여성새로일하기센터</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224446184051" target="_blank" rel="noopener" aria-label="지역·기업 AI 멘토링 · 마이 AI랩 후기 보기"><img src="/img/banners/cover-05.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">지역·기업 AI 멘토링</b><span class="lfx-meta">마이 AI랩</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224426169428" target="_blank" rel="noopener" aria-label="캡컷 영상 편집 · 계명문화대학교 후기 보기"><img src="/img/banners/cover-10.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">캡컷 영상 편집</b><span class="lfx-meta">계명문화대학교</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224404900949" target="_blank" rel="noopener" aria-label="제조업 챗GPT 교육 · 현대로템 국가인적자원개발컨소시엄 후기 보기"><img src="/img/banners/cover-20.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">제조업 챗GPT 교육</b><span class="lfx-meta">현대로템 국가인적자원개발컨소시엄</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224401403700" target="_blank" rel="noopener" aria-label="4급 승진자 창의적 사고력 향상 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-22.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 창의적 사고력 향상</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224398066596" target="_blank" rel="noopener" aria-label="생성형 AI 정책제안 · 사천시 여성정책아카데미 후기 보기"><img src="/img/banners/cover-25.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 정책제안</b><span class="lfx-meta">사천시 여성정책아카데미</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224398059766" target="_blank" rel="noopener" aria-label="생활 속 불편이 정책제안서로 · 사천시 여성정책아카데미 후기 보기"><img src="/img/banners/cover-26.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생활 속 불편이 정책제안서로</b><span class="lfx-meta">사천시 여성정책아카데미</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395087411" target="_blank" rel="noopener" aria-label="업무별 생성형 AI 비교 활용 · 궁능유적본부 후기 보기"><img src="/img/banners/cover-29.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">업무별 생성형 AI 비교 활용</b><span class="lfx-meta">궁능유적본부</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224395008053" target="_blank" rel="noopener" aria-label="생성형 AI로 리더의 업무 경쟁력 · 근로복지공단 인재개발원 후기 보기"><img src="/img/banners/cover-31.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI로 리더의 업무 경쟁력</b><span class="lfx-meta">근로복지공단 인재개발원</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224394872383" target="_blank" rel="noopener" aria-label="신임직원 AI 활용 교육 · 한국환경공단 후기 보기"><img src="/img/banners/cover-32.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">신임직원 AI 활용 교육</b><span class="lfx-meta">한국환경공단</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224389021812" target="_blank" rel="noopener" aria-label="여성정책아카데미 · 사천시 후기 보기"><img src="/img/banners/cover-33.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">여성정책아카데미</b><span class="lfx-meta">사천시</span></span></a>
+<a class="lfx-item" href="https://blog.naver.com/ricewitch/224385066041" target="_blank" rel="noopener" aria-label="Genspark AI 교육 · 한국투자공사 후기 보기"><img src="/img/banners/cover-35.jpg" alt="" width="365" height="365" fetchpriority="low" decoding="async"><span class="lfx-body"><b class="lfx-ttl">Genspark AI 교육</b><span class="lfx-meta">한국투자공사</span></span></a></div></div></div></div></div>
 </div></section>
 <section class="ask-band"><div class="wrap"><div class="ct"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="b4 orange" href="/contact/">강의 문의하기</a></div></div></section>
 </main>
@@ -205,7 +225,7 @@
         if (available !== -1) show(available);
       }
       start();
-    }, 8000);
+    }, 7000);
   }
   function show(n) {
     if (n === ix) return;
@@ -244,49 +264,32 @@
   banner.addEventListener('focusin', start);
   banner.addEventListener('focusout', () => setTimeout(start, 0));
 
-  const rows = Array.from(document.querySelectorAll('#home-fx .lfx-row')).map(row => {
+  const review = document.getElementById('home-fx');
+  const rows = Array.from(review.querySelectorAll('.lfx-row'));
+  rows.forEach(row => {
     const track = row.firstElementChild;
-    const entries = Array.from(track.children);
-    const copies = entries.map(entry => {
+    Array.from(track.children).forEach(entry => {
       const copy = entry.cloneNode(true);
-      copy.setAttribute('aria-hidden','true');
+      copy.setAttribute('aria-hidden', 'true');
       copy.tabIndex = -1;
       track.appendChild(copy);
-      return copy;
     });
-    return { row, entries, copies, x: 0, until: 0 };
+    function checkFocus() {
+      const manual = keyboardFocusWithin(row);
+      row.classList.toggle('home-du-manual', manual);
+      if (manual && document.activeElement !== row) {
+        document.activeElement.scrollIntoView({block:'nearest',inline:'nearest'});
+      }
+      if (!manual) row.scrollLeft = 0;
+    }
+    row.addEventListener('focusin', checkFocus);
+    row.addEventListener('focusout', () => setTimeout(checkFocus, 0));
   });
-  rows.forEach(item => {
-    const {row} = item;
-    row.addEventListener('pointerdown', () => {item.until = performance.now()+5000;});
-    row.addEventListener('wheel', () => {item.until = performance.now()+5000;},{passive:true});
-    row.addEventListener('keydown', () => {item.until = performance.now()+5000;});
-  });
-  let frame = 0, lastTime = 0;
-  function tick(now) {
-    const elapsed = Math.min(32, lastTime ? now - lastTime : 0);
-    lastTime = now;
-    rows.forEach(({row, entries, copies}, j) => {
-      const item = rows[j];
-      if (now < item.until || keyboardFocusWithin(row)) { item.x = row.scrollLeft; return; }
-      const loop = copies[0].offsetLeft - entries[0].offsetLeft;
-      if (loop <= row.clientWidth) return;
-      if (Math.abs(item.x - row.scrollLeft) > 2) item.x = row.scrollLeft;
-      item.x = (item.x + elapsed * (j === 0 ? .017 : .015)) % loop;
-      row.scrollLeft = Math.floor(item.x);
-    });
-    frame = requestAnimationFrame(tick);
-  }
+  review.classList.add('home-du-roll');
   function settings() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0; lastTime = 0;
-    rows.forEach(({row, copies}) => {
-      copies.forEach(copy => {copy.hidden = motion.matches; copy.style.display = motion.matches ? 'none' : '';});
-      if (motion.matches && row.scrollLeft > row.scrollWidth - row.clientWidth) row.scrollLeft = 0;
-    });
+    review.classList.toggle('home-du-paused', paused || document.hidden);
     pause.hidden = motion.matches;
     pause.textContent = paused ? '자동 이동 재생' : '자동 이동 멈춤';
-    if (!paused && !motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
     start();
   }
   pause.addEventListener('click', () => { paused = !paused; settings(); });
