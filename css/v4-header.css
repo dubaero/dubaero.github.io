@@ -214,7 +214,7 @@
 @media (max-width:760px){
   .gh-in{padding:6px 14px 6px}
   .gh-nav{gap:4px}
-  .gh-nav a:not(.gh-cta),.gh-nav a.gh-ai,.gh-nav a.gh-wc{min-height:29px;padding:3px 2px;border-radius:6px}
+  .gh-nav a:not(.gh-cta):not(.gh-ai):not(.gh-wc),.gh-nav a.gh-ai,.gh-nav a.gh-wc{min-height:29px;padding:3px 2px;border-radius:6px}
 }
 @media (max-width:400px){
   .gh-nav{font-size:14px}
