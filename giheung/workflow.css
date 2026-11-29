@@ -759,6 +759,35 @@ footer{display:none!important}
 .gfoot a[href*="mail.google"],.gfoot a[href*="blog.naver"]{color:#fff;text-decoration:underline}
 @media (max-width:899px){ .fsplit.mk .fpv{display:block!important} .fsplit.mk .fin{display:flex!important} }
 
+/* 공통 화면 원칙: 입력·선택은 왼쪽, 요청문과 즉시 결과는 오른쪽 */
+.form-ai-panel{display:flex;flex-direction:column;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.form-ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.form-ai-head h3,.mk-result-head h3{font-size:1rem;font-weight:900;color:var(--navy-deep);margin:0}
+.form-ai-head p,.mk-result-head span{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+.form-ai-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.form-ai-links .ai-link{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:7px 10px;text-decoration:none;font-size:.84rem}
+.form-ai-links .ai-link span{font-size:.72rem;color:var(--muted)}
+.form-ai-panel textarea{box-sizing:border-box;width:100%;resize:vertical;min-height:64px;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:.85rem;line-height:1.55;color:var(--ink);background:#fff}
+.form-ai-panel #form-prompt,.form-ai-panel #myf-prompt,.form-ai-panel #mk-prompt{min-height:150px}
+.form-ai-foot{display:flex;flex-direction:column;gap:5px}
+.form-ai-foot .status{min-height:0;margin:0}
+.safe-check-left{align-self:flex-start;padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line)}
+.mk-right{display:flex;flex-direction:column;gap:12px}
+.mk-result-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mk-right .form-ai-panel{margin-top:0}
+@media (min-width:900px){
+  .fsplit,.tsplit{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+  .fsplit.mk{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .fpv{display:flex;flex-direction:column;gap:12px}
+  .form-ai-panel{flex:none}
+}
+@media (max-width:899px){
+  .ftabs{display:none!important}
+  .fsplit .fpv,.tsplit .tout{display:flex!important}
+  .fsplit[data-show="pv"] .fpv,.fsplit[data-show="pv"] .fin,.tsplit[data-show="out"] .tout,.tsplit[data-show="out"] .tin{display:flex!important}
+  .form-ai-links{grid-template-columns:1fr}
+}
+
 /* 후원 관리 */
 .dn-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:linear-gradient(100deg,#E6F5EE,#D5EFE3);border-radius:12px;padding:14px 20px}
 .dn-head h2{font-size:1.4rem;font-weight:800;color:#1F3B31}
@@ -1132,3 +1161,4 @@ details.plan-more .aibar{border-style:dashed}
 
 /* Compact prompt panels; publish-ready messages and drafts retain their spacing. */
 #prompt,#ad-prompt{line-height:1.42;padding:8px 10px;min-height:170px}
+
