@@ -196,14 +196,19 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     var a=el('button','rc');a.type='button';a.setAttribute('aria-label',L.org+' 강의 자료실 열기');
     a.addEventListener('click',function(){openGate(L);});
     var bd=el('span','rc-bd');
+    /* 1행(상단): 기관명(굵게, 왼쪽) + 기관 로고(오른쪽) */
     var top=el('span','rc-top');
-    top.appendChild(el('span','rc-date',shortDate(L.date)));
+    top.appendChild(el('span','rc-org',shortOrg(L.org)));
     var LG=logoOf(L.org);
     if(LG){var lw=el('span','rc-lg'),li=document.createElement('img');li.src=LG;li.alt='';li.loading='lazy';lw.appendChild(li);top.appendChild(lw);}
     bd.appendChild(top);
-    bd.appendChild(el('span','rc-org',shortOrg(L.org)));
+    /* 2행(가운데): 교육명 (두 줄까지만, 카드 높이는 모두 같게) */
     bd.appendChild(el('span','rc-edu',L.edu));
-    bd.appendChild(el('span','rc-go','자료실 들어가기 →'));
+    /* 3행(맨 아래): 날짜(왼쪽) + 자료실 들어가기(오른쪽, 주황) */
+    var bot=el('span','rc-bot');
+    bot.appendChild(el('span','rc-date',shortDate(L.date)));
+    bot.appendChild(el('span','rc-go','자료실 들어가기 →'));
+    bd.appendChild(bot);
     a.appendChild(bd);
     return a;}
   /* 2026.11.20 강의 자료실 배너: 넓은 화면은 6개씩 — 첫 줄은 고정, 아래는 표지 배너 2줄(#lec-fx)이 흐름 */
