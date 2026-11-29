@@ -5460,6 +5460,7 @@ function renderTask(t){
     <div class="ftabs" role="tablist"><button type="button" role="tab" class="on" data-ttab="in">✍️ 고르기·채우기</button><button type="button" role="tab" data-ttab="out">${t.plan?"📋 계획서":t.cal?"📅 식단표":t.draft?"완성 원고":hasOut?"💬 완성 문구":visual?"이미지 제작 프롬프트":"✨ AI에게 맡기기"}</button></div>
     <div class="tsplit">
       <section class="tin" aria-label="고르기와 채우기">
+        <label class="check-mini safe-check-left" for="safe-check"><input type="checkbox" id="safe-check"><span>실명·진단명·연락처를 넣지 않았어요</span></label>
         ${district==="promo"?ghPromoControls(visual?"visual":t.id==="sns-post"?"review":"notice"):district?ghDistrict(district):""}
         ${t.plan?`<div class="plan-tpl"><b>우리 시설에서 쓰는 계획서 양식이 있나요?</b><span>양식을 올리면 아래 내용이 그 양식 칸에 그대로 들어가요.</span><label class="pill b3d main" for="plan-att">우리 시설 서식 올리기</label></div>`:""}
         ${chipsHTML}
@@ -5467,7 +5468,6 @@ function renderTask(t){
         ${grouped?"":'<div class="divider"></div>'}
         ${inputsHTML}
         ${t.plan?planCustHTML(t)+`<div style="margin-top:14px">${signHTML(PFORM)}</div>`:""}
-        <label class="check-mini safe-check-left" for="safe-check"><input type="checkbox" id="safe-check"><span>실명·진단명·연락처를 넣지 않았어요</span></label>
         ${t.draft?"":'<p class="hint">비워둔 칸은 [ ]로 남아요.</p>'}
         ${attachHTML(t,st)}
       </section>
