@@ -22,10 +22,19 @@
 <link rel="stylesheet" href="/css/v4-header.css?v=40">
 <link rel="stylesheet" href="/css/v4.css?v=71">
 <link rel="stylesheet" href="/css/v5.css?v=20261129g">
+<style>
+.gd-hero .gd-real-laptop{max-width:430px;display:block}
+.gd-practice-peek{display:grid;gap:7px;margin-top:13px;padding:11px 13px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--tint);color:#253A51;text-align:left}
+.gd-peek-heading{font-size:12px;line-height:1.5;font-weight:600;color:var(--c)}
+.gd-peek-prompt,.gd-peek-result{font-size:13px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.gd-peek-result strong{color:#17304F;font-size:11.5px;margin-right:4px}
+@media(max-width:900px){.gd-hero .gd-real-laptop{max-width:390px}}
+@media(max-width:620px){.gd-hero .gd-real-laptop{max-width:370px}.gd-practice-peek{padding:10px 11px}}
+</style>
 </head>
 <body><script src="/js/fs.js?v=1"></script>
 
-<header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="이서정 AI 강사 홈"><img src="/img/logo-ieumeduon.png?v=4" alt="이음에듀온" width="550" height="140" decoding="async"><span class="hd-brand">오늘두AI · 이서정</span></a><nav class="hd-nav" aria-label="주 메뉴"><a href="/program/">강의 분야</a><a href="/about/">강사 소개</a><a href="/lectures/">강의 자료실</a><a href="/guide/" class="on" aria-current="page">AI 가이드</a><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">강의 후기<span class="ext" aria-hidden="true">↗</span></a><a href="/contact/" class="ask">강의 문의</a></nav></div></header>
+<header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="이서정 AI 강사 홈"><img src="/img/logo-ieumeduon.png?v=4" alt="이음에듀온" width="550" height="140" decoding="async"><span class="hd-brand">오늘두AI · 이서정</span></a><nav class="hd-nav" aria-label="주 메뉴"><a href="/program/">강의 분야</a><a href="/about/">강사 소개</a><a href="/lectures/">강의 자료실</a><a href="/guide/" class="on" aria-current="page">AI 가이드</a><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그<span class="ext" aria-hidden="true">↗</span></a><a href="/contact/" class="ask">강의 문의</a></nav></div></header>
 
 
 <main>
@@ -38,24 +47,59 @@
       <div class="pills"><span>무료</span><span>실습 웹앱</span><span>4가지 가이드</span></div>
     </div>
     
-<svg class="gd-art" viewBox="0 0 430 268" width="430" height="268" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="72" y="18" width="292" height="196" rx="14" fill="#FFFFFF" stroke="#17304F" stroke-width="3.4"/>
-  <rect x="86" y="32" width="264" height="168" rx="8" fill="#F7FBF8"/>
-  <rect x="98" y="44" width="76" height="60" rx="8" fill="#EAF7F2" stroke="#C9E8DB" stroke-width="1.6"/>
-  <rect x="182" y="44" width="76" height="60" rx="8" fill="#EDF1FE" stroke="#D3DCFB" stroke-width="1.6"/>
-  <rect x="266" y="44" width="72" height="60" rx="8" fill="#FBEEE7" stroke="#F0D5C6" stroke-width="1.6"/>
-  <circle cx="114" cy="62" r="7" fill="#0E8A6C" opacity=".55"/>
-  <circle cx="198" cy="62" r="7" fill="#3F6FE0" opacity=".5"/>
-  <circle cx="282" cy="62" r="7" fill="#C05C36" opacity=".5"/>
-  <rect x="106" y="80" width="42" height="5" rx="2.5" fill="#B7CDD9"/>
-  <rect x="190" y="80" width="42" height="5" rx="2.5" fill="#BCC8E4"/>
-  <rect x="274" y="80" width="38" height="5" rx="2.5" fill="#DFC2B4"/>
-  <rect x="98" y="118" width="240" height="10" rx="5" fill="#DCE8E2"/>
-  <rect x="98" y="136" width="196" height="10" rx="5" fill="#E7EDF3"/>
-  <rect x="98" y="154" width="150" height="10" rx="5" fill="#E7EDF3"/>
-  <rect x="98" y="176" width="66" height="16" rx="8" fill="#17304F" opacity=".9"/>
-  <path d="M40 214h348l20 30H20z" fill="#E9EFF5" stroke="#17304F" stroke-width="3.4" stroke-linejoin="round"/>
-  <rect x="184" y="222" width="60" height="6" rx="3" fill="#C7D3DE"/>
+<svg class="gd-art gd-real-laptop" viewBox="0 0 430 268" width="430" height="268" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guide-laptop-title">
+  <title id="guide-laptop-title">노트북 화면의 ChatGPT, Gemini, Claude 로고와 강의 실습 예시</title>
+  <defs><symbol id="du-guide-gpt" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.073zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+  </symbol>
+<symbol id="du-guide-gem" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="duGuideGemGrad" x1="12" y1="88" x2="88" y2="12" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#4C97FF"/>
+        <stop offset=".5" stop-color="#4285F4"/>
+        <stop offset="1" stop-color="#9B84C4"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#duGuideGemGrad)" d="M50 5c2.7 24.4 17.9 39.6 42.3 42.3v5.4C67.9 55.4 52.7 70.6 50 95c-2.7-24.4-17.9-39.6-42.3-42.3v-5.4C32.1 44.6 47.3 29.4 50 5Z"/>
+  </symbol>
+<symbol id="du-guide-cla" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="9.4" stroke-linecap="round">
+      <line x1="50" y1="4" x2="50" y2="32"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(30 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(60 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(90 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(120 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(150 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(180 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(210 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(240 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(270 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(300 50 50)"/>
+      <line x1="50" y1="4" x2="50" y2="32" transform="rotate(330 50 50)"/>
+    </g>
+  </symbol></defs>
+  <rect x="23" y="19" width="384" height="205" rx="15" fill="#17304F"/>
+  <rect x="31" y="28" width="368" height="187" rx="9" fill="#F9FBFF"/>
+  <circle cx="215" cy="23.7" r="1.4" fill="#CAD6E2"/>
+  <text x="48" y="55" fill="#17304F" font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700">강의에서 만나는 AI 도구</text>
+  <path d="M48 67h334" stroke="#DCE6ED"/>
+  <rect x="46" y="80" width="110" height="115" rx="11" fill="#EAF7F2" stroke="#A9D5C6"/>
+  <rect x="80" y="91" width="42" height="42" rx="11" fill="white"/>
+  <use href="#du-guide-gpt" x="88" y="99" width="26" height="26" color="#197554"/>
+  <text x="101" y="151" text-anchor="middle" fill="#17304F" font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700">ChatGPT</text>
+  <text x="101" y="175" text-anchor="middle" fill="#41576C" font-family="Noto Sans KR,sans-serif" font-size="12" font-weight="500">회의록 정리</text>
+<rect x="160" y="80" width="110" height="115" rx="11" fill="#EDF3FF" stroke="#BECEF5"/>
+  <rect x="194" y="91" width="42" height="42" rx="11" fill="white"/>
+  <use href="#du-guide-gem" x="202" y="99" width="26" height="26" color="#376FCD"/>
+  <text x="215" y="151" text-anchor="middle" fill="#17304F" font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700">Gemini</text>
+  <text x="215" y="175" text-anchor="middle" fill="#41576C" font-family="Noto Sans KR,sans-serif" font-size="12" font-weight="500">검색·출처 확인</text>
+<rect x="274" y="80" width="110" height="115" rx="11" fill="#FBEEE7" stroke="#EBCABD"/>
+  <rect x="308" y="91" width="42" height="42" rx="11" fill="white"/>
+  <use href="#du-guide-cla" x="316" y="99" width="26" height="26" color="#BB5B3E"/>
+  <text x="329" y="151" text-anchor="middle" fill="#17304F" font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700">Claude</text>
+  <text x="329" y="175" text-anchor="middle" fill="#41576C" font-family="Noto Sans KR,sans-serif" font-size="12" font-weight="500">공문 다듬기</text>
+  <path d="M24 222h382l19 20c-4 6-13 11-27 11H32c-14 0-23-5-27-11z" fill="#E8EFF6" stroke="#17304F" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M183 223h64l-5 6h-54z" fill="#A8BDD0"/>
 </svg>
 
   </div>
@@ -64,21 +108,25 @@
     <button class="gc mint" type="button" data-deck="/guide/pickle.html">
       <span class="gc-hd"><span class="gc-ic"><img src="/guide/assets/pickle-3d.png" alt="피클 캐릭터" width="400" height="400" loading="lazy"></span><span class="gc-tt"><small>PICKLE</small><b class="gc-t">피클(Pickle) 에이전트 완전정복</b></span></span>
       <p class="gc-d">말만 하면 검색·문서·전화까지! 앱 4개 탭 활용법, 아침 브리핑, 예약 작업 등 실전 12장 따라하기</p>
+      <span class="gd-practice-peek"><span class="gd-peek-heading">강의 자료 미리보기 · <b>하루 브리핑</b></span><span class="gd-peek-prompt">“오늘 브리핑 해줘.”</span><span class="gd-peek-result"><strong>결과물</strong> 오늘 일정과 꼭 확인할 일을 한눈에 봅니다.</span></span>
       <span class="gc-go">가이드 열기 →</span>
     </button>
     <button class="gc indigo" type="button" data-deck="/guide/prompt.html">
       <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="30" rx="5"/><path d="M13 18l5 4-5 4M22 27h9"/><path d="M34 4l1.6 4.4L40 10l-4.4 1.6L34 16l-1.6-4.4L28 10l4.4-1.6z"/></svg></span><span class="gc-tt"><small>PROMPT</small><b class="gc-t">프롬프트 디자인실</b></span></span>
       <p class="gc-d">질문 한 줄로 원하는 결과 뽑는 법 · 역할·맥락·상황·결과값 4단 공식과 이미지 프롬프트 작성법</p>
+      <span class="gd-practice-peek"><span class="gd-peek-heading">강의 자료 미리보기 · <b>업무 보고서 1장</b></span><span class="gd-peek-prompt">“교육 메모를 개요·추진 결과·문제와 개선·다음 계획 순서로 정리해 줘.”</span><span class="gd-peek-result"><strong>결과물</strong> 기관 업무보고서 초안<br>추진 결과 예시: 20명 중 19명 수료, 만족도 4.6점</span></span>
       <span class="gc-go">가이드 열기 →</span>
     </button>
     <button class="gc peach" type="button" data-deck="/guide/image.html">
       <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="5"/><circle cx="17" cy="19" r="3.4"/><path d="M6 32l9-8 7 6 5-4 9 7"/></svg></span><span class="gc-tt"><small>IMAGE</small><b class="gc-t">이미지 제작실</b></span></span>
       <p class="gc-d">포스터·카드뉴스·사원증·카톡 배경까지 · 화풍 지정과 원하는 분위기 정확히 뽑는 노하우</p>
+      <span class="gd-practice-peek"><span class="gd-peek-heading">강의 자료 미리보기 · <b>모집 포스터 배경</b></span><span class="gd-peek-prompt">“가족센터 봄 프로그램. 1:1 정사각, 코랄·살구 톤. 위쪽에 제목 자리를 비워 줘.”</span><span class="gd-peek-result"><strong>결과물</strong> 제목을 넣을 자리가 남은 홍보 이미지</span></span>
       <span class="gc-go">가이드 열기 →</span>
     </button>
     <button class="gc sky" type="button" data-deck="/guide/ai-tools.html">
       <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="20" r="9"/><circle cx="31" cy="20" r="9"/><circle cx="24" cy="31" r="9"/></svg></span><span class="gc-tt"><small>CHATGPT · GEMINI · CLAUDE</small><b class="gc-t">챗GPT · 제미나이 · 클로드 활용법</b></span></span>
       <p class="gc-d">글쓰기·문서·검색·이미지까지 · 3대 AI의 장단점 비교와 상황별 딱 맞는 도구 고르기</p>
+      <span class="gd-practice-peek"><span class="gd-peek-heading">강의 자료 미리보기 · <b>회의록 정리</b></span><span class="gd-peek-prompt">“회의 내용을 결정된 것·할 일(담당·기한)·다음 회의 안건으로 나눠 줘. 모르는 건 ‘확인 필요’로 표시해 줘.”</span><span class="gd-peek-result"><strong>결과물</strong> 담당자와 기한이 보이는 회의록 초안<br>할 일 예시: 신청서 배포(담당자 · 11/25)</span></span>
       <span class="gc-go">가이드 열기 →</span>
     </button>
   </div>
