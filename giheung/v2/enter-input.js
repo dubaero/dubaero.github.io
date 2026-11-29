@@ -1,4 +1,4 @@
-/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편
+/* 2026.11.29 기흥 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
    - dubaero.kr/giheung/v2/ 전용 (홈·/lectures/·/giheung/ v1은 건드리지 않음) */
@@ -23,9 +23,12 @@
     '.mfx-it{width:100%;border-collapse:collapse;table-layout:fixed}',
     '.mfx-it th{width:104px;height:30px;text-align:left;vertical-align:middle;padding:0 9px;font-size:12.5px;font-weight:800;color:#2F6B56;background:#F8FBF9;border-bottom:1px solid #E9F1EB;letter-spacing:-.4px;white-space:nowrap;box-sizing:border-box;overflow:hidden}',
     '.mfx-it tr:last-child th{border-bottom:0}',
-    '.mfx-it td.v{padding:0;vertical-align:top;background:repeating-linear-gradient(to bottom,#fff 0 29px,#E9F1EB 29px 30px)}',
+    '.mfx-it td.v{position:relative;padding:0;vertical-align:top;background:#fff}',
     '.mfx-it td.v:focus-within{background:#FFFDF6}',
-    '.mfx-it textarea{display:block;width:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;font-family:inherit;font-size:13px;line-height:30px;padding:0 10px;color:#263331;letter-spacing:-.3px;box-sizing:border-box}',
+    '.mfx-it .v2rl{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden}',
+    '.mfx-it .v2rl i{position:absolute;left:0;right:0;height:1px;background:#E8ECE9;font-style:normal;line-height:0}',
+    '.mfx-it td.v:focus-within .v2rl i{background:#E6EBE7}',
+    '.mfx-it textarea{display:block;position:relative;z-index:1;width:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;font-family:inherit;font-size:13px;line-height:30px;padding:0 10px;color:#263331;letter-spacing:-.3px;box-sizing:border-box}',
     '.mfx-qh{display:flex;align-items:center;gap:7px;margin:9px 0 5px}',
     '.mfx-qh .n{width:21px;height:21px;flex:none;border-radius:7px;background:var(--c,#2F6B56);color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;letter-spacing:0}',
     '.mfx-qh b{font-size:14px;letter-spacing:-.5px;color:#263331}',
@@ -130,6 +133,7 @@
     var body = rows.map(function (r, i) {
       if (i === 0) {
         return '<tr><th>' + esc(r[0]) + '</th><td class="v" rowspan="' + rows.length + '">' +
+          '<div class="v2rl" aria-hidden="true"></div>' +
           '<textarea id="v2ta" data-v="' + esc(view) + '" data-keys="' + esc(keys.join(',')) + '"' +
           ' oninput="v2in(this)" spellcheck="false" aria-label="' + esc(title) + '"' +
           ' style="height:' + h + 'px">' + esc(txt) + '</textarea></td></tr>';
@@ -218,6 +222,22 @@
     });
     for (var i = lines.length; i < ths.length; i++) { ths[i].style.height = '30px'; total += 30; }
     ta.style.height = total + 'px';
+    v2rules(tbl, ths);
+  }
+
+  /* 오른쪽 칸에 왼쪽 항목 줄과 똑같은 위치로 아주 연한 가로줄을 긋습니다.
+     왼쪽 th의 실제 높이(줄바꿈으로 늘어난 높이 포함)를 그대로 더해 가며 그리므로
+     글이 두 줄로 넘어가도 오른쪽 줄이 어긋나지 않습니다. */
+  function v2rules(tbl, ths) {
+    var layer = tbl.querySelector('.v2rl');
+    if (!layer) return;
+    var y = 0, html = '';
+    for (var i = 0; i < ths.length; i++) {
+      y += (ths[i].offsetHeight || 30);
+      /* 왼쪽 마지막 줄은 아래 테두리가 없으므로 오른쪽도 긋지 않습니다 */
+      if (i < ths.length - 1) html += '<i style="top:' + (y - 1) + 'px"></i>';
+    }
+    layer.innerHTML = html;
   }
 
   /* ---------------- 공통 ---------------- */
