@@ -195,7 +195,6 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   function mkCard(L,i){
     var a=el('button','rc');a.type='button';a.setAttribute('aria-label',L.org+' 강의 자료실 열기');
     a.addEventListener('click',function(){openGate(L);});
-    if(L.img){var th=el('span','rc-th'),ti=document.createElement('img');ti.src=L.img;ti.alt='';ti.loading='lazy';th.appendChild(ti);a.appendChild(th);}
     var bd=el('span','rc-bd');
     var top=el('span','rc-top');
     top.appendChild(el('span','rc-date',shortDate(L.date)));

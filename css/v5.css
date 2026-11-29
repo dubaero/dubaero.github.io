@@ -82,12 +82,10 @@ img{display:block;max-width:100%}
 .pa li{position:relative;padding-left:14px;font-size:15px;line-height:1.45;color:var(--sub)}
 .pa li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--navy)}
 
-/* 강의 자료실 카드 (홈 최근 출강 · 자료실) — 기관 로고 + 표지 썸네일, 배지 없음, 콤팩트 가로형 */
-.lc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 12px}
-.lc{display:flex;flex-direction:row;align-items:stretch;gap:9px;min-height:0;background:var(--cream2);border:1.5px solid var(--navy);border-left:5px solid var(--orange);border-radius:10px;padding:9px 11px;text-decoration:none;color:inherit;transition:box-shadow .15s}
+/* 강의 자료실 카드 (홈 최근 출강 · 자료실) — 기관 로고만, 사진 없음, 배지 없음, 콤팩트 5칸 */
+.lc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px 12px}
+.lc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;background:var(--cream2);border:1.5px solid var(--navy);border-left:5px solid var(--orange);border-radius:10px;padding:9px 11px;text-decoration:none;color:inherit;transition:box-shadow .15s}
 .lc:hover{box-shadow:0 6px 16px rgba(23,48,79,.10)}
-.lc-th{flex:0 0 46px;align-self:stretch;border-radius:7px;overflow:hidden;background:#E9EEF3;border:1px solid var(--line)}
-.lc-th img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .lc-bd{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
 .lc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:19px}
 .lc-date{font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,12 +137,10 @@ img{display:block;max-width:100%}
 
 /* 자료실 카드 — 크림 바탕 + 왼쪽 주황 선 + 남색 테두리 */
 #rooms.rooms4{background:#fff;border:0;padding:36px 0 0}
-#room-cards.rc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 12px;overflow:visible;margin:0;padding:0;grid-auto-flow:row}
-#room-cards .rc{display:flex;flex-direction:row;align-items:stretch;gap:9px;text-align:left;font:inherit;color:var(--navy);cursor:pointer;background:var(--cream2);border:1.5px solid var(--navy);border-left:5px solid var(--orange);border-top-width:1.5px;border-radius:10px;padding:9px 11px;min-height:0;transition:box-shadow .15s}
+#room-cards.rc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px 12px;overflow:visible;margin:0;padding:0;grid-auto-flow:row}
+#room-cards .rc{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;font:inherit;color:var(--navy);cursor:pointer;background:var(--cream2);border:1.5px solid var(--navy);border-left:5px solid var(--orange);border-top-width:1.5px;border-radius:10px;padding:9px 11px;min-height:0;transition:box-shadow .15s}
 #room-cards .rc:hover{box-shadow:0 6px 16px rgba(23,48,79,.10)}
 #room-cards .rc.rc-now{box-shadow:none}
-#room-cards .rc-th{flex:0 0 46px;align-self:stretch;border-radius:7px;overflow:hidden;background:#E9EEF3;border:1px solid var(--line)}
-#room-cards .rc-th img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 #room-cards .rc-bd{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
 #room-cards .rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;min-height:19px;flex-wrap:nowrap}
 #room-cards .rc-date{font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -394,8 +390,7 @@ img{display:block;max-width:100%}
   .pa h3{font-size:17px;margin:2px 0 7px}
   .pa li{font-size:14.5px}
   .lc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
-  .lc{min-height:0;padding:8px 9px;border-left-width:4px;gap:0}
-  .lc-th{display:none}
+  .lc{padding:8px 9px;border-left-width:4px;gap:0}
   .lc-org{font-size:13px;margin-top:4px}
   .lc-edu{font-size:11px}
   .lc-go{font-size:11px;margin-top:5px}
@@ -415,8 +410,7 @@ img{display:block;max-width:100%}
   .rc-btns a,.rc-btns button{flex:1 1 0;min-height:38px;padding:0 8px;font-size:12.5px;border-radius:8px}
   #rooms.rooms4{padding:18px 0 0}
   #room-cards.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;gap:10px;overflow:visible;scroll-snap-type:none;margin-right:0;padding-right:0;padding-bottom:0}
-  #room-cards .rc{min-height:0;padding:8px 9px;border-left-width:4px;gap:0}
-  #room-cards .rc-th{display:none}
+  #room-cards .rc{padding:8px 9px;border-left-width:4px;gap:0}
   #room-cards .rc-org{font-size:13px!important;margin-top:4px}
   #room-cards .rc-edu{font-size:11px;-webkit-line-clamp:2}
   #room-cards .rc-go{font-size:11px;margin-top:5px}
