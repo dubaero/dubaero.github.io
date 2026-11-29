@@ -36,13 +36,13 @@
   }
   function buildReviews(items){
     if(!grid)return;grid.innerHTML='';
-    var h=el('div','lrow lhd rvrow');h.setAttribute('aria-hidden','true');h.appendChild(el('span',null,'날짜'));h.appendChild(el('span',null,'강의 후기'));h.appendChild(el('span'));grid.appendChild(h);
     items.forEach(function(it){
-      var r=el('div','lrow rvrow');
-      r.appendChild(el('span','ld',it.date||''));
-      r.appendChild(el('span','lo',it.title||'강의 후기'));
-      var a=link(it.link);a.className='lg';a.textContent='후기 보러 가기';r.appendChild(a);
-      grid.appendChild(r);
+      var a=link(it.link);a.className='rv';
+      var th=el('span','rv-th'),im=document.createElement('img');
+      im.src=it.img;im.alt=(it.title||'강의 후기')+' 후기 썸네일';im.loading='lazy';th.appendChild(im);a.appendChild(th);
+      a.appendChild(el('b',null,it.title||'강의 후기'));
+      a.appendChild(el('small',null,it.date||''));
+      grid.appendChild(a);
     });
   }
   /* 배너 사진: 2026.11.18 — 배너 크기는 CSS(비율 고정)로, 왼쪽 글이 배너 높이에 맞춰 배치됨 */
@@ -55,6 +55,6 @@
     var items=(data&&data.items||[]).filter(function(x){return x&&x.img&&x.link;});
     if(!items.length)return;
     /* 2026.11.14 배너는 강사님이 고른 현장 사진(index.html)으로 고정, 블로그는 아래 후기 칸만 자동 갱신 */
-    buildReviews(items.slice(0,8));
+    buildReviews(items.slice(0,12));
   }).catch(function(){});
 })();

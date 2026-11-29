@@ -18,33 +18,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/v4-header.css?v=28">
-<link rel="stylesheet" href="/css/v4.css?v=70">
+<link rel="stylesheet" href="/css/v4-header.css?v=40">
+<link rel="stylesheet" href="/css/v4.css?v=71">
+<link rel="stylesheet" href="/css/v5.css?v=20261129a">
 </head>
 <body><script src="/js/fs.js?v=1"></script>
 
-<header class="gh">
-  <div class="gh-in">
-    <a class="gh-logo" href="/" aria-label="이서정 AI 강사 홈"><img class="gh-logo-lock" src="/img/logo-ieumeduon.png?v=1" alt="이음에듀온" width="550" height="140" decoding="async"><span class="gh-logo-sub">오늘두AI · 이서정</span></a>
-    <nav class="gh-nav" aria-label="주 메뉴">
-      <a href="/lectures/" aria-current="page">강의 자료실</a>
-      <a href="/about/">강사 소개</a>
-      <a href="/program/">강의 분야</a>
-      <a class="gh-ask-tab" href="/contact/">강의 문의</a>
-      <a class="gh-ai" href="/guide/">AI 가이드</a>
-      <a class="gh-wc" href="/wordcloud/">워드클라우드</a>
-      <a class="gh-cta" href="/contact/">강의 문의</a>
-    </nav>
-  </div>
-</header>
+<header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="이서정 AI 강사 홈"><img src="/img/logo-ieumeduon.png?v=2" alt="이음에듀온" width="550" height="140" decoding="async"><span class="hd-brand">오늘두AI · 이서정</span></a><nav class="hd-nav" aria-label="주 메뉴"><a href="/program/">강의 분야</a><a href="/about/">강사 소개</a><a href="/lectures/" class="on" aria-current="page">강의 자료실</a><a href="/guide/">AI 가이드</a><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">강의 후기<span class="ext" aria-hidden="true">↗</span></a><a href="/contact/" class="ask">강의 문의</a></nav></div></header>
+
 
 <main>
-<section class="rooms4 pgtop" id="rooms">
-  <div class="w4">
-    <div class="rc-top"><h2>강의 자료실</h2><p>들으신 강의를 누르고, 안내받은 비밀번호를 넣어 주세요.</p><div class="rc-btns"><a class="rc-list" href="#all-lectures" data-find>내 강의 자료 찾기</a><button type="button" class="rc-ask" data-pw-ask>비밀번호 문의</button></div></div>
+<section class="rooms4" id="rooms">
+  <div class="wrap">
+    <div class="hd-row page-h">
+      <div>
+        <span class="kick">LECTURE ROOM</span>
+        <h2>강의 자료실</h2>
+        <p class="lead">들으신 강의를 누르고, 안내받은 비밀번호를 넣어 주세요.</p>
+      </div>
+      <div class="rc-btns">
+        <a class="rc-wc" href="/wordcloud/">워드클라우드</a>
+        <a class="rc-list" href="#all-lectures" data-find>내 강의 자료 찾기</a>
+        <button type="button" class="rc-ask" data-pw-ask>비밀번호 문의</button>
+      </div>
+    </div>
     <div class="room-grid rc-grid" id="room-cards"></div>
 
-    <div class="rv-head"><h3>강의 후기</h3><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그에서 전체 보기 →</a></div>
+    <div class="note-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.2" width="15.6" height="10" rx="2.4"/><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/></svg>
+      <span>비밀번호는 강의 때 안내받은 문자와 메일에서 확인할 수 있습니다. 모르시면 <b>비밀번호 문의</b>를 눌러 주세요.</span>
+    </div>
+<div class="rv-head"><h3>강의 후기</h3><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그에서 전체 보기 →</a></div>
     <div class="lfx4" id="lec-fx" aria-label="최근 출강 강의 후기 카드">
       <div class="lfx-rows">
         <div class="lfx-row"><div class="lfx-track">
@@ -53,31 +57,18 @@
         <div class="lfx-row"><div class="lfx-track">
           <a class="lfx-item" href="https://blog.naver.com/ricewitch/224412234758" target="_blank" rel="noopener" aria-label="PK밸브 생산·기술직 AI 교육 — 현대로템 창원공장 기술교육원 블로그 후기 보기"><img src="/img/banners/cover-19.jpg" alt="PK밸브 생산·기술직 AI 교육 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">PK밸브 생산·기술직 AI 교육</b><span class="lfx-meta">2026.09.15 · 현대로템 창원공장 기술교육원</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224404900949" target="_blank" rel="noopener" aria-label="제조업 챗GPT 교육 — 현대로템 국가인적자원개발컨소시엄 블로그 후기 보기"><img src="/img/banners/cover-20.jpg" alt="제조업 챗GPT 교육 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">제조업 챗GPT 교육</b><span class="lfx-meta">2026.09.08 · 현대로템 국가인적자원개발컨소시엄</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224402541528" target="_blank" rel="noopener" aria-label="시니어 생성형 AI 교육 (120명) — 부산 시니어 블로그 후기 보기"><img src="/img/banners/cover-21.jpg" alt="시니어 생성형 AI 교육 (120명) 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">시니어 생성형 AI 교육 (120명)</b><span class="lfx-meta">2026.09.06 · 부산 시니어</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224401403700" target="_blank" rel="noopener" aria-label="4급 승진자 창의적 사고력 향상 — 근로복지공단 인재개발원 블로그 후기 보기"><img src="/img/banners/cover-22.jpg" alt="4급 승진자 창의적 사고력 향상 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">4급 승진자 창의적 사고력 향상</b><span class="lfx-meta">2026.09.05 · 근로복지공단 인재개발원</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224399072559" target="_blank" rel="noopener" aria-label="직장인 챗GPT 활용법 — AI 활용 노하우 블로그 후기 보기"><img src="/img/banners/cover-23.jpg" alt="직장인 챗GPT 활용법 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">직장인 챗GPT 활용법</b><span class="lfx-meta">2026.09.02 · AI 활용 노하우</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224398941167" target="_blank" rel="noopener" aria-label="2급 리더십 과정 AI 교육 — 근로복지공단 인재개발원 블로그 후기 보기"><img src="/img/banners/cover-24.jpg" alt="2급 리더십 과정 AI 교육 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">2급 리더십 과정 AI 교육</b><span class="lfx-meta">2026.09.02 · 근로복지공단 인재개발원</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224398066596" target="_blank" rel="noopener" aria-label="생성형 AI 정책제안 — 사천시 여성정책아카데미 블로그 후기 보기"><img src="/img/banners/cover-25.jpg" alt="생성형 AI 정책제안 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI 정책제안</b><span class="lfx-meta">2026.09.02 · 사천시 여성정책아카데미</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224398059766" target="_blank" rel="noopener" aria-label="생활 속 불편이 정책제안서로 — 사천시 여성정책아카데미 블로그 후기 보기"><img src="/img/banners/cover-26.jpg" alt="생활 속 불편이 정책제안서로 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생활 속 불편이 정책제안서로</b><span class="lfx-meta">2026.09.02 · 사천시 여성정책아카데미</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224395298774" target="_blank" rel="noopener" aria-label="1급 기관장 솔선리더십 과정 — 근로복지공단 인재개발원 블로그 후기 보기"><img src="/img/banners/cover-27.jpg" alt="1급 기관장 솔선리더십 과정 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">1급 기관장 솔선리더십 과정</b><span class="lfx-meta">2026.08.30 · 근로복지공단 인재개발원</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224395152285" target="_blank" rel="noopener" aria-label="말로 쓰는 ChatGPT — AI 활용 노하우 블로그 후기 보기"><img src="/img/banners/cover-28.jpg" alt="말로 쓰는 ChatGPT 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">말로 쓰는 ChatGPT</b><span class="lfx-meta">2026.08.30 · AI 활용 노하우</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224395087411" target="_blank" rel="noopener" aria-label="업무별 생성형 AI 비교 활용 — 궁능유적본부 블로그 후기 보기"><img src="/img/banners/cover-29.jpg" alt="업무별 생성형 AI 비교 활용 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">업무별 생성형 AI 비교 활용</b><span class="lfx-meta">2026.08.30 · 궁능유적본부</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224395039013" target="_blank" rel="noopener" aria-label="주민센터 AI 교육 — 화곡6동 주민센터 블로그 후기 보기"><img src="/img/banners/cover-30.jpg" alt="주민센터 AI 교육 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">주민센터 AI 교육</b><span class="lfx-meta">2026.08.30 · 화곡6동 주민센터</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224395008053" target="_blank" rel="noopener" aria-label="생성형 AI로 리더의 업무 경쟁력 — 근로복지공단 인재개발원 블로그 후기 보기"><img src="/img/banners/cover-31.jpg" alt="생성형 AI로 리더의 업무 경쟁력 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">생성형 AI로 리더의 업무 경쟁력</b><span class="lfx-meta">2026.08.30 · 근로복지공단 인재개발원</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224394872383" target="_blank" rel="noopener" aria-label="신임직원 AI 활용 교육 — 한국환경공단 블로그 후기 보기"><img src="/img/banners/cover-32.jpg" alt="신임직원 AI 활용 교육 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">신임직원 AI 활용 교육</b><span class="lfx-meta">2026.08.30 · 한국환경공단</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224389021812" target="_blank" rel="noopener" aria-label="여성정책아카데미 — 사천시 블로그 후기 보기"><img src="/img/banners/cover-33.jpg" alt="여성정책아카데미 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">여성정책아카데미</b><span class="lfx-meta">2026.08.24 · 사천시</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224386181286" target="_blank" rel="noopener" aria-label="AI 바이브코딩 실습 — 서울시교육청 블로그 후기 보기"><img src="/img/banners/cover-34.jpg" alt="AI 바이브코딩 실습 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI 바이브코딩 실습</b><span class="lfx-meta">2026.08.22 · 서울시교육청</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224385066041" target="_blank" rel="noopener" aria-label="Genspark AI 교육 — 한국투자공사 블로그 후기 보기"><img src="/img/banners/cover-35.jpg" alt="Genspark AI 교육 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">Genspark AI 교육</b><span class="lfx-meta">2026.08.21 · 한국투자공사</span></span></a><a class="lfx-item" href="https://blog.naver.com/ricewitch/224384787239" target="_blank" rel="noopener" aria-label="AI로 마을 홍보하기 — 밀양 백산금빛마을 블로그 후기 보기"><img src="/img/banners/cover-36.jpg" alt="AI로 마을 홍보하기 후기 썸네일" width="365" height="365" loading="lazy" decoding="async"><span class="lfx-body"><b class="lfx-ttl">AI로 마을 홍보하기</b><span class="lfx-meta">2026.08.20 · 밀양 백산금빛마을</span></span></a>
         </div></div>
-      </div>
+      </div></div>
     <div class="lec-head" id="all-lectures"><h3>전체 출강 목록</h3><div class="ltabs" id="lec-tabs" role="tablist"><button type="button" class="on" data-f="all">전체</button><button type="button" data-f="예정">예정</button><button type="button" data-f="진행 중">진행 중</button><button type="button" data-f="완료">완료</button></div><span class="lcount" id="lec-count"></span><label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="lec-q" placeholder="기관명을 입력하세요 (예: 가족센터)" aria-label="기관명 또는 교육명으로 강의 찾기" autocomplete="off"></label></div>
     <div class="lrows" id="lec-list">
       <div class="lrow lhd" aria-hidden="true"><span>날짜</span><span>상태</span><span>기관</span><span>교육</span><span></span></div>
     </div>
-    </div>
   </div>
 </section>
-<section class="gh-ask" aria-label="강의 문의"><div class="gh-ask-box"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="gh-ask-btn" href="/contact/">강의 문의하기</a></div></section>
+<section class="ask-band"><div class="wrap"><div class="ct"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="b4 orange" href="/contact/">강의 문의하기</a></div></div></section>
 </main>
 
-<footer class="ft4">
-  <div class="w4">
-    <div class="ft-brand"><b>이서정 · 생성형 AI 전문강사</b>오늘두AI · 디지털이음연구소</div>
-    <div class="ft-links">
-      <span>dltjwjd59@gmail.com<button type="button" class="hc-copy" data-copy="dltjwjd59@gmail.com">복사</button></span>
-      <a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그</a>
-      <a href="https://www.instagram.com/jeong260622/" target="_blank" rel="noopener">인스타그램</a>
-      <span>카카오톡 li8093</span>
-      <a href="/ansim-filter/">개인정보 안심 필터</a>
-      <button type="button" id="qr-open">홈페이지 QR</button>
-    </div>
-    <div class="ft-copy">© 2026 Lee Seojeong. All rights reserved.</div>
-  </div>
-</footer>
+
+<footer class="ft"><div class="ft-in"><div class="ft-b"><b>이서정 · 생성형 AI 전문강사</b><span>오늘두AI · 디지털이음연구소</span></div><div class="ft-l"><span>dltjwjd59@gmail.com<button type="button" class="hc-copy" data-copy="dltjwjd59@gmail.com">복사</button></span><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/jeong260622/" target="_blank" rel="noopener">인스타그램</a><span>카카오톡 li8093</span><a href="/ansim-filter/">개인정보 안심 필터</a><button type="button" id="qr-open">홈페이지 QR</button></div><div class="ft-c">© 2026 Lee Seojeong. All rights reserved.</div></div></footer>
 
 <div class="qr-ov" id="qr-ov" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="홈페이지 QR"><button type="button" class="qr-x" id="qr-x" aria-label="닫기">×</button><div class="qr-stage"><img class="qr-bgi" src="/img/qr-dubaero.png?v=4" alt="한 번 찍으면 두 배로! 이서정 강사 홈페이지 QR 코드" width="1176" height="1026"></div></div></div>
 <div class="gate" id="gate" hidden>
@@ -126,6 +117,6 @@ if(location.hash==='#find'){try{history.scrollRestoration='manual';}catch(e){}
 document.addEventListener('click',function(e){var f=e.target.closest('[data-find]');if(!f)return;e.preventDefault();var h=document.getElementById('all-lectures'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);});})();
 </script>
 <script src="/js/logos.js?v=2"></script>
-<script src="/js/site.js?v=37"></script>
+<script src="/js/site.js?v=38"></script>
 </body>
 </html>

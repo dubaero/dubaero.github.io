@@ -13,7 +13,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
      수강생: 단어를 고르고 [보내기] → 한 번에 전송 / 강사(강사 기기 또는 주소 끝 ?host=1): 모두의 단어가 실시간으로 모임 */
   if(!document.getElementById('wc-cloud'))return;
   var EX={'보고서':3,'카드뉴스':3,'공문서':2,'엑셀 정리':2,'회의록':1,'인포그래픽':1,'상담 기록':1};
-  var colors=['#1F6FB2','#E2683C','#14A07A','#8B5CF6','#E0A100','#D6457A','#0E9AA7'];
+  var colors=['#C0571C','#17304F','#2F4E70','#17304F','#6B7682','#17304F'];
   var q;try{q=new URLSearchParams(location.search);}catch(e){q={get:function(){return null;}};}
   function day(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');}
   var room=String(q.get('room')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);
@@ -50,8 +50,9 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     var max=Math.max.apply(null,list.map(function(a){return a[1];}).concat([1]));
     list.sort(function(a,b){return b[1]-a[1];});
     list.forEach(function(a,i){var sp=document.createElement('span');sp.textContent=a[0];
-      sp.style.fontSize=(16+30*(a[1]/max))+'px';sp.style.color=colors[i%colors.length];
-      if(a[2])sp.className='ex';else if(host)sp.title=a[1]+'표';cloud.appendChild(sp);});
+      sp.style.fontSize=(16+30*(a[1]/max))+'px';
+      if(a[2]){sp.className='ex';sp.style.color='#9AA6B3';sp.style.fontWeight='600';}
+      else{sp.style.color=colors[i%colors.length];if(host)sp.title=a[1]+'표';}cloud.appendChild(sp);});
   }
   function render(){
     if(host){draw(all,!Object.keys(all).length);hostBar(live);}
@@ -182,20 +183,17 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   function shortDate(d){return /[~·]/.test(d)?d.replace(/^\d{4}\./,'').replace(/\s*~\s*/,'~').replace(/\s*·\s*/,'·'):d.replace(/\s+\S*$/,function(m){return /\d/.test(m)?m:'';});}
   function shortOrg(o){return o.replace(/\s*\((대구테크노파크|국가인적자원개발컨소시엄)\)/,function(m,a){return a==='대구테크노파크'?' 마이 AI랩':'';});}
   var RCOL=['#24497F','#24497F','#24497F'];
+  var STC={'예정':'st-plan','진행 중':'st-now','완료':'st-done'};
   function mkCard(L,i){
-    var col=RCOL[Math.floor(i/5)%3];
     var a=el('button','rc');a.type='button';a.setAttribute('aria-label',L.org+' 강의 자료실 열기');
-    a.style.borderTopColor=col;
     a.addEventListener('click',function(){openGate(L);});
-    var r1=el('div','rc-r1'),lg=el('span','rc-lg');
-    var LG=LOGO[L.org],LGI=(window.LOGO_ORG&&window.LOGO_IMG&&LOGO_IMG[LOGO_ORG[L.org]])||LIMG[L.org];
-    if(LG||LGI){var im=document.createElement('img');im.src=LGI||('/img/logo/'+LG+'.png');im.alt='';lg.appendChild(im);}
-    else{var ini=el('i',null,L.org.indexOf('공동생활가정')>-1?'공':L.org.charAt(0));ini.style.background=col;lg.appendChild(ini);}
-    var tx=el('span','rc-tx'),hd=el('span','rc-hd');hd.appendChild(el('b','rc-org',shortOrg(L.org)));hd.appendChild(lg);tx.appendChild(hd);tx.appendChild(el('span','rc-edu',L.edu));
-    var r3=el('span','rc-r3'),go=el('span','rc-go','자료실 들어가기 →');
-    
-    r3.appendChild(el('span','rc-date',shortDate(L.date)));r3.appendChild(go);tx.appendChild(r3);
-    r1.appendChild(tx);a.appendChild(r1);
+    var top=el('div','rc-top');
+    top.appendChild(el('span','rc-date',L.date));
+    top.appendChild(el('span','st '+(STC[L.st]||'st-done'),L.st||'완료'));
+    a.appendChild(top);
+    a.appendChild(el('div','rc-org',shortOrg(L.org)));
+    a.appendChild(el('div','rc-edu',L.edu));
+    a.appendChild(el('span','rc-go','자료실 들어가기 →'));
     return a;}
   /* 2026.11.20 강의 자료실 배너: 넓은 화면은 6개씩 — 첫 줄은 고정, 아래는 표지 배너 2줄(#lec-fx)이 흐름 */
   var rollT=null,rollWide=null;
@@ -209,6 +207,8 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   }
   renderCards();
   var rollRT=null;window.addEventListener('resize',function(){clearTimeout(rollRT);rollRT=setTimeout(function(){if(rollWide||window.innerWidth>1100)renderCards();},250);});
+  try{window.DUBAERO_LECTURES=LECTURES;}catch(e){}
+  function tellHome(){try{document.dispatchEvent(new Event('dubaero:lectures'));}catch(e){}}
   var list=document.getElementById('lec-list'),count=document.getElementById('lec-count'),filter='all',expanded=false,LIMIT=10,page=0;
   function renderList(){if(!list)return;
     Array.prototype.slice.call(list.querySelectorAll('.lrow:not(.lhd)')).forEach(function(n){n.remove();});
@@ -290,13 +290,14 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   function renderOrgs(){if(!hl)return;hl.innerHTML='';var seen={},names=[];LECTURES.forEach(function(L){var n=L.org.replace(/\s*\(.*?\)\s*/g,'').trim();n=({'근로복지공단':'근로복지공단 인재개발원','한국환경공단':'한국환경공단 인재개발원','현대로템':'현대로템 기술교육원','현대로템 창원공장 기술교육원':'현대로템 기술교육원','서울시교육청':'서울시교육청 교육연수원'})[n]||n;if(!seen[n]){seen[n]=1;names.push(n);}});names.forEach(function(n,i){hl.appendChild(el('span',null,n));});}
   renderOrgs();
   renderList();
+  tellHome();
   /* 출강 목록: 구글 시트(웹에 게시)에서 읽어 오기. 못 읽으면 위 LECTURES 그대로 */
   var SHEET_CSV=['https://docs.google.com/spreadsheets/d/e/2PACX-1vRVPKseBiPo-tTQZneZZ_d7ljCCF4gHwLCzvNygNbjGLn91H3u4FHIdxYxERN2GxuYBL1oJ-K0QVCon/pub?output=csv'];
   function parseCSV(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=c;}if(f!==''||row.length){row.push(f);rows.push(row);}return rows;}
   function applySheet(t){var r=parseCSV(t);if(r.length<2)return false;var h=r[0].map(function(x){return x.trim();});var iD=h.indexOf('날짜'),iS=h.indexOf('상태'),iO=h.indexOf('기관'),iE=h.indexOf('교육');if(iD<0||iS<0||iO<0||iE<0)return false;
     var old=LECTURES.slice(),out=[];r.slice(1).forEach(function(c){var d=(c[iD]||'').trim(),o=(c[iO]||'').trim();if(!d||!o)return;var L={date:d,st:(c[iS]||'').trim()||'예정',org:o,edu:(c[iE]||'').trim(),link:''};
       var m=old.filter(function(x){return x.org===o&&x.date===d;})[0];if(m){['img','code','link','card','title'].forEach(function(k){if(m[k])L[k]=m[k];});}out.push(L);});
-    if(!out.length)return false;function d0(x){var m=(x||'').match(/\d{4}\.\d{2}\.\d{2}/);return m?m[0]:'';}old.forEach(function(x){if(!x.keep)return;if(out.some(function(y){return y.org===x.org&&y.date===x.date;}))return;var k=0;while(k<out.length&&d0(out[k].date)>=d0(x.date))k++;out.splice(k,0,x);});LECTURES.length=0;Array.prototype.push.apply(LECTURES,out);renderCards();renderOrgs();renderList();return true;}
+    if(!out.length)return false;try{window.DUBAERO_LECTURES=LECTURES;}catch(e){}function d0(x){var m=(x||'').match(/\d{4}\.\d{2}\.\d{2}/);return m?m[0]:'';}old.forEach(function(x){if(!x.keep)return;if(out.some(function(y){return y.org===x.org&&y.date===x.date;}))return;var k=0;while(k<out.length&&d0(out[k].date)>=d0(x.date))k++;out.splice(k,0,x);});LECTURES.length=0;Array.prototype.push.apply(LECTURES,out);renderCards();renderOrgs();renderList();tellHome();return true;}
   (function tryNext(i){if(i>=SHEET_CSV.length||!window.fetch)return;fetch(SHEET_CSV[i],{cache:'no-store'}).then(function(res){if(!res.ok)throw 0;return res.text();}).then(function(t){if(!applySheet(t))tryNext(i+1);}).catch(function(){tryNext(i+1);});})(0);
 })();
 

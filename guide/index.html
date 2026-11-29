@@ -19,238 +19,80 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/v4-header.css?v=28">
-<link rel="stylesheet" href="/css/v4.css?v=38">
-<style>
-/* ===== 2026.11.20 AI 가이드 — 무료 실습 자료 2열 카드(주제별 색) ===== */
-.gd4{padding:52px 0 72px}
-.gd-intro{max-width:820px;margin:12px 0 0;font-size:17px;line-height:1.7;color:#4A5562}
-.gd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1120px;margin-top:28px;align-items:stretch}
-
-/* 카드마다 주제 색 — 연한 바탕 + 또렷한 테두리 + 진한 글자 */
-.gd-card{
-  --tint:#F7FAFC; --line:#D5DEE8; --acc:#64748B; --deep:#17304F; --dtext:#3B4A59;
-  --bg-badge:#EFF3F8; --ink-badge:#3B4A59; --bg-btn:#EFF3F8; --line-btn:#D5E0EC; --ink-btn:#22405E; --bg-btn-h:#E4EBF4;
-  position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:0 16px;
-  width:100%;text-align:left;padding:14px 18px;
-  background:var(--tint);color:var(--deep);
-  border:1.5px solid var(--line);border-left:4px solid var(--acc);border-radius:16px;
-  box-shadow:0 1px 2px rgba(23,48,79,.04);
-  transition:box-shadow .15s,transform .15s,border-color .15s
-}
-.gd-card::before,.gd-card::after{content:none!important;display:none!important}
-.gd-card.mint{--tint:#F4FBF7;--line:#D5EDE0;--acc:#B8E3CC;--deep:#17563A;--dtext:#46655A;
-  --bg-badge:#E2F4EA;--ink-badge:#1E6B47;--bg-btn:#E2F5EA;--line-btn:#B8E3CC;--ink-btn:#1B5E3A;--bg-btn-h:#D2EFE0}
-.gd-card.indigo{--tint:#F6F7FE;--line:#D8DCF6;--acc:#C4C9F0;--deep:#343C86;--dtext:#4E5578;
-  --bg-badge:#E8EAFA;--ink-badge:#3F4899;--bg-btn:#E8EAFA;--line-btn:#C4C9F0;--ink-btn:#353D8A;--bg-btn-h:#DCE0F8}
-.gd-card.peach{--tint:#FFF8F3;--line:#F6DDD0;--acc:#F2C9B6;--deep:#8A3C1E;--dtext:#7A5A4A;
-  --bg-badge:#FCECE3;--ink-badge:#9A4120;--bg-btn:#FCECE3;--line-btn:#F2C9B6;--ink-btn:#8F3B1C;--bg-btn-h:#F9E0D3}
-.gd-card.sky{--tint:#F3F9FF;--line:#CFE3FA;--acc:#BBD7F7;--deep:#1F4E8C;--dtext:#445C7A;
-  --bg-badge:#E4F0FD;--ink-badge:#235A9E;--bg-btn:#E4F0FD;--line-btn:#BBD7F7;--ink-btn:#1F508F;--bg-btn-h:#D6E8FC}
-.gd-card.live{cursor:pointer}
-.gd-card.live:hover,.gd-card.live:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,48,79,.09);outline:none}
-.gd-card.soon{box-shadow:none}
-
-/* 왼쪽 아이콘 상자 */
-.gd-ico{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--acc)}
-.gd-ico svg{width:32px;height:32px;display:block}
-/* 진행 중 카드의 3D 캐릭터 — 틀 없이 그대로, 바닥 그림자만 부드럽게 */
-#pickle-card .gd-ico{width:74px;height:74px;background:transparent;border:0;border-radius:0;box-shadow:none;position:relative}
-#pickle-card .gd-ico::after{
-  content:"";position:absolute;left:16%;right:16%;bottom:1px;height:9px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(26,92,59,.22),rgba(26,92,59,0));z-index:0
-}
-.gd-pk3d{
-  position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;
-  transform-origin:50% 92%;animation:pickleBounce 2.2s ease-in-out infinite
-}
-@keyframes pickleBounce{
-  0%,100%{transform:translateY(0) scale(1,1)}
-  28%{transform:translateY(-8%) scale(.985,1.025)}
-  46%{transform:translateY(0) scale(1.025,.975)}
-  62%{transform:translateY(-3%) scale(1,1)}
-  78%,100%{transform:translateY(0) scale(1,1)}
-}
-
-/* 가운데 글 */
-.gd-bd{display:flex;flex-direction:column;gap:4px;min-width:0}
-.gd-hd{display:flex;align-items:center;gap:8px;min-height:32px}
-.gd-badges{display:flex;flex-wrap:wrap;gap:5px}
-.gd-tag{font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:var(--bg-badge);border:1px solid var(--line);color:var(--ink-badge);white-space:nowrap}
-.gd-tag.solid{background:rgba(255,255,255,.85);border-color:var(--line-btn);color:var(--ink-badge)}
-.gd-t{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.26;color:var(--deep);word-break:keep-all;overflow-wrap:break-word}
-.gd-d{font-size:15.5px;line-height:1.5;color:var(--dtext);word-break:keep-all;overflow-wrap:break-word}
-
-/* 오른쪽 버튼 */
-.gd-go,.gd-soon{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:800;white-space:nowrap}
-.gd-go{background:var(--bg-btn);color:var(--ink-btn);border:1px solid var(--line-btn);box-shadow:none;transition:background .15s}
-.gd-card.live:hover .gd-go,.gd-card.live:focus-visible .gd-go{background:var(--bg-btn-h)}
-.gd-go span{font-size:15px;line-height:1}
-.gd-soon{background:#fff;border:1px dashed var(--line);color:var(--deep);font-weight:700}
-.gd-note{margin-top:20px;font-size:15px;color:#5F6B78;display:flex;align-items:center;gap:8px}
-.gd-note svg{width:18px;height:18px;flex:none;color:#8A949F}
-
-/* 카드 속 ㅍ 피클 — 눈 깜빡 + 통통 튀기 */
-.gd-pk{animation:gdPk 3.4s cubic-bezier(.34,.78,.4,1) infinite;transform-origin:50% 92%;transform-box:fill-box}
-.gd-pk .pk-eye{transform-box:fill-box;transform-origin:center;animation:gdBlink 4.6s ease-in-out infinite}
-@keyframes gdPk{
-  0%,52%{transform:translateY(0) scale(1,1)}
-  60%{transform:translateY(-9%) scale(.97,1.04)}
-  68%{transform:translateY(0) scale(1.03,.96)}
-  76%{transform:translateY(-4%) scale(1,1)}
-  84%,100%{transform:translateY(0) scale(1,1)}
-}
-@keyframes gdBlink{0%,91%,100%{transform:scaleY(1)} 95%{transform:scaleY(.06)}}
-@media (prefers-reduced-motion:reduce){.gd-pk,.gd-pk .pk-eye,.gd-pk3d{animation:none!important}}
-
-@media (max-width:960px){
-  .gd-grid{gap:14px}
-  .gd-card{padding:13px 16px;gap:0 13px;border-left-width:3px;grid-template-columns:64px minmax(0,1fr)}
-  .gd-ico{width:54px;height:54px;border-radius:14px}
-  .gd-ico svg{width:28px;height:28px}
-  #pickle-card .gd-ico{width:64px;height:64px}
-  .gd-t{font-size:18px}
-  .gd-d{font-size:14.5px}
-}
-@media (max-width:680px){
-  .gd4{padding:34px 0 52px}
-  .gd-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}
-  .gd-card{padding:13px 14px;gap:0 12px;border-radius:14px;grid-template-columns:58px minmax(0,1fr)}
-  .gd-ico{width:50px;height:50px;border-radius:13px}
-  .gd-ico svg{width:26px;height:26px}
-  #pickle-card .gd-ico{width:58px;height:58px}
-  .gd-t{font-size:17.5px}
-  .gd-d{font-size:14.5px}
-  .gd-tag{font-size:11.5px;padding:4px 8px}
-  .gd-go,.gd-soon{height:30px;padding:0 11px;font-size:13px}
-}
-
-/* 비밀번호 창 (강의 자료실과 같은 모양) */
-.gd-gate{position:fixed;inset:0;z-index:80;background:rgba(23,48,79,.5);display:grid;place-items:center;padding:16px}
-.gd-gate-box{position:relative;width:min(440px,100%);background:#fff;border-radius:18px;padding:32px 28px 26px;display:grid;gap:10px}
-.gd-gate-x{position:absolute;top:10px;right:14px;border:0;background:none;font-size:30px;line-height:1;color:#5F6B78;cursor:pointer;padding:6px}
-.gd-gate-k{font-size:14px;font-weight:700;color:#1F6FB2}
-.gd-gate-box h3{font-size:21px;color:#17304F;line-height:1.4}
-.gd-gate-d{font-size:15.5px;color:#4A5562}
-.gd-gate-f{display:flex;gap:8px;margin-top:6px}
-.gd-gate-f input{width:100%;font-size:18px;padding:12px 16px;border:1px solid #C9D3DD;border-radius:10px;color:#17304F;background:#fff}
-.gd-gate-f input:focus{outline:2px solid #1F6FB2;outline-offset:1px}
-.gd-gate-f button{flex:none;min-height:50px;padding:0 20px;border-radius:10px;border:0;background:#17304F;color:#fff;font-size:16px;font-weight:500;cursor:pointer}
-.gd-gate-f button:hover{background:#1F6FB2}
-.gd-gate-m{font-size:15px;color:#4A5562;min-height:1.4em}
-.gd-gate-m.err{color:#C0392B}
-@media (max-width:420px){.gd-gate-f{flex-direction:column}}
-</style>
+<link rel="stylesheet" href="/css/v4-header.css?v=40">
+<link rel="stylesheet" href="/css/v4.css?v=71">
+<link rel="stylesheet" href="/css/v5.css?v=20261129a">
 </head>
 <body><script src="/js/fs.js?v=1"></script>
 
-<header class="gh">
-  <div class="gh-in">
-    <a class="gh-logo" href="/" aria-label="이서정 AI 강사 홈"><img class="gh-logo-lock" src="/img/logo-ieumeduon.png?v=1" alt="이음에듀온" width="550" height="140" decoding="async"><span class="gh-logo-sub">오늘두AI · 이서정</span></a>
-    <nav class="gh-nav" aria-label="주 메뉴">
-      <a href="/lectures/">강의 자료실</a>
-      <a href="/about/">강사 소개</a>
-      <a href="/program/">강의 분야</a>
-      <a class="gh-ask-tab" href="/contact/">강의 문의</a>
-      <a class="gh-ai" href="/guide/" aria-current="page">AI 가이드</a>
-      <a class="gh-wc" href="/wordcloud/">워드클라우드</a>
-      <a class="gh-cta" href="/contact/">강의 문의</a>
-    </nav>
-  </div>
-</header>
+<header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="이서정 AI 강사 홈"><img src="/img/logo-ieumeduon.png?v=2" alt="이음에듀온" width="550" height="140" decoding="async"><span class="hd-brand">오늘두AI · 이서정</span></a><nav class="hd-nav" aria-label="주 메뉴"><a href="/program/">강의 분야</a><a href="/about/">강사 소개</a><a href="/lectures/">강의 자료실</a><a href="/guide/" class="on" aria-current="page">AI 가이드</a><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">강의 후기<span class="ext" aria-hidden="true">↗</span></a><a href="/contact/" class="ask">강의 문의</a></nav></div></header>
+
 
 <main>
-<section class="gd4" id="guide">
-  <div class="w4">
-    <div class="sh">
-      <div>
-        <span class="kick">FREE GUIDE</span>
-        <h2>AI 가이드</h2>
-        <p>누구나 따라 해 볼 수 있는 무료 실습 자료</p>
-      </div>
+<section class="gd-hero-sec"><div class="wrap">
+  <div class="gd-hero">
+    <div>
+      <span class="kick">FREE GUIDE</span>
+      <h2>AI 가이드</h2>
+      <p>강의에서 함께 다룬 AI 도구를 집에서도 그대로 다시 해 볼 수 있도록, 화면을 누르며 따라 하는 무료 실습 자료입니다. 네 가지 실습 웹앱 모두 강의 때 안내받은 비밀번호로 열립니다.</p>
+      <div class="pills"><span>무료</span><span>실습 웹앱</span><span>4가지 가이드</span></div>
     </div>
-    <p class="gd-intro">강의에서 함께 다룬 AI 도구를 집에서도 그대로 다시 해 볼 수 있도록, 화면을 누르며 따라 하는 실습용 웹앱 네 개로 만들어 두었습니다. <b>피클 에이전트 완전정복</b>부터 <b>프롬프트 디자인실</b>·<b>이미지 제작실</b>·<b>챗GPT·제미나이·클로드 활용법</b>까지, 원하는 카드를 눌러 바로 시작하세요.</p>
+    
+<svg class="gd-art" viewBox="0 0 430 268" width="430" height="268" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="72" y="18" width="292" height="196" rx="14" fill="#FFFFFF" stroke="#17304F" stroke-width="3.4"/>
+  <rect x="86" y="32" width="264" height="168" rx="8" fill="#F7FBF8"/>
+  <rect x="98" y="44" width="76" height="60" rx="8" fill="#EAF7F2" stroke="#C9E8DB" stroke-width="1.6"/>
+  <rect x="182" y="44" width="76" height="60" rx="8" fill="#EDF1FE" stroke="#D3DCFB" stroke-width="1.6"/>
+  <rect x="266" y="44" width="72" height="60" rx="8" fill="#FBEEE7" stroke="#F0D5C6" stroke-width="1.6"/>
+  <circle cx="114" cy="62" r="7" fill="#0E8A6C" opacity=".55"/>
+  <circle cx="198" cy="62" r="7" fill="#3F6FE0" opacity=".5"/>
+  <circle cx="282" cy="62" r="7" fill="#C05C36" opacity=".5"/>
+  <rect x="106" y="80" width="42" height="5" rx="2.5" fill="#B7CDD9"/>
+  <rect x="190" y="80" width="42" height="5" rx="2.5" fill="#BCC8E4"/>
+  <rect x="274" y="80" width="38" height="5" rx="2.5" fill="#DFC2B4"/>
+  <rect x="98" y="118" width="240" height="10" rx="5" fill="#DCE8E2"/>
+  <rect x="98" y="136" width="196" height="10" rx="5" fill="#E7EDF3"/>
+  <rect x="98" y="154" width="150" height="10" rx="5" fill="#E7EDF3"/>
+  <rect x="98" y="176" width="66" height="16" rx="8" fill="#17304F" opacity=".9"/>
+  <path d="M40 214h348l20 30H20z" fill="#E9EFF5" stroke="#17304F" stroke-width="3.4" stroke-linejoin="round"/>
+  <rect x="184" y="222" width="60" height="6" rx="3" fill="#C7D3DE"/>
+</svg>
 
-    <div class="gd-grid">
-      <button class="gd-card live mint" id="pickle-card" type="button" data-deck="/guide/pickle.html">
-        <span class="gd-ico" aria-hidden="true">
-          <img class="gd-pk3d" src="/guide/assets/pickle-3d.png" alt="피클 3D 캐릭터" width="400" height="400">
-        </span>
-        <span class="gd-bd">
-          <span class="gd-hd">
-            <span class="gd-badges"><span class="gd-tag">무료 가이드</span><span class="gd-tag solid">실습 웹앱</span></span>
-            <span class="gd-go">열기 <span aria-hidden="true">→</span></span>
-          </span>
-          <span class="gd-t">피클(Pickle) 에이전트 완전정복</span>
-          <span class="gd-d">말만 하면 검색·문서·전화까지! 앱 4개 탭 활용법, 아침 브리핑, 예약 작업 등 실전 12장 따라하기</span>
-        </span>
-      </button>
-
-      <button class="gd-card live indigo" type="button" data-deck="/guide/prompt.html">
-        <span class="gd-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="30" rx="5"/><path d="M13 18l5 4-5 4M22 27h9"/><path d="M34 4l1.6 4.4L40 10l-4.4 1.6L34 16l-1.6-4.4L28 10l4.4-1.6z"/></svg>
-        </span>
-        <span class="gd-bd">
-          <span class="gd-hd">
-            <span class="gd-badges"><span class="gd-tag">무료 가이드</span><span class="gd-tag solid">실습 웹앱</span></span>
-            <span class="gd-go">열기 <span aria-hidden="true">→</span></span>
-          </span>
-          <span class="gd-t">프롬프트 디자인실</span>
-          <span class="gd-d">질문 한 줄로 원하는 결과 뽑는 법 · 역할·맥락·상황·결과값 4단 공식과 이미지 프롬프트 작성법</span>
-        </span>
-      </button>
-
-      <button class="gd-card live peach" type="button" data-deck="/guide/image.html">
-        <span class="gd-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="28" rx="5"/><circle cx="17" cy="19" r="3.4"/><path d="M6 32l9-8 7 6 5-4 9 7"/></svg>
-        </span>
-        <span class="gd-bd">
-          <span class="gd-hd">
-            <span class="gd-badges"><span class="gd-tag">무료 가이드</span><span class="gd-tag solid">실습 웹앱</span></span>
-            <span class="gd-go">열기 <span aria-hidden="true">→</span></span>
-          </span>
-          <span class="gd-t">이미지 제작실</span>
-          <span class="gd-d">포스터·카드뉴스·사원증·카톡 배경까지 · 화풍 지정과 원하는 분위기 정확히 뽑는 노하우</span>
-        </span>
-      </button>
-
-      <button class="gd-card live sky" type="button" data-deck="/guide/ai-tools.html">
-        <span class="gd-ico" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="20" r="9"/><circle cx="31" cy="20" r="9"/><circle cx="24" cy="31" r="9"/></svg>
-        </span>
-        <span class="gd-bd">
-          <span class="gd-hd">
-            <span class="gd-badges"><span class="gd-tag">무료 가이드</span><span class="gd-tag solid">실습 웹앱</span></span>
-            <span class="gd-go">열기 <span aria-hidden="true">→</span></span>
-          </span>
-          <span class="gd-t">챗GPT · 제미나이 · 클로드 활용법</span>
-          <span class="gd-d">글쓰기·문서·검색·이미지까지 · 3대 AI의 장단점 비교와 상황별 딱 맞는 도구 고르기</span>
-        </span>
-      </button>
-    </div>
-
-    <p class="gd-note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.2" width="15.6" height="10" rx="2.4"/><path d="M8.2 10.2V7.6a3.8 3.8 0 017.6 0v2.6"/></svg>
-      네 가지 가이드 모두 강의 시간에 안내받은 비밀번호로 열립니다. 한 번 입력하면 90일 동안은 다시 묻지 않아요.
-    </p>
   </div>
-</section>
-<section class="gh-ask" aria-label="강의 문의"><div class="gh-ask-box"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="gh-ask-btn" href="/contact/">강의 문의하기</a></div></section>
+
+  <div class="gd-grid">
+    <button class="gc mint" type="button" data-deck="/guide/pickle.html">
+      <span class="gc-hd"><span class="gc-ic"><img src="/guide/assets/pickle-3d.png" alt="피클 캐릭터" width="400" height="400" loading="lazy"></span><span class="gc-tt"><small>PICKLE</small><b class="gc-t">피클(Pickle) 에이전트 완전정복</b></span></span>
+      <p class="gc-d">말만 하면 검색·문서·전화까지! 앱 4개 탭 활용법, 아침 브리핑, 예약 작업 등 실전 12장 따라하기</p>
+      <span class="gc-go">가이드 열기 →</span>
+    </button>
+    <button class="gc indigo" type="button" data-deck="/guide/prompt.html">
+      <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="30" rx="5"/><path d="M13 18l5 4-5 4M22 27h9"/><path d="M34 4l1.6 4.4L40 10l-4.4 1.6L34 16l-1.6-4.4L28 10l4.4-1.6z"/></svg></span><span class="gc-tt"><small>PROMPT</small><b class="gc-t">프롬프트 디자인실</b></span></span>
+      <p class="gc-d">질문 한 줄로 원하는 결과 뽑는 법 · 역할·맥락·상황·결과값 4단 공식과 이미지 프롬프트 작성법</p>
+      <span class="gc-go">가이드 열기 →</span>
+    </button>
+    <button class="gc peach" type="button" data-deck="/guide/image.html">
+      <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="5"/><circle cx="17" cy="19" r="3.4"/><path d="M6 32l9-8 7 6 5-4 9 7"/></svg></span><span class="gc-tt"><small>IMAGE</small><b class="gc-t">이미지 제작실</b></span></span>
+      <p class="gc-d">포스터·카드뉴스·사원증·카톡 배경까지 · 화풍 지정과 원하는 분위기 정확히 뽑는 노하우</p>
+      <span class="gc-go">가이드 열기 →</span>
+    </button>
+    <button class="gc sky" type="button" data-deck="/guide/ai-tools.html">
+      <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="20" r="9"/><circle cx="31" cy="20" r="9"/><circle cx="24" cy="31" r="9"/></svg></span><span class="gc-tt"><small>CHATGPT · GEMINI · CLAUDE</small><b class="gc-t">챗GPT · 제미나이 · 클로드 활용법</b></span></span>
+      <p class="gc-d">글쓰기·문서·검색·이미지까지 · 3대 AI의 장단점 비교와 상황별 딱 맞는 도구 고르기</p>
+      <span class="gc-go">가이드 열기 →</span>
+    </button>
+  </div>
+
+  <div class="lock-bar">
+    <span class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.2" width="15.6" height="10" rx="2.4"/><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/></svg></span>
+    <div><b>실습 자료 이용 방법</b><p>네 가지 가이드 모두 강의 시간에 안내받은 비밀번호로 열립니다. 한 번 입력하면 90일 동안은 다시 묻지 않아요.</p></div>
+  </div>
+</div></section>
+<section class="ask-band"><div class="wrap"><div class="ct"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="b4 orange" href="/contact/">강의 문의하기</a></div></div></section>
 </main>
 
-<footer class="ft4">
-  <div class="w4">
-    <div class="ft-brand"><b>이서정 · 생성형 AI 전문강사</b>오늘두AI · 디지털이음연구소</div>
-    <div class="ft-links">
-      <span>dltjwjd59@gmail.com<button type="button" class="hc-copy" data-copy="dltjwjd59@gmail.com">복사</button></span>
-      <a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그</a>
-      <a href="https://www.instagram.com/jeong260622/" target="_blank" rel="noopener">인스타그램</a>
-      <span>카카오톡 li8093</span>
-      <a href="/ansim-filter/">개인정보 안심 필터</a>
-    </div>
-    <div class="ft-copy">© 2026 Lee Seojeong. All rights reserved.</div>
-  </div>
-</footer>
+
+<footer class="ft"><div class="ft-in"><div class="ft-b"><b>이서정 · 생성형 AI 전문강사</b><span>오늘두AI · 디지털이음연구소</span></div><div class="ft-l"><span>dltjwjd59@gmail.com<button type="button" class="hc-copy" data-copy="dltjwjd59@gmail.com">복사</button></span><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/jeong260622/" target="_blank" rel="noopener">인스타그램</a><span>카카오톡 li8093</span><a href="/ansim-filter/">개인정보 안심 필터</a><button type="button" id="qr-open">홈페이지 QR</button></div><div class="ft-c">© 2026 Lee Seojeong. All rights reserved.</div></div></footer>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -314,9 +156,9 @@
     });
   }
 
-  document.querySelectorAll('.gd-card[data-deck]').forEach(function(card){
+  document.querySelectorAll('.gc[data-deck]').forEach(function(card){
     card.addEventListener('click',function(){
-      openGate(card.getAttribute('data-deck'),card.querySelector('.gd-t').textContent);
+      openGate(card.getAttribute('data-deck'),card.querySelector('.gc-t').textContent);
     });
   });
   document.getElementById('gd-gate-x').addEventListener('click',closeGate);
