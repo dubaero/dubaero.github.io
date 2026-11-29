@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>용인시기흥장애인복지관 AI 업무도우미</title>
 <script src="/js/room-gate.js?v=2"></script>
+<script src="enter-input.js?v=1"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--w:#e2865a;--w2:#b45a2c;--wl:#fdf1ea;--wm:#f5d6c3;--g:#2a9d8f;--g2:#1f7268;--gl:#fdf0e6;--gm:#f6d2bb;--ink:#263331;--sub:#66746f;--line:#e4ebe9;--bg:#f7f9f8;--red:#d93a2b;--or:#fff3e6;--orT:#b0601a}
@@ -957,36 +958,9 @@ function ghAug(rows,pl){const qt=QT[S.qt||0],qm=QM[S.qm||0],ql=QL[S.ql||0],qh=QH
   return r})}
 function apprPanel(){const c=sgc();return `<div class="xp"><div class="dt-r"><b>결재란</b>${[0,2,3,4].map(n=>`<button class="dchip${c.n==n?' on':''}" onclick="sgN(${n});render();flashPrev('appr',${n})">${n?n+'칸':'없음'}</button>`).join('')}</div>${c.n?`<div class="dt-r"><b>이름</b><span class="dlab">${c.labels.map((l,i)=>`<input value="${esc(l)}" onchange="sgL(${i},this.value);RIGHT()">`).join('')}</span></div>`:''}<div class="dt-r"><b>서명란</b><label class="dck"><input type="checkbox" ${c.sign?'checked':''} onchange="sgc().sign=this.checked;save();RIGHT();flashPrev('sign',this.checked)">문서 아래 작성일·서명란 넣기</label></div></div>`}
 function itemPanel(key,labs){const hid=(S.hid&&S.hid[key])||[],add=(S.add&&S.add[key])||[];return `<div class="xp"><div class="dt-r"><b>빼기</b><select onchange="if(this.value){const v=this.value;hideRow('${key}',v);render();flashPrev('hide',v)}"><option value="">뺄 항목 고르기</option>${labs.filter(l=>!hid.includes(l)).map(l=>`<option>${esc(l)}</option>`).join('')}</select></div><div class="dt-r"><b>추가</b><input id="addrow" placeholder="추가할 항목 (쉼표로 여러 개)"><button class="dchip" onclick="addRow('${key}');render();flashPrev('add')">추가</button></div>${hid.length||add.length?`<div class="dt-r"><b>바뀜</b><span style="font-size:13px">${hid.length?'뺀 항목: '+esc(hid.join(', ')):''}${hid.length&&add.length?' · ':''}${add.length?'추가: '+esc(add.join(', ')):''}</span><button class="dchip" onclick="restoreRows('${key}');render()">처음 항목으로</button></div>`:''}</div>`}
-VIEWS.plan=()=>{S.pl=S.pl??0;S.qh=S.qh??1;S.gg=S.gg??0;S.ss=S.ss??0;S.rc=S.rc??0;S.cg=S.cg||[0,2];S.nx=S.nx??0;const b=B();
- if(S.kd==null||!KIND[KN[S.kd]])S.kd=KN.indexOf(KDEF[itype(BN(),P())]||'만들기');
- const pl=S.pl;
- return view('계획·일지',
- `<div class="ptabs"><button class="pt${pl?'':' on'}" onclick="S.pl=0;save();render()">프로그램 계획서</button><button class="pt${pl?' on':''}" onclick="S.pl=1;save();render()">프로그램 일지</button></div>
- ${bizPick()}<div class="xbox"><div class="ptabs sm xtab">${['입력','결재란·서명란','항목 빼기·추가'].map((t,i)=>`<button class="pt${(S.xt||0)==i?' on':''}" onclick="S.xt=${i};save();render()">${t}</button>`).join('')}</div>
- ${(S.xt||0)==1?apprPanel():(S.xt||0)==2?itemPanel('pl'+pl,pl?JLAB:PLAB):field('date','일시')+field('place','장소')+field('people',pl?'참여 인원':'대상·인원')+field('staff','담당자')+(pl?field('react','기억에 남는 모습'):field('pbud','예산'))}</div><div class="qrow"><div class="gl">활동 종류 <small>고르면 진행 내용이 바뀌어요</small></div>${chips('kd',KN)}</div>
- <div class="qrow"><div class="gl">목표</div>${chips('gg',GG(b))}</div>
- <div class="qrow"><div class="gl">대상</div>${chips('qt',QT)}</div>
- <div class="qrow"><div class="gl">운영 방식</div>${chips('qm',QM)}</div>
- <div class="qrow"><div class="gl">장소</div>${chips('ql',QL)}</div>
- ${pl?`<div class="qrow"><div class="gl">참여 모습</div>${chips('rc',REACT)}</div><div class="qrow"><div class="gl">눈에 띈 변화 <small>여러 개</small></div>${mchips('cg',CHG)}</div><div class="qrow"><div class="gl">다음 회기</div>${chips('nx',NEXT)}</div>`:`<div class="qrow"><div class="gl">운영 횟수</div>${chips('ss',['1회','4회기','8회기','12회기','연중'])}</div><div class="qrow"><div class="gl">회당 시간</div>${chips('qh',QH)}</div><div class="qrow"><div class="gl">평가 방법 <small>여러 개</small></div>${mchips('qe',QE)}</div>`}
-`,
- ()=>{const p=P(),bn=BN(),k=KN[S.kd],K=KIND[k],g=GG(b)[S.gg]||'',ss=['1회','4회기','8회기','12회기','연중'][S.ss];
- let rows;
- if(!pl){
-  const tot=K.steps.reduce((a,s)=>a+s[1],0);
-  rows=[['프로그램명',`${p} (${k})`],['사업명',bn],['목적',`${p} 프로그램은 ${k} 활동을 통해 ${K.goal}. 특히 "${g}"에 중점을 두어 참여자가 직접 고르고 참여하는 경험을 넓힌다.`],['목표',`① ${g}: 참여자의 [ ]% 이상이 목표 행동을 보인다.\n② 참여자 만족도 [ ]% 이상 (그림형 만족도 조사)`],['대상·인원',F('people')],['일시·장소',F('date')+' / '+F('place')],['운영 횟수',`${ss}, 회당 약 ${tot||60}분`],['진행 내용',stepTxt(k)],['준비물',K.items.map(x=>'· '+x).join('\n')],['인력·역할',`· ${V('staff')||'[담당자]'}: 총괄 진행, 안전 관리\n· 보조 인력: 개별 지원이 필요한 참여자 곁에서 지원\n· 자원봉사자: 준비·정리 지원 [필요 여부 확인]`],['예산',V('pbud')?'· '+V('pbud'):'· [항목] [수량] × [단가] × [횟수] = [금액]\n· 합계: [    ]원'],['기대 효과',K.eff+'.'],['평가 방법','· 회기별 출석부로 참여율 확인\n· 프로그램 일지에 참여 모습·변화 관찰 기록, 시작과 끝 비교\n· 활동 후 그림·표정 카드 만족도 조사'],['안전·접근성',[...K.safe,'이동 동선·감각 자극·의사소통 지원 방법 사전 확인','비상 연락망과 구급함 준비'].map(x=>'· '+x).join('\n')]];
- }else{
-  const cg=(S.cg||[]).map(i=>CHG[i]).filter(Boolean),rv=V('react');
-  const rTxt=['참여자들이 처음부터 끝까지 즐거운 표정으로 활동에 참여하였다.','참여자 대부분이 활동 흐름을 잘 따라오며 참여하였다.','일부 참여자는 활동 중 어려움을 보여 담당자가 곁에서 단계를 나누어 지원하였다.'][S.rc];
-  const cTxt={'스스로 해냄':'도움 없이 스스로 해낸 단계가 늘어났다.','먼저 말을 건넴':'친구와 담당자에게 먼저 말을 건네는 모습이 보였다.','웃음이 많았음':'활동 내내 웃음이 많아 분위기가 밝았다.','집중 시간이 늘어남':'지난 회기보다 활동에 집중하는 시간이 길어졌다.','처음 시도에 성공함':'처음 해 보는 과정에 도전해 성공하는 경험을 하였다.','또래를 도와줌':'옆 친구가 어려워할 때 먼저 도와주는 모습이 있었다.'};
-  const nTxt={'같은 활동 한 번 더':`다음 회기에도 ${k} 활동을 한 번 더 진행해 익숙해지도록 한다.`,'난이도 한 단계 올리기':'다음 회기에는 단계를 하나 더 추가해 난이도를 한 단계 올린다.','시간을 짧게 조정':'집중 시간을 고려해 다음 회기는 활동 시간을 짧게 나누어 진행한다.','보호자와 결과 공유':'오늘 활동 사진과 변화 내용을 보호자에게 공유해 가정에서도 칭찬과 연습이 이어지도록 한다.'};
-  rows=[['프로그램명',`${p} (${k})`],['일시',F('date')],['장소',F('place')],['참여자',F('people','참여 인원')],['담당자',F('staff')],['활동 목표',`${g} — ${K.goal}`],['진행 내용',stepTxt(k,1)],['참여 모습',`${rTxt} ${cg.map(c=>cTxt[c]).join(' ')}${rv?'\n특히 '+rv.replace(/[.。]$/,'')+'.':''}`],['평가',`${k} 활동은 "${g}" 목표에 맞게 진행되었으며, ${S.rc===2?'개별 지원 방법을 보완할 필요가 있다.':'참여자의 긍정적인 반응을 확인하였다.'}`],['특이사항','[건강·안전·정서 변화가 있으면 기록, 없으면 "특이사항 없음"]'],['다음 회기 계획',nTxt[NEXT[S.nx]]],['결재','담당 [   ]   팀장 [   ]   관장 [   ]']];
- }
- rows=ghAug(rows,pl);rows=rowsMod('pl'+pl,rows);const ttl=pl?'프로그램 일지':'프로그램 계획서';DOCB=docB(ttl,rows);DOCN=ttl+'_'+p;
- const txt=ttl+'\n'+rows.map(r=>'['+r[0]+']\n'+r[1]).join('\n\n');
- const pr=`너는 ${ORG} 사회복지사야. 첨부한 우리 복지관 ${ttl} 서식의 칸 이름·순서·표 모양은 그대로 두고, 아래 초안 내용으로 칸을 채워 줘.\n[필수] 진행 내용은 서술형 문장 유지 · 자료에 없는 숫자는 [확인 필요] · 이용자는 가명(이용자A)\n[금지] 서식에 없는 항목 추가 · 실명·연락처\n같은 서식의 한글(.hwpx) 파일로 줘. 파일이 안 되면 "칸 이름 | 내용" 표로 줘.\n\n${txt}`;
- CUR=()=>pr;
- return `<div class="bar"><span class="t">${ttl} 서식</span><button class="btn" onclick="copyTxt(CUR())">AI용 복사</button>${dlBtns()}</div><div class="out docv" style="white-space:normal"><div class="dpaper">${blocksHTML(DOCB)}</div></div>`})};
+VIEWS.plan=()=>{S.pl=S.pl??0;S.qh=S.qh??1;S.gg=S.gg??0;S.gd=S.gd??0;S.ss=S.ss??0;S.rc=S.rc??0;S.cg=S.cg||[0,2];S.nx=S.nx??0;S.xt=S.xt??0;
+ if(S.kd==null||!KIND[KN[S.kd]])S.kd=Math.max(0,KN.indexOf(KDEF[itype(BN(),P())]||'만들기'));
+ return view('계획·일지',v2PlanLeft(S.pl?1:0),()=>v2PlanRight(S.pl?1:0))};
 function fmtCell(s){return esc(s).replace(/\n/g,'<br>').replace(/\[([^\]]*)\]/g,'<span style="color:#a85a00">[$1]</span>')}
 /* ================= 메모·녹음 → 서식 ================= */
 const MFORM=['회의록','공문','프로그램 계획서','프로그램 일지','상담일지','사례회의록','기타 서식'];
@@ -1127,8 +1101,7 @@ function msgText(){const s=S.ms??0,p=P(),to=S.to??1,t=S.tn??0;
  const short=[`[${ORG}]`,SH[s][t],ik?cd:'',ct].filter(Boolean).join('\n');
  return [long,short]}
 VIEWS.msg=()=>{S.ms=S.ms??0;S.to=S.to??1;S.tn=S.tn??0;return view('문자·소통',
- `<div class="gl">상황</div>${chips('ms',MSGS)}${bizPick()}<div class="gl">받는 분</div>${chips('to',['이용자','보호자','자원봉사자','협력기관','후원자'])}<div class="gl">말투</div>${chips('tn',TONE)}
- <div class="gl">입력</div>${f2(field('date','일시'),field('place','장소'))}${f2(field('prep','준비물'),field('staff','담당자'))}${field('tel','전화번호')}${field('madd','덧붙일 말',1)}`,
+ v2MsgLeft(),
  ()=>{const [a,b]=msgText();
  return `<div class="bar"><span class="t">${MSGS[S.ms]} 문자</span><button class="btn p" onclick="copyTxt(CA)">문자 1 복사</button><button class="btn p" onclick="copyTxt(CB)">문자 2 복사</button></div><div class="m2"><div class="box"><div class="bh">문자 1 시안 <small>자세히 · ${TONE[S.tn]}</small><button class="sm sp" onclick="copyTxt(CA)">복사</button></div><div class="bb">${fmt(a)}</div></div><div class="box"><div class="bh">문자 2 시안 <small>짧게 · ${TONE[S.tn]}</small><button class="sm sp" onclick="copyTxt(CB)">복사</button></div><div class="bb">${fmt(b)}</div></div></div>${setC(a,b,'')}`})};
 let CA='',CB='',CP='';function setC(a,b,p){CA=a;CB=b;CP=p;return ''}
@@ -1164,10 +1137,7 @@ function promoText(){const s=S.pr??0,p=P(),bn=BN();
  if(s===11)return `${ORG} ${bn} ${p} 관련 ${V('more')||'[만들고 싶은 글·홍보물]'}을(를) 만들어 줘.\n${info}`;
  return M2[s]}
 VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns=S.pr<=1;return view('홍보·안내',
- `<div class="gl">상황</div>${chips('pr',PROMOS)}${bizPick()}
- ${sns?`<div class="gl">함께한 사람</div>${mchips('wi',WITH)}<div class="gl">분위기</div>${chips('md',MOOD)}<div class="gl">길이</div>${chips('ln',LEN)}<div class="gl">입력</div>${field('act','올릴 활동',1,'이용자분들과 김장 김치를 담가 이웃과 나눴어요')}${field('more','넣고 싶은 내용',1)}${f2(field('date','일시'),field('tel','전화번호'))}`
- :`<div class="gl">입력</div>${field('name','행사명')}${f2(field('date','일시'),field('place','장소'))}${f2(field('people','대상·인원'),field('recruit','모집 기간'))}${f2(field('apply','신청 방법'),field('prep','준비물'))}${f2(field('staff','담당자'),field('tel','전화번호'))}${S.pr<=3?field('act','활동 내용',1):''}${field('more','덧붙일 내용',1)}`}
- <div class="note">이용자 얼굴 사진은 본인·보호자 동의를 받은 뒤 올리세요</div>`,
+ v2PromoLeft(),
  ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm];CUR=()=>prm;
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
@@ -1869,11 +1839,11 @@ const GEN=[
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
 VIEWS.gen=()=>{S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
  S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
- const left=QR('만들 것',chips('gt',GEN.map(x=>x.t)))+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
-  +QR('목적',chips('gp',G_PURP))+QR('읽는 사람',chips('gr',G_READ))+QR('시기',chips('gs',G_SEA))
-  +G.opt.map((o,j)=>QR(o[0]+((G.multi||[]).includes(j)?' <small>여러 개</small>':''),gopt(i,j,o[1],(G.multi||[]).includes(j)))).join('')
-  +(G.sty?QR('그림 느낌',chips('sy',G_STY)):'')+(G.size?QR('크기',chips('sz',G_SIZE)):'')+QR('말투',chips('gn',G_TONE))
-  +`<div class="gl">내가 아는 정보 <small>모르면 비워 두세요</small></div>`+G.f.map(f=>field(f[0],f[1])).join('');
+ const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
+  +QR('목적',v2chips('gp',G_PURP))+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
+  +G.opt.map((o,j)=>QR(o[0]+((G.multi||[]).includes(j)?' <small>여러 개</small>':''),v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}))).join('')
+  +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
+  +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
  return view('맞춤형 프롬프트 생성',left,()=>{
   const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M(v)});
   if(G.sty)opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gn]));
