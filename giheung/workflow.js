@@ -833,7 +833,8 @@ document.addEventListener("click",e=>{
     const id=dx.dataset.dnx; if(DN_FORMS.some(d=>d.id===id)) DNL.hide=[...new Set([...(DNL.hide||[]),id])]; else DNL.add=(DNL.add||[]).filter(x=>x!==id); saveDNL(); renderDonate(); return; }
   const ps=e.target.closest("[data-preset]"); if(ps){ mkFromPreset(PRESETS[+ps.dataset.preset]); renderMake(); return; }
   if(e.target.closest("#mk-go")){ mkCreate(); return; }
-  if(e.target.closest("#mk-gpt")){ copyText(mkPrompt(),null,()=>{},()=>{}); const st=document.getElementById("mk-status"); if(st){ st.classList.remove("warn"); st.textContent="요청문을 복사했어요. 챗GPT가 알려준 항목을 복사해 ③에 붙여 넣으세요."; } return; }
+  if(e.target.closest("#mk-use-answer")){ const ta=document.getElementById("mk-ai-answer"), lines=(ta?.value||"").split(/\n+/).map(x=>x.replace(/^\s*(?:\d+[.)]|[-*•])\s*/,"").trim()).filter(Boolean); if(lines.length){ mk.labels=lines.join("\n"); mk.touched=true; renderMake(); const st=document.getElementById("mk-status"); if(st) st.textContent="추천받은 항목을 왼쪽 항목 목록과 서식 미리보기에 적용했어요."; } return; }
+  const mkAi=e.target.closest("#mk-gpt,#mk-gem,#mk-cla,#mk-copy-prompt"); if(mkAi){ const ta=document.getElementById("mk-prompt"), text=ta?ta.value:mkPrompt(); if(mkAi.id==="mk-copy-prompt") e.preventDefault(); copyText(text,ta,()=>{},()=>{}); const st=document.getElementById("mk-status"); if(st){ st.classList.remove("warn"); st.textContent="요청문을 복사했어요. AI가 추천한 항목을 오른쪽 ‘추천받은 항목’에 붙여 넣으세요."; } return; }
   const dl=e.target.closest("[data-myform-del]"); if(dl){ if(dl.dataset.sure!=="1"){ dl.dataset.sure="1"; dl.textContent="정말 삭제?"; setTimeout(()=>{ if(dl.isConnected){ dl.dataset.sure=""; dl.textContent="삭제"; } },3000); return; }
     const id=dl.dataset.myformDel; MYFORMS=MYFORMS.filter(x=>x.id!==id); saveMy(); delete FBY[id]; delete fvals[id]; route(); return; }
   const pf=e.target.closest("[data-photo-form]"); if(pf){ const f=FBY[pf.dataset.photoForm], v=getF(f); v._imgs=[...(v._imgs||[]),...pendImgs].slice(0,5); pendImgs=[]; openAIOnRender=true; location.hash="form-"+f.id; return; }
@@ -2120,6 +2121,14 @@ document.addEventListener("click",e=>{
   const q=e.target.closest("[data-wzq]"); if(!q || !curForm || !WIZ[curForm.id]) return;
   const v=getF(curForm); (v._wz||(v._wz={}))[q.dataset.wzq]=q.dataset.val; const inp=document.querySelector(`[data-wzt="${q.dataset.wzq}"]`); if(inp) inp.value=q.dataset.val; wizApply(curForm);
 });
+function formAIHTML(f,v){ return `<div class="form-ai-panel" aria-label="AI 요청문과 도구">
+  <div class="form-ai-head"><div><h3>AI 요청문</h3><p>왼쪽 입력을 바꾸면 요청문과 미리보기가 함께 갱신돼요.</p></div><button type="button" class="pill b3d" id="form-prompt-copy">요청문 복사</button></div>
+  <div class="form-ai-links"><a class="ai-link b3d" id="fgpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>챗GPT 바로가기</b><span>요청문을 넣어 열기</span></a><a class="ai-link b3d" id="fgem" href="https://gemini.google.com/app" target="_blank" rel="noopener"><b>제미나이 복사하기</b><span>복사 후 붙여 넣기</span></a><a class="ai-link b3d" id="fcla" href="https://claude.ai/new" target="_blank" rel="noopener"><b>클로드 바로가기</b><span>요청문 복사 후 열기</span></a></div>
+  <div class="field"><label for="fmemo">추가 메모 <small>(선택)</small></label><textarea id="fmemo" data-fk="_memo" rows="2" placeholder="예: 확인된 일정·횟수·참여 인원·주요 결과">${esc(v._memo||"")}</textarea></div>
+  <div class="field"><label for="form-prompt">완성된 요청문</label><textarea id="form-prompt" rows="11" spellcheck="false">${esc(formPrompt(f,v))}</textarea></div>
+  <div class="field"><label for="fpaste">AI 답 붙여 넣기</label><textarea id="fpaste" data-fk="_paste" rows="4" placeholder="AI 답을 통째로 붙여 넣으세요. 【항목 이름】 표시가 있으면 각 칸에 나눠 넣어요.">${esc(v._paste||"")}</textarea></div>
+  <div class="form-ai-foot"><button type="button" class="pill b3d main" id="fsplit">AI 답을 입력칸에 나눠 넣기</button><p class="status" id="fsplit-status" role="status" aria-live="polite"></p></div>
+</div>`; }
 function renderForm(f){
   const MY=ATT[f.id] && ATT[f.id].fields && ATT[f.id].fields.length ? ATT[f.id] : null;
   if(MY && f.kind==="aidoc"){ renderMyForm(f); return; }
@@ -2135,7 +2144,6 @@ function renderForm(f){
       <div class="fbar-btns">
         ${FILLX[f.id]?`<button type="button" class="pill b3d" id="fex" title="사업명·제목에 맞는 예시 문장을 빈칸에 넣어요">예시 채우기</button>`:""}
         <button type="button" class="pill b3d" id="fpolish" title="문장 끝을 ~함/~임으로 맞추고 띄어쓰기를 고쳐요">✏️ 문장 정리</button>
-        <button type="button" class="pill b3d ai" id="fai-open">✨ AI로 다듬기</button>
         <label class="pill b3d" for="fattach" title="우리 시설에서 쓰는 워드·한글 서식을 첨부하면 그 서식에 채워 드려요">${MY?"다른 서식 첨부":"내 서식 첨부"}</label><input type="file" id="fattach" class="sr-file" accept=".docx,.hwpx,.hwp,.pdf">
         ${MY?`<button type="button" class="pill b3d main" id="myf-down">내 서식으로 받기</button><button type="button" class="pill b3d" id="myf-copy">복사</button><button type="button" class="pill b3d" id="myf-off">앱 기본 서식으로 돌아가기</button>`:`<button type="button" class="pill b3d main" id="fdown">${ATT[f.id]?"내 서식으로 받기":"워드 받기"}</button>
         <button type="button" class="pill b3d" id="fcopy">복사</button>`}
@@ -2153,23 +2161,13 @@ function renderForm(f){
         ${WIZ[f.id]?`</div></details>`:""}
         ${MY?myfExtraHTML(f,MY):customHTML(f)+signHTML(f)}
       </section>
-      ${MY?`<section class="fpv" id="fpv" aria-label="내 서식 미리보기"><div class="myf-note"><b>📎 ${esc(MY.name)}</b><span>왼쪽 질문에 답하고 예시를 고르면, 연결된 칸에 자동으로 채워져요 (파란 글씨).</span></div><div class="paper myf-paper" id="myf-pv">${myfPreview(MY)}</div></section>`:`<section class="fpv" id="fpv" aria-label="미리보기">${attBoxHTML(f)}${f.id==="program"?'<div id="gh-log-right">'+ghLogSuggestions(v)+'</div>':""}<div class="paper" id="fpreview">${blocksHTML(docBlocks(f,v))}</div></section>`}
+      ${MY?`<section class="fpv" id="fpv" aria-label="내 서식 미리보기"><div class="myf-note"><b>📎 ${esc(MY.name)}</b><span>왼쪽 질문에 답하고 예시를 고르면, 연결된 칸에 자동으로 채워져요 (파란 글씨).</span></div><div class="paper myf-paper" id="myf-pv">${myfPreview(MY)}</div>${formAIHTML(f,v)}</section>`:`<section class="fpv" id="fpv" aria-label="미리보기">${attBoxHTML(f)}${f.id==="program"?'<div id="gh-log-right">'+ghLogSuggestions(v)+'</div>':""}<div class="paper" id="fpreview">${blocksHTML(docBlocks(f,v))}</div>${formAIHTML(f,v)}</section>`}
     </div>
-    <div class="modal" id="fai" hidden><div class="modal-box" role="dialog" aria-labelledby="fai-t">
-      <div class="modal-head"><h3 id="fai-t">✨ AI로 보고서 문장 다듬기</h3><button type="button" class="pill b3d" id="fai-close">닫기</button></div>
-      <p class="hint">지금 입력한 내용을 보고서 문장으로 다듬고, 빈 항목은 메모를 참고해 채워 달라고 AI에게 부탁해요.</p>
-      ${mimgHTML(v._imgs||(v._imgs=[]),"fmemo")}
-      <div class="field"><label for="fmemo">추가 메모 (선택)</label><div class="with-mic"><textarea id="fmemo" data-fk="_memo" rows="2" placeholder="예: 10~12월 매주 목요일 8회, 5명 참여, 만족도 설문 평균 4.5점">${esc(v._memo||"")}</textarea>${hasMic?`<button type="button" class="mic b3d" data-mic="_memo" aria-label="메모 말로 입력">${ico("mic")}</button>`:""}</div></div>
-      <div class="open-ai"><a class="ai-link b3d" id="fgpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>① 챗GPT로 열기</b><span>요청문이 복사되고 채워져요</span></a><a class="ai-link b3d" id="fgem" href="https://gemini.google.com/app" target="_blank" rel="noopener"><b>① 제미나이로 열기</b><span>복사 후 붙여 넣기</span></a></div>
-      <div class="field"><label for="fpaste">② AI 답을 통째로 붙여 넣기</label><textarea id="fpaste" data-fk="_paste" rows="4" placeholder="【추진 내용】 ○ ... 처럼 항목 표시가 있는 답">${esc(v._paste||"")}</textarea></div>
-      <div class="actions"><button type="button" class="btn b3d" id="fsplit">③ 칸에 넣기</button></div>
-      <p class="status" id="fsplit-status" role="status" aria-live="polite"></p>
-    </div></div>
   </div>`;
   updateFormLink(f); markAuto(f); if(MY) myfAutoSync(f,true);
-  if(openAIOnRender){ setTimeout(()=>{openAIOnRender=false;},400); document.getElementById("fai").hidden=false; const ms=document.getElementById("fsplit-status"); if(ms) ms.textContent=`메모 사진 ${(v._imgs||[]).length}장을 붙여 두었어요. ① 챗GPT로 열기 → 열린 창에서 + 버튼으로 같은 사진을 붙이고 보내세요.`; }
+  if(openAIOnRender){ openAIOnRender=false; const ms=document.getElementById("fsplit-status"), panel=document.querySelector(".form-ai-panel"); if(ms) ms.textContent=`메모 사진 ${(v._imgs||[]).length}장을 요청문에 반영했어요. AI 창에도 같은 사진을 첨부해 주세요.`; panel?.scrollIntoView({behavior:"smooth",block:"start"}); }
 }
-function updateFormLink(f){ const a=document.getElementById("fgpt"); if(a) a.href="https://chatgpt.com/#disable_auto_send=1&q="+encodeURIComponent(formPrompt(f,getF(f)).slice(0,1800)); }
+function updateFormLink(f){ const v=getF(f), text=formPrompt(f,v), ta=document.getElementById("form-prompt"), a=document.getElementById("fgpt"); if(ta&&!v._formPromptEdited&&document.activeElement!==ta) ta.value=text; if(a) a.href="https://chatgpt.com/#disable_auto_send=1&q="+encodeURIComponent((ta&&!v._formPromptEdited?text:ta.value).slice(0,1800)); }
 function refreshPreview(f){ if(f.kind==="aidoc"){ adRefresh(f); return; } { const w=adFlag(getF(f)), st=document.getElementById("fstatus"); if(st&&w.length){ st.classList.add("warn"); st.textContent=`${w.join(", ")}처럼 보이는 내용이 있어요. 개인정보는 지워 주세요 (평가지표 B1 비밀보장).`; } } const p=document.getElementById("fpreview"); if(p) p.innerHTML=blocksHTML(docBlocks(f,getF(f))); updateFormLink(f); if(ATT[f.id]&&ATT[f.id].fields&&ATT[f.id].fields.length&&document.getElementById("myf-pv")) myfAutoSync(f); if(ATT[f.id]) document.querySelectorAll(".atttbl [data-amap]").forEach(sel=>{ const sm=sel.nextElementSibling; if(sm) sm.textContent=(attValue(f,sel.value)||"").slice(0,40)||"(빈칸)"; }); }
 function blocksText(B){ return B.map(b=>b.t==="approval"?"결재: "+b.labels.join(" / "):b.t==="sign"?`${b.date}\n작성자 ${b.name||""} (서명)`:b.t==="table"?b.rows.map(r=>r.map(c=>c.text||"").join(" | ")).join("\n"):b.t==="gap"||b.t==="line"?"":b.text).join("\n"); }
 function blankBlocks(f){ applyCustom(f); const v={}, keep=f.kind==="survey"?["qs","intro","open","title"]:f.kind==="ledger"?["title","blank","rows"]:[]; f.fields.forEach(x=>v[x.k]= keep.includes(x.k)?(x.def||""):""); return docBlocks(f,v); }
@@ -2447,7 +2445,7 @@ function renderAiDoc(f){
           </div>
           <div class="ad-done" id="ad-done" role="status" aria-live="polite" hidden></div>
           <p class="status" id="ad-status" role="status" aria-live="polite"></p>
-          <details class="wiz-more ad-pdet"><summary>AI 요청문 보기·고치기</summary><div class="wiz-more-in">
+          <details class="wiz-more ad-pdet" open><summary>AI 요청문 보기·고치기</summary><div class="wiz-more-in">
             <div class="ad-calc" id="ad-calc"></div>
             <div class="field"><label for="ad-prompt">완성된 AI 요청문 <small>(직접 고쳐도 돼요)</small></label>
               <textarea id="ad-prompt" spellcheck="false" rows="14"></textarea>
@@ -3681,14 +3679,8 @@ function renderMyForm(f){
       <section class="fin" id="fin" aria-label="입력">
         <div class="myf-note"><b>📎 ${esc(a.name)}</b><span>${a.mode==="same"?(a.ext==="docx"?"워드 서식 모양 그대로 채워져요.":"한글(.hwpx) 서식 모양 그대로 채워져요."):"PDF는 같은 항목 순서의 새 워드 서식으로 받아요."}</span></div>
         ${a.fields.map(myfFieldHTML).join("")}
-        <details class="more myf-ai"><summary>✨ 메모로 AI에게 칸 채우기 부탁하기</summary><div class="inner">
-          <div class="field"><label for="myf-memo">① 메모 (단어만 적어도 돼요)</label><textarea id="myf-memo" rows="3" placeholder="예: 3~12월 월 2회 나들이 19회, 4명 참여, 만족도 4명 중 3명 좋아요">${esc(a.memo||"")}</textarea></div>
-          <div class="open-ai"><button type="button" class="ai-link b3d" data-myfai="gpt"><b>② 챗GPT</b><span>요청문 넣어 열기</span></button><button type="button" class="ai-link b3d" data-myfai="gem"><b>② 제미나이</b><span>복사 후 붙여 넣기</span></button><button type="button" class="ai-link b3d" data-myfai="cla"><b>② 클로드</b><span>요청문 넣어 열기</span></button></div>
-          <p class="hint">AI가 1차 기획안을 보여 주면 확인한 뒤 ‘초안 작성’이라고 답하세요. 완성된 답을 통째로 복사해 아래에 붙여 넣으면 칸에 나눠 들어가요.</p>
-          <div class="field"><label for="myf-paste">③ AI 답 붙여 넣기</label><textarea id="myf-paste" rows="4" placeholder="【칸 이름】 아래에 내용이 있는 답"></textarea></div>
-          <div class="actions"><button type="button" class="btn b3d" id="myf-split">칸에 나눠 넣기</button></div></div></details>
       </section>
-      <section class="fpv" id="fpv" aria-label="내 서식 미리보기"><div class="paper myf-paper" id="myf-pv">${myfPreview(a)}</div></section>
+      <section class="fpv" id="fpv" aria-label="내 서식 미리보기"><div class="paper myf-paper" id="myf-pv">${myfPreview(a)}</div><div class="form-ai-panel"><div class="form-ai-head"><div><h3>AI 요청문</h3><p>왼쪽 서식 항목과 메모를 바탕으로 만들어요.</p></div></div><div class="field"><label for="myf-memo">추가 메모</label><textarea id="myf-memo" rows="3" placeholder="예: 확인된 일정·횟수·참여 인원·주요 결과">${esc(a.memo||"")}</textarea></div><div class="form-ai-links"><button type="button" class="ai-link b3d" data-myfai="gpt"><b>챗GPT 바로가기</b><span>요청문을 넣어 열기</span></button><button type="button" class="ai-link b3d" data-myfai="gem"><b>제미나이 복사하기</b><span>복사 후 붙여 넣기</span></button><button type="button" class="ai-link b3d" data-myfai="cla"><b>클로드 바로가기</b><span>요청문 복사 후 열기</span></button></div><textarea id="myf-prompt" rows="9" readonly aria-label="AI 요청문">${esc(myfPrompt(f,a))}</textarea><div class="field"><label for="myf-paste">AI 답 붙여 넣기</label><textarea id="myf-paste" rows="4" placeholder="【칸 이름】 아래에 내용을 넣은 답을 붙여 넣으세요."></textarea></div><button type="button" class="pill b3d main" id="myf-split">AI 답을 입력칸에 나눠 넣기</button></div></section>
     </div></div>`;
 }
 /* 올린 서식 기억하기 (이 기기 브라우저에만) */
@@ -3707,11 +3699,11 @@ async function myfRestore(f){ if(MYF_LOADING[f.id]) return; let o=null; try{ o=J
     ATT[f.id]=a; if(curForm===f) renderForm(f);
   }catch(e){} finally{ delete MYF_LOADING[f.id]; } }
 let myfTimer=null;
-function myfRefresh(f){ clearTimeout(myfTimer); myfTimer=setTimeout(()=>{ const a=ATT[f.id], el=document.getElementById("myf-pv"); if(a&&el) el.innerHTML=myfPreview(a); myfSaveVals(f); },150); }
+function myfRefresh(f){ clearTimeout(myfTimer); myfTimer=setTimeout(()=>{ const a=ATT[f.id], el=document.getElementById("myf-pv"), p=document.getElementById("myf-prompt"); if(a&&el) el.innerHTML=myfPreview(a); if(a&&p) p.value=myfPrompt(f,a); myfSaveVals(f); },150); }
 document.addEventListener("input",e=>{
   if(!curForm || !ATT[curForm.id]) return; const a=ATT[curForm.id];
   if(e.target.matches("[data-myf]")){ const x=a.fields[+e.target.dataset.myf]; if(x){ x.value=e.target.value; x.man=1; myfRefresh(curForm); } return; }
-  if(e.target.id==="myf-memo"){ a.memo=e.target.value; myfSaveVals(curForm); return; }
+  if(e.target.id==="myf-memo"){ a.memo=e.target.value; const p=document.getElementById("myf-prompt"); if(p) p.value=myfPrompt(curForm,a); myfSaveVals(curForm); return; }
 });
 document.addEventListener("click",e=>{
   if(!curForm || !ATT[curForm.id] || !document.getElementById("myf-pv")) return;
@@ -3802,12 +3794,11 @@ function renderMake(){
           <label><input type="radio" name="mk-kind" value="ledger" ${mk.kind==="ledger"?"checked":""}><span><b>대장형 표</b><small>방문대장·물품대장·예산 공개</small></span></label></fieldset>
         <div class="field"><label for="mk-labels">③ ${mk.kind==="ledger"?"표 맨 윗줄 (열 이름)":"항목"} <small>한 줄에 하나씩</small></label><textarea id="mk-labels" rows="7">${esc(mk.labels)}</textarea></div>
         ${mk.kind==="ledger"?`<div class="fgrid"><div class="field"><label for="mk-meta">위쪽 정보 칸</label><input id="mk-meta" type="text" value="${esc(mk.meta)}" placeholder="예: 기간, 회계연도, 점검일"></div><div class="field"><label for="mk-blank">빈 줄 수</label><input id="mk-blank" type="number" min="0" max="40" value="${esc(String(mk.blank))}"></div></div>`:""}
-        <div class="mk-ai"><b>항목이 떠오르지 않으면</b><a class="ai-link b3d" id="mk-gpt" href="https://chatgpt.com/#disable_auto_send=1&q=${encodeURIComponent(mkPrompt())}" target="_blank" rel="noopener"><b>챗GPT에게 항목 추천받기</b><span>답을 ③에 붙여 넣으세요</span></a></div>
       </section>
-      <section class="fpv"><div class="paper" id="mk-pv">${mkPreview()}</div></section>
+      <section class="fpv mk-right"><div class="mk-result-head"><h3>실시간 서식 결과</h3><span>왼쪽 항목을 고치면 바로 반영돼요.</span></div><div class="paper" id="mk-pv">${mkPreview()}</div><div class="form-ai-panel"><div class="form-ai-head"><div><h3>AI 항목 추천 요청문</h3><p>서식 이름과 모양에 맞춘 요청문이에요.</p></div><button type="button" class="pill b3d" id="mk-copy-prompt">요청문 복사</button></div><div class="form-ai-links"><a class="ai-link b3d" id="mk-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><b>챗GPT 바로가기</b><span>요청문을 넣어 열기</span></a><a class="ai-link b3d" id="mk-gem" href="https://gemini.google.com/app" target="_blank" rel="noopener"><b>제미나이 복사하기</b><span>복사 후 붙여 넣기</span></a><a class="ai-link b3d" id="mk-cla" href="https://claude.ai/new" target="_blank" rel="noopener"><b>클로드 바로가기</b><span>요청문 복사 후 열기</span></a></div><textarea id="mk-prompt" rows="7" spellcheck="false" aria-label="AI 항목 추천 요청문">${esc(mkPrompt())}</textarea><div class="field"><label for="mk-ai-answer">추천받은 항목</label><textarea id="mk-ai-answer" rows="3" placeholder="AI가 추천한 항목을 줄마다 붙여 넣으세요."></textarea></div><button type="button" class="pill b3d main" id="mk-use-answer">추천 항목을 서식에 적용</button></div></section>
     </div></div>`;
 }
-function mkRefresh(){ const pv=document.getElementById("mk-pv"); if(pv) pv.innerHTML=mkPreview(); const a=document.getElementById("mk-gpt"); if(a) a.href="https://chatgpt.com/#disable_auto_send=1&q="+encodeURIComponent(mkPrompt()); }
+function mkRefresh(){ const pv=document.getElementById("mk-pv"); if(pv) pv.innerHTML=mkPreview(); const p=document.getElementById("mk-prompt"), a=document.getElementById("mk-gpt"); if(p&&document.activeElement!==p) p.value=mkPrompt(); if(a) a.href="https://chatgpt.com/#disable_auto_send=1&q="+encodeURIComponent(mkPrompt()); }
 function mkCreate(){
   const d=mkDef(), st=document.getElementById("mk-status");
   if(!(d.cols||d.labels).length){ st.textContent="③에 항목을 한 줄에 하나씩 적어주세요."; st.classList.add("warn"); return; }
@@ -5444,16 +5435,14 @@ function renderTask(t){
 
   const hasOut=!!OUTS[t.id],visual=VISUAL_TASKS.has(t.id);
   const aibarHTML=`        <div class="aibar">
-          <div class="aibar-top"><b>${visual?"이미지 제작 프롬프트":hasOut?"AI로 더 다듬기":"AI에게 맡기기"}</b>
-            <label class="check-mini" for="safe-check"><input type="checkbox" id="safe-check"><span>실명·진단명·연락처 안 넣었어요</span></label></div>
+          <div class="aibar-top"><b>${visual?"이미지 제작 프롬프트":hasOut?"AI로 더 다듬기":"AI에게 맡기기"}</b></div>
           <div class="aibar-btns">
             <a class="ai-link b3d" id="open-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-disabled="true"><b>챗GPT</b></a>
-            <a class="ai-link b3d" id="open-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" aria-disabled="true"><b>제미나이</b></a>
-            <button class="pill b3d" type="button" id="copy-btn" ${visual?"":"disabled"}>${visual?"프롬프트 복사":"복사"}</button>
-            ${visual?'<a class="ai-link b3d" id="open-claude" href="https://claude.ai/new" target="_blank" rel="noopener" aria-disabled="true"><b>클로드</b></a>':""}
-            <button class="pill b3d" type="button" id="prompt-toggle" aria-expanded="${hasOut||t.plan||t.cal?"false":"true"}">요청문 ${hasOut||t.plan||t.cal?"보기":"접기"}</button>
+            <a class="ai-link b3d" id="open-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" aria-disabled="true"><b>제미나이 복사하기</b></a>
+            <a class="ai-link b3d" id="open-claude" href="https://claude.ai/new" target="_blank" rel="noopener" aria-disabled="true"><b>클로드 바로가기</b></a>
+            <button class="pill b3d" type="button" id="copy-btn" ${visual?"":"disabled"}>${visual?"프롬프트 복사":"요청문 복사"}</button>
           </div>
-          <div id="prompt-wrap" ${hasOut||t.plan||t.cal?"hidden":""}>
+          <div id="prompt-wrap">
             <textarea id="prompt" ${visual?'rows="16"':""} spellcheck="false" aria-label="완성된 요청문 (직접 고쳐 써도 돼요)"></textarea>
             <p class="edited" id="edited-note" hidden>직접 고친 내용이 있어요. 왼쪽에서 다시 고르면 새로 만들어져요.</p>
             <button class="pill b3d" type="button" id="reset-btn">처음 상태로</button>
@@ -5478,6 +5467,7 @@ function renderTask(t){
         ${grouped?"":'<div class="divider"></div>'}
         ${inputsHTML}
         ${t.plan?planCustHTML(t)+`<div style="margin-top:14px">${signHTML(PFORM)}</div>`:""}
+        <label class="check-mini safe-check-left" for="safe-check"><input type="checkbox" id="safe-check"><span>실명·진단명·연락처를 넣지 않았어요</span></label>
         ${t.draft?"":'<p class="hint">비워둔 칸은 [ ]로 남아요.</p>'}
         ${attachHTML(t,st)}
       </section>
@@ -5493,10 +5483,9 @@ function renderTask(t){
           <p class="hint plan-hint">시설 양식이 있으면 <b>[우리 시설 서식에 채우기]</b>로 올리세요. 양식의 칸 이름을 찾아 이 계획서 내용을 맞춰 넣어요. (워드 .docx, 한글 .hwpx)</p>
           <p class="status" id="plan-status" role="status" aria-live="polite"></p></div>`:""}
         ${hasOut?`<div id="outs" class="outs">${outsHTML(t)}</div><p class="status" id="out-status" role="status" aria-live="polite"></p>`:""}
-        ${t.plan||t.cal||hasOut?"":aibarHTML}
+        ${aibarHTML}
         <p class="note"><b>${t.warn?"꼭 주의":"알아두면 좋아요"}</b> ${esc(t.tip)}</p>
         ${district&&t.draft?"":`<details class="more${t.plan||t.cal||hasOut?" plan-more":""}"><summary>${t.draft?"같은 분류의 다른 업무":t.plan||t.cal||hasOut?"더 활용하기 · AI에게 맡기기":"더 활용하기"}</summary><div class="inner">
-          ${!t.draft&&(t.plan||t.cal||hasOut)?aibarHTML:""}
           ${t.next.map((n,i)=>`<div class="next-item"><p>${esc(n)}</p><button type="button" class="b3d" data-copynext="${i}">복사</button></div>`).join("")}
           ${related.length?`<p class="sub-title">같은 분류의 다른 업무</p><div class="list">${related.map(r=>rowHTML(r)).join("")}</div>`:""}
         </div></details>`}
@@ -5653,9 +5642,7 @@ app.addEventListener("click",e=>{
   if(um && up){ const i=+um.dataset.umic, el=document.getElementById("uf-"+i); startMic(um, el, t=>{ el.value=(el.value?el.value+" ":"")+t; up.fields[i].value=el.value; }); return; }
   if(curForm){
     const f=curForm, v=getF(f);
-    if(e.target.closest("#fgpt")||e.target.closest("#fgem")){ copyText(formPrompt(f,v),null,()=>{},()=>{}); const n=(v._imgs||[]).length, ms=document.getElementById("fsplit-status"); if(ms&&n){ ms.classList.remove("warn"); ms.textContent=`요청문을 복사했어요. 열린 AI 창에서 + 버튼으로 메모 사진 ${n}장을 붙이고 보내세요.`; } return; }
-    if(e.target.closest("#fai-open")){ updateFormLink(f); document.getElementById("fai").hidden=false; return; }
-    if(e.target.closest("#fai-close")||e.target.id==="fai"){ document.getElementById("fai").hidden=true; return; }
+    if(e.target.closest("#fgpt")||e.target.closest("#fgem")||e.target.closest("#fcla")||e.target.closest("#form-prompt-copy")){ const ta=document.getElementById("form-prompt"), text=ta?ta.value:formPrompt(f,v); if(e.target.closest("#form-prompt-copy")) e.preventDefault(); copyText(text,ta,()=>{},()=>{}); const n=(v._imgs||[]).length, ms=document.getElementById("fsplit-status"); if(ms){ ms.classList.remove("warn"); ms.textContent=n?`요청문을 복사했어요. 열린 AI 창에서 + 버튼으로 메모 사진 ${n}장을 붙이고 보내세요.`:"요청문을 복사했어요. AI 창에 붙여 넣어 보내세요."; } return; }
     const tb=e.target.closest("[data-ftab]"); if(tb){ app.querySelectorAll("[data-ftab]").forEach(b=>b.classList.toggle("on",b===tb)); app.querySelector(".fsplit").dataset.show=tb.dataset.ftab; return; }
     if(e.target.closest("#fpolish")){ let n=0; f.fields.filter(x=>x.type==="area"&&!["qs","intro","greet","body"].includes(x.k)).forEach(x=>{ const before=v[x.k]||""; const after=toGaejo(before); if(after!==before){ v[x.k]=after; n++; const el=document.getElementById(`ff-${f.id}-${x.k}`); if(el) el.value=after; } });
       refreshPreview(f); const st=document.getElementById("fstatus"); st.classList.remove("warn"); st.textContent= n?`${n}개 칸의 문장 끝과 띄어쓰기를 정리했어요. 내용까지 보완하려면 ✨ AI로 다듬기를 쓰세요.`:"정리할 문장이 없어요."; return; }
@@ -5726,7 +5713,6 @@ app.addEventListener("click",e=>{
     copyText(example?"[실습용 가상 후기]\n\n"+ta.value:ta.value, ta, ()=>{st.textContent=example?"가상 후기 예시를 복사했어요. 게시 전 실제 내용으로 바꿔 주세요.":current.draft?"원고를 복사했어요. 게시할 곳에 붙여 넣으세요.":"복사했어요! 문자나 카카오톡에 붙여 넣어 보내세요."; st.classList.remove("warn"); co.textContent="복사됨"; setTimeout(()=>co.textContent=label,1500);},
       ()=>{st.textContent="자동 복사가 막혀 있어요. 선택된 문구를 직접 복사해주세요."; st.classList.add("warn");}); return; }
   const tt=e.target.closest("[data-ttab]"); if(tt){ app.querySelectorAll("[data-ttab]").forEach(b=>b.classList.toggle("on",b===tt)); app.querySelector(".tsplit").dataset.show=tt.dataset.ttab; return; }
-  if(e.target.closest("#prompt-toggle")){ const w=document.getElementById("prompt-wrap"), b=e.target.closest("#prompt-toggle"); w.hidden=!w.hidden; b.textContent=w.hidden?"요청문 보기":"요청문 접기"; b.setAttribute("aria-expanded",String(!w.hidden)); return; }
   const al = e.target.closest(".ai-link");
   if(al){
     if(al.getAttribute("aria-disabled")==="true"){ e.preventDefault(); setStatus("먼저 확인란에 체크해주세요.",true); return; }
@@ -5805,7 +5791,9 @@ app.addEventListener("change",e=>{
 });
 app.addEventListener("keydown",e=>{ if(e.target.id==="fadd-name"&&e.key==="Enter"&&!e.isComposing){ e.preventDefault(); document.getElementById("fadd-btn")?.click(); } });
 app.addEventListener("input",e=>{
+  if(curForm && e.target.id==="form-prompt"){ const a=document.getElementById("fgpt"); if(a) a.href="https://chatgpt.com/#disable_auto_send=1&q="+encodeURIComponent(e.target.value.slice(0,1800)); return; }
   if(e.target.id==="mk-name"){ mk.name=e.target.value; const p=mkGuess(mk.name); if(p && !mk.touched && mk.preset!==p.name){ mkFromPreset(p); mk.name=e.target.value; renderMake(); const el=document.getElementById("mk-name"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); } else if(!p && !mk.touched){ const led=/대장|명단|목록|공개|현황|점검|운행|장부|기록부/.test(mk.name); const kind=led?"ledger":"form"; const lab=(led?["번호","일자","내용","담당","비고"]:["일시","대상","내용","비고","작성자"]).join("\n"); if(mk.preset||mk.kind!==kind||!mk.labels){ mk.kind=kind; mk.labels=lab; mk.preset=null; mk.rows=""; mk.meta="기간"; mk.blank=15; renderMake(); const el=document.getElementById("mk-name"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); } else mkRefresh(); } else mkRefresh(); return; }
+  if(e.target.id==="mk-prompt"){ const a=document.getElementById("mk-gpt"); if(a) a.href="https://chatgpt.com/#disable_auto_send=1&q="+encodeURIComponent(e.target.value); return; }
   if(e.target.id==="mk-labels"){ mk.labels=e.target.value; mk.touched=true; mkRefresh(); return; }
   if(e.target.id==="mk-meta"){ mk.meta=e.target.value; mkRefresh(); return; }
   if(e.target.id==="mk-blank"){ mk.blank=Math.max(0,Math.min(40,parseInt(e.target.value)||0)); mkRefresh(); return; }
@@ -5843,3 +5831,4 @@ return {
 };
 };
 })(window);
+
