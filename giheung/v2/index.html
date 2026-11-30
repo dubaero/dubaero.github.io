@@ -679,8 +679,8 @@ const QMAP={
 };
 function qLabel(l){const s=String(l).replace(/\s*\(여러 개\)\s*$/,'').trim();if(/\?$/.test(s))return s;const k=String(l).replace(/\s*\(여러 개\)\s*$/,'').trim();return QMAP[s]||QMAP[k]||(s+'?')}
 window.qLabel=qLabel;
-/* 질문 제목 띠: 번호 + 질문 (선명한 배경) */
-function qbar(n,text,multi,hint){return `<div class="qb"><i>${n}</i><b>${esc(text)}</b>${multi?'<small>여러 개 골라도 돼요</small>':''}${hint?'<em>'+esc(hint)+'</em>':''}</div>`}
+/* 질문 제목 띠: 번호 + 질문 (연한 파스텔 노랑·살구를 번갈아) */
+function qbar(n,text,multi,hint){return `<div class="qb${n%2===0?' qb-o':''}"><i>${n}</i><b>${esc(text)}</b>${multi?'<small>여러 개 골라도 돼요</small>':''}${hint?'<em>'+esc(hint)+'</em>':''}</div>`}
 window.qbar=qbar;
 /* 지우기(초기화) — 화면마다 비울 입력·선택 키 */
 const RSTV={plan:1,msg:1,promo:1,donor:1,month:1,gen:1,room:1,vent:1,memo:1};
@@ -2603,23 +2603,28 @@ button[data-k] .lg svg{width:16px;height:16px}
 </script>
 <style id="v30-polish">
 /* ===== 2026.11.30 질문 제목 ↔ 선택 버튼 구분 · 지우기 버튼 · 노란 형광펜 ===== */
-/* 1) 질문 제목 띠 : 선명한 배경 + 흰 번호 (질문만 한눈에) */
-.qb{display:flex;align-items:center;gap:7px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:linear-gradient(180deg,#23735D,#1B5E4B);color:#fff;box-shadow:0 1px 3px rgba(27,94,75,.25);letter-spacing:-.3px}
+/* 1) 질문 제목 띠 : 연한 파스텔 노랑·살구 바탕 + 짙은 글자 (질문만 한눈에) */
+.qb{display:flex;align-items:center;gap:7px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:linear-gradient(180deg,#FEF9C3,#FDF2BE);color:#4A3510;border:1px solid #F2E5A9;box-shadow:0 1px 2px rgba(163,124,15,.10);letter-spacing:-.3px}
 .qb:first-child{margin-top:2px}
-.qb i{font-style:normal;flex:none;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:#fff;color:#1B5E4B;font-size:11.5px;font-weight:900;display:grid;place-items:center;line-height:1}
+.qb i{font-style:normal;flex:none;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:#FDE68A;color:#7C4A06;font-size:11.5px;font-weight:900;display:grid;place-items:center;line-height:1}
 .qb b{font-size:14.5px;font-weight:900;letter-spacing:-.5px;line-height:1.25}
-.qb small{margin-left:auto;font-size:11.5px;font-weight:700;color:#DCF0E7;white-space:nowrap}
-.qb em{margin-left:auto;font-size:11.5px;font-style:normal;font-weight:700;color:#DCF0E7;white-space:nowrap}
+.qb small{margin-left:auto;font-size:11.5px;font-weight:700;color:#8A6A2F;white-space:nowrap}
+.qb em{margin-left:auto;font-size:11.5px;font-style:normal;font-weight:700;color:#8A6A2F;white-space:nowrap}
 .qb small + em{display:none}
-.qb-pick{background:linear-gradient(180deg,#E07A2E,#C9651F);box-shadow:0 1px 3px rgba(201,101,31,.25)}
-.qb-pick i{color:#C9651F}
-.qb-pick small{color:#FFEBD9}
+/* 짝수 질문은 연한 살구빛으로 번갈아 (같은 파스텔 톤 안에서) */
+.qb-o{background:linear-gradient(180deg,#FFEDD5,#FEE3C2);color:#5A2E0B;border-color:#F7D9B6}
+.qb-o i{background:#FDD9AE;color:#8A4A12}
+.qb-o small,.qb-o em{color:#9A6B3F}
+/* 맨 위 과제 선택 띠 : 진한 주황 → 부드러운 연한 살구 */
+.qb-pick{background:linear-gradient(180deg,#FFE7CB,#FFDDB6);color:#5A2E0B;border-color:#F3C99E;box-shadow:0 1px 2px rgba(201,101,31,.14)}
+.qb-pick i{background:#FBCA90;color:#8A4A12}
+.qb-pick small{color:#9A6B3F}
 /* 2) 선택 버튼(칩) : 흰 바탕 + 연한 테두리, 고를 때만 은은한 포인트 */
 .chip{background:#fff;border:1px solid #E2E8E4;color:#3D4B45;font-weight:600;box-shadow:none}
 .chip:hover{border-color:#B9D3C6;background:#FBFDFC;color:#1F5A47}
-.chip.on{background:#F0F7F3;border-color:#2F6B56;color:#17503E;font-weight:800;box-shadow:0 0 0 2px rgba(47,107,86,.09)}
+.chip.on{background:#F2F8F4;border-color:#8FBFA2;color:#1F5A47;font-weight:800;box-shadow:0 0 0 2px rgba(143,191,162,.15)}
 .chip.big{background:#fff;border:1px solid #E2E8E4;color:#263331}
-.chip.big.on{background:#F0F7F3;border-color:#2F6B56;color:#17503E}
+.chip.big.on{background:#F2F8F4;border-color:#8FBFA2;color:#1F5A47}
 /* 3) 밖 항목 이름(상황·받는 분·말투 …) : 연한 띠로 질문과 구분 */
 .gl{background:#F1F5F3;color:#1F5A47;border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:800;margin:10px 0 5px;display:inline-block}
 .gl small{display:inline;margin-left:6px}

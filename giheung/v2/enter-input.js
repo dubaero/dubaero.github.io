@@ -242,7 +242,7 @@
 
   /* ---------------- 공통 ---------------- */
   function qh(n, color, text, hint) {
-    return '<div class="qb" style="--c:' + color + '"><i>' + n + '</i><b>' + text + '</b>' +
+    return '<div class="qb' + (n % 2 === 0 ? ' qb-o' : '') + '"><i>' + n + '</i><b>' + text + '</b>' +
       (hint ? '<em>' + hint + '</em>' : '') + '</div>';
   }
   function pn() { return String(V('pname') || P()); }

@@ -999,7 +999,7 @@ return {html:html,bind:bind};})();
   </div>
   </div>
   <div class="tool heart tab-a" id="h2-tool">
-    <div class="htabs" role="tablist"><button type="button" class="on" data-ht="a" role="tab">내 마음 지킴이</button><button type="button" data-ht="b" role="tab">나를 응원하는 엽서</button></div>
+    <div class="htabs" role="tablist"><button type="button" class="on" data-ht="a" role="tab">내 마음 지킴이</button><button type="button" data-ht="b" role="tab">나를 응원하는 엽서</button><button type="button" data-ht="c" role="tab"><span class="ht-em">🌟</span> 나 잘했어요! 칭찬하기</button></div>
     <h3 class="hk">내 마음 지킴이</h3>
     <p class="hk-s">나답게, 지금도 충분히</p>
     <p class="sub">오늘 있었던 일을 말이나 글로 털어놓으면, 바로 아래에 지금 내 마음에 맞는 위로가 떠요. 누구에게 보내는 글이 아니라 나를 위한 시간이에요.</p>
@@ -4416,7 +4416,7 @@ set(0);
 #h2-tool.tab-b .post{margin-top:0;border-top:0;padding-top:0}
 #h2-tool .hk{display:none}
 </style>
-<script>(function(){var t=document.getElementById('h2-tool');if(!t)return;t.querySelector('.htabs').addEventListener('click',function(e){var b=e.target.closest('[data-ht]');if(!b)return;t.classList.toggle('tab-a',b.dataset.ht==='a');t.classList.toggle('tab-b',b.dataset.ht==='b');t.querySelectorAll('.htabs button').forEach(function(x){x.classList.toggle('on',x===b)});window.scrollTo(0,0)});})();</script>
+<script>(function(){var t=document.getElementById('h2-tool');if(!t)return;t.querySelector('.htabs').addEventListener('click',function(e){var b=e.target.closest('[data-ht]');if(!b)return;t.classList.toggle('tab-a',b.dataset.ht==='a');t.classList.toggle('tab-b',b.dataset.ht==='b');t.classList.toggle('tab-c',b.dataset.ht==='c');t.querySelectorAll('.htabs button').forEach(function(x){x.classList.toggle('on',x===b)});window.scrollTo(0,0)});})();</script>
 <!--FIT-->
 <style id="dbr-fit">
 #v-song .tool.song>p.sub,#v-song .tool.song .sw-desc,#v-song .songmini{display:none!important}
@@ -6056,10 +6056,11 @@ header.top .wrap{position:relative}
 header.top .tl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 header.top #tophome{display:inline-flex!important}
 #h2-tool .htabs{gap:8px;border-bottom:0!important}
-#h2-tool .htabs button{background:#F1ECE2!important;border:1px solid #E2D8C6!important;border-radius:12px!important;color:#5b5247!important;font-weight:700!important;padding:10px 12px!important;box-shadow:none!important}
+#h2-tool .htabs button{background:#fff!important;border:1px solid #E3EAE5!important;border-radius:12px!important;color:#66746F!important;font-weight:700!important;padding:10px 12px!important;box-shadow:none!important}
 #h2-tool .htabs button::after{display:none!important}
-#h2-tool .htabs button.on{background:#2F6B56!important;border-color:#2F6B56!important;color:#fff!important}
-#h2-tool .htabs button[data-ht="b"].on{background:#C2652B!important;border-color:#C2652B!important}
+#h2-tool .htabs button.on{background:#E8F3EC!important;border-color:#B7D5C2!important;color:#1F6B4F!important}
+#h2-tool .htabs button[data-ht="b"].on{background:#FDEDE0!important;border-color:#EFCBAE!important;color:#A9501F!important}
+#h2-tool .htabs button[data-ht="c"].on{background:#FEF6DC!important;border-color:#E9D69E!important;color:#87680F!important}
 #h2-tool.tab-b .post.gh2{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
 #h2-tool .post.gh2 .gh2-l,#h2-tool .post.gh2 .gh2-r{display:grid;gap:8px;min-width:0;align-content:start}
 #h2-tool .post.gh2 .acts{justify-content:flex-start!important;margin:0!important;flex-wrap:wrap}
@@ -6184,11 +6185,16 @@ var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡�
 <script src="zz.js?v=8"></script>
 <style id="praise-css">
 /* ===== 2026.11.30 🌟 나 잘했어요! 칭찬하기 — 칭찬 춤 캐릭터 ===== */
-#h2-tool .praise{margin:14px 0 4px;border:1px solid #F2DCC6;border-radius:16px;background:linear-gradient(180deg,#FFF9F1,#FFFDFA);overflow:hidden}
-.pr-hd{display:flex;align-items:center;gap:9px;padding:10px 15px;background:linear-gradient(135deg,#F7A96F,#E07A2E);color:#fff}
+#h2-tool .praise{margin:14px 0 4px;border:1px solid #F2DCC6;border-radius:16px;background:linear-gradient(180deg,#FFFBF4,#FFFDFA);overflow:hidden}
+.pr-hd{display:flex;align-items:center;gap:9px;padding:10px 15px;background:linear-gradient(135deg,#FFE7CB,#FEDDBB);color:#7A4A12;border-bottom:1px solid #F7D9B6}
 .pr-hd .em{font-size:19px;line-height:1}
 .pr-hd b{font-size:16.5px;font-weight:900;letter-spacing:-.6px}
-.pr-hd small{font-size:12px;font-weight:600;opacity:.95;margin-left:2px}
+.pr-hd small{font-size:12px;font-weight:600;color:#9A6B3F;margin-left:2px}
+/* 선택 전: 캐릭터·칭찬 대신 점선 안내 상자 */
+.pr-empty{display:none;margin:12px;border:1.5px dashed #D5E5DA;border-radius:12px;background:#fff;color:#6B7A74;font-size:15.5px;line-height:1.7;text-align:center;min-height:206px;align-items:center;justify-content:center;padding:16px 14px;letter-spacing:-.2px}
+.pr-card[data-empty="1"] .pr-empty{display:flex}
+.pr-card[data-empty="1"] .pr-stage,.pr-card[data-empty="1"] .pr-msg,.pr-card[data-empty="1"] .pr-acts{display:none!important}
+.pr-card[data-empty="1"]{justify-content:stretch}
 .pr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:13px;padding:12px 15px 15px;align-items:start}
 @media (max-width:900px){.pr-body{grid-template-columns:1fr}}
 .pr-l{font-size:12.5px;font-weight:800;color:#8A4A12;margin:0 0 7px;letter-spacing:-.3px}
@@ -6292,7 +6298,17 @@ var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡�
 .pr-chips button{font-size:12.5px;padding:5px 10px}
 .pr-stage{height:180px}.pr-fig{width:158px;height:168px}
 .pr-body{padding:10px 12px 12px}.pr-msg{padding:8px 12px 4px}.pr-msg b{font-size:15px}.pr-msg p{font-size:13px}
+.pr-empty{min-height:180px;margin:10px;font-size:14.5px}
 }
+/* ===== 상단 3탭 ===== */
+#h2-tool .htabs button .ht-em{font-style:normal;margin-right:2px}
+#h2-tool.tab-a #pr-wrap{display:none!important}
+#h2-tool.tab-c>:not(.htabs):not(#pr-wrap){display:none!important}
+#h2-tool.tab-c #pr-wrap{margin-top:2px}
+@media (max-width:640px){#h2-tool .htabs{gap:5px!important}
+#h2-tool .htabs button{font-size:13px!important;padding:7px 5px!important;line-height:1.25;border-radius:10px!important;word-break:keep-all;white-space:normal}
+}
+@media (min-width:641px) and (max-width:1024px){#h2-tool .htabs button{font-size:14.5px!important;padding:9px 6px!important;line-height:1.3}}
 </style>
 <script>
 /* 2026.11.30 마음 쉼터: 🌟 나 잘했어요! 칭찬하기 + 칭찬 춤 캐릭터 · 지우기 */
@@ -6362,13 +6378,14 @@ var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡�
 
   var wrap=document.createElement('div');
   wrap.className='praise';wrap.id='pr-wrap';
-  wrap.innerHTML='<div class="pr-hd"><span class="em">🌟</span><b>나 잘했어요! 칭찬하기</b><small>오늘 해낸 일을 고르면 칭찬이 춤추며 나와요</small></div>'+
+  wrap.innerHTML='<div class="pr-hd"><span class="em">🌟</span><b>오늘의 나, 칭찬하는 시간</b><small>오늘 해낸 일을 고르면 칭찬이 춤추며 나와요</small></div>'+
    '<div class="pr-body"><div class="pr-left">'+
     '<div class="pr-l">오늘 내가 해낸 일 <small>여러 개 골라도 좋아요</small></div>'+
     '<div class="pr-chips" id="pr-chips"></div>'+
     '<input class="pr-in" id="pr-mine" placeholder="직접 쓰기 (예: 웃으면서 하루를 마무리했어요)">'+
     '<p class="pr-note">칭찬은 나만 보는 거예요. 누구에게도 보내지 않아요.</p>'+
-   '</div><div class="pr-card" id="pr-card" data-m="idle">'+
+   '</div><div class="pr-card" id="pr-card" data-m="idle" data-empty="1">'+
+    '<div class="pr-empty" id="pr-empty">왼쪽에서 오늘 잘한 일을 고르거나 적으면<br>여기에 칭찬과 캐릭터가 나타나요.</div>'+
     '<div class="pr-stage"><div class="pr-hearts" id="pr-hearts"></div><div class="pr-fig" id="pr-fig">'+FIG+'</div></div>'+
     '<div class="pr-msg" id="pr-msg"><b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>칭찬이 춤추며 나와요 💛</p></div>'+
     '<div class="pr-acts"><button type="button" id="pr-more" class="hide">칭찬 한마디 더</button><button type="button" id="pr-copy" class="hide">칭찬 복사</button></div>'+
@@ -6411,6 +6428,7 @@ var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡�
     var a=current();
     var motion=a.length?a[a.length-1].m:'idle';
     card.dataset.m=motion;
+    card.dataset.empty=a.length?'':'1';
     if(!a.length){
       msg.innerHTML='<b>오늘의 나, 먼저 안아 주기</b><p class="ph">왼쪽에서 오늘 해낸 일을 골라 보세요.<br>칭찬이 춤추며 나와요 💛</p>';
       moreBtn.classList.add('hide');cpBtn.classList.add('hide');stopLoop();return;
