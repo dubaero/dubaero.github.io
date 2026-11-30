@@ -1188,7 +1188,7 @@ VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns
  v2PromoLeft(),
  ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm];CUR=()=>prm;
- return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
+ return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" data-ai="gpt" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
  <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb">${fmt(t)}</div></div>`).join('')}</div>`}
  const t=promoText();return outBox(PROMOS[S.pr],t)})};
 let W4=[];
@@ -2653,5 +2653,6 @@ body #hq.qg{flex:1 1 auto!important;align-content:stretch!important;grid-auto-ro
 .back{border:1.5px solid var(--g)!important;background:var(--gl)!important;color:#17503E!important;font-weight:800!important;font-size:14.5px!important;padding:6px 15px!important;border-radius:999px!important;letter-spacing:-.4px}
 .back:hover{background:#DCEFE4!important}
 </style>
+<script src="ai-brand.js?v=1"></script>
 </body>
 </html>
