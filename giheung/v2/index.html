@@ -710,7 +710,7 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;retur
 
 /* ================= 라우팅 ================= */
 const VIEWS={};let VIEW='home';
-function go(v){if(v==='apps'){const entry=HA[S.app||0]?.[0];const tabs={'ChatGPT':'gpt','제미나이':'gem','Claude':'cla','Canva':'canva','AI 맞춤 설정 가이드':'guide','AI 설정 따라 하기':'guide','데스크톱 앱':'desktop'};const url='app-help.html?v=1#'+(tabs[entry]||'gpt');if(location.hash==='#apps')location.replace(url);else location.assign(url);return}if(v==='project'){location.href='proj/#'+(['dw-plan','dw-result','dw-perf','pr'][S.doc||0]||'dw-plan');return}if(v==='mind'||v==='vent'){location.href='mind/#'+(v==='mind'?'heart':'vent');return}location.hash=v}
+function go(v){if(v==='apps'){const entry=HA[S.app||0]?.[0];const tabs={'ChatGPT':'gpt','제미나이':'gem','Claude':'cla','Canva':'canva','AI 맞춤 설정 가이드':'guide','AI 설정 따라 하기':'guide','데스크톱 앱':'desktop'};const url='app-help.html?v=2#'+(tabs[entry]||'gpt');if(location.hash==='#apps')location.replace(url);else location.assign(url);return}if(v==='project'){location.href='proj/#'+(['dw-plan','dw-result','dw-perf','pr'][S.doc||0]||'dw-plan');return}if(v==='mind'||v==='vent'){location.href='mind/#'+(v==='mind'?'heart':'vent');return}location.hash=v}
 window.addEventListener('hashchange',()=>{VIEW=location.hash.slice(1)||'home';if(VIEW==='mind'||VIEW==='vent'||VIEW==='project'||VIEW==='apps'){go(VIEW);return}render()});
 function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');const f=VIEWS[VIEW]||VIEWS.home;
  const ae=document.activeElement&&document.activeElement.id;app.innerHTML=f();if(window.RIGHT)RIGHT();
