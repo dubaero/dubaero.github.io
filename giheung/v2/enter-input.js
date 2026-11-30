@@ -356,8 +356,8 @@
     var b = B();
     var h = '<div class="mfx-left">' +
       '<div class="ptabs"><button class="pt' + (pl ? '' : ' on') + '" onclick="S.pl=0;S.xt=0;save();render()">프로그램 계획서</button>' +
-      '<button class="pt' + (pl ? ' on' : '') + '" onclick="S.pl=1;S.xt=0;save();render()">프로그램 일지</button></div>' +
-      v2table('plan');
+      '<button class="pt' + (pl ? ' on' : '') + '" onclick="S.pl=1;S.xt=0;save();render()">프로그램 일지</button></div>';
+    /* 2026.11.30 순서 바꿈: 질문 선택(1~4번)이 맨 위, 프로그램 정보 입력은 맨 아래 */
 
     /* 1. 어떤 사업인가요? — 박스 전체 연한 노란색 */
     h += '<div class="mfx-q1">' +
@@ -396,7 +396,7 @@
       '<div class="mfx-mini"><b>평가 방법</b>' + v2chips('qe', QE, { multi: 1 }) + '</div>' +
       '<div class="mfx-mini"><b>활동 종류</b><select onchange="v2kd(this.value)" aria-label="활동 종류">' +
       KN.map(function (k, i) { return '<option value="' + i + '"' + ((S.kd ?? 0) === i ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') +
-      '</select></div></div></div>';
+      '</select></div></div>' + v2table('plan') + '</div>';
     return h;
   }
 

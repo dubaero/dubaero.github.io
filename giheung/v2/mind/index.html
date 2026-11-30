@@ -83,7 +83,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 /* 화면(뷰) */
 .vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
-.vback{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:15.7px;font-weight:600;color:var(--ink)}
+.vback{font-size:15px;font-weight:800;padding:8px 17px;border-radius:999px;color:#fff;background:#2F6B56;border:1.5px solid #2F6B56;box-shadow:0 2px 6px rgba(47,107,86,.22);letter-spacing:-.3px;line-height:1.2}
 .vbar h2{font-size:22.7px;color:var(--ink)}
 .vbar .sp{flex:1}
 .vacts{display:flex;gap:6px;flex-wrap:wrap}
@@ -6141,7 +6141,7 @@ header.top #tophome{background:#2a9d8f!important;color:#fff!important;border:0!i
 main.wrap{max-width:none!important;padding:0 16px!important}
 :is(#v-prompt,#v-studio,#v-gbiz,#v-song){background:#fff!important;border:1px solid #D5E5DA!important;border-radius:16px!important;padding:0 0 14px!important;margin:4px 0 14px!important;font-family:Pretendard,'Pretendard Variable',sans-serif}
 :is(#v-prompt,#v-studio,#v-gbiz,#v-song)>.vbar{padding:12px 16px!important;border-bottom:1px solid #D5E5DA;margin:0 0 12px!important;gap:10px}
-:is(#v-prompt,#v-studio,#v-gbiz,#v-song)>.vbar .vback{font-size:12px!important;padding:4px 10px!important;border-radius:8px!important;color:#66746f!important;font-weight:700!important;border:1px solid #D5E5DA!important;background:#fff!important}
+:is(#v-prompt,#v-studio,#v-gbiz,#v-song)>.vbar .vback{font-size:15px!important;font-weight:800!important;padding:8px 17px!important;border-radius:999px!important;color:#fff!important;background:#2F6B56!important;border:1.5px solid #2F6B56!important;box-shadow:0 2px 6px rgba(47,107,86,.22)!important;letter-spacing:-.3px!important;line-height:1.2!important}
 :is(#v-prompt,#v-studio,#v-gbiz,#v-song)>.vbar h2{font-size:17px!important;color:#263331!important;font-weight:800!important;margin:0!important}
 :is(#v-prompt,#v-studio,#v-gbiz,#v-song)>.vbar .tag{display:none!important}
 :is(#v-prompt,#v-studio,#v-gbiz,#v-song)>*:not(.vbar){margin-left:14px!important;margin-right:14px!important}
@@ -6177,7 +6177,7 @@ footer{background:#2E3B37!important}
 #v-gbiz .gb-how>div{background:#fff!important;border:1px solid #D5E5DA!important}#v-gbiz .gb-how b{color:#1E5442!important;font-size:15.5px!important}#v-gbiz .gb-how span{font-size:13.5px!important;color:#263331!important}#v-gbiz .gb-note b{color:#1E5442!important}#v-gbiz .gb-note{font-size:13.5px!important}#v-gbiz .gb-say{font-size:14px!important}#v-gbiz .gb-say::before{color:#C2652B!important}#v-gbiz .gb-mode span{background:#F1F8F3!important;color:#2F6B56!important}
 :is(#v-heart,#v-vent){background:#fff!important;border:1px solid #D5E5DA!important;border-radius:16px!important;padding:0 0 14px!important;margin:4px 0 14px!important}
 :is(#v-heart,#v-vent)>.vbar{padding:12px 16px!important;border-bottom:1px solid #D5E5DA;margin:0 0 12px!important}
-:is(#v-heart,#v-vent)>.vbar .vback{font-size:12px!important;padding:4px 10px!important;border-radius:8px!important;color:#66746f!important;font-weight:700!important;border:1px solid #D5E5DA!important;background:#fff!important}
+:is(#v-heart,#v-vent)>.vbar .vback{font-size:15px!important;font-weight:800!important;padding:8px 17px!important;border-radius:999px!important;color:#fff!important;background:#2F6B56!important;border:1.5px solid #2F6B56!important;box-shadow:0 2px 6px rgba(47,107,86,.22)!important;letter-spacing:-.3px!important;line-height:1.2!important}
 :is(#v-heart,#v-vent)>.vbar h2{font-size:17px!important;color:#263331!important;font-weight:800!important;margin:0!important}:is(#v-heart,#v-vent)>.vbar .tag{display:none!important}
 :is(#v-heart,#v-vent)>*:not(.vbar){margin-left:14px!important;margin-right:14px!important}
 :is(#v-heart,#v-vent) :is(#h2-tool,#v2-tool,.tool){border:0!important;box-shadow:none!important;padding:0!important}
@@ -6683,5 +6683,16 @@ var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡�
 t.addEventListener('click',function(e){var b=e.target.closest('.htabs [data-ht]');if(!b)return;
 t.querySelectorAll('.htabs [role="tab"]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});});})();
 </script>
+<style id="wrap-unify-1130">/* 2026.11.30 좌우 여백 통일 — 홈(/giheung/v2/)과 똑같은 컨테이너 폭·좌우 여백으로 고정
+   홈 기준: .wrap{max-width:1440px; padding:0 16px}
+   이 화면은 폭 641px 이상에서 html{zoom:.86}로 그려지므로, 화면에 보이는 폭이 1440px·좌우 16px이 되도록 0.86으로 나눈 값을 씀(1440÷0.86=1674.4 / 16÷0.86=18.6) */
+main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:auto!important;margin-right:auto!important;padding-left:16px!important;padding-right:16px!important}
+@media (min-width:641px){main.wrap,header.top .wrap,footer .wrap{max-width:1674.4px!important;padding-left:18.6px!important;padding-right:18.6px!important}}
+/* 2026.11.30 서브페이지 '← 홈' 버튼을 한눈에 보이게(크기·테두리·배경 대비)
+   - vback: 흐린 회색 테두리·작은 글씨 → 진한 초록 바탕 + 흰 글씨 15px 굵게 */
+.vback:hover,.vback:focus-visible{background:#245445!important;border-color:#245445!important;color:#fff!important}
+/* 맨 위 '← 업무도우미 홈으로 이동' 버튼도 조금 더 크게 */
+@media (min-width:641px){header.top #tophome,header.top .tophome{font-size:15.5px!important;font-weight:800!important;padding:11px 24px!important;border-radius:999px!important;box-shadow:0 2px 7px rgba(14,64,40,.22)!important}}
+</style>
 </body>
 </html>
