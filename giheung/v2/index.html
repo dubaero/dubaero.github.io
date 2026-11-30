@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>용인시기흥장애인복지관 AI 업무도우미</title>
 <script src="/js/room-gate.js?v=2"></script>
-<script src="enter-input.js?v=3"></script>
+<script src="enter-input.js?v=4"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--w:#e2865a;--w2:#b45a2c;--wl:#fdf1ea;--wm:#f5d6c3;--g:#2a9d8f;--g2:#1f7268;--gl:#fdf0e6;--gm:#f6d2bb;--ink:#263331;--sub:#66746f;--line:#e4ebe9;--bg:#f7f9f8;--red:#d93a2b;--or:#fff3e6;--orT:#b0601a}
@@ -655,7 +655,54 @@ function mic(k,btn){if(!SR)return;const r=new SR();r.lang='ko-KR';r.interimResul
 let BZO=false;function bizPick(noProg){const b=B();return `<div class="sel2"><label><span>사업</span><select onchange="setS('b',+this.value)">${BIZ.map((x,i)=>`<option value="${i}"${(S.b??0)==i?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>${noProg?'':(b.n==='기타'?field('custom','사업·프로그램'):`<label><span>프로그램</span><select onchange="setS('p',+this.value)">${b.p.map((x,i)=>`<option value="${i}"${(S.p??0)==i?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`)}</div>`}
 function f2(...a){return a.join('')}
 function steps(a){return `<div class="steps">${a.map((s,i)=>`<div class="st"><b class="n">${i+1}</b><span>${s}</span></div>`).join('')}</div>`}
-function pane(title,body){return `<section class="pane"><div class="hd"><button class="back" onclick="go('home')">← 홈</button><h2>${title}</h2></div><div class="bd">${body}</div></section>`}
+/* ---- 2026.11.30 질문형 제목 · 지우기(초기화) ---- */
+const QMAP={
+ '만들 것':'무엇을 만들까요?','목적':'어떤 목적으로 쓰시나요?','읽는 사람':'누가 보게 될까요?','시기':'언제 쓰시나요?',
+ '그림 느낌':'어떤 느낌의 그림이면 좋을까요?','크기':'분량과 크기는 어느 정도가 좋나요?','말투':'어떤 말투로 쓸까요?',
+ '개수':'몇 가지로 만들까요?','운영 형태':'어떤 형태로 운영할까요?','예산':'예산은 어느 정도인가요?',
+ '제출처':'어디에 제출하나요?','분량':'분량은 어느 정도가 좋나요?','구도':'화면에 무엇을 가장 크게 보여 줄까요?',
+ '글자':'글자는 어떻게 넣을까요?','장수':'몇 장으로 만들까요?','표지':'첫 장은 어떤 제목이면 좋을까요?',
+ '마지막 장':'마지막 장에는 무엇을 안내할까요?','가장 크게':'무엇을 가장 크게 보여 줄까요?','배치':'어떻게 배치할까요?',
+ '출력':'어디에 쓸 크기인가요?','모집 방식':'어떻게 모집할까요?','꼭 넣을 것':'꼭 넣어야 할 것은 무엇인가요?',
+ '받는 곳':'어디로 신청받을까요?','주제':'무엇을 보여 줄까요?','형태':'어떤 형태가 좋을까요?',
+ '캐릭터':'어떤 캐릭터로 할까요?','쓰임':'어디에 쓸까요?','꼭지':'어떤 꼭지를 넣을까요?','종류':'어떤 종류로 만들까요?',
+ '길이':'길이는 얼마나 될까요?','용도':'어디에 쓸까요?','장면 수':'장면은 몇 개로 나눌까요?','참고할 것':'레퍼런스에서 무엇을 참고할까요?',
+ '기간':'얼마 동안인가요?','누구와':'누구와 함께 가나요?','끼니':'몇 끼를 챙기나요?','목표':'무엇을 이루고 싶나요?',
+ '운동':'운동은 어떻게 하나요?','따고 싶은 자격증':'어떤 자격증을 따고 싶나요?','하루 공부 시간':'하루에 얼마나 공부할 수 있나요?',
+ '목표 기간':'언제까지 따고 싶나요?','식구 수':'몇 식구인가요?','일주일 장보기 예산':'일주일 장보기 예산은 얼마인가요?',
+ '장소':'어디서 하나요?','하루 시간':'하루에 얼마나 할 수 있나요?','아이 나이':'아이는 몇 살인가요?',
+ '어디서':'어디서 놀까요?','누구에게':'누구에게 보내나요?','하루 쓸 수 있는 시간':'하루에 얼마나 쓸 수 있나요?',
+ '냉장고에 있는 재료 (터치)':'냉장고에 뭐가 있나요?','기본 양념 (소금·간장·설탕·기름 등)':'기본 양념(소금·간장·설탕·기름)은 있나요?',
+ '여행 스타일':'어떤 여행을 좋아하나요?','좋아하는 것':'무엇을 좋아하나요?','더 원하는 것':'더 원하시는 것이 있나요?',
+ '식사 스타일':'어떤 식사가 편하신가요?','알고 싶은 것':'무엇을 더 알고 싶나요?','원하는 것':'무엇을 원하시나요?',
+ '신경 쓰이는 곳':'몸에서 신경 쓰이는 곳이 있나요?','원하는 놀이':'어떤 놀이를 좋아하나요?','정리할 곳':'어디를 정리하고 싶나요?'
+};
+function qLabel(l){const s=String(l).replace(/\s*\(여러 개\)\s*$/,'').trim();if(/\?$/.test(s))return s;const k=String(l).replace(/\s*\(여러 개\)\s*$/,'').trim();return QMAP[s]||QMAP[k]||(s+'?')}
+window.qLabel=qLabel;
+/* 질문 제목 띠: 번호 + 질문 (선명한 배경) */
+function qbar(n,text,multi,hint){return `<div class="qb"><i>${n}</i><b>${esc(text)}</b>${multi?'<small>여러 개 골라도 돼요</small>':''}${hint?'<em>'+esc(hint)+'</em>':''}</div>`}
+window.qbar=qbar;
+/* 지우기(초기화) — 화면마다 비울 입력·선택 키 */
+const RSTV={plan:1,msg:1,promo:1,donor:1,month:1,gen:1,room:1,vent:1,memo:1};
+const RSTKEYS={
+ plan:['b','p','custom','pname','date','place','recruit','people','prep','pbud','apply','act','staff','tel','qt','gg','gd','rc','cg','nx','qm','ss','qh','qe','kd'],
+ msg:['ms','to','tn','date','place','prep','staff','tel','madd'],
+ promo:['pr','wi','md','ln','pname','date','place','people','recruit','apply','tel','act','more'],
+ donor:['dn','dname','ditem','duse','dmore','name','date','place','tel'],
+ month:['mm','mt','mtg','mk','people','place','mo','mlg'],
+ vent:['vg','vs','vl','vap','vh','vin'],
+ memo:['mf','mi','date','mextra'],
+ gen:['gt','gp','gr','gs','gn','sy','sz','name','date','place','people','apply','tel','act','pbud','pname'],
+ room:[]
+};
+function v2reset(){
+ const ks=RSTKEYS[VIEW]||[];
+ ks.forEach(k=>{delete S[k];delete S[k+'O'];delete S[k+'X']});
+ if(VIEW==='gen')Object.keys(S).forEach(k=>{if(/^go\d+_\d+/.test(k))delete S[k]});
+ if(VIEW==='room'&&S.p3){S.p3={k:S.p3.k,sel:{},text:'',fopen:null};}
+ save();render();toast('이 화면을 처음 상태로 지웠어요');
+}
+function pane(title,body){return `<section class="pane"><div class="hd"><button class="back" onclick="go('home')">← 홈</button><h2>${title}</h2>${RSTV[VIEW]?'<button class="rst" onclick="v2reset()" title="입력한 내용과 고른 항목을 모두 지우고 처음 상태로 돌아갑니다">↻ 지우기</button>':''}</div><div class="bd">${body}</div></section>`}
 function rpane(inner){return `<section class="pane" id="R">${inner}</section>`}
 function outBox(title,txt){return aiBar(title,()=>txt)+`<div class="out">${fmt(tight(txt))}</div>`}
 const pick=(a,seed)=>a[Math.abs(seed)%a.length];
@@ -738,7 +785,7 @@ VIEWS.project=()=>{S.doc=S.doc??0;S.ps=S.ps??0;const d=S.doc,D=PJ[d];
  <section class="pjs"><h4><span>1</span>프로젝트 만들기<button class="sm sp" onclick="copyTxt('${DOCS[d]} 프로젝트 - '+BN())">이름 복사</button></h4><div class="pjn">프로젝트 이름: <b>${DOCS[d]} 프로젝트 - ${esc(BN())}</b></div><ol class="pjo"><li>ChatGPT 왼쪽 메뉴 <b>프로젝트 → 새 프로젝트</b></li><li>이름 붙여 넣고 만들기 · 메모리는 <b>프로젝트 전용</b></li><li>오른쪽 <b>② 지침</b>을 프로젝트 <b>지침</b> 칸에 붙여 넣기</li></ol></section>
  <section class="pjs"><h4><span>3</span>소스에 넣으면 좋은 자료 <small>넣은 것에 체크하면 첫 프롬프트에 들어가요</small></h4><table class="pjsrc">${D.src.map((s,i)=>`<tr><td><input type="checkbox" ${S['pjc'+d+'_'+i]?'checked':''} onchange="S['pjc${d}_${i}']=this.checked;save();RIGHT()"></td><td><b>${esc(s[0])}</b>${s[2]?'<em>꼭 넣기</em>':''}<br><span>${esc(s[1])}</span></td></tr>`).join('')}</table><div class="pjno"><b>넣지 마세요</b> ${esc(D.no)}</div><div class="hwpn"><b>한글(HWP) 파일 주의</b> Claude·제미나이는 HWP를 못 읽어요 → <u>PDF로 저장</u>해 넣기 · 서식에 채워 받을 땐 <u>HWPX로 저장</u> (ChatGPT는 HWP도 읽어요)</div></section>`,
  ()=>{const t=S.ps?pjFirst(d):pjInstr(d);CUR=()=>t;return `<div class="ptabs r"><button class="pt${S.ps?'':' on'}" onclick="S.ps=0;save();RIGHT()">② 프로젝트 지침</button><button class="pt${S.ps?' on':''}" onclick="S.ps=1;save();RIGHT()">④ 첫 대화 프롬프트</button></div>`+aiBar(S.ps?'프로젝트 안 새 채팅에 붙여 넣기':'프로젝트 지침 칸에 붙여 넣기 · 노란색이 핵심',()=>t)+`<div class="out" style="white-space:normal">${pjHtml(t,d,S.ps)}${S.ps&&d<2?'<div class="pjafter"><b>AI 첫 답변 모양</b> ① 분석 요약 표 ② 추가하면 좋은 자료 표 ③ "추가할 자료가 있나요?" → "초안을 작성할까요?"<br><b>이후 진행</b> 자료를 더 넣거나 「작성해 줘」 → 꼭 필요한 수치만 확인 → 초안(▶ 반영) → 검토 → 한글 파일. 고칠 곳은 말로 요청하세요.</div>':''}<div class="pjafter"><b>다른 업무에 응용하기</b> 노란색 두 줄(역할·맥락)만 바꾸면 다른 업무 프로젝트가 돼요. 나머지 규칙은 그대로 두세요.</div></div>`})};
-const xe = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const xe = s => String(s).replace(/[⟦⟧]/g,'').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function wRun(text,{bold,size}={}){
   const rpr=`<w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕"/>${bold?"<w:b/>":""}${size?`<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>`:""}</w:rPr>`;
   return String(text).split("\n").map((t,i)=>`${i?"<w:r><w:br/></w:r>":""}<w:r>${rpr}<w:t xml:space="preserve">${xe(t)}</w:t></w:r>`).join("");
@@ -818,8 +865,9 @@ function apprDocx(labels){
   return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:jc w:val="right"/>${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${hw}"/>${labels.map(()=>`<w:gridCol w:w="${cw}"/>`).join("")}</w:tblGrid>${r1}${r2}</w:tbl><w:p/>`;
 }
 
-function blocksHTML(B){
-  return B.map(b=>{
+/* 서식 칸 글자: ⟦…⟧ 는 노란 형광펜, [ ] 칸은 주황으로 */
+function dcell(t){return esc(String(t==null?'':t)).replace(/\n/g,'<br>').replace(/⟦([^⟧]*)⟧/g,'<mark>$1</mark>')}
+function blocksHTML(B){  return B.map(b=>{
     if(b.t==="title") return `<h3 class="d-title">${esc(b.text)}</h3>`;
     if(b.t==="approval") return `<table class="d-appr"><tr><th rowspan="2" class="d-appr-h">결<br>재</th>${b.labels.map(l=>`<th>${esc(l)}</th>`).join("")}</tr><tr>${b.labels.map(()=>"<td></td>").join("")}</tr></table>`;
     if(b.t==="sign") return `<div class="d-sign"><p>${esc(b.date)}</p><p>작성자 <span class="d-sign-n">${esc(b.name||"")}</span> (서명)</p></div>`;
@@ -827,7 +875,7 @@ function blocksHTML(B){
     if(b.t==="line") return `<hr class="d-line">`;
     if(b.t==="gap") return `<div class="d-gap"></div>`;
     if(b.t==="p") return `<p class="d-p${b.bold?" b":""}" style="padding-left:${(b.indent||0)*0.9}em">${esc(b.text)}</p>`;
-    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map(r=>`<tr>${r.map(c=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${esc(c.text||"").replace(/\n/g,"<br>")}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
+    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map(r=>`<tr>${r.map(c=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
     return "";
   }).join("");
 }
@@ -1413,10 +1461,14 @@ function fHtml(){const R=fList();if(!R.have.size)return '<p class="fr-empty">왼
 function pPick(k,i){const t=DTASKS[S.p3.k],sv=pSel(S.p3.k),g=t.g.find(z=>z.k===k);if(g.m){const a=sv[k],j=a.indexOf(i);j>-1?a.splice(j,1):a.push(i)}else sv[k]=i;save();render()}
 function pX(k,v){pSel(S.p3.k)['x'+k]=v;save();RIGHT()}
 VIEWS.room=()=>{const P=S.p3;if(!DTASKS[P.k])P.k=0;const t=DTASKS[P.k],sv=pSel(P.k),FR=!!t.fridge;
+ let n=0;
+ const grp=t.g.map(g=>{n++;return qbar(n,qLabel(g.l),g.m)+
+  `<div class="chips">${g.o.map((o,i)=>`<button class="chip${(g.m?sv[g.k].includes(i):sv[g.k]===i)?' on':''}" onclick="pPick('${g.k}',${i})">${E(o)}</button>`).join('')}</div>`+
+  `<input class="pgx" value="${E(sv['x'+g.k]||'')}" placeholder="${FR&&g.k==='b'?'기타 재료 직접 입력 (예: 오징어, 부추, 스팸)':'목록에 없으면 직접 입력 (비워 둬도 돼요)'}" oninput="pX('${g.k}',this.value)">`}).join('');
  return view('프롬프트 디자인실',
- `<div class="gl">무엇을 해 볼까요?</div><div class="rgrid">${DTASKS.map((x,i)=>`<button class="${P.k==i?'on':''}" onclick="S.p3.k=${i};save();render()"><b>${E(x.t)}</b><span>${E(x.s)}</span></button>`).join('')}</div>
- ${t.g.map(g=>`<div class="gl">${E(g.l)}${g.m?' <small>여러 개 골라도 돼요</small>':''}</div><div class="chips">${g.o.map((o,i)=>`<button class="chip${(g.m?sv[g.k].includes(i):sv[g.k]===i)?' on':''}" onclick="pPick('${g.k}',${i})">${E(o)}</button>`).join('')}</div><input class="pgx" value="${E(sv['x'+g.k]||'')}" placeholder="${FR&&g.k==='b'?'기타 재료 직접 입력 (예: 오징어, 부추, 스팸)':'기타 (직접 입력)'}" oninput="pX('${g.k}',this.value)">`).join('')}
- ${FR?'':`<div class="gl">더 알려 줄 것 <small>비워 둬도 돼요 · 개인정보는 빼 주세요</small></div><textarea class="pgta" placeholder="${E(t.ph)}" oninput="S.p3.text=this.value;save();RIGHT()">${E(P.text||'')}</textarea>`}`,
+ `<div class="qb qb-pick"><i>✦</i><b>무엇을 해 볼까요?</b><small>하나를 고르면 아래 질문이 바뀌어요</small></div><div class="rgrid">${DTASKS.map((x,i)=>`<button class="${P.k==i?'on':''}" onclick="S.p3.k=${i};save();render()"><b>${E(x.t)}</b><span>${E(x.s)}</span></button>`).join('')}</div>
+ ${grp}
+ ${FR?'':qbar(++n,'더 알려 주실 것이 있나요?',0)+`<textarea class="pgta" placeholder="${E(t.ph)}" oninput="S.p3.text=this.value;save();RIGHT()">${E(P.text||'')}</textarea>`}`, 
  ()=>{if(FR)return `<div class="bar"><span class="t">추천 메뉴</span><span class="sub2">＋를 누르면 레시피가 나와요 · 기타 재료도 반영돼요</span></div><div class="out" style="white-space:normal"><div class="fr-list">${fHtml()}</div></div>`;
   const tx=pText();return aiBar(t.t+' 프롬프트',()=>tx)+`<div class="out jxpv">${pHtml().replace(/\n\n/g,'\n')}</div>`})};
 /* ================= ⑨ 빡침 번역기 ================= */
@@ -1766,7 +1818,8 @@ VIEW=location.hash.slice(1)||'home';if(VIEW==='mind'||VIEW==='vent'||VIEW==='pro
 </script>
 <script>/* 2026.11.26 맞춤형 프롬프트 생성 개편: 종류별 선택 → 사용자 의도 질문 → 구성안 → 시안 2개 → 완성 */
 (function(){
-const QR=(label,html)=>`<div class="qrow"><div class="gl">${label}</div>${html}</div>`;
+let _qn=0;
+const QR=(label,html,multi)=>`<div class="qrow">${window.qbar(++_qn,window.qLabel(label),!!multi)}${html}</div>`;
 const G_PURP=['참여자 모집','행사 안내','활동 후기','장애 인식개선','후원 요청','성과 알림'];
 const G_READ=['이용자','보호자·가족','지역 주민','후원자·기관','직원·봉사자'];
 const G_SEA=['상시','봄·새 학기','여름·방학','가을','겨울·연말','명절','장애인의 날(4.20)','연초 신규 모집'];
@@ -1837,11 +1890,11 @@ const GEN=[
   steps:['첨부한 이미지는 고른 "참고할 것"만 참고하고, 그림·글자·로고·인물은 새로 만들어. 베끼기 금지.','참고한 점과 새로 바꾼 점을 표로 먼저 보여 주고, 서로 다른 시안 2개를 만들어 줘.','고른 시안으로 완성하고 한글 오타·날짜·전화번호를 확인해 줘.']}
 ];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
-VIEWS.gen=()=>{S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
+VIEWS.gen=()=>{_qn=0;S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
  S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
  const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
   +QR('목적',v2chips('gp',G_PURP))+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
-  +G.opt.map((o,j)=>QR(o[0]+((G.multi||[]).includes(j)?' <small>여러 개</small>':''),v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}))).join('')
+  +G.opt.map((o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
   +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
   +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
  return view('맞춤형 프롬프트 생성',left,()=>{
@@ -2548,5 +2601,39 @@ button[data-k] .lg svg{width:16px;height:16px}
  LV=typeof VIEW!=='undefined'?VIEW:null;wrapR();
 })();
 </script>
+<style id="v30-polish">
+/* ===== 2026.11.30 질문 제목 ↔ 선택 버튼 구분 · 지우기 버튼 · 노란 형광펜 ===== */
+/* 1) 질문 제목 띠 : 선명한 배경 + 흰 번호 (질문만 한눈에) */
+.qb{display:flex;align-items:center;gap:7px;margin:12px 0 6px;padding:6px 10px;border-radius:9px;background:linear-gradient(180deg,#23735D,#1B5E4B);color:#fff;box-shadow:0 1px 3px rgba(27,94,75,.25);letter-spacing:-.3px}
+.qb:first-child{margin-top:2px}
+.qb i{font-style:normal;flex:none;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:#fff;color:#1B5E4B;font-size:11.5px;font-weight:900;display:grid;place-items:center;line-height:1}
+.qb b{font-size:14.5px;font-weight:900;letter-spacing:-.5px;line-height:1.25}
+.qb small{margin-left:auto;font-size:11.5px;font-weight:700;color:#DCF0E7;white-space:nowrap}
+.qb em{margin-left:auto;font-size:11.5px;font-style:normal;font-weight:700;color:#DCF0E7;white-space:nowrap}
+.qb small + em{display:none}
+.qb-pick{background:linear-gradient(180deg,#E07A2E,#C9651F);box-shadow:0 1px 3px rgba(201,101,31,.25)}
+.qb-pick i{color:#C9651F}
+.qb-pick small{color:#FFEBD9}
+/* 2) 선택 버튼(칩) : 흰 바탕 + 연한 테두리, 고를 때만 은은한 포인트 */
+.chip{background:#fff;border:1px solid #E2E8E4;color:#3D4B45;font-weight:600;box-shadow:none}
+.chip:hover{border-color:#B9D3C6;background:#FBFDFC;color:#1F5A47}
+.chip.on{background:#F0F7F3;border-color:#2F6B56;color:#17503E;font-weight:800;box-shadow:0 0 0 2px rgba(47,107,86,.09)}
+.chip.big{background:#fff;border:1px solid #E2E8E4;color:#263331}
+.chip.big.on{background:#F0F7F3;border-color:#2F6B56;color:#17503E}
+/* 3) 밖 항목 이름(상황·받는 분·말투 …) : 연한 띠로 질문과 구분 */
+.gl{background:#F1F5F3;color:#1F5A47;border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:800;margin:10px 0 5px;display:inline-block}
+.gl small{display:inline;margin-left:6px}
+/* 4) 지우기(초기화) 버튼 */
+.pane .hd .rst{margin-left:auto;flex:none;border:1px solid #CBD9D2;background:#fff;color:#3D5A50;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+.pane .hd .rst:hover{background:#EEF5F1;border-color:#2F6B56;color:#17503E}
+.pane .hd .rst:active{transform:translateY(1px)}
+/* 5) 핵심 단어 노란 형광펜 (오른쪽 결과·서식·프롬프트) */
+mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mark{background:linear-gradient(transparent 52%,#FFE45C 52%)!important;color:#1d2826!important;font-weight:800!important;border-radius:0!important;padding:0 1px!important;box-shadow:none!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* 6) 맞춤형 프롬프트·디자인실 질문 묶음 간격 · 줄마다 알록달록하던 배경은 흰색으로 */
+.qrow{display:block!important;margin:0 0 6px;background:#fff!important}
+.qrow[data-c]{background:#fff!important}
+.qrow .chips{margin-bottom:2px}
+.qrow .qb{margin-top:0}
+</style>
 </body>
 </html>

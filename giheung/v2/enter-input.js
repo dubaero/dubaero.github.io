@@ -35,26 +35,26 @@
     '.mfx-qh .h{margin-left:auto;font-size:11.5px;color:#8a9692;letter-spacing:-.3px;white-space:nowrap}',
     '.mfx-left .chips{gap:4px}',
     '.mfx-left .chip{font-size:13px;padding:4px 8px;border-radius:8px}',
-    '.mfx-q1{margin:2px 0 8px;padding:8px 10px 10px;border:1px solid #FDE68A;border-radius:12px;background:#FFFBEB}',
+    '.mfx-q{margin:0 0 10px;padding:8px 10px 10px;border:1px solid #E3EBE6;border-radius:12px;background:#fff}',
+    '.mfx-q1{margin:0 0 10px;padding:8px 10px 10px;border:1px solid #E3EBE6;border-radius:12px;background:#fff}',
     '.mfx-q1 .mfx-qh{margin:0 0 6px}',
-    '.mfx-yel{margin:7px 0 0;padding:7px 9px 9px;border:1px solid #FDE68A;border-radius:10px;background:#FEF3C7}',
+    '.mfx-yel{margin:7px 0 0;padding:7px 9px 9px;border:1px solid #E6EDE8;border-radius:10px;background:#F6F9F7}',
     '.mfx-yh{display:flex;align-items:center;gap:6px;margin:0 0 6px}',
-    '.mfx-yh .dot{width:7px;height:7px;border-radius:2px;background:#F59E0B;flex:none}',
-    '.mfx-yh b{font-size:12.5px;font-weight:900;color:#92400E;letter-spacing:-.4px}',
-    '.mfx-yh small{margin-left:auto;font-size:11px;color:#B45309;font-weight:700;letter-spacing:-.3px}',
-    '.mfx-yel .chip{border-color:#FCD34D;background:#fff;color:#7C4A06}',
-    '.mfx-yel .chip:hover{border-color:#F59E0B}',
-    '.mfx-yel .chip.on{background:#D97706;border-color:#D97706;color:#fff;box-shadow:0 1px 4px rgba(217,119,6,.3)}',
-    '.mfx-custom{width:100%;box-sizing:border-box;border:1px solid #FCD34D;border-radius:8px;background:#fff;padding:5px 9px;font:inherit;font-size:13px;color:#7C4A06}',
-    '.mfx-q2{margin:2px 0 8px;padding:8px 10px 10px;border:1px solid #DBEAFE;border-radius:12px;background:#F0F9FF}',
+    '.mfx-yh .dot{width:7px;height:7px;border-radius:2px;background:#2F6B56;flex:none}',
+    '.mfx-yh b{font-size:12.5px;font-weight:900;color:#1F5A47;letter-spacing:-.4px}',
+    '.mfx-yh small{margin-left:auto;font-size:11px;color:#6B7A74;font-weight:700;letter-spacing:-.3px}',
+    '.mfx-yel .chip{background:#fff;border-color:#E2E8E4;color:#3D4B45}',
+    '.mfx-yel .chip:hover{border-color:#B9D3C6;background:#FBFDFC}',
+    '.mfx-yel .chip.on{background:#F0F7F3;border-color:#2F6B56;color:#17503E;box-shadow:0 0 0 2px rgba(47,107,86,.09)}',
+    '.mfx-custom{width:100%;box-sizing:border-box;border:1px solid #D7E2DC;border-radius:8px;background:#fff;padding:6px 9px;font:inherit;font-size:13px;color:#263331}',
+    '.mfx-q2{margin:0 0 10px;padding:8px 10px 10px;border:1px solid #E3EBE6;border-radius:12px;background:#fff}',
     '.mfx-q2 .mfx-qh{margin:0 0 6px}',
-    '.mfx-q2 .chip{border-color:#DBEAFE;background:#fff}',
-    '.mfx-q2 .chip.on{background:#3B82C4;border-color:#3B82C4;color:#fff}',
-    '.mfx-cond{margin-top:10px;padding:8px 9px 9px;border:1px solid #E1EDE6;border-radius:10px;background:#FAFDFB;display:grid;gap:6px}',
-    '.mfx-log{margin-top:8px;padding:8px 9px 9px;border:1px solid #F3E2CF;border-radius:10px;background:#FFFBF5;display:grid;gap:6px}',
+    '.mfx-q2 .chip{background:#fff;border-color:#E2E8E4}',
+    '.mfx-cond{margin-top:10px;padding:8px 9px 9px;border:1px solid #E6EDE8;border-radius:10px;background:#F8FBF9;display:grid;gap:6px}',
+    '.mfx-log{margin-top:8px;padding:8px 9px 9px;border:1px solid #E6EDE8;border-radius:10px;background:#F8FBF9;display:grid;gap:6px}',
     '.mfx-mini{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
     '.mfx-mini>b{flex:none;width:66px;font-size:11.5px;font-weight:800;color:#2F6B56;letter-spacing:-.3px;text-align:left}',
-    '.mfx-log .mfx-mini>b{color:#B5651D}',
+    '.mfx-log .mfx-mini>b{color:#1F5A47}',
     '.mfx-mini .chips{flex:1}',
     '.mfx-cond .chip:not(.on),.mfx-log .chip:not(.on){background:#fff}',
     '.mfx-mini select{border:1px solid #DDE8E0;border-radius:8px;background:#fff;color:#263331;font:inherit;font-size:12.5px;padding:5px 8px;max-width:100%}',
@@ -242,8 +242,8 @@
 
   /* ---------------- 공통 ---------------- */
   function qh(n, color, text, hint) {
-    return '<div class="mfx-qh" style="--c:' + color + '"><span class="n">' + n + '</span><b>' + text + '</b>' +
-      (hint ? '<span class="h">' + hint + '</span>' : '') + '</div>';
+    return '<div class="qb" style="--c:' + color + '"><i>' + n + '</i><b>' + text + '</b>' +
+      (hint ? '<em>' + hint + '</em>' : '') + '</div>';
   }
   function pn() { return String(V('pname') || P()); }
   function v2xt(i) { S.xt = i; save(); if (window.RIGHT) RIGHT(); }
@@ -376,8 +376,8 @@
     h += '<div class="mfx-q2">' + qh(2, '#E07A2E', '누구를 위한 프로그램인가요?') + v2chips('qt', QT) + '</div>';
 
     /* 3·4. 취지 · 기대 변화 */
-    h += '<div class="mfx-q">' + qh(3, '#3B82C4', '어떤 취지로 하나요?') + v2chips('gg', GG(b)) +
-      qh(4, '#8A5CC2', '어떤 변화를 기대하나요?') + v2chips('gd', EFF) + '</div>';
+    h += '<div class="mfx-q">' + qh(3, '#3B82C4', '어떤 취지로 하나요?') + v2chips('gg', GG(b)) + '</div>' +
+      '<div class="mfx-q">' + qh(4, '#8A5CC2', '어떤 변화를 기대하나요?') + v2chips('gd', EFF) + '</div>';
 
     /* 일지 전용 칩 */
     if (pl) {
@@ -417,9 +417,9 @@
     if (!pl) {
       var tot = K.steps.reduce(function (a, s) { return a + s[1]; }, 0);
       rows = [
-        ['프로그램명', p + ' (' + k + ')'],
+        ['프로그램명', M(p) + ' (' + k + ')'],
         ['사업명', bn],
-        ['목적', p + ' 프로그램은 ' + k + ' 활동을 통해 ' + K.goal + '. 특히 "' + g + '"에 중점을 두어 참여자가 직접 고르고 참여하는 경험을 넓힌다.'],
+        ['목적', p + ' 프로그램은 ' + k + ' 활동을 통해 ' + K.goal + '. 특히 "' + M(g) + '"에 중점을 두어 참여자가 직접 고르고 참여하는 경험을 넓힌다.'],
         ['목표', '① ' + gd + ': 참여자의 [ ]% 이상이 목표 행동을 보인다.\n② 참여자 만족도 [ ]% 이상 (그림형 만족도 조사)'],
         ['대상·인원', qt + ' · ' + qm + ' / ' + (V('people') || '[인원]')],
         ['일시', V('date') || '[일시]'],
@@ -432,7 +432,7 @@
         ['운영 횟수', ss + ', 회당 ' + (/^[0-9]+$/.test(qhV) ? '약 ' + qhV + '분' : qhV)],
         ['인력·역할', '· ' + (V('staff') || '[담당자]') + ': 총괄 진행, 안전 관리\n· 보조 인력: 개별 지원이 필요한 참여자 곁에서 지원\n· 자원봉사자: 준비·정리 지원 [필요 여부 확인]'],
         ['예산', V('pbud') ? '· ' + V('pbud') : '· [항목] [수량] × [단가] × [횟수] = [금액]\n· 합계: [    ]원'],
-        ['기대 효과', K.eff + (gd ? ' 특히 ' + gd + ' 변화를 기대한다.' : '')],
+        ['기대 효과', K.eff + (gd ? ' 특히 ' + M(gd) + ' 변화를 기대한다.' : '')],
         ['평가 방법', qe.map(function (x) { return '· ' + x; }).join('\n') || '· 회기별 출석부로 참여율 확인'],
         ['안전·접근성', K.safe.concat(['이동 동선·감각 자극·의사소통 지원 방법 사전 확인', '비상 연락망과 구급함 준비']).map(function (x) { return '· ' + x; }).join('\n')],
         ['담당자·문의처', (V('staff') || '[담당자]') + ' ' + (V('tel') || '[전화번호]')]
@@ -454,7 +454,7 @@
         '보호자와 결과 공유': '오늘 활동 사진과 변화 내용을 보호자에게 공유해 가정에서도 칭찬과 연습이 이어지도록 한다.'
       };
       rows = [
-        ['프로그램명', p + ' (' + k + ')'],
+        ['프로그램명', M(p) + ' (' + k + ')'],
         ['사업명', bn],
         ['일시', V('date') || '[일시]'],
         ['장소', V('place') || ql],
@@ -463,10 +463,10 @@
         ['활동 내용', V('act') || (k + ' 활동')],
         ['활동 목표', g + ' — ' + K.goal],
         ['진행 내용', stepTxt(k, 1)],
-        ['참여 모습', rTxt + ' ' + cg.map(function (c) { return cTxt[c] || ''; }).join(' ') + (rv ? '\n특히 ' + rv.replace(/[.。]$/, '') + '.' : '')],
+        ['참여 모습', rTxt + ' ' + cg.map(function (c) { return cTxt[c] ? M(cTxt[c]) : ''; }).join(' ') + (rv ? '\n특히 ' + M(rv.replace(/[.。]$/, '')) + '.' : '')],
         ['평가', k + ' 활동은 "' + g + '" 목표에 맞게 진행되었으며, ' + ((S.rc ?? 0) === 2 ? '개별 지원 방법을 보완할 필요가 있다.' : '참여자의 긍정적인 반응을 확인하였다.') + (qe.length ? '\n· 평가 방법: ' + qe.join(', ') : '')],
         ['특이사항', '[건강·안전·정서 변화가 있으면 기록, 없으면 "특이사항 없음"]'],
-        ['다음 회기 계획', xVal('nx') || nTxt[NEXT[S.nx ?? 0]] || '']
+        ['다음 회기 계획', M(xVal('nx') || nTxt[NEXT[S.nx ?? 0]] || '')]
       ];
     }
 
