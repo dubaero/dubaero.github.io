@@ -2582,7 +2582,7 @@ button[data-k] .lg svg{width:16px;height:16px}
  /* 선택칸 번호 매기기 */
  function num(){document.querySelectorAll('.qrow').forEach(function(q,i){if(q.dataset.c!=String(i%8))q.dataset.c=i%8;});}
  /* 글자 한 단계(1px) 줄이기 */
- var done=new WeakSet(),SKIP='svg,svg *,canvas,script,style,noscript';
+ var done=new WeakSet(),SKIP='svg,svg *,canvas,script,style,noscript,.back,.rst';
  function own(e){for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.textContent.trim())return true}return false}
  function shrink(){var els=document.body.getElementsByTagName('*'),L=[];for(var i=0;i<els.length;i++){var e=els[i];if(!done.has(e)&&own(e)&&!e.matches(SKIP))L.push(e)}
   var plan=L.map(function(e){var p=e.parentElement,fs=getComputedStyle(e).fontSize;if(p&&done.has(p)&&p.dataset.fsDn&&getComputedStyle(p).fontSize===fs&&!e.style.fontSize)return [e,0];return [e,parseFloat(fs)]});
