@@ -83,7 +83,27 @@
     '.mfx-ci input:focus{outline:2px solid #BBD8C6;outline-offset:0}',
     '.mfx-cix{flex:none;border:1px solid #DDE8E0;background:#fff;border-radius:8px;width:28px;height:30px;line-height:1;font-size:16px;color:#8a9692;cursor:pointer}',
     '.mfx-cix:hover{color:#B5553A;border-color:#E8B4A8}',
-    '@media (max-width:900px){.view:has(.mfx-left),.view:has(.mfx-info):not(:has(.mfx-left)){grid-template-columns:1fr}.mfx-ih .tip{display:none}.mfx-it th{width:88px;font-size:12px;padding:0 7px}.mfx-mini>b{width:56px;font-size:11px}}'
+    '@media (max-width:900px){.view:has(.mfx-left),.view:has(.mfx-info):not(:has(.mfx-left)){grid-template-columns:1fr}.mfx-ih .tip{display:none}.mfx-it th{width:88px;font-size:12px;padding:0 7px}.mfx-mini>b{width:56px;font-size:11px}}',
+    /* ---- 2026.11.30 글자 크기 상향: 자동 1px 축소를 끄고, 화면 전체에서 작게 보이던 글자를 키움 ---- */
+    '.view:has(.mfx-left){grid-template-columns:minmax(0,48%) minmax(0,1fr)}',
+    '.mfx-ih .tip{font-size:12.5px}',
+    '.mfx-it th{font-size:13.5px}',
+    '.mfx-it textarea{font-size:14px}',
+    '.mfx-qh .n{font-size:12px;min-width:22px;height:22px}',
+    '.mfx-qh .h{font-size:12.5px}',
+    '.mfx-left .chip{font-size:14.5px;padding:5px 11px}',
+    '.mfx-yh b{font-size:13.5px}',
+    '.mfx-yh small{font-size:12px}',
+    '.mfx-custom{font-size:14px}',
+    '.mfx-mini>b{font-size:12.5px}',
+    '.mfx-mini select{font-size:13.5px}',
+    '.mfx-rt{font-size:14px}',
+    '.mfx-rtip{font-size:12.5px}',
+    '.mfx-ph b{font-size:14px}',
+    '.mfx-ph span{font-size:12.5px}',
+    '.mfx-xp input#v2add{font-size:14px}',
+    '.mfx-ci input{font-size:14px}',
+    '@media (max-width:900px){.view:has(.mfx-left){grid-template-columns:1fr}.mfx-it th{font-size:12.5px}.mfx-mini>b{font-size:12px}}'
   ].join('\n');
   if (document.head) {
     var st = document.createElement('style');
