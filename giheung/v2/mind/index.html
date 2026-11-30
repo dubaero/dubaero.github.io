@@ -6677,5 +6677,11 @@ var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡�
 .pr-card[data-empty="1"] .pr-empty{min-height:452px}}
 @media (prefers-reduced-motion:reduce){.pr-bubble{animation:none!important}}
 </style>
+<script>
+/* 2026.11.30 3탭 aria-selected 동기화 */
+(function(){var t=document.getElementById('h2-tool');if(!t)return;
+t.addEventListener('click',function(e){var b=e.target.closest('.htabs [data-ht]');if(!b)return;
+t.querySelectorAll('.htabs [role="tab"]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});});})();
+</script>
 </body>
 </html>
