@@ -692,7 +692,7 @@ const RSTKEYS={
  month:['mm','mt','mtg','mk','people','place','mo','mlg'],
  vent:['vg','vs','vl','vap','vh','vin'],
  memo:['mf','mi','date','mextra'],
- gen:['gt','gp','gr','gs','gn','sy','sz','name','date','place','people','apply','tel','act','pbud','pname'],
+ gen:['gt','gp','gr','gs','gn','sy','sz','name','date','place','people','apply','tel','act','pbud','pname','graphicFacts','cardFacts'],
  room:[]
 };
 function v2reset(){
@@ -945,7 +945,16 @@ function hwpxEntries(B){return [
 function dlHwp(){saveFile(DOCN+'.hwpx',new Blob([zipStore(hwpxEntries(DOCB))],{type:MIME.hwpx}),null)}
 function dlPdf(){const w=window.open('','_blank');if(!w){toast('팝업이 막혔어요 · 팝업 허용 후 다시 눌러 주세요');return}
  const css='body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:#111;font-size:14px;margin:0}.d-title{text-align:center;font-size:1.5em;font-weight:900;margin:0 0 .6em;letter-spacing:4px}.d-table{width:100%;border-collapse:collapse;margin:.4em 0}.d-table th,.d-table td{border:1px solid #555;padding:7px 9px;vertical-align:top;text-align:left;word-break:keep-all;line-height:1.6}.d-table th{background:#EEF2EA;text-align:center;vertical-align:middle;white-space:nowrap;width:1%}.d-appr{margin:0 0 6px auto;border-collapse:collapse;font-size:.8em}.d-appr th,.d-appr td{border:1px solid #555;text-align:center;padding:2px 6px;min-width:4.4em}.d-appr th{background:#EEF2EA}.d-appr td{height:3em}.d-appr .d-appr-h{min-width:1.6em;width:1.6em}.d-sign{text-align:right;margin-top:8px;line-height:1.9}.d-sign p{margin:0;white-space:pre}.d-sign-n{display:inline-block;min-width:6em;border-bottom:1px solid #999}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:15mm}';
- w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(DOCN)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>${css}</style></head><body>${blocksHTML(DOCB)}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);w.document.close();toast('인쇄 창에서 "PDF로 저장"을 고르세요')}
+ w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(DOCN)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>${css}</style><style id="prompt-edit-73">.bar .btn.prompt-edit-yellow{background:#ffe57e!important;border-color:#d6a620!important;color:#263550!important;font-weight:800}.bar .btn.prompt-edit-yellow:hover,.bar .btn.prompt-edit-yellow:focus-visible{background:#ffd955!important;outline:2px solid #ac7710;outline-offset:2px}.gen-edit-label{display:block;font-size:14px;font-weight:800;margin:8px 0 4px}#gen-prompt-edit{display:block;width:100%;box-sizing:border-box;min-height:250px;resize:vertical;padding:12px;border:1px solid #c2b477;border-radius:8px;font:inherit;line-height:1.55;margin-bottom:10px}
+.hp .hhero .bdg,.hp .hhero .kick{font-size:14px}
+.hp .hhero h1{font-size:clamp(22px,2.15vw,30px)!important}
+.hp .hhero p.sub{font-size:15px}
+.hp .col h3{font-size:18px}
+.hp .ol li{font-size:16px;line-height:1.35}
+.hp .hai b,.hp #hq .q b{font-size:15.5px;white-space:normal;overflow-wrap:anywhere}
+.hp .hai .d{font-size:13px}
+.hp .hhero .srch span{font-size:13px!important}
+</style></head><body>${blocksHTML(DOCB)}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);w.document.close();toast('인쇄 창에서 "PDF로 저장"을 고르세요')}
 function dlBtns(){return `<span class="dlb"><button class="dlx w" onclick="dlDoc()" title="워드(.docx)로 받기"><i>W</i>워드</button><button class="dlx h" onclick="dlHwp()" title="한글(.hwpx)로 받기"><i>ㅎ</i>한글</button><button class="dlx p" onclick="dlPdf()" title="PDF로 받기"><i>PDF</i>PDF</button></span>`}
 
 let DOCB=[],DOCN='';function dlDoc(){saveFile(DOCN+'.docx',new Blob([zipStore(Object.entries(docxFiles(blocksDocx(DOCB))))],{type:MIME.docx}),null)}
@@ -1844,8 +1853,8 @@ const GEN=[
   q:['이미지를 어디에 올리나요? (인스타·홈페이지·문자 첨부·게시판)','꼭 들어가야 할 글자는 무엇인가요? 없으면 그림만 만들까요?','실제 사진을 참고로 줄 수 있나요? (얼굴 나오지 않은 사진)','피해야 할 색이나 분위기가 있나요?'],
   steps:['질문 답을 받은 뒤 그림 설명(장면·색·배치) 2가지를 글로 먼저 보여 줘.','내가 하나를 고르면 그 설명대로 이미지 1장을 만들어 줘.','이미지 속 한글 글자는 한 글자씩 오타·깨짐을 확인하고, 틀리면 다시 만들어 줘.']},
  {t:'카드뉴스',role:'장애인복지관 SNS 카드뉴스 기획·디자인 전문가',size:1,sty:1,
-  opt:[['장수',['4장','6장','8장','10장']],['표지',['질문형 제목','숫자형(3가지)','공감 한 줄','후기 사진형']],['마지막 장',['신청 방법','문의처','다음 일정','후원 안내']]],
-  f:[['name','행사명'],['date','일시'],['place','장소'],['people','대상·인원'],['apply','신청 방법'],['tel','전화번호']],
+  opt:[['장수',['1장','2장','3장','4장']],['표지',['질문형 제목','숫자형(3가지)','공감 한 줄','후기 사진형']],['마지막 장',['신청 방법','문의처','다음 일정','후원 안내']]],
+  f:[['name','행사명'],['date','일시'],['place','장소'],['people','대상·인원'],['apply','신청 방법'],['tel','전화번호'],['cardFacts','카드에 넣을 핵심 내용']],
   q:['카드뉴스를 올릴 채널은 어디인가요? (인스타·카카오 채널·블로그)','읽는 사람이 꼭 기억해야 할 한 가지는 무엇인가요?','장마다 사진을 넣을까요, 그림(일러스트)으로 할까요?','신청 링크나 QR, 해시태그가 필요한가요?','이번 사업·프로그램에서 자랑하고 싶은 점이나 참여자 반응이 있나요?'],
   steps:['질문 답을 받은 뒤 장별 구성안을 표로 보여 줘: | 장 | 제목(15자 이내) | 본문(2줄) | 그림 설명 |','서로 다른 디자인 시안 2개(색·글꼴 느낌·배치)를 표지 1장씩으로 보여 줘.','내가 고른 시안으로 나머지 장을 같은 톤으로 한 장씩 만들어 줘.','장마다 한글 오타·깨짐, 날짜·전화번호를 내가 준 정보와 대조해 확인해 줘.']},
  {t:'포스터',role:'공공기관 행사 포스터 디자인 전문가',size:1,sty:1,
@@ -1860,7 +1869,7 @@ const GEN=[
   steps:['질문 답을 받은 뒤 모집 안내문을 "제목 → 한 줄 소개 → 모집 개요 표 → 신청 방법 → 문의" 순서로 써 줘.','같은 내용으로 문자용(200자) 짧은 버전도 만들어 줘.','이미지가 필요하면 시안 2개를 먼저 보여 주고 고르면 만들어 줘.']},
  {t:'인포그래픽',role:'공공기관 데이터 인포그래픽 디자이너',size:1,sty:1,
   opt:[['주제',['올해 사업 실적','이용 절차','프로그램 구성','전년 대비 성과','만족도 결과']],['형태',['숫자 카드','흐름도(1→2→3)','비교표','타임라인','지도·공간']]],
-  f:[['name','제목'],['people','대상']],
+  f:[['name','행사명·제목'],['people','대상'],['graphicFacts','넣을 수치·핵심 내용']],
   q:['넣을 숫자·자료를 붙여 주세요. 숫자는 내가 준 것만 써요.','가장 강조할 숫자 하나는 무엇인가요?','보고용(결재·평가)인가요, 홍보용(SNS)인가요?','기관 대표 색이 있나요?'],
   steps:['질문 답을 받은 뒤 숫자·문구를 영역별로 배치한 구성안을 표로 먼저 보여 줘.','서로 다른 시안 2개를 만들어 비교하게 해 줘.','고른 시안으로 완성하고, 그림 속 숫자가 내가 준 자료와 같은지 한 줄씩 대조해 줘.']},
  {t:'이모티콘',role:'귀여운 캐릭터 이모티콘 작가',size:0,sty:1,
@@ -1891,17 +1900,51 @@ const GEN=[
   steps:['첨부한 이미지는 고른 "참고할 것"만 참고하고, 그림·글자·로고·인물은 새로 만들어. 베끼기 금지.','참고한 점과 새로 바꾼 점을 표로 먼저 보여 주고, 서로 다른 시안 2개를 만들어 줘.','고른 시안으로 완성하고 한글 오타·날짜·전화번호를 확인해 줘.']}
 ];
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
-VIEWS.gen=()=>{_qn=0;S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
+const genEdits=new Map(),genOpen=new Set();
+function genEditBox(i,title,t){
+ const edited=genEdits.has(i), open=genOpen.has(i);
+ return aiBar(title,()=>genEdits.get(i)??t).replace('</div>',`<button type="button" class="btn prompt-edit-yellow" aria-expanded="${open}" onclick="genToggleEdit(${i})">${open?'수정 닫기':'프롬프트 수정'}</button></div>`)+
+ (open?`<label class="gen-edit-label" for="gen-prompt-edit">프롬프트 수정</label><textarea id="gen-prompt-edit" spellcheck="false" oninput="genInput(${i},this.value)">${esc(genEdits.get(i)??plain(t))}</textarea><button type="button" class="btn" onclick="genRestore(${i})">자동 작성 내용으로 되돌리기</button>`:`<div class="out">${edited?esc(genEdits.get(i)):fmt(tight(t))}</div>`);
+}
+window.genToggleEdit=i=>{genOpen.has(i)?genOpen.delete(i):genOpen.add(i);RIGHT();document.getElementById('gen-prompt-edit')?.focus()};
+window.genInput=(i,v)=>genEdits.set(i,v);
+window.genRestore=i=>{if(!genEdits.has(i)||confirm('수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?')){genEdits.delete(i);RIGHT();document.getElementById('gen-prompt-edit')?.focus()}};
+const fastKinds=['홍보 이미지','포스터','인포그래픽','이모티콘','소식지','짧은 영상','레퍼런스 따라 만들기','홍보물','블로그 썸네일','현장 사진 재디자인','프로그램 후기','모집 안내','안내지','카드뉴스'];
+function shortPromotion(G,i,purpose,n){
+ if(!fastKinds.includes(G.t))return '';
+ const kind=G.t, review=kind==='프로그램 후기'||(/후기|활동 기록/.test(purpose)&&['카드뉴스','홍보 이미지','홍보물','블로그 썸네일','소식지','짧은 영상'].includes(kind));
+ const textOnly=kind==='프로그램 후기'&&S['go'+i+'_1']===1;
+ const required=['현장 사진 재디자인','레퍼런스 따라 만들기'].includes(kind);
+ const instructions=['고른 조건과 입력한 정보를 그대로 써 줘. 다시 묻거나 시안을 고르라고 하지 마. 작업을 시작할 수 없을 때만 빠진 핵심을 한 번에 묻고, 나머지는 [확인 필요]로 표시해 줘.'];
+ if(required)instructions.push('원본이 이미 있으면 다시 묻지 말고, 없으면 “사용할 원본 사진을 올려 주세요”라고 한 번만 안내해 줘.');
+ if(review&&!textOnly&&!required)instructions.push('사진을 이미 받았거나 사진 없이 하기로 정했으면 바로 진행해 줘. 사진 사용 여부를 아직 정하지 않았다면 “첨부할 사진이 있으면 올려 주세요. 없으면 글만으로 진행할까요?”라고 한 번만 묻고, 답을 받으면 다시 묻지 마. 후기의 핵심 활동이 빠져서 글을 쓸 수 없으면 같은 답변에서 그것만 함께 확인해 줘.');
+ if(textOnly)instructions.push('사진 없이 글만 작성해 줘.');
+ if(kind==='카드뉴스'){
+  instructions.push('표지를 포함해 총 '+n+'장으로 만들고, 실제 카드뉴스 이미지를 한 번에 한 장만 보여 줘. 구성안이나 다른 표지 시안은 먼저 제안하지 말고, 내가 선택한 표지 유형으로 바로 표지(1/'+n+')를 한 장 만들어 줘.');
+  if(n===1)instructions.push('표지 한 장에 제목과 핵심 내용을 담고 “1장 완성됐어요.”라고 알려 줘. 다음 장을 제안하지 마.');
+  else {
+   instructions.push('표지를 보여준 뒤 “이 표지로 2장째를 만들까요?”라고 물어봐. 진행하겠다고 하면 같은 디자인으로 다음 한 장만 만들고, 매번 장 번호(예: 2/'+n+')를 표시해 줘.');
+   for(let k=3;k<=n;k++)instructions.push((k-1)+'장 뒤에 “'+(k===n?'마지막 ':'')+k+'장째를 만들까요?”라고 물어보고 답을 기다려.');
+   instructions.push('마지막 장에 내가 고른 마무리 항목을 넣고 “'+n+'장 모두 완성됐어요.”로 끝내. 두 장씩 만들거나 총 장수를 넘기지 마.');
+  }
+ }else if(kind==='프로그램 후기')instructions.push('확인된 활동으로 제목·도입·활동 과정·마무리를 바로 작성해 줘. 사진이 있으면 짧은 설명을 붙여 줘.');
+ else instructions.push('별도의 확인이나 시안 선택 없이 고른 형식의 결과물부터 바로 만들어 줘. 이미지가 필요한 종류면 이미지부터, 안내문이나 글이면 문안부터 줘.');
+ instructions.push('이미지 속 한글·수치·일시를 입력 내용과 대조해 확인해 줘. 공개 동의 없는 개인 식별 정보는 넣지 말고, 가상 그림은 실제 활동 사진으로 표시하지 마.');
+ return instructions.join('\n');
+}
+function normalizeCardCount(){if(!S.cardPages14){if(S.go3_0!==undefined)S.go3_0=3;S.cardPages14=1;save();}if(!Number.isInteger(S.go3_0)||S.go3_0<0||S.go3_0>3)S.go3_0=0;}
+VIEWS.gen=()=>{_qn=0;normalizeCardCount();S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
  S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
  const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
   +QR('목적',v2chips('gp',G_PURP))+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
-  +G.opt.map((o,j)=>QR(o[0],v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
+  +G.opt.map((o,j)=>QR(o[0],i===3&&j===0?chips('go3_0',o[1]):v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
   +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
-  +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:'모르면 비워 두세요'});
+  +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:fastKinds.includes(G.t)?'홍보물에 들어갈 정보를 꼭 적어 주세요.':'모르면 비워 두세요'});
  return view('맞춤형 프롬프트 생성',left,()=>{
   const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M(v)});
   if(G.sty)opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gn]));
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
+  const quick=shortPromotion(G,i,G_PURP[S.gp],S.go3_0+1);
   const t=`너는 ${M(G.role)}야.
 [목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(G.t)}을(를) 만든다.
 - 목적: ${M(G_PURP[S.gp])} / 읽는 사람: ${M(G_READ[S.gr])} / 시기: ${M(G_SEA[S.gs])}
@@ -1910,14 +1953,11 @@ ${opts.join('\n')}
 [내가 아는 정보] ${info}
 
 [진행 순서]
-1단계. 바로 만들지 말고, 아래 질문을 번호를 붙여 한 번에 물어봐. 내가 이미 준 정보는 다시 묻지 마.
-${G.q.map((x,n)=>'  '+(n+1)+') '+x).join('\n')}
-${G.steps.map((x,n)=>(n+2)+'단계. '+x).join('\n')}
+${quick||['1단계. 바로 만들지 말고, 아래 질문을 번호를 붙여 한 번에 물어봐. 내가 이미 준 정보는 다시 묻지 마.',...G.q.map((x,n)=>'  '+(n+1)+') '+x),...G.steps.map((x,n)=>(n+2)+'단계. '+x)].join('\n')}
 
 [필수] 장애인을 도움받는 사람이 아니라 ${M('활동의 주인공')}으로 · 큰 글씨·고대비·쉬운 말 · 모르는 칸은 [확인 필요]로 표시 · 시기(${G_SEA[S.gs]})에 맞는 색·소재
-[금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · 실제 이용자 얼굴·실명·연락처 · 다른 기관 로고·캐릭터 베끼기
-진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.`;
-  return outBox(G.t+' 프롬프트',t)})};
+[금지] 지어낸 숫자·날짜·이름 · 동정·시혜적 표현 · 실제 이용자 얼굴·실명·연락처 · 다른 기관 로고·캐릭터 베끼기${quick?'':'\n진행 중 확인이 필요한 수치·자료는 나에게 확인한 뒤 진행해.'}`;
+  return genEditBox(i,G.t+' 프롬프트',t)})};
 if(typeof VIEW!=='undefined'&&VIEW==='gen')render();
 })();
 </script>
