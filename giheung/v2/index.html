@@ -2768,12 +2768,33 @@ window.v2demo=function(v){
 };
 
 /* 지우기 */
-try{RSTV.photo=1;RSTKEYS.photo=['ph1','ph2','ph3','ph4','ph5','ph6','ptitle','ptags','pdl','pline','ppoint'];}catch(e){}
+try{RSTV.photo=1;RSTKEYS.photo=['ph1','ph2','ph3','ph4','ph5','ph6','phPages','phDelivery','phSeparate','ptitle','ptags','pdl','pline','ppoint'];}catch(e){}
 
+function phCardMode(){return !X('ph1')&&[0,1,5].includes(Number(S.ph1??0))}
+function phEachAllowed(){return !X('ph1')&&[1,5].includes(Number(S.ph1??0))}
+function phEach(){return phEachAllowed()&&Number(S.phSeparate)===1}
+function phCount(){return phCardMode()?([1,2,3,4][Number(S.phPages??0)]||1):1}
+function phBatch(){return phCount()>1&&Number(S.phDelivery)===1}
+window.giheungPhotoGPT=function(){
+  if(VIEW!=='photo'||typeof CUR!=='function')return;
+  var t=plain(CUR()), q=encodeURIComponent(t);
+  if(!t.trim())return;
+  var custom=PHROWS.some(function(row){return !!V(row[1]);})||['ph1','ph2','ph3','ph4','ph5','ph6'].some(function(key){return !!X(key);});
+  var sensitive=/(?:01[016789][- .]?\d{3,4}[- .]?\d{4}|\d{6}-[1-8]\d{6}|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i.test(t);
+  if(q.length<7000&&!sensitive){
+    if(custom&&!window.confirm('직접 입력한 문구도 ChatGPT로 전달되고 브라우저 주소에 포함됩니다. 실명·연락처 등 민감정보가 없는지 확인하셨나요?'))return;
+    window.open('https://chatgpt.com/?q='+q,'_blank','noopener,noreferrer');return;
+  }
+  copyTxt(t).then(function(){toast('프롬프트를 복사했어요 · ChatGPT에서 Ctrl+V로 붙여넣으세요.');});
+  window.open('https://chatgpt.com/','_blank','noopener,noreferrer');
+};
 VIEWS.photo=function(){n=0;
  var left=Q('어떤 용도·스타일로 만들까요?',CH('ph1',PH1))
-  +'<div class="gdesc"><b>이렇게 써요</b> 사진을 먼저 첨부하고, 오른쪽 프롬프트를 복사해 ChatGPT·제미나이에 붙여넣으면 돼요. 사진 속 사람과 활동 모습은 그대로 살리고 배경·틀만 꾸며요.</div>'
-  +Q('사진을 몇 장, 어떻게 배치할까요?',CH('ph2',PH2))
+  +(phEachAllowed()?Q('사진을 어떻게 꾸밀까요?',chips('phSeparate',['기존 배치로 만들기','사진마다 따로']),false,'사진마다 따로 고르면 첨부 순서대로 사진 1장당 결과 이미지 1개를 만들어요.'): '')
+  +(phCardMode()?Q('결과 이미지는 총 몇 장으로 만들까요?',chips('phPages',['1장','2장','3장','4장']),false,'첨부할 사진 장수나 격자 칸 수와는 달라요.'): '')
+  +(phCount()>1?Q('어떻게 받을까요?',chips('phDelivery',['한 장씩 받기','한 번에 받기']),false,'한 장씩은 다음 장 안내에 “네”라고 답하세요. 한 번에는 가능한 만큼 별도 이미지로 받아요.'): '')
+  +'<div class="gdesc"><b>이렇게 써요</b> 오른쪽 ChatGPT를 열고, 같은 채팅에서 실제 사진을 첨부하세요. 이어서 만들 때도 같은 채팅에 답하세요.</div>'
+  +(!phEach()?Q('사진을 몇 장, 어떻게 배치할까요?',CH('ph2',PH2)):'')
   +Q('어떤 배경·분위기로 할까요?',CH('ph3',PH3))
   +Q('어떤 화풍·디자인 느낌으로 할까요?',CH('ph4',PH4))
   +Q('어떤 꾸미기 요소를 넣을까요?',CH('ph5',PH5,{multi:1,label:'꾸미기 요소'}),true)
@@ -2786,35 +2807,25 @@ VIEWS.photo=function(){n=0;
   var dec=many('ph5',PH5);
   var decTxt=dec.length?dec.join(', '):'꾸미기는 최소로 (글자와 사진이 잘 보이게)';
   if(dec.indexOf('꾸밈 없이 깔끔하게')>-1)decTxt='꾸밈 없이 깔끔하게 (스티커·테두리 없이 여백으로 정리)';
-  var cnt=X('ph2')?'1~4':(CNT[i2]||'1~4');
-  var t='너는 용인시기흥장애인복지관의 '+M('사업소식 카드뉴스·포스터 디자이너')+'야.\n'
-   +'내가 실제 활동 사진을 함께 첨부했어. 이 사진은 우리 복지관이 직접 찍은 실제 기록이야. 사진 속 사람과 현장을 그대로 살려서 아래 조건의 이미지 1장을 만들어 줘.\n'
-   +'[준비] 이 대화창에 실제 활동 사진 '+M(cnt+'장')+'을 먼저 첨부해 줘.\n'
-   +'[만들 것] '+M(use)+(d1?' — '+d1:'')+'\n'
-   +'[결과 비율] '+M(sz)+(d6?' — '+d6:'')+'\n'
-   +'[사진 배치] '+M(lay)+(d2?' — '+d2:'')+'\n'
-   +'[배경·분위기] '+M(bg)+(d3?' — '+d3:'')+'\n'
-   +'[화풍·디자인] '+M(sty)+(d4?' — '+d4:'')+'\n'
-   +'[꾸미기 요소] '+decTxt+'\n'
-   +'[넣을 글자]\n'
-   +'- 제목(가장 크게): '+F('ptitle','제목·프로그램명')+'\n'
-   +'- 해시태그(맨 위 알약): '+F('ptags','#해시태그')+'\n'
-   +'- 사진에 넣을 한 줄 문구: '+F('pline','한 줄 문구')+'\n'
-   +'- 일시·장소(작게): '+F('pdl','일시·장소')+'\n'
-   +'- 강조할 포인트: '+F('ppoint','강조 포인트')+'\n'
-   +'- 맨 아래 기관명: 용인시기흥장애인복지관\n'
-   +'\n[꼭 지킬 것]\n'
-   +'1) 첨부한 실제 사진 속 인물들의 얼굴·표정·체형·실제 활동 모습은 절대 임의로 변형하거나 훼손하지 말고 원본 그대로 배치할 것. (얼굴 보정·합성, 다른 사람 얼굴로 바꾸기, AI 인물 새로 만들기 금지)\n'
-   +'2) 한글 제목·해시태그·문구가 깨지거나 오타가 나지 않도록 또렷하고 읽기 쉬운 고딕/둥근체로 크게 배치할 것.\n'
-   +'3) 지정한 비율·사진 배치·배경·화풍·꾸미기 요소를 조화롭게 어우러지게 구성할 것.\n'
-   +'\n[구성 순서]\n'
-   +'1. 배경을 먼저 깔고, 2. 사진을 위 배치대로 놓고(얼굴이 가리지 않게), 3. 제목 → 해시태그 알약 → 한 줄 문구 → 일시·장소 → 기관명 순서로 글자를 얹고, 4. 꾸미기 요소는 글자·얼굴을 방해하지 않는 빈 곳에만 넣어 줘.\n'
-   +'[여백] 사진과 글자 사이를 넉넉히 띄우고, 요소를 너무 많이 넣어 복잡해지지 않게 해 줘.\n'
-   +'\n[확인]\n'
-   +'- 다 만들고 나서 이미지 속 한글을 한 글자씩 읽어 오타·깨짐이 없는지 알려 줘.\n'
-   +'- 얼굴이 가려지거나 사진이 잘렸으면 그 부분만 고쳐서 한 장 더 만들어 줘.\n'
-   +'- 내가 주지 않은 숫자·날짜·이름은 지어내지 말고 [확인 필요]로 남겨 줘.';
-  return outBox(use+' 프롬프트',t);
+  var each=phEach(), count=phCount(), batch=phBatch(), requested=each?String(count):(X('ph2')?'1~4':(CNT[i2]||'1~4'));
+  var first=each?'사진 1번':'표지(1/'+count+')', next=each?'2번 사진도 꾸밀까요?':'이 표지로 2장째를 만들까요?';
+  var process=count===1?'':batch
+    ?'[진행] 중간 확인 없이 '+count+'장을 한 번에 시도해. '+(each?'첨부 순서대로 사진별로 꾸며. ':'1장은 표지, 나머지는 본문으로 만들어. ')+'반드시 독립 이미지 파일로. 한 그림에 여러 장을 붙인 결과는 납품 장수에 세지 마. 별도 파일이 일부만 나오면 완료 번호를 알리고 “남은 장을 한 장씩 만들까요?”라고 물어봐. 붙은 이미지뿐이면 1장째부터 따로 만들지 물어봐. 동의 후에는 미완성분만 하나씩 만들고 매번 다음 장을 물어봐. 모두 만들면 “'+count+'장 모두 완성됐어요.”'
+    :'[진행] '+first+' 한 장만 먼저 만들고 “'+next+'”라고 물은 뒤 멈춰. “네”라고 답하면 같은 채팅에서 다음 한 장만 만들어. 남은 장이 있으면 완료 번호와 함께 '+(each?'“다음 사진도 꾸밀까요?”':'“다음 장을 만들까요?”')+'라고 먼저 묻고, '+count+'장이 끝나면 “'+count+'장 모두 완성됐어요.” 한 응답에 합치지 마.';
+  var t=[
+    '너는 용인시기흥장애인복지관의 '+M('카드뉴스·포스터 디자이너')+'야. 아래 조건으로 독립 이미지 총 '+M(count+'장')+'을 만들어 줘.',
+    '[준비] 실제 활동 사진 '+M(requested+'장')+'이 없거나 부족하면 필요한 사진만 한 번 요청해. 이미 첨부했다면 다시 묻지 말고 공개·사용 허락 받은 사진만 써.',
+    process,
+    '[용도] '+M(use)+(!each&&count===1&&d1?' — '+d1:''),
+    '[비율] '+M(sz)+(d6?' · '+d6:''),
+    each?'[사진 배치] 첨부 순서대로 사진 1장당 별도 이미지 1개. 여러 사진을 합치거나 별도 표지를 만들지 마.':'[사진 배치] '+M(lay)+(d2?' — '+d2:'')+(count>1?' 사진 배치는 각 이미지 내부 구성이며, 총 결과 장수와 별개야.':''),
+    '[배경] '+M(bg)+(d3?' — '+d3:''),
+    '[디자인] '+M(sty)+(d4?' — '+d4:'')+' / '+decTxt,
+    '[문구] 제목: '+F('ptitle','제목·프로그램명')+' / 해시태그: '+F('ptags','#해시태그')+' / 한 줄 문구: '+F('pline','한 줄 문구'),
+    '일시·장소: '+F('pdl','일시·장소')+' / 강조: '+F('ppoint','강조 포인트')+' / 기관명: 용인시기흥장애인복지관',
+    '[확인] 실제 얼굴·표정·체형·현장은 보정·합성 없이 그대로. 글자는 크고 선명하게. 오타·잘림을 확인하고 모르는 정보는 [확인 필요]로 남겨.'
+  ].filter(Boolean).join('\n');
+  return outBox(use+' 프롬프트',t).replace("openAI('gpt',CUR())","giheungPhotoGPT()");
  });
 };
 /* 2026.11.30: 이 화면에만 .pv 표시를 붙여 선택 칸(칩) 키우기·까만 글자·넓은 간격을 적용 */
