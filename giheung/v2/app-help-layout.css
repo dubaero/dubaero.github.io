@@ -145,3 +145,11 @@ body.home-mode .ghome .gvis-img::before{display:none!important}
   body.home-mode .ghome .gvis-txt{min-width:0;padding-inline:clamp(12px,4vw,22px)!important}
   body.home-mode .ghome .gvis-img{width:100%;max-width:100%;aspect-ratio:900/484}
 }
+
+/* giheung-interior-type-1201: guide copy only, not navigation or captures. */
+@media screen {
+  #app #R :is(.gh-lesson,.gh-lesson p,.gh-l-steps li,.gh-l-result figcaption strong,.aig,.aig-steps li,.ap2 .ai-hero p,.howslide li p) {font-size:14px}
+  #app #R .gh-overview-source table,
+  #app #R .gh-focus-detail :is(th,td),
+  #app #R .gh-source-hint {font-size:13px}
+}
