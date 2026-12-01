@@ -120,7 +120,7 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
   panel.className = 'dw-step';
   panel.hidden = true;
   panel.style.cssText = 'margin:10px 0 12px;padding:11px 14px;background:#fff8ee;border:1px solid #e4c5a5;border-radius:12px;min-width:0';
-  panel.innerHTML = '<summary style="cursor:pointer;color:#653818;font-weight:800;min-height:32px;line-height:1.9">회의 메모로 시작</summary><div style="color:#263d32;line-height:1.6"><p>회의 메모 하나로 <b>회의록 → 프로그램 계획서 → 모집 홍보물 → 활동 후기 사진</b>까지 이어서 만들어요.</p><h3>처음 한 번만 준비하세요</h3><ol><li>ChatGPT의 왼쪽 메뉴에서 <b>새 프로젝트</b>를 눌러 ‘회의 메모로 시작’이라고 이름을 붙이세요. 프로젝트 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>에 아래 <b>프로젝트 지침 복사</b>로 복사한 문구를 붙여넣고 저장하세요.</li><li>프로젝트의 <b>소스</b>에 우리 복지관의 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 승인받은 작성 예시가 있으면 개인정보를 지운 뒤 함께 올려도 돼요.</li><li>프로젝트 안에서 <b>새 채팅</b>을 열고 회의 메모를 넣은 뒤, 아래에서 지금 필요한 예시를 복사해 쓰세요. 활동 사진은 필요한 때에만 채팅에 직접 올리세요.</li></ol><p>이 화면은 문구만 복사해요. 파일이나 사진을 자동으로 올리거나 보내지 않아요.</p></div>';
+  panel.innerHTML = "<summary style=\"cursor:pointer;color:#653818;font-weight:800;min-height:38px;line-height:1.65\"><span style=\"font-size:16px\">활용 안내서</span> <span style=\"font-size:13px;color:#634d39;font-weight:500\">· 회의 메모로 시작 | 눌러서 펼치기</span></summary><div style=\"color:#263d32;line-height:1.55\"><p style=\"margin:4px 0 10px\"><b>회의 메모 하나로, 회의록부터 활동기록까지.</b> 처음에는 빈 서식 2개만 준비하세요.</p><ol aria-label=\"처음 쓰는 분을 위한 세 단계\" style=\"list-style:none;display:grid;gap:6px;margin:0 0 10px;padding:0\"><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>① 어디를 누르나요?</b><br>ChatGPT 왼쪽 <b>새 프로젝트</b> → 이름 입력 → 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>. 아래 ‘프로젝트 지침’을 눌러 복사해 붙여넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>② 무엇을 넣나요?</b><br><b>소스</b>에 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 프로젝트 안 <b>새 채팅</b>에 ‘첫 요청’ 문구와 이번 회의 메모를 넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>③ 어떤 결과가 나오나요?</b><br>빠진 정보만 확인하고 <b>회의록과 프로그램 제안 2~3개</b>가 나와요. 하나를 골라 계획서를 만들고, 확정한 계획으로 모집 포스터·카드뉴스·인포그래픽을 요청하세요. 활동이 끝나면 사용 허락을 받은 사진을 올려 활동기록을 만들어요.</li></ol><p style=\"margin:0 0 8px;font-size:12.5px;color:#634d39\">개인정보를 뺀 자료만 넣으세요. 파일이나 사진은 ChatGPT 채팅에 직접 올려요.</p></div>";
   const guidance = [
     '당신은 용인시기흥장애인복지관의 회의록·프로그램 기획 및 홍보 보조자입니다. 첨부한 자료와 사용자가 확인한 사실만 사용하세요.',
     '1. 회의 메모와 소스의 빈 회의록·프로그램 계획서 서식을 확인하세요. 서식이 없거나 읽히지 않으면 해당 빈 양식이나 읽을 수 있는 버전만 요청하세요. 필수 정보가 빠졌거나 서로 다르면 그 부분만 짧게 한 번에 질문하세요. 이미 받은 내용은 다시 묻지 말고, 나머지 미확정 항목은 [확인 필요]로 표시하세요.',
@@ -170,7 +170,7 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
     row.append(summary, content, copy, status);
     panel.append(row);
   }
-  tabs.after(panel);
+  tabs.before(panel);
   const refresh = () => { panel.hidden = title.textContent.trim() !== '홍보물 프로젝트'; };
   new MutationObserver(refresh).observe(title, {childList:true,characterData:true,subtree:true});
   refresh();
