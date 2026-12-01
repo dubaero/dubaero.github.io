@@ -114,13 +114,18 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
 (() => {
   const title = document.getElementById('dw-h');
   const tabs = document.getElementById('dw-tabs');
-  if (!title || !tabs || document.getElementById('giheung-meeting-start')) return;
-  const panel = document.createElement('details');
+  const body = document.getElementById('dw-body');
+  const key = 'gh-meeting';
+  if (!title || !tabs || !body || typeof dwRender !== 'function' || typeof DW_X === 'undefined' || DW_X.pr.some(x => Array.isArray(x) && x[0] === key)) return;
+  DW_X.pr.splice(1, 0, [key, '회의 메모']);
+  document.head.insertAdjacentHTML('beforeend','<style id="gh-meeting-native-tab-v1">#v-drawer:has(#giheung-meeting-start) #dw-in{display:none}#dw-tabs [data-dwt="gh-meeting"]{border-color:#c88e63}#giheung-meeting-start .gh-meeting-input{display:block;width:100%;box-sizing:border-box;background:white;border:1px solid #c8bbac;padding:10px 12px;border-radius:8px;font:inherit;resize:vertical}</style>');
+  const panel = document.createElement('section');
   panel.id = 'giheung-meeting-start';
   panel.className = 'dw-step';
-  panel.hidden = true;
   panel.style.cssText = 'margin:10px 0 12px;padding:11px 14px;background:#fff8ee;border:1px solid #e4c5a5;border-radius:12px;min-width:0';
-  panel.innerHTML = "<summary style=\"cursor:pointer;color:#653818;font-weight:800;min-height:38px;line-height:1.65\"><span style=\"font-size:16px\">활용 안내서</span> <span style=\"font-size:13px;color:#634d39;font-weight:500\">· 회의 메모로 시작 | 눌러서 펼치기</span></summary><div style=\"color:#263d32;line-height:1.55\"><p style=\"margin:4px 0 10px\"><b>회의 메모 하나로, 회의록부터 활동기록까지.</b> 처음에는 빈 서식 2개만 준비하세요.</p><ol aria-label=\"처음 쓰는 분을 위한 세 단계\" style=\"list-style:none;display:grid;gap:6px;margin:0 0 10px;padding:0\"><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>① 어디를 누르나요?</b><br>ChatGPT 왼쪽 <b>새 프로젝트</b> → 이름 입력 → 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>. 아래 ‘프로젝트 지침’을 눌러 복사해 붙여넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>② 무엇을 넣나요?</b><br><b>소스</b>에 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 프로젝트 안 <b>새 채팅</b>에 ‘첫 요청’ 문구와 이번 회의 메모를 넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>③ 어떤 결과가 나오나요?</b><br>빠진 정보만 확인하고 <b>회의록과 프로그램 제안 2~3개</b>가 나와요. 하나를 골라 계획서를 만들고, 확정한 계획으로 모집 포스터·카드뉴스·인포그래픽을 요청하세요. 활동이 끝나면 사용 허락을 받은 사진을 올려 활동기록을 만들어요.</li></ol><p style=\"margin:0 0 8px;font-size:12.5px;color:#634d39\">개인정보를 뺀 자료만 넣으세요. 파일이나 사진은 ChatGPT 채팅에 직접 올려요.</p></div>";
+  panel.innerHTML = "<details open style=\"margin:0 0 12px\"><summary style=\"cursor:pointer;color:#653818;font-weight:800;min-height:38px;line-height:1.65\"><span style=\"font-size:16px\">활용 안내서</span> <span style=\"font-size:13px;color:#634d39;font-weight:500\">· 처음 쓰는 분은 여기부터</span></summary><div style=\"color:#263d32;line-height:1.55\"><p style=\"margin:4px 0 10px\"><b>회의 메모 하나로, 회의록부터 활동기록까지.</b> 처음에는 빈 서식 2개만 준비하세요.</p><ol aria-label=\"처음 쓰는 분을 위한 세 단계\" style=\"list-style:none;display:grid;gap:6px;margin:0 0 10px;padding:0\"><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>① 어디를 누르나요?</b><br>ChatGPT 왼쪽 <b>새 프로젝트</b> → 이름 입력 → 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>. 아래 ‘프로젝트 지침’을 눌러 복사해 붙여넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>② 무엇을 넣나요?</b><br><b>소스</b>에 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 프로젝트 안 <b>새 채팅</b>에 ‘첫 요청’ 문구와 이번 회의 메모를 넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>③ 어떤 결과가 나오나요?</b><br>빠진 정보만 확인하고 <b>회의록과 프로그램 제안 2~3개</b>가 나와요. 하나를 골라 계획서를 만들고, 확정한 계획으로 모집 포스터·카드뉴스·인포그래픽을 요청하세요. 활동이 끝나면 사용 허락을 받은 사진을 올려 활동기록을 만들어요.</li></ol><p style=\"margin:0 0 8px;font-size:12.5px;color:#634d39\">개인정보를 뺀 자료만 넣으세요. 파일이나 사진은 ChatGPT 채팅에 직접 올려요.</p></div></details><label style=\"display:block;font-weight:750;margin:4px 0 6px\" for=\"gh-meeting-input\">이번 회의 메모</label><textarea id=\"gh-meeting-input\" class=\"gh-meeting-input\" rows=\"5\" placeholder=\"예: 성인 여가 활동 논의. 10명, 50분. 그림 순서표를 준비하기로 했어요. (개인정보는 빼 주세요.)\"></textarea><p style=\"margin:5px 0 10px;font-size:13px\">입력한 메모는 이 화면을 새로고침하면 사라져요. 아래에서 복사해 ChatGPT 프로젝트의 새 채팅에 붙여넣으세요.</p>";
+  const memo = panel.querySelector('#gh-meeting-input');
+
   const guidance = [
     '당신은 용인시기흥장애인복지관의 회의록·프로그램 기획 및 홍보 보조자입니다. 첨부한 자료와 사용자가 확인한 사실만 사용하세요.',
     '1. 회의 메모와 소스의 빈 회의록·프로그램 계획서 서식을 확인하세요. 서식이 없거나 읽히지 않으면 해당 빈 양식이나 읽을 수 있는 버전만 요청하세요. 필수 정보가 빠졌거나 서로 다르면 그 부분만 짧게 한 번에 질문하세요. 이미 받은 내용은 다시 묻지 말고, 나머지 미확정 항목은 [확인 필요]로 표시하세요.',
@@ -145,7 +150,12 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
     content.readOnly = true;
     content.rows = name === '프로젝트 지침' ? 9 : 4;
     content.setAttribute('aria-label', name);
-    content.value = prompt;
+    const current = () => name.startsWith('①') && memo.value.trim() ? prompt.replace('[회의 메모 붙여넣기]', () => memo.value.trim()) : prompt;
+    content.value = current();
+    if (name.startsWith('①')) {
+      memo.addEventListener('input', () => { content.value = current(); });
+      row.open = true;
+    }
     content.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:8px;border:1px solid #c8bbac;border-radius:7px;color:#243d32;background:white;font:inherit;resize:vertical';
     const copy = document.createElement('button');
     copy.type = 'button';
@@ -157,7 +167,7 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
     status.style.marginLeft = '8px';
     copy.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(prompt);
+        await navigator.clipboard.writeText(current());
         status.textContent = '복사했어요.';
       } catch (_) {
         content.focus();
@@ -170,8 +180,14 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
     row.append(summary, content, copy, status);
     panel.append(row);
   }
-  tabs.before(panel);
-  const refresh = () => { panel.hidden = title.textContent.trim() !== '홍보물 프로젝트'; };
-  new MutationObserver(refresh).observe(title, {childList:true,characterData:true,subtree:true});
-  refresh();
+  const marked = dwRender;
+  const show = () => {
+    if (DWG === 'pr' && DWT === key) body.replaceChildren(panel);
+  };
+  dwRender = function () {
+    const result = marked.apply(this, arguments);
+    show();
+    return result;
+  };
+  if (DWG === 'pr') dwRender();
 })();
