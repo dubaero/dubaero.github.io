@@ -501,6 +501,15 @@ table.form.sm2 th,table.form.sm2 td{font-size:13px;padding:5px 7px}
   }
 }
 </style>
+<style id="giheung-choice-only-1201">
+@media screen {
+ #app[data-compact-choice] .view .pane button:is(.chip,.pt,.tab),
+ #app[data-compact-choice] .view .pane button:is(.chip,.pt,.tab) :is(b,strong,span) {
+  font-size:13px!important;
+  font-weight:400!important;
+ }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -769,7 +778,7 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;retur
 const VIEWS={};let VIEW='home';
 function go(v){if(v==='apps'){const entry=HA[S.app||0]?.[0];const tabs={'ChatGPT':'gpt','제미나이':'gem','Claude':'cla','Canva':'canva','AI 맞춤 설정 가이드':'guide','AI 설정 따라 하기':'guide','데스크톱 앱':'desktop'};const url='app-help.html?v=4#'+(tabs[entry]||'gpt');if(location.hash==='#apps')location.replace(url);else location.assign(url);return}if(v==='project'){location.href=(S.doc===3?'proj/?v=20261201-80#':'proj/#')+(['dw-plan','dw-result','dw-perf','pr'][S.doc||0]||'dw-plan');return}if(v==='mind'||v==='vent'){location.href='mind/#'+(v==='mind'?'heart':'vent');return}location.hash=v}
 window.addEventListener('hashchange',()=>{VIEW=location.hash.slice(1)||'home';if(VIEW==='mind'||VIEW==='vent'||VIEW==='project'||VIEW==='apps'){go(VIEW);return}render()});
-function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');const f=VIEWS[VIEW]||VIEWS.home;
+function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');app.toggleAttribute('data-compact-choice',VIEW==='plan'||(VIEW==='promo'&&(S.pr??1)<=1));const f=VIEWS[VIEW]||VIEWS.home;
  const ae=document.activeElement&&document.activeElement.id;app.innerHTML=f();if(window.RIGHT)RIGHT();
  if(ae){const el=document.getElementById(ae);if(el&&el.tagName!=='BUTTON'){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}}
 function view(title,leftBody,rightFn){leftBody=leftBody.replace('%%IBOX%%',ibox());window.RIGHT=()=>{const r=document.getElementById('R');if(r)r.innerHTML=rightFn()};return `<div class="view">${pane(title,leftBody)}${rpane('')}</div>`}
