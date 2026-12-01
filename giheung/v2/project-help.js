@@ -185,6 +185,7 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
   const show = () => {
     if (DWG === 'pr' && DWT === key) {
       title.textContent = '홍보물 프로젝트 · 회의 메모';
+      document.getElementById('v-drawer')?.classList.add('gh-pr');
       body.replaceChildren(panel);
     }
   };
