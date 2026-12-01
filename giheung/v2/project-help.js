@@ -117,7 +117,8 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
   const body = document.getElementById('dw-body');
   const key = 'gh-meeting';
   if (!title || !tabs || !body || typeof dwRender !== 'function' || typeof DW_X === 'undefined' || DW_X.pr.some(x => Array.isArray(x) && x[0] === key)) return;
-  DW_X.pr.splice(1, 0, [key, '회의 메모']);
+  const toonIndex = DW_X.pr.findIndex(x => x === 'toon' || (Array.isArray(x) && x[0] === 'toon'));
+  DW_X.pr.splice(toonIndex < 0 ? DW_X.pr.length : toonIndex + 1, 0, [key, '회의 메모']);
   document.head.insertAdjacentHTML('beforeend','<style id="gh-meeting-native-tab-v1">#v-drawer:has(#giheung-meeting-start) #dw-in{display:none}#dw-tabs [data-dwt="gh-meeting"]{border-color:#c88e63}#giheung-meeting-start .gh-meeting-input{display:block;width:100%;box-sizing:border-box;background:white;border:1px solid #c8bbac;padding:10px 12px;border-radius:8px;font:inherit;resize:vertical}</style>');
   const panel = document.createElement('section');
   panel.id = 'giheung-meeting-start';
@@ -182,7 +183,10 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
   }
   const marked = dwRender;
   const show = () => {
-    if (DWG === 'pr' && DWT === key) body.replaceChildren(panel);
+    if (DWG === 'pr' && DWT === key) {
+      title.textContent = '홍보물 프로젝트 · 회의 메모';
+      body.replaceChildren(panel);
+    }
   };
   dwRender = function () {
     const result = marked.apply(this, arguments);
