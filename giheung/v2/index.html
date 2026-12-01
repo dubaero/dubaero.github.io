@@ -494,9 +494,10 @@ table.form.sm2 th,table.form.sm2 td{font-size:13px;padding:5px 7px}
   #app > .view {font-size:14px}
   #app .view .pane :is(.out,.mtx,.m2 .bb,.vmsg,.fdesc p,.sam,.vemp,.pcgh span,.pbox,.docv .dpaper),
   #app .view.pv #R .out {font-size:14px}
-  #app .view .pane :is(.gdesc,.qrow .qb b,.sel2 select,.gen-edit-label,.mfx-cix) {font-size:13.5px}
+  #app .view .pane :is(.gdesc,.qrow .qb b,.sel2 select,.gen-edit-label) {font-size:13.5px}
+  #app .view .pane .mfx-it th {font-size:13px}
   @media (min-width:601px) {
-    #app .view .pane :is(textarea,input:not([type]),input[type="text"]) {font-size:14px}
+    #app .view .pane :is(textarea:not(.mfx-custom),input:not([type],.mfx-ci input),input[type="text"]:not(.mfx-ci input)) {font-size:14px}
   }
 }
 </style>
