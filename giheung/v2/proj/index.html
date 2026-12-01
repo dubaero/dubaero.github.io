@@ -784,6 +784,23 @@ function html(){return '<div class="aig" id="aig">'+inner()+'</div>'}
 function bind(root){root=root||document.getElementById('aig');if(!root||root._b)return;root._b=1;root.addEventListener('click',function(e){var a=e.target.closest('[data-aapp]');if(a){S.app=a.dataset.aapp;S.c=S.app==='gem'?S.c:0;root.innerHTML=inner();return}var im=e.target.closest('.aig-steps2 img');if(im){var z=document.createElement('div');z.className='aig-zoom';z.innerHTML='<img src="'+im.getAttribute('src')+'" alt="">';z.onclick=function(){z.remove()};document.body.appendChild(z);return}var ac=e.target.closest('[data-ac]');if(ac){S.c=+ac.dataset.ac;root.querySelectorAll('[data-ac]').forEach(function(x){x.classList.toggle('sel',x===ac)});document.getElementById('aig-view').innerHTML=view();return}var q=e.target.closest('[data-aq]');if(q){S.q=+q.dataset.aq;root.querySelectorAll('[data-aq]').forEach(function(b){b.classList.toggle('on',b===q)});document.getElementById('aig-ans').innerHTML=ans()}})}
 return {html:html,bind:bind};})();
 </script>
+<style id="giheung-project-home-gutter-v1">
+/* Match the dashboard content frame; do not magnify individual project screens. */
+@media screen {
+  main.wrap > #v-drawer {
+    zoom:1!important;
+    box-sizing:border-box;
+    width:100%;
+    max-width:1240px;
+    min-width:0;
+    margin-inline:auto;
+    padding-inline:clamp(10px,2vw,28px);
+  }
+}
+@media screen and (max-width:900px) {
+  main.wrap > #v-drawer {padding-inline:8px}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -6124,6 +6141,6 @@ main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:a
   if(typeof DWG!=='undefined'&&DWG==='pr'&&typeof dwRender==='function')dwRender();
 })();
 </script>
-<script src="../project-help.js?v=2"></script>
+<script src="../project-help.js?v=20261201-gutter"></script>
 </body>
 </html>
