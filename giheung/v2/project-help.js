@@ -109,3 +109,69 @@ document.body.insertAdjacentHTML('beforeend',"<dialog id=\"gh-guide-dialog\" ari
 
 /* Interior copy only; keep project actions, headers and walkthrough images. */
 document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1201">@media screen{body #dw-body :is(.ins,.ins .r div,.ask,.gh-first .ask,.dw-step ol li,.gh-project-drawer-explained){font-size:13.5px!important}}</style>');
+
+/* Meeting notes workflow: only in the Yongin promotion project panel. */
+(() => {
+  const title = document.getElementById('dw-h');
+  const tabs = document.getElementById('dw-tabs');
+  if (!title || !tabs || document.getElementById('giheung-meeting-start')) return;
+  const panel = document.createElement('details');
+  panel.id = 'giheung-meeting-start';
+  panel.className = 'dw-step';
+  panel.hidden = true;
+  panel.style.cssText = 'margin:10px 0 12px;padding:11px 14px;background:#fff8ee;border:1px solid #e4c5a5;border-radius:12px;min-width:0';
+  panel.innerHTML = '<summary style="cursor:pointer;color:#653818;font-weight:800;min-height:32px;line-height:1.9">회의 메모로 시작</summary><div style="color:#263d32;line-height:1.6"><p>회의 메모 하나로 <b>회의록 → 프로그램 계획서 → 모집 홍보물 → 활동 후기 사진</b>까지 이어서 만들어요.</p><h3>처음 한 번만 준비하세요</h3><ol><li>ChatGPT의 왼쪽 메뉴에서 <b>새 프로젝트</b>를 눌러 ‘회의 메모로 시작’이라고 이름을 붙이세요. 프로젝트 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>에 아래 <b>프로젝트 지침 복사</b>로 복사한 문구를 붙여넣고 저장하세요.</li><li>프로젝트의 <b>소스</b>에 우리 복지관의 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 승인받은 작성 예시가 있으면 개인정보를 지운 뒤 함께 올려도 돼요.</li><li>프로젝트 안에서 <b>새 채팅</b>을 열고 회의 메모를 넣은 뒤, 아래에서 지금 필요한 예시를 복사해 쓰세요. 활동 사진은 필요한 때에만 채팅에 직접 올리세요.</li></ol><p>이 화면은 문구만 복사해요. 파일이나 사진을 자동으로 올리거나 보내지 않아요.</p></div>';
+  const guidance = [
+    '당신은 용인시기흥장애인복지관의 회의록·프로그램 기획 및 홍보 보조자입니다. 첨부한 자료와 사용자가 확인한 사실만 사용하세요.',
+    '1. 회의 메모와 소스의 빈 회의록·프로그램 계획서 서식을 확인하세요. 서식이 없거나 읽히지 않으면 해당 빈 양식이나 읽을 수 있는 버전만 요청하세요. 필수 정보가 빠졌거나 서로 다르면 그 부분만 짧게 한 번에 질문하세요. 이미 받은 내용은 다시 묻지 말고, 나머지 미확정 항목은 [확인 필요]로 표시하세요.',
+    '2. 복지관 회의록의 제목, 항목명, 순서, 표 구성을 그대로 따라 회의록 초안을 작성하세요. 논의 내용과 결정·후속 업무를 구분하세요. 이어 회의 내용에 맞는 프로그램 아이디어 2~3개를 대상, 핵심 활동, 준비 사항과 함께 제안하고 번호를 붙이세요. 사용자가 하나를 선택하면 우리 복지관의 프로그램 계획서 서식의 항목명, 순서, 표 구성을 그대로 사용해 상세 계획서를 작성하세요. 제안한 내용을 확정된 사실처럼 쓰지 마세요.',
+    '3. 사용자가 계획서를 확정하고 요청하면 모집 포스터, 카드뉴스, 인포그래픽 중 선택한 형식으로 만드세요. 확정된 대상·일시·장소·신청 방법 등을 읽기 쉽게 배치하세요. 미확정 연락처나 날짜를 만들어 넣지 마세요.',
+    '4. 활동이 끝난 뒤 사용자가 후기 디자인을 요청하면 기관의 공개·사용 허락을 받은 실제 활동 사진만 사용하세요. 사진이 없으면 올려 달라고 한 번 요청하세요. 실제 얼굴과 현장을 바꾸거나 없던 사람·행사 장면을 만들지 말고, 사진 배치, 테두리와 짧은 문구로 활동 기록 이미지를 디자인하세요. 개인을 식별하는 정보가 공개물에 들어가지 않도록 확인하세요.'
+  ].join('\n\n');
+  const prompts = [
+    ['프로젝트 지침', '프로젝트 지침 복사', guidance],
+    ['① 회의록과 프로그램 아이디어', '첫 요청 복사', '아래 회의 메모와 소스의 두 빈 서식을 확인해 줘. 필수 정보 중 빠졌거나 서로 다른 것만 먼저 짧게 물어봐 줘. 우리 복지관 서식대로 회의록 초안을 쓰고, 회의에서 나온 필요를 바탕으로 프로그램 아이디어를 2~3개 제안해 줘.\n\n[회의 메모 붙여넣기]'],
+    ['② 선택한 프로그램 계획서', '계획서 요청 복사', '[고른 번호나 프로그램명]으로 진행할게. 소스의 우리 복지관 프로그램 계획서 양식 그대로 상세 계획서를 써 줘. 행사에 꼭 필요한데 아직 확정되지 않은 정보만 알려 줘.'],
+    ['③ 모집 홍보물', '홍보물 요청 복사', '방금 확인한 계획서를 바탕으로 [모집 포스터 / 카드뉴스 / 인포그래픽 중 선택]를 만들어 줘. 확정된 모집 정보만 쓰고, 작은 화면에서도 읽히게 만들어 줘.'],
+    ['④ 활동 후기 사진', '후기 요청 복사', '공개·사용 허락을 받은 실제 활동 사진을 첨부했어. 사람과 현장을 그대로 살리고 사진을 보기 좋게 배치해 활동 기록 이미지로 디자인해 줘. 실제로 하지 않은 활동이나 사람은 만들지 말아 줘.\n[실제 활동 사진 첨부 및 확인된 후기 내용]']
+  ];
+  for (const [name, caption, prompt] of prompts) {
+    const row = document.createElement('details');
+    row.style.cssText = 'padding:8px 0;border-top:1px solid #e8d7c6;min-width:0';
+    const summary = document.createElement('summary');
+    summary.textContent = name;
+    summary.style.cssText = 'cursor:pointer;font-weight:750;color:#374c3f';
+    const content = document.createElement('textarea');
+    content.readOnly = true;
+    content.rows = name === '프로젝트 지침' ? 9 : 4;
+    content.setAttribute('aria-label', name);
+    content.value = prompt;
+    content.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:8px;border:1px solid #c8bbac;border-radius:7px;color:#243d32;background:white;font:inherit;resize:vertical';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn mini';
+    copy.style.minHeight = '36px';
+    copy.textContent = caption;
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    status.style.marginLeft = '8px';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(prompt);
+        status.textContent = '복사했어요.';
+      } catch (_) {
+        content.focus();
+        content.select();
+        try {
+          status.textContent = document.execCommand('copy') ? '복사했어요.' : '선택된 문구를 복사해 주세요.';
+        } catch (_) { status.textContent = '선택된 문구를 복사해 주세요.'; }
+      }
+    });
+    row.append(summary, content, copy, status);
+    panel.append(row);
+  }
+  tabs.after(panel);
+  const refresh = () => { panel.hidden = title.textContent.trim() !== '홍보물 프로젝트'; };
+  new MutationObserver(refresh).observe(title, {childList:true,characterData:true,subtree:true});
+  refresh();
+})();
