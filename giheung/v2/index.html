@@ -710,7 +710,7 @@ const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;retur
 
 /* ================= 라우팅 ================= */
 const VIEWS={};let VIEW='home';
-function go(v){if(v==='apps'){const entry=HA[S.app||0]?.[0];const tabs={'ChatGPT':'gpt','제미나이':'gem','Claude':'cla','Canva':'canva','AI 맞춤 설정 가이드':'guide','AI 설정 따라 하기':'guide','데스크톱 앱':'desktop'};const url='app-help.html?v=4#'+(tabs[entry]||'gpt');if(location.hash==='#apps')location.replace(url);else location.assign(url);return}if(v==='project'){location.href='proj/#'+(['dw-plan','dw-result','dw-perf','pr'][S.doc||0]||'dw-plan');return}if(v==='mind'||v==='vent'){location.href='mind/#'+(v==='mind'?'heart':'vent');return}location.hash=v}
+function go(v){if(v==='apps'){const entry=HA[S.app||0]?.[0];const tabs={'ChatGPT':'gpt','제미나이':'gem','Claude':'cla','Canva':'canva','AI 맞춤 설정 가이드':'guide','AI 설정 따라 하기':'guide','데스크톱 앱':'desktop'};const url='app-help.html?v=4#'+(tabs[entry]||'gpt');if(location.hash==='#apps')location.replace(url);else location.assign(url);return}if(v==='project'){location.href=(S.doc===3?'proj/?v=20261201-80#':'proj/#')+(['dw-plan','dw-result','dw-perf','pr'][S.doc||0]||'dw-plan');return}if(v==='mind'||v==='vent'){location.href='mind/#'+(v==='mind'?'heart':'vent');return}location.hash=v}
 window.addEventListener('hashchange',()=>{VIEW=location.hash.slice(1)||'home';if(VIEW==='mind'||VIEW==='vent'||VIEW==='project'||VIEW==='apps'){go(VIEW);return}render()});
 function render(){window.RIGHT=null;FL=[];document.querySelector('header').style.display=VIEW==='home'||!VIEWS[VIEW]?'none':'grid';const app=document.getElementById('app');const f=VIEWS[VIEW]||VIEWS.home;
  const ae=document.activeElement&&document.activeElement.id;app.innerHTML=f();if(window.RIGHT)RIGHT();
@@ -1826,7 +1826,7 @@ VIEWS.apps=()=>{S.app=S.app??0;S.fc=S.fc??0;S.ao=S.ao??0;S.ab=S.ab??0;const A=AP
 /* ================= 시작 ================= */
 VIEW=location.hash.slice(1)||'home';if(VIEW==='mind'||VIEW==='vent'||VIEW==='project'||VIEW==='apps')go(VIEW);else render();
 </script>
-<style>.des-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.des-select{font-size:14px;color:#19372e;display:grid;gap:4px}.des-select select{width:100%;min-width:0;padding:8px;border:1px solid #a7b8ac;background:#fff;border-radius:8px;color:#152822;font:inherit}</style><script>
+<style>.des-pick{margin:8px 0 12px;padding:10px;background:#fff5dd;border:1px solid #e9c17e;border-radius:12px}.des-pick strong{color:#634021;display:block;font-size:16px;margin-bottom:7px}.des-pick small{display:block;margin:7px 0 0;color:#4c4035}.des-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.des-select{font-size:14px;color:#19372e;display:grid;gap:4px}.des-select select{width:100%;min-width:0;padding:8px;border:1px solid #a7b8ac;background:#fff;border-radius:8px;color:#152822;font:inherit}</style><script>
 /* Shared photo and promotional design choices; existing saved indices stay valid. */
 const DES_ART={"아날로그 스크랩북":"찢은 종이·마스킹테이프·손글씨 포인트를 쓰되 사진과 제목은 선명하게.","종이 오리기·페이퍼컷":"색종이를 겹친 듯한 모서리와 얕은 그림자로 종이 입체감을 만들어.","클레이·점토 소품":"말랑한 점토 질감은 주변 소품과 아이콘에만 쓰고 원본 사진은 그대로.","레트로 필름·폴라로이드":"필름 테두리와 따뜻한 종이 바탕을 쓰고, 실제 사진에 필터는 씌우지 마.","한국 웹툰형":"깔끔한 선과 표정이 살아 있는 웹툰 느낌을 그림 요소에 적용해.","색연필·크레용":"종이 결에 색연필과 크레용을 얹은 듯한 손그림 질감으로.","레트로 인쇄·리소그래프":"두세 가지 잉크와 가벼운 점무늬를 장식에 쓰고 한글은 또렷하게.","반투명 유리·젤리":"반투명 오브젝트는 작은 포인트로만 쓰고 흰 글자의 대비를 확인해.","한지·한국 감성 일러스트":"은은한 한지 결, 여백, 차분한 색과 간결한 선으로 따뜻하게.","모던 벡터·픽토그램":"형태가 또렷한 아이콘과 정돈된 여백, 큰 글자로 읽기 쉬운 안내 이미지."}, DES_BG={"시리즈 · 우리 일상 기록":"크림·세이지 바탕, 둥근 사진 틀과 잎사귀 포인트.","시리즈 · 오늘의 배움":"아이보리·라벤더 바탕, 연필·메모지 점 요소.","시리즈 · 계절 활동 달력":"계절색을 작게 쓰고 중립적인 크림 배경과 일정 정보 자리는 고정.","시리즈 · 마을 나들이":"맑은 하늘색·모래색 바탕과 지도 점선 한두 개.","시리즈 · 행사·모집 안내":"따뜻한 주황 포인트, 제목과 일시·장소 정보 상자를 또렷하게.","시리즈 · 성과 한눈에":"짙은 남색 제목, 밝은 민트·흰 바탕, 핵심 수치 공간 확보.","빈티지 크라프트":"옅은 크라프트지 결, 크림 여백과 차분한 녹색 포인트.","민트·살구 파스텔":"민트와 살구색을 넓은 면으로 구분하고 밝은 크림 여백을 둬.","새벽 하늘·은은한 그라데이션":"밝은 하늘색에서 라벤더로 부드럽게 이어지는 여백 있는 배경.","차분한 남색·크림":"크림 바탕에 남색 제목과 한 가지 포인트 색으로 단정하게."}, DES_DEC=["마스킹테이프·찢은 종이","종이 라벨·클립","손그림 밑줄·화살표","계절 잎사귀·꽃잎","작은 도장·스탬프","심플한 아이콘","사진틀만","장식 없이 깔끔하게"];
 const DES_SERIES='같은 시리즈는 배경색·글꼴·사진틀·여백을 통일하고, 다음 장은 사진과 문구만 바꿔.';
@@ -1835,10 +1835,11 @@ function desSelect(key,label,values){
  const cur=String(S[key]||'');
  return `<label class="des-select">${esc(label)} <select aria-label="${esc(label)}" onchange="inS('${key}',this.value)"><option value="">기존 선택으로</option>${values.map(v=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join('')}</select></label>`;
 }
-function desControls(){return '<div class="des-controls">'+desSelect('genArt','화풍 더 고르기',Object.keys(DES_ART))+desSelect('genBg','배경·시리즈',Object.keys(DES_BG))+desSelect('genDec','꾸밈',DES_DEC)+'</div>';}
+function desControls(baseStyles){return '<div class="des-controls">'+desSelect('genArt','화풍',Array.from(new Set(baseStyles.concat(Object.keys(DES_ART)))))+desSelect('genBg','배경·시리즈',Object.keys(DES_BG))+desSelect('genDec','꾸밈',DES_DEC)+'</div>';}
+function desPanel(styles){return '<section class="des-pick" aria-label="이미지 디자인"><strong>이미지 디자인 · 화풍 / 배경 / 꾸밈</strong>'+desControls(styles)+'<small>시리즈 배경을 고르면 다음 장도 같은 분위기로 이어져요.</small></section>';}
 function desLines(){
  return [
- S.genArt&&DES_ART[S.genArt]?'- 화풍: '+S.genArt+' · '+DES_ART[S.genArt]:'',
+ S.genArt?'- 화풍: '+S.genArt+(DES_ART[S.genArt]?' · '+DES_ART[S.genArt]:''):'',
  S.genBg&&DES_BG[S.genBg]?'- 배경: '+S.genBg+' · '+DES_BG[S.genBg]+' 선택한 배경을 기본 계절색보다 우선해.':'',
  DES_DEC.includes(S.genDec)?'- 꾸밈: '+S.genDec:'',
  (S.genBg||'').startsWith('시리즈 · ')?'- 시리즈: '+DES_SERIES:''
@@ -1954,15 +1955,14 @@ function shortPromotion(G,i,purpose,n){
 function normalizeCardCount(){if(!S.cardPages14){if(S.go3_0!==undefined)S.go3_0=3;S.cardPages14=1;save();}if(!Number.isInteger(S.go3_0)||S.go3_0<0||S.go3_0>3)S.go3_0=0;}
 VIEWS.gen=()=>{_qn=0;normalizeCardCount();S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
  S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
- const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
+ const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(desImageKind(G)?desPanel(G_STY):'')+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
   +QR('목적',v2chips('gp',G_PURP))+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
   +G.opt.map((o,j)=>QR(o[0],i===3&&j===0?chips('go3_0',o[1]):v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
-  +(G.sty?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
-  +(desImageKind(G)?QR('화풍·배경·꾸밈 더 고르기',desControls()):'')
+  +(G.sty&&!desImageKind(G)?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
   +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:fastKinds.includes(G.t)?'홍보물에 들어갈 정보를 꼭 적어 주세요.':'모르면 비워 두세요'});
  return view('맞춤형 프롬프트 생성',left,()=>{
   const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M(v)});
-  if(G.sty&&!(desImageKind(G)&&DES_ART[S.genArt]))opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gn]));
+  if(G.sty&&!(desImageKind(G)&&S.genArt))opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gn]));
   if(desImageKind(G))opts.push(...desLines());
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
   const quick=shortPromotion(G,i,G_PURP[S.gp],S.go3_0+1);
