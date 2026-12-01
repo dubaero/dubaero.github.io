@@ -106,3 +106,6 @@ document.body.insertAdjacentHTML('beforeend',"<dialog id=\"gh-guide-dialog\" ari
  modal.addEventListener('click',function(e){if(e.target===modal)modal.close();});
  modal.addEventListener('close',function(){cameFrom.focus();});
 })();
+
+/* Interior copy only; keep project actions, headers and walkthrough images. */
+document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1201">@media screen{body #dw-body :is(.ins,.ins .r div,.ask,.gh-first .ask,.dw-step ol li,.gh-project-drawer-explained){font-size:13.5px!important}}</style>');
