@@ -110,7 +110,7 @@ document.body.insertAdjacentHTML('beforeend',"<dialog id=\"gh-guide-dialog\" ari
 /* Interior copy only; keep project actions, headers and walkthrough images. */
 document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1201">@media screen{body #dw-body :is(.ins,.ins .r div,.ask,.gh-first .ask,.dw-step ol li,.gh-project-drawer-explained){font-size:13.5px!important}}</style>');
 
-/* Meeting notes workflow: only in the Yongin promotion project panel. */
+/* Meeting notes workflow: home shortcut, direct link and promotion project tab. */
 (() => {
   const title = document.getElementById('dw-h');
   const tabs = document.getElementById('dw-tabs');
@@ -118,17 +118,30 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
   const key = 'gh-meeting';
   if (!title || !tabs || !body || typeof dwRender !== 'function' || typeof DW_X === 'undefined' || DW_X.pr.some(x => Array.isArray(x) && x[0] === key)) return;
   const toonIndex = DW_X.pr.findIndex(x => x === 'toon' || (Array.isArray(x) && x[0] === 'toon'));
-  DW_X.pr.splice(toonIndex < 0 ? DW_X.pr.length : toonIndex + 1, 0, [key, '회의 메모']);
+  DW_X.pr.splice(toonIndex < 0 ? DW_X.pr.length : toonIndex + 1, 0, [key, '회의메모 프로젝트']);
   document.head.insertAdjacentHTML('beforeend','<style id="gh-meeting-native-tab-v1">#v-drawer:has(#giheung-meeting-start) #dw-in{display:none}#dw-tabs [data-dwt="gh-meeting"]{border-color:#c88e63}#giheung-meeting-start .gh-meeting-input{display:block;width:100%;box-sizing:border-box;background:white;border:1px solid #c8bbac;padding:10px 12px;border-radius:8px;font:inherit;resize:vertical}</style>');
   const panel = document.createElement('section');
   panel.id = 'giheung-meeting-start';
   panel.className = 'dw-step';
   panel.style.cssText = 'margin:10px 0 12px;padding:11px 14px;background:#fff8ee;border:1px solid #e4c5a5;border-radius:12px;min-width:0';
-  panel.innerHTML = "<details open style=\"margin:0 0 12px\"><summary style=\"cursor:pointer;color:#653818;font-weight:800;min-height:38px;line-height:1.65\"><span style=\"font-size:16px\">활용 안내서</span> <span style=\"font-size:13px;color:#634d39;font-weight:500\">· 처음 쓰는 분은 여기부터</span></summary><div style=\"color:#263d32;line-height:1.55\"><p style=\"margin:4px 0 10px\"><b>회의 메모 하나로, 회의록부터 활동기록까지.</b> 처음에는 빈 서식 2개만 준비하세요.</p><ol aria-label=\"처음 쓰는 분을 위한 세 단계\" style=\"list-style:none;display:grid;gap:6px;margin:0 0 10px;padding:0\"><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>① 어디를 누르나요?</b><br>ChatGPT 왼쪽 <b>새 프로젝트</b> → 이름 입력 → 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>. 아래 ‘프로젝트 지침’을 눌러 복사해 붙여넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>② 무엇을 넣나요?</b><br><b>소스</b>에 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 프로젝트 안 <b>새 채팅</b>에 ‘첫 요청’ 문구와 이번 회의 메모를 넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>③ 어떤 결과가 나오나요?</b><br>빠진 정보만 확인하고 <b>회의록과 프로그램 제안 2~3개</b>가 나와요. 하나를 골라 계획서를 만들고, 확정한 계획으로 모집 포스터·카드뉴스·인포그래픽을 요청하세요. 활동이 끝나면 사용 허락을 받은 사진을 올려 활동기록을 만들어요.</li></ol><p style=\"margin:0 0 8px;font-size:12.5px;color:#634d39\">개인정보를 뺀 자료만 넣으세요. 파일이나 사진은 ChatGPT 채팅에 직접 올려요.</p></div></details><label style=\"display:block;font-weight:750;margin:4px 0 6px\" for=\"gh-meeting-input\">이번 회의 메모</label><textarea id=\"gh-meeting-input\" class=\"gh-meeting-input\" rows=\"5\" placeholder=\"예: 성인 여가 활동 논의. 10명, 50분. 그림 순서표를 준비하기로 했어요. (개인정보는 빼 주세요.)\"></textarea><p style=\"margin:5px 0 10px;font-size:13px\">입력한 메모는 이 화면을 새로고침하면 사라져요. 아래에서 복사해 ChatGPT 프로젝트의 새 채팅에 붙여넣으세요.</p>";
+  panel.innerHTML = "<details open style=\"margin:0 0 12px\"><summary style=\"cursor:pointer;color:#653818;font-weight:800;min-height:38px;line-height:1.65\"><span style=\"font-size:16px\">활용 안내서</span> <span style=\"font-size:13px;color:#634d39;font-weight:500\">· 처음 쓰는 분은 여기부터</span></summary><div style=\"color:#263d32;line-height:1.55\"><p style=\"margin:4px 0 10px\"><b>회의 메모 하나로, 회의록부터 활동기록까지.</b> 처음에는 빈 서식 2개만 준비하세요.</p><ol aria-label=\"처음 쓰는 분을 위한 세 단계\" style=\"list-style:none;display:grid;gap:6px;margin:0 0 10px;padding:0\"><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>① 어디를 누르나요?</b><br>ChatGPT 왼쪽 <b>새 프로젝트</b> → 이름 입력 → 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>. 아래 ‘프로젝트 지침’을 눌러 복사해 붙여넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>② 무엇을 넣나요?</b><br><b>소스</b>에 읽을 수 있는 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 한글 원본이 읽히지 않으면 PDF로 넣으세요. 프로젝트 안 <b>새 채팅</b>에 ‘첫 요청’ 문구와 이번 회의 메모를 넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>③ 어떤 결과가 나오나요?</b><br>빠진 정보만 확인하고 <b>회의록과 프로그램 제안 2~3개</b>가 나와요. 하나를 골라 계획서를 만들고, 확정한 계획으로 모집 포스터·카드뉴스·인포그래픽을 요청하세요. 활동이 끝나면 사용 허락을 받은 사진을 올려 활동기록을 만들어요.</li></ol><p style=\"margin:0 0 8px;font-size:12.5px;color:#634d39\">개인정보를 뺀 자료만 넣으세요. 파일이나 사진은 ChatGPT 채팅에 직접 올려요.</p></div></details><label style=\"display:block;font-weight:750;margin:4px 0 6px\" for=\"gh-meeting-input\">이번 회의 메모</label><textarea id=\"gh-meeting-input\" class=\"gh-meeting-input\" rows=\"5\" placeholder=\"예: 성인 여가 활동 논의. 10명, 50분. 그림 순서표를 준비하기로 했어요. (개인정보는 빼 주세요.)\"></textarea><p style=\"margin:5px 0 10px;font-size:13px\">입력한 메모는 이 화면을 새로고침하면 사라져요. 아래에서 복사해 ChatGPT 프로젝트의 새 채팅에 붙여넣으세요.</p>";
   const memo = panel.querySelector('#gh-meeting-input');
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px';
+  const example = document.createElement('button');
+  example.type = 'button'; example.className = 'btn mini'; example.textContent = '가상 회의 메모 예시 넣기';
+  example.style.minHeight = '40px';
+  example.addEventListener('click', () => {
+    if (memo.value.trim()) { memo.focus(); return; }
+    memo.value = '[교육용 가상 메모] 성인 발달장애인 대상 스마트폰 생활 연습을 논의했어요. 소그룹 10명 내외, 회당 50분을 검토 중입니다. 그림 순서표를 준비하기로 했어요. 날짜·장소·예산은 미정입니다.';
+    memo.dispatchEvent(new Event('input', {bubbles:true})); memo.focus();
+  });
+  const gptLink = document.createElement('a');
+  gptLink.className = 'btn mini'; gptLink.href = 'https://chatgpt.com/'; gptLink.target = '_blank'; gptLink.rel = 'noopener noreferrer'; gptLink.textContent = 'ChatGPT 열기';
+  actions.append(example, gptLink); panel.append(actions);
 
   const guidance = [
-    '당신은 용인시기흥장애인복지관의 회의록·프로그램 기획 및 홍보 보조자입니다. 첨부한 자료와 사용자가 확인한 사실만 사용하세요.',
+    '당신은 용인시기흥장애인복지관의 회의록 작성·프로그램 기획·홍보 전문가입니다. 첨부한 자료와 사용자가 확인한 사실만 사용하세요.',
     '1. 회의 메모와 소스의 빈 회의록·프로그램 계획서 서식을 확인하세요. 서식이 없거나 읽히지 않으면 해당 빈 양식이나 읽을 수 있는 버전만 요청하세요. 필수 정보가 빠졌거나 서로 다르면 그 부분만 짧게 한 번에 질문하세요. 이미 받은 내용은 다시 묻지 말고, 나머지 미확정 항목은 [확인 필요]로 표시하세요.',
     '2. 복지관 회의록의 제목, 항목명, 순서, 표 구성을 그대로 따라 회의록 초안을 작성하세요. 논의 내용과 결정·후속 업무를 구분하세요. 이어 회의 내용에 맞는 프로그램 아이디어 2~3개를 대상, 핵심 활동, 준비 사항과 함께 제안하고 번호를 붙이세요. 사용자가 하나를 선택하면 우리 복지관의 프로그램 계획서 서식의 항목명, 순서, 표 구성을 그대로 사용해 상세 계획서를 작성하세요. 제안한 내용을 확정된 사실처럼 쓰지 마세요.',
     '3. 사용자가 계획서를 확정하고 요청하면 모집 포스터, 카드뉴스, 인포그래픽 중 선택한 형식으로 만드세요. 확정된 대상·일시·장소·신청 방법 등을 읽기 쉽게 배치하세요. 미확정 연락처나 날짜를 만들어 넣지 마세요.',
@@ -184,7 +197,8 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
   const marked = dwRender;
   const show = () => {
     if (DWG === 'pr' && DWT === key) {
-      title.textContent = '홍보물 프로젝트 · 회의 메모';
+      title.textContent = '회의메모 프로젝트';
+      document.getElementById('dw-tag').textContent = '메모 → 회의록 → 프로그램 기획 → 모집 홍보 → 활동기록';
       document.getElementById('v-drawer')?.classList.add('gh-pr');
       body.replaceChildren(panel);
     }
@@ -194,7 +208,15 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
     show();
     return result;
   };
-  if (DWG === 'pr') dwRender();
+  const openProjectTab = openDW;
+  openDW = function (route) {
+    if (route !== 'dw-' + key) return openProjectTab.apply(this, arguments);
+    DWG = 'pr';
+    DWT = key;
+    return dwRender();
+  };
+  if (location.hash === '#dw-' + key) go('dw-' + key);
+  else if (DWG === 'pr') dwRender();
 })();
 
 /* Compact only the four project views, without changing mobile touch targets or images. */
