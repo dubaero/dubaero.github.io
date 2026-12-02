@@ -199,3 +199,35 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
 
 /* Compact only the four project views, without changing mobile touch targets or images. */
 document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compact-v2\">\n@media screen {\n #v-drawer {font-size:13px}\n #v-drawer > .vbar {gap:6px;margin-block:7px 5px}\n #v-drawer > .vbar #dw-h {font-size:18px!important;line-height:1.25}\n #v-drawer :is(#dw-tabs,.gh-guide-actions){gap:5px}\n #v-drawer #dw-tabs {margin-bottom:7px;padding-bottom:4px}\n #v-drawer #dw-tabs button {font-size:13px!important;line-height:1.3;padding:5px 10px;min-height:34px}\n #v-drawer .gh-guide-actions :is(#gi-project-guide-btn,.gh-shot-btn) {font-size:12.5px!important;line-height:1.3;min-height:33px!important;padding:5px 10px!important}\n #v-drawer #dw-body.gh-grid,#v-drawer #dw-body :is(.gh-l,.gh-r){gap:8px}\n #v-drawer #dw-body .dw-step {padding:8px 10px!important}\n #v-drawer #dw-body .dw-step h3 {font-size:14px!important;line-height:1.35;gap:6px}\n #v-drawer #dw-body .dw-step h3 .n {font-size:12px;width:20px;height:20px}\n #v-drawer #dw-body :is(.ins,.ins .r div,.ask,.gh-first .ask,.dw-step p.s,.dw-step ol li,.dw-when,.gh-project-drawer-explained) {font-size:13px!important;line-height:1.5!important}\n #v-drawer #dw-body .src td b {font-size:13px!important}\n #v-drawer #dw-body .gh-l #dw-in {padding:6px 8px!important;gap:5px 8px}\n #v-drawer #dw-in label {font-size:13px!important}\n #v-drawer #dw-body .ins .r {padding-block:5px}\n @media (max-width:600px) {\n   #v-drawer .gh-guide-actions :is(#gi-project-guide-btn,.gh-shot-btn),#v-drawer #dw-tabs button {min-height:40px!important}\n }\n}\n</style>");
+
+/* 2026.12.02 · 필수자료 3개와 바로 작성 */
+(function(){
+  const docs = {
+    plan: {title:'사업계획서', extra:'올해 예산 한도나 전년도 평가 자료', rule:'전년도 계획은 참고만 한다. 올해 목표·인원·예산은 확인값을 쓰고, 산출 근거가 있을 때만 [제안값]으로 구분한다.'},
+    result: {title:'결과보고서',extra:'올해 운영·집행 집계나 승인된 사업계획서',rule:'계획과 실제 실적을 구분한다. 운영일·횟수·실인원·연인원·집행액은 올해 확인 자료의 값만 쓰고, 전년도나 계획 수치로 대신하지 않는다.'},
+    perf: {title:'성과보고서',extra:'올해 지표별 실적·평가 집계',rule:'목표·실적·달성률을 구분한다. 달성률은 목표와 실적, 계산 기준이 확인될 때만 계산한다. 근거 없는 개선 효과나 만족도를 만들지 않는다.'}
+  };
+  const sources = d => ['올해 '+d.title+' 빈 서식','올해 해당 사업 안내 지침','전년도 '+d.title];
+  const how = '첫 답변은 세 줄 이내로 한다. 필수자료 중 빠진 것만 알리고, 꼭 도움 되는 보완 자료가 있으면 한 줄만 추천한다. “지금 자료로 작성할까요, 자료를 더 추가한 뒤 작성할까요?”라고 한 번만 묻는다. 이미 바로 작성하라고 했다면 묻지 않는다.';
+  const rule = '진행을 선택하면 별도 분석표·비교 브리핑 없이 올해 기관 서식의 항목·순서·표를 그대로 따라 작성할 수 있는 부분부터 쓴다. 숫자나 근거가 빠졌거나 서로 다를 때만 초안 끝에 꼭 필요한 질문을 최대 3개 묶어 묻고, 나머지는 [확인 필요]로 표시한다. 서식을 읽을 수 없으면 PDF나 항목 순서만 요청한다. 파일은 요청받을 때만 만든다.';
+  const ins = (d,scope) => [scope+' '+d.title+' 작성 보조자다.', '필수자료: '+sources(d).join(' / ')+'.',how+' 보완 자료 예: '+d.extra+'.',rule,d.rule].join('\n\n');
+  const first = (d,scope,checked) => [scope+' '+d.title+'를 작성할 거야.', ...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]), '첫 답변은 필수자료 중 빠진 것과 도움이 될 보완 자료만 짧게 알려줘. “지금 자료로 작성할까요, 자료를 더 추가한 뒤 작성할까요?”라고 한 번만 물어봐.', '내가 진행을 선택하면 분석표나 브리핑 없이 올해 서식대로 바로 써줘. 확인이 필요한 숫자나 근거만 초안 끝에 최대 3개로 묶어 물어봐. '+d.rule].join('\n');
+  if(typeof DW==='undefined'||typeof dwRender!=='function')return;
+  const oldFirst=dwFirst,oldInstr=dwInstr,oldDrawer=dwDrawer;
+  const scope=()=>'올해 용인시기흥장애인복지관 '+dwV()['사업'];
+  const section=(t)=>'<div class="ins">'+t.split(/\n+/).filter(Boolean).map(l=>row(esc(l))).join('')+'</div>';
+  const key=(d,i)=>d.id+'compact'+i;
+  document.head.insertAdjacentHTML('beforeend','<style>#dw-body .src.compact-doc-sources td:first-child:has(input[type=checkbox]){display:block!important;width:100%!important}#dw-body .compact-doc-sources label{display:flex;align-items:center;gap:8px;cursor:pointer}</style>');
+  DW.forEach(d=>{if(docs[d.id])d.src=sources(docs[d.id]).map(x=>[x,'','꼭']);});
+  dwInstr=function(d){const t=docs[d?.id];if(!t)return oldInstr.apply(this,arguments);DWTXT.ins=ins(t,scope());return section(DWTXT.ins);};
+  dwFirst=function(d){const t=docs[d?.id];if(!t)return oldFirst.apply(this,arguments);DWTXT.first=first(t,scope(),sources(t).filter((s,i)=>DWCHK[key(d,i)]));return section(DWTXT.first);};
+  dwDrawer=function(d){
+    const t=docs[d?.id];if(!t)return oldDrawer.apply(this,arguments);
+    DWTXT.proj=t.title+' 프로젝트';
+    return step(1,'프로젝트 만들기','<p class="s">ChatGPT에서 새 프로젝트를 만들고 아래 지침을 붙여 넣으세요.</p>',cpBtn('proj','이름 복사'))+
+      step(2,'프로젝트 지침',dwInstr(d),cpBtn('ins','지침 복사'))+
+      step(3,'필수 첨부자료 3가지','<table class="src compact-doc-sources">'+sources(t).map((s,i)=>'<tr><td><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"> <b>'+esc(s)+'</b></label></td></tr>').join('')+'</table><p class="s">이름과 연락처 등 개인정보는 빼고 첨부하세요.</p>')+
+      step(4,'첫 대화',dwFirst(d)+'<div class="apply">추가 자료 안내 → 진행 선택 → 기관 서식으로 바로 작성</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>');
+  };
+  if(['plan','result','perf'].includes(DWT))dwRender();
+})();
