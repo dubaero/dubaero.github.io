@@ -211,6 +211,11 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
   const how = '첫 답변은 세 줄 이내로 한다. 필수자료 중 빠진 것만 알리고, 꼭 도움 되는 보완 자료가 있으면 한 줄만 추천한다. “지금 자료로 작성할까요, 자료를 더 추가한 뒤 작성할까요?”라고 한 번만 묻는다. 이미 바로 작성하라고 했다면 묻지 않는다.';
   const rule = '진행을 선택하면 별도 분석표·비교 브리핑 없이 올해 기관 서식의 항목·순서·표를 그대로 따라 작성할 수 있는 부분부터 쓴다. 숫자나 근거가 빠졌거나 서로 다를 때만 초안 끝에 꼭 필요한 질문을 최대 3개 묶어 묻고, 나머지는 [확인 필요]로 표시한다. 서식을 읽을 수 없으면 PDF나 항목 순서만 요청한다. 파일은 요청받을 때만 만든다.';
   const ins = (d,scope) => [scope+' '+d.title+' 작성 보조자다.', '필수자료: '+sources(d).join(' / ')+'.',how+' 보완 자료 예: '+d.extra+'.',rule,d.rule].join('\n\n');
+  const planHow = '첫 답변에서는 올해 빈 서식의 실제 대항목명과 순서를 그대로 보여주고, 각 항목에 어떤 자료의 무엇을 반영할지 한 줄씩만 설명한다. 예: 사업 필요성은 전년도 추진 내용과 올해 지침을 대조하고, 세부계획은 올해 대상·운영 기준에 맞춘다. 이 예시를 서식에 없는 항목으로 추가하지 않는다. 긴 비교표·사전 브리핑은 쓰지 않는다. 자료 보완이 꼭 필요하면 한 줄만 덧붙이고 “이 방향으로 올해 서식에 맞춰 작성할까요?”라고 한 번 묻고 멈춘다. 승인을 받기 전에 초안을 쓰지 않는다.';
+  const planDraft = '승인받으면 올해 기관 서식 그대로 제목·항목명·순서·표 구조에 맞춰 초안을 작성한다. 올해 지침을 기준으로 전년도 사업계획서에서 이어갈 내용은 올해 사업에 맞게 반영한다. 올해 서식에 없으면 별도 항목을 만들지 않는다. 서식이나 지침을 읽을 수 없으면 필요한 파일이나 페이지, 항목 순서만 요청한다. 핵심 숫자·근거가 부족하거나 충돌할 때만 작성 가능한 부분부터 쓰고, 꼭 필요한 확인을 초안 끝에 최대 3개로 묻는다. 나머지는 [확인 필요]로 표시한다. 근거가 있는 예산·목표 제안은 [제안값]으로 구분한다.';
+  const planReview = '초안을 한 번 작성한 뒤 평가자 관점에서 올해 지침 충족, 항목 누락, 목표와 활동의 연결, 예산 산출, 평가 지표와 근거를 한 번 점검한다. 확인된 문제는 서식 안에서 직접 보완하고, 사용자에게는 보완한 본문과 여전히 확인이 필요한 항목만 보여준다. 평가 점수·승인 여부·실적을 추정하지 않고, 별도 검토표나 파일은 요청한 경우에만 제공한다.';
+  const planIns = scope => [scope+' 사업계획서 작성 보조자다.', '필수 첨부자료 3가지: 올해 사업계획서 빈 서식, 올해 해당 사업 안내 지침, 전년도 사업계획서. 올해 서식은 구조, 올해 지침은 작성 기준, 전년도 사업계획서는 내용 참고로 사용한다. 이미 올린 자료는 다시 요청하지 않는다.',planHow,planDraft,planReview].join('\n\n');
+  const planFirst = (scope,checked) => [scope+' 사업계획서를 작성할 거야.',...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]),'올해 빈 서식의 실제 항목명과 순서를 확인한 뒤, 각 항목에 올해 지침과 전년도 계획을 어떻게 반영할지 한 줄씩만 보여줘. 긴 분석표는 빼고, 작성해도 되는지 한 번 물은 뒤 멈춰줘.','내가 승인하면 올해 서식의 항목과 표를 그대로 따라 초안을 써줘. 필요한 숫자나 근거만 짧게 확인하고, 작성 뒤에는 평가자 입장에서 지침·목표·예산·평가 항목을 한 번 검토해 본문에 보완해줘.'].join('\n');
   const first = (d,scope,checked) => [scope+' '+d.title+'를 작성할 거야.', ...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]), '첫 답변은 필수자료 중 빠진 것과 도움이 될 보완 자료만 짧게 알려줘. “지금 자료로 작성할까요, 자료를 더 추가한 뒤 작성할까요?”라고 한 번만 물어봐.', '내가 진행을 선택하면 분석표나 브리핑 없이 올해 서식대로 바로 써줘. 확인이 필요한 숫자나 근거만 초안 끝에 최대 3개로 묶어 물어봐. '+d.rule].join('\n');
   if(typeof DW==='undefined'||typeof dwRender!=='function')return;
   const oldFirst=dwFirst,oldInstr=dwInstr,oldDrawer=dwDrawer;
@@ -219,15 +224,15 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
   const key=(d,i)=>d.id+'compact'+i;
   document.head.insertAdjacentHTML('beforeend','<style>#dw-body .src.compact-doc-sources td:first-child:has(input[type=checkbox]){display:block!important;width:100%!important}#dw-body .compact-doc-sources label{display:flex;align-items:center;gap:8px;cursor:pointer}</style>');
   DW.forEach(d=>{if(docs[d.id])d.src=sources(docs[d.id]).map(x=>[x,'','꼭']);});
-  dwInstr=function(d){const t=docs[d?.id];if(!t)return oldInstr.apply(this,arguments);DWTXT.ins=ins(t,scope());return section(DWTXT.ins);};
-  dwFirst=function(d){const t=docs[d?.id];if(!t)return oldFirst.apply(this,arguments);DWTXT.first=first(t,scope(),sources(t).filter((s,i)=>DWCHK[key(d,i)]));return section(DWTXT.first);};
+  dwInstr=function(d){const t=docs[d?.id];if(!t)return oldInstr.apply(this,arguments);DWTXT.ins=d.id==='plan'?planIns(scope()):ins(t,scope());return section(DWTXT.ins);};
+  dwFirst=function(d){const t=docs[d?.id];if(!t)return oldFirst.apply(this,arguments);const checked=sources(t).filter((s,i)=>DWCHK[key(d,i)]);DWTXT.first=d.id==='plan'?planFirst(scope(),checked):first(t,scope(),checked);return section(DWTXT.first);};
   dwDrawer=function(d){
     const t=docs[d?.id];if(!t)return oldDrawer.apply(this,arguments);
     DWTXT.proj=t.title+' 프로젝트';
     return step(1,'프로젝트 만들기','<p class="s">ChatGPT에서 새 프로젝트를 만들고 아래 지침을 붙여 넣으세요.</p>',cpBtn('proj','이름 복사'))+
       step(2,'프로젝트 지침',dwInstr(d),cpBtn('ins','지침 복사'))+
       step(3,'필수 첨부자료 3가지','<table class="src compact-doc-sources">'+sources(t).map((s,i)=>'<tr><td><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"> <b>'+esc(s)+'</b></label></td></tr>').join('')+'</table><p class="s">이름과 연락처 등 개인정보는 빼고 첨부하세요.</p>')+
-      step(4,'첫 대화',dwFirst(d)+'<div class="apply">추가 자료 안내 → 진행 선택 → 기관 서식으로 바로 작성</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>');
+      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+(d.id==='plan'?'항목별 작성 방향 안내 → 승인 → 기관 서식대로 작성 → 평가자 관점에서 한 번 보완':'추가 자료 안내 → 진행 선택 → 기관 서식으로 바로 작성')+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>');
   };
   if(['plan','result','perf'].includes(DWT))dwRender();
 })();
