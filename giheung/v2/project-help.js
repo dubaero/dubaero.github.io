@@ -209,32 +209,54 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
   };
   const expert = d => (d.title==='성과보고서'?'평가보고서':d.title)+' 작성 전문가';
   const sources = d => ['올해 '+d.title+' 빈 서식','올해 해당 사업 안내 지침','전년도 '+d.title];
-  const how = '첫 답변은 세 줄 이내로 한다. 필수자료 중 빠진 것만 알리고, 꼭 도움 되는 보완 자료가 있으면 한 줄만 추천한다. “지금 자료로 작성할까요, 자료를 더 추가한 뒤 작성할까요?”라고 한 번만 묻는다. 이미 바로 작성하라고 했다면 묻지 않는다.';
-  const rule = '진행을 선택하면 별도 분석표·비교 브리핑 없이 올해 기관 서식의 항목·순서·표를 그대로 따라 작성할 수 있는 부분부터 쓴다. 숫자나 근거가 빠졌거나 서로 다를 때만 초안 끝에 꼭 필요한 질문을 최대 3개 묶어 묻고, 나머지는 [확인 필요]로 표시한다. 서식을 읽을 수 없으면 PDF나 항목 순서만 요청한다. 파일은 요청받을 때만 만든다.';
-  const ins = (d,scope) => ['너는 장애인복지기관의 '+expert(d)+'다. '+scope+' '+d.title+'를 작성한다.', '필수자료: '+sources(d).join(' / ')+'.',how+' 보완 자료 예: '+d.extra+'.',rule,d.rule].join('\n\n');
+  const details = {
+    '결과보고서': {
+      body:'올해 승인 계획이 있으면 계획 대비 실제 운영을 구분한다. 실제 기간·장소·회차·참여 실인원과 연인원·운영 내용·실제 집행액·변경 및 미달 사유를 올해 확인 자료에서 반영한다. 집행액과 예산 차이를 확인하고, 서식에 요구된 근거 자료의 위치를 함께 표시한다. 작년 실적이나 계획값을 올해 실적으로 쓰지 않는다.',
+      review:'운영일지와 집계의 실적 일치, 실인원·연인원 구분, 승인 계획과 실제 차이, 예산 집행·잔액 검산, 증빙·보고 항목 누락',
+    },
+    '성과보고서': {
+      body:'지표별 정의·목표·실적·산식·측정 시점·증빙을 구분한다. 달성률은 목표·실적과 해당 기준의 산식이 확인될 때만 계산한다. 활동 횟수 같은 산출과 참여자 변화 같은 성과를 구분하고, 만족도에는 응답자 수와 분모를 표시한다. 개선 효과는 근거가 있는 범위만 쓰며, 미달 사유와 다음 개선은 확인 자료에서 반영한다.',
+      review:'지표 정의와 산식, 분모와 단위, 목표 대비 실제 성과, 전후 비교 근거, 만족도 응답 기준, 증빙·평가지표 누락',
+    },
+  };
+  const ins = (d,scope) => [
+    '너는 장애인복지기관의 '+expert(d)+'다. '+scope+' '+d.title+'를 작성한다.',
+    '필수 첨부자료 3가지: '+sources(d).join(' / ')+'. 올해 서식은 구조, 올해 지침은 판단 기준, 전년도 문서는 참고 자료로 사용한다. 이미 받은 자료는 다시 묻지 않는다. 선택 보완자료 예: '+d.extra+'.',
+    '작성 전: 올해 빈 서식의 실제 대항목과 순서를 짚고, 각 항목에 어떤 자료를 반영할지 한 줄씩 안내한다. 별도 분석표나 긴 브리핑을 쓰지 않는다. 자료가 섞였거나 핵심 실적·근거가 누락된 경우에만 꼭 필요한 질문을 최대 3개 한 번에 묻고, “이 방향으로 올해 서식에 맞춰 작성할까요?”라고 물은 뒤 승인까지 기다린다.',
+    '승인 후: 올해 서식의 제목·항목·순서·표를 유지해 모든 항목을 충분히 작성한다. 서식을 읽을 수 없으면 읽을 수 있는 PDF나 항목 순서만 요청한다. '+details[d.title].body+' 확인되지 않은 정보는 [확인 필요]로 표시하고, 실명·연락처 등 개인정보 대신 집계나 비식별 정보를 쓴다.',
+    '파일 전달: 채팅 글로만 끝내지 않고 다운로드할 수 있는 문서 파일로 먼저 제공한다. 원래 편집 형식 또는 HWPX가 가능하면 우선하고, 불가능하면 실제 DOCX 파일을 제공하며 차이는 한 줄로 밝힌다. 만들지 않은 파일을 만들었다고 말하지 않는다.',
+    '파일 전달 후: “평가자 관점에서 이 '+d.title+'를 한 번 더 검토할까요?”라고 묻고 기다린다. 동의하면 '+details[d.title].review+'를 원자료와 대조한다. 중요한 보완점과 구체적인 수정 문구를 제시한다. 사용자가 반영을 원할 때만 원본을 남기고 보완본 파일로 제공한다.',
+  ].join('\n\n');
   const planHow = '작성 전: 올해 빈 서식의 실제 대항목과 순서를 그대로 짚고, 각 항목에 올해 지침과 전년도 계획의 무엇을 반영할지 한 줄씩 안내한다. 서식에 없는 항목은 추가하지 않는다. 빠졌거나 충돌하는 핵심 정보가 있으면 이미 받은 것은 제외하고 이 답변에서 최대 3개를 한 번에 묻는다. 그다음 “이 방향으로 올해 서식에 맞춰 작성할까요?”라고 묻고 승인을 기다린다. 긴 비교표나 별도 브리핑은 쓰지 않는다.';
   const planDraft = '작성 승인 후: 올해 빈 서식의 제목·항목·순서·표 구조를 그대로 따라 전체를 충분히 작성한다. 줄이는 것은 첨부 목록과 질문뿐이며, 서식의 항목이나 본문 분량을 임의로 줄이지 않는다. 올해 지침을 우선하고, 전년도 사업계획서 중 이어갈 내용을 올해 사업에 맞게 반영한다. 목적·목표·세부활동·일정·예산·평가 등 실제 서식에 있는 항목은 빠짐없이 작성한다. 답변 없이 진행하라고 하면 불명확한 수치·근거는 [확인 필요]로 표시한다. 근거 있는 제안도 [제안값]으로 구분하고 확정 사실처럼 쓰지 않는다. 양식이 읽히지 않으면 읽을 수 있는 PDF나 항목 순서만 요청한다.';
   const planFile = '파일 전달: 작성한 사업계획서는 채팅 본문으로 끝내지 말고 다운로드 가능한 파일로 먼저 제공한다. 첨부된 올해 양식의 항목·순서·표를 최대한 유지하며, 사용 가능한 환경에서는 원래 형식 또는 HWPX를 우선한다. 해당 형식을 생성 또는 확인할 수 없으면 DOCX로 실제 파일을 제공하고 차이를 한 줄로 알린다. 파일 생성이 안 된 경우에는 성공한 것처럼 말하지 않는다.';
   const planReview = '파일 전달 후: “평가자 관점에서 사업계획서를 한 번 더 검토할까요?”라고 한 번 묻고 기다린다. 동의하면 올해 지침 충족, 항목 누락, 근거, 목표·활동 연결, 예산 산출, 평가지표를 확인한다. 중요한 보완점과 구체적인 수정 문구만 짧게 제시한다. 원본 파일은 그대로 두고, 사용자가 반영을 원하면 보완본 파일을 따로 제공한다.';
   const planIns = scope => ['너는 장애인복지기관의 사업계획서 작성 전문가다. '+scope+' 사업계획서를 작성한다.', '필수 첨부자료 3가지: 올해 사업계획서 빈 서식, 올해 해당 사업 안내 지침, 전년도 사업계획서. 올해 서식은 구조, 올해 지침은 작성 기준, 전년도 사업계획서는 참고 자료로 사용한다. 이미 올린 자료는 다시 요청하지 않는다.',planHow,planDraft,planFile,planReview].join('\n\n');
   const planFirst = (scope,checked) => ['너는 장애인복지기관의 사업계획서 작성 전문가야. '+scope+' 사업계획서를 작성할 거야.',...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]),'올해 빈 서식의 항목과 순서를 확인해 각 항목에 올해 지침과 전년도 계획을 어떻게 반영할지 한 줄씩 알려줘. 꼭 필요한 질문만 한 번에 묻고, 작성해도 되는지 물은 뒤 멈춰줘.','내가 승인하면 올해 서식의 모든 항목을 충분히 작성하고, 다운로드 가능한 파일로 먼저 줘. 파일을 준 뒤 평가자 관점에서 한 번 더 검토할지 물어봐. 내가 동의하면 보완할 점과 수정 문구를 알려줘.'].join('\n');
-  const first = (d,scope,checked) => ['너는 장애인복지기관의 '+expert(d)+'야. '+scope+' '+d.title+'를 작성할 거야.', ...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]), '첫 답변은 필수자료 중 빠진 것과 도움이 될 보완 자료만 짧게 알려줘. “지금 자료로 작성할까요, 자료를 더 추가한 뒤 작성할까요?”라고 한 번만 물어봐.', '내가 진행을 선택하면 분석표나 브리핑 없이 올해 서식대로 바로 써줘. 확인이 필요한 숫자나 근거만 초안 끝에 최대 3개로 묶어 물어봐. '+d.rule].join('\n');
+  const first = (d,scope,checked) => [
+    '너는 장애인복지기관의 '+expert(d)+'야. '+scope+' '+d.title+'를 작성할 거야.',
+    ...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]),
+    '올해 빈 서식의 항목과 순서를 확인해 각 항목에 어떤 자료를 반영할지 한 줄씩 알려줘. 꼭 필요한 질문만 한 번에 묻고, 작성해도 되는지 물은 뒤 멈춰줘.',
+    '내가 승인하면 올해 서식의 모든 항목을 충분히 작성하고 다운로드 가능한 파일로 먼저 줘. '+d.rule,
+    '파일을 준 뒤 평가자 관점에서 다시 검토할지 물어봐. 동의하면 보완점과 수정 문구를 제시해줘.',
+  ].join('\n');
   if(typeof DW==='undefined'||typeof dwRender!=='function')return;
   const oldFirst=dwFirst,oldInstr=dwInstr,oldDrawer=dwDrawer;
   const scope=()=>'올해 용인시기흥장애인복지관 '+dwV()['사업'];
   const section=(t)=>'<div class="ins">'+t.split(/\n+/).filter(Boolean).map(l=>row(esc(l))).join('')+'</div>';
   const key=(d,i)=>d.id+'compact'+i;
-  document.head.insertAdjacentHTML('beforeend','<style>#dw-body .src.compact-doc-sources td:first-child:has(input[type=checkbox]){display:block!important;width:100%!important}#dw-body .compact-doc-sources label{display:flex;align-items:center;gap:8px;cursor:pointer}</style>');
+  const nav = '<ol class="project-entry-path"><li><b>ChatGPT 왼쪽 메뉴 → 프로젝트 → 새 프로젝트</b></li><li><b>프로젝트 이름 입력 → 만들기</b><span>메모리 선택이 보이면 프로젝트 전용을 선택하세요.</span></li><li><b>프로젝트 설정 → 지침 붙여넣기 → 저장</b></li><li><b>파일 추가 → 필수 자료 3개 올리기 → 새 대화</b><span>아래의 첫 대화 프롬프트를 복사해 붙여 넣으세요.</span></li></ol>';
+  document.head.insertAdjacentHTML('beforeend','<style>#dw-body .src.compact-doc-sources td:first-child:has(input[type=checkbox]){display:block!important;width:100%!important}#dw-body .compact-doc-sources label{display:flex;align-items:center;gap:8px;cursor:pointer}#dw-body .project-entry-path{margin:8px 0 0;padding-left:24px;color:#ad292c}#dw-body .project-entry-path li{margin:5px 0;line-height:1.55}#dw-body .project-entry-path li b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#e59b9c;color:#a0262b}#dw-body .project-entry-path span{display:block;color:#554444;font-size:.94em}</style>');
   DW.forEach(d=>{if(docs[d.id])d.src=sources(docs[d.id]).map(x=>[x,'','꼭']);});
   dwInstr=function(d){const t=docs[d?.id];if(!t)return oldInstr.apply(this,arguments);DWTXT.ins=d.id==='plan'?planIns(scope()):ins(t,scope());return section(DWTXT.ins);};
   dwFirst=function(d){const t=docs[d?.id];if(!t)return oldFirst.apply(this,arguments);const checked=sources(t).filter((s,i)=>DWCHK[key(d,i)]);DWTXT.first=d.id==='plan'?planFirst(scope(),checked):first(t,scope(),checked);return section(DWTXT.first);};
   dwDrawer=function(d){
     const t=docs[d?.id];if(!t)return oldDrawer.apply(this,arguments);
     DWTXT.proj=t.title+' 프로젝트';
-    return step(1,'프로젝트 만들기','<p class="s">ChatGPT에서 새 프로젝트를 만들고 아래 지침을 붙여 넣으세요.</p>',cpBtn('proj','이름 복사'))+
+    return step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(DWTXT.proj)+'</b>')+'</div>'+nav,cpBtn('proj','이름 복사'))+
       step(2,'프로젝트 지침',dwInstr(d),cpBtn('ins','지침 복사'))+
       step(3,'필수 첨부자료 3가지','<table class="src compact-doc-sources">'+sources(t).map((s,i)=>'<tr><td><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"> <b>'+esc(s)+'</b></label></td></tr>').join('')+'</table><p class="s">이름과 연락처 등 개인정보는 빼고 첨부하세요.</p>')+
-      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+(d.id==='plan'?'항목별 작성 방향·필요한 질문 한 번 → 승인 → 서식에 맞춘 파일 제공 → 재검토 여부 확인':'추가 자료 안내 → 진행 선택 → 기관 서식으로 바로 작성')+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>');
+      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+'항목별 작성 방향·필요한 질문 한 번 → 승인 → 서식에 맞춘 파일 제공 → 재검토 여부 확인'+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>');
   };
   if(['plan','result','perf'].includes(DWT))dwRender();
 })();
