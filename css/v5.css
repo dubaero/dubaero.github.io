@@ -537,3 +537,72 @@ img{display:block;max-width:100%}
   .lc{padding:9px 9px}
   #room-cards.rc-grid{gap:8px}
 }
+
+/* =====================================================================
+   2026.12.02 강의 자료실(/lectures/) — 오늘 강의 카드 강조 + 글자 1px 확대
+   ※ js/fs.js가 모든 규칙의 글자 크기를 1px 줄여 그리므로,
+     여기 적는 값은 '화면에서 보이길 바라는 크기 + 1px' 입니다.
+   ===================================================================== */
+
+/* 오늘 강의(용인시기흥장애인복지관 · 2026.12.02) 카드만 남색 바탕 + 주황 왼쪽 띠로 강조 */
+#room-cards .rc.rc-today{background:#17304F;border-color:#17304F;border-left:5px solid #F97316;box-shadow:0 6px 16px rgba(23,48,79,.22)}
+#room-cards .rc.rc-today:hover{box-shadow:0 8px 20px rgba(23,48,79,.3)}
+#room-cards .rc.rc-today .rc-org{color:#FFFFFF!important}
+#room-cards .rc.rc-today .rc-edu{color:#FFFFFF}
+#room-cards .rc.rc-today .rc-date{color:#FDE8C8}
+#room-cards .rc.rc-today .rc-go{color:#FFC48A!important;background:transparent!important;border-color:rgba(255,196,138,.55)!important}
+#room-cards .rc.rc-today .rc-lg{background:#FFFFFF;border-radius:4px;padding:1px 3px}
+
+/* 글자 크기 — 페이지 제목·설명·버튼 */
+#rooms .page-h h2{font-size:31px}
+#rooms .page-h .lead{font-size:16.5px}
+#rooms .rc-btns a,#rooms .rc-btns button{font-size:15px}
+
+/* 글자 크기 — 기관 카드(카드 높이도 함께 키워 글자가 잘리지 않게) */
+#room-cards .rc{height:112px}
+#room-cards .rc .rc-org{font-size:14.5px!important}
+#room-cards .rc .rc-edu{font-size:12.4px}
+#room-cards .rc .rc-date{font-size:12px}
+#room-cards .rc .rc-go{font-size:12.5px}
+
+/* 글자 크기 — 전체 출강 목록(탭·검색·표) */
+#rooms .lec-head h3{font-size:19px}
+#rooms .ltabs button{font-size:13.5px}
+#rooms .lcount{font-size:14px}
+#rooms .lsearch input{font-size:15px}
+#rooms .lrow{font-size:14.5px}
+#rooms .lrow.lhd{font-size:13.5px}
+#rooms .lrow .ld{font-size:14.5px}
+#rooms .ls{font-size:13px}
+#rooms .lrow .lg{font-size:13.5px}
+#rooms .lpg{font-size:14.5px}
+
+/* 글자 크기 — 강의 후기 제목·메타 */
+#rooms .rv-head h3{font-size:20px}
+#rooms .rv-head a{font-size:14.5px}
+
+/* 글자 크기 — 비밀번호 입력창(다른 페이지에도 같은 #gate가 있어 강의 자료실 페이지만 .lec으로 한정) */
+.lec #gate .gate-k{font-size:15px}
+.lec #gate .gate-box h3{font-size:23px}
+.lec #gate .gate-d{font-size:16.5px}
+.lec #gate .gate-f input{font-size:19px}
+.lec #gate .gate-f .btn{font-size:17px}
+.lec #gate .gate-m{font-size:16px}
+.lec #gate .gate-help{font-size:15px}
+.lec #gate .gate-help b{font-size:16px}
+
+@media (max-width:760px){
+  #rooms .page-h h2{font-size:26px}
+  #rooms .page-h .lead{font-size:15px}
+  #rooms .lsearch input{font-size:17px}
+  #rooms .lrow{font-size:15.5px}
+  #rooms .lrow .ld{font-size:16px}
+  #rooms .lrow .lo{font-size:16.5px}
+  /* 글자가 커지며 좁은 카드에서 날짜가 '2026.1…'으로 잘려, 여백과 간격을 조금 줄여 날짜가 다 보이게 함 */
+  #room-cards .rc{height:110px;padding:8px 7px}
+  #room-cards .rc-bot{gap:3px}
+  #room-cards .rc .rc-date{letter-spacing:-.04em}
+  #room-cards .rc .rc-org{font-size:14px!important}
+  #room-cards .rc .rc-edu{font-size:12px}
+  #room-cards .rc .rc-go{font-size:12px}
+}
