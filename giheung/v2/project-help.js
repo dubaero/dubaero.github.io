@@ -110,113 +110,73 @@ document.body.insertAdjacentHTML('beforeend',"<dialog id=\"gh-guide-dialog\" ari
 /* Interior copy only; keep project actions, headers and walkthrough images. */
 document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1201">@media screen{body #dw-body :is(.ins,.ins .r div,.ask,.gh-first .ask,.dw-step ol li,.gh-project-drawer-explained){font-size:13.5px!important}}</style>');
 
-/* Meeting notes workflow: home shortcut, direct link and promotion project tab. */
+/* Meeting notes uses the same native project cards and copy actions as promotion. */
 (() => {
-  const title = document.getElementById('dw-h');
-  const tabs = document.getElementById('dw-tabs');
-  const body = document.getElementById('dw-body');
-  const key = 'gh-meeting';
-  if (!title || !tabs || !body || typeof dwRender !== 'function' || typeof DW_X === 'undefined' || DW_X.pr.some(x => Array.isArray(x) && x[0] === key)) return;
-  const toonIndex = DW_X.pr.findIndex(x => x === 'toon' || (Array.isArray(x) && x[0] === 'toon'));
-  DW_X.pr.splice(toonIndex < 0 ? DW_X.pr.length : toonIndex + 1, 0, [key, '회의메모 프로젝트']);
-  document.head.insertAdjacentHTML('beforeend','<style id="gh-meeting-native-tab-v1">#v-drawer:has(#giheung-meeting-start) #dw-in{display:none}#dw-tabs [data-dwt="gh-meeting"]{border-color:#c88e63}#giheung-meeting-start .gh-meeting-input{display:block;width:100%;box-sizing:border-box;background:white;border:1px solid #c8bbac;padding:10px 12px;border-radius:8px;font:inherit;resize:vertical}</style>');
-  const panel = document.createElement('section');
-  panel.id = 'giheung-meeting-start';
-  panel.className = 'dw-step';
-  panel.style.cssText = 'margin:10px 0 12px;padding:11px 14px;background:#fff8ee;border:1px solid #e4c5a5;border-radius:12px;min-width:0';
-  panel.innerHTML = "<details open style=\"margin:0 0 12px\"><summary style=\"cursor:pointer;color:#653818;font-weight:800;min-height:38px;line-height:1.65\"><span style=\"font-size:16px\">활용 안내서</span> <span style=\"font-size:13px;color:#634d39;font-weight:500\">· 처음 쓰는 분은 여기부터</span></summary><div style=\"color:#263d32;line-height:1.55\"><p style=\"margin:4px 0 10px\"><b>회의 메모 하나로, 회의록부터 활동기록까지.</b> 처음에는 빈 서식 2개만 준비하세요.</p><ol aria-label=\"처음 쓰는 분을 위한 세 단계\" style=\"list-style:none;display:grid;gap:6px;margin:0 0 10px;padding:0\"><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>① 어디를 누르나요?</b><br>ChatGPT 왼쪽 <b>새 프로젝트</b> → 이름 입력 → 오른쪽 위 <b>⋯ → 프로젝트 설정 → 지침</b>. 아래 ‘프로젝트 지침’을 눌러 복사해 붙여넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>② 무엇을 넣나요?</b><br><b>소스</b>에 읽을 수 있는 빈 회의록 서식과 빈 프로그램 계획서 서식을 올리세요. 한글 원본이 읽히지 않으면 PDF로 넣으세요. 프로젝트 안 <b>새 채팅</b>에 ‘첫 요청’ 문구와 이번 회의 메모를 넣으세요.</li><li style=\"background:#fffdf9;padding:8px 10px;border-radius:7px\"><b>③ 어떤 결과가 나오나요?</b><br>빠진 정보만 확인하고 <b>회의록과 프로그램 제안 2~3개</b>가 나와요. 하나를 골라 계획서를 만들고, 확정한 계획으로 모집 포스터·카드뉴스·인포그래픽을 요청하세요. 활동이 끝나면 사용 허락을 받은 사진을 올려 활동기록을 만들어요.</li></ol><p style=\"margin:0 0 8px;font-size:12.5px;color:#634d39\">개인정보를 뺀 자료만 넣으세요. 파일이나 사진은 ChatGPT 채팅에 직접 올려요.</p></div></details><label style=\"display:block;font-weight:750;margin:4px 0 6px\" for=\"gh-meeting-input\">이번 회의 메모</label><textarea id=\"gh-meeting-input\" class=\"gh-meeting-input\" rows=\"5\" placeholder=\"예: 성인 여가 활동 논의. 10명, 50분. 그림 순서표를 준비하기로 했어요. (개인정보는 빼 주세요.)\"></textarea><p style=\"margin:5px 0 10px;font-size:13px\">입력한 메모는 이 화면을 새로고침하면 사라져요. 아래에서 복사해 ChatGPT 프로젝트의 새 채팅에 붙여넣으세요.</p>";
-  const memo = panel.querySelector('#gh-meeting-input');
-  const actions = document.createElement('div');
-  actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px';
-  const example = document.createElement('button');
-  example.type = 'button'; example.className = 'btn mini'; example.textContent = '가상 회의 메모 예시 넣기';
-  example.style.minHeight = '40px';
-  example.addEventListener('click', () => {
-    if (memo.value.trim()) { memo.focus(); return; }
-    memo.value = '[교육용 가상 메모] 성인 발달장애인 대상 스마트폰 생활 연습을 논의했어요. 소그룹 10명 내외, 회당 50분을 검토 중입니다. 그림 순서표를 준비하기로 했어요. 날짜·장소·예산은 미정입니다.';
-    memo.dispatchEvent(new Event('input', {bubbles:true})); memo.focus();
-  });
-  const gptLink = document.createElement('a');
-  gptLink.className = 'btn mini'; gptLink.href = 'https://chatgpt.com/'; gptLink.target = '_blank'; gptLink.rel = 'noopener noreferrer'; gptLink.textContent = 'ChatGPT 열기';
-  actions.append(example, gptLink); panel.append(actions);
-
-  const guidance = [
-    '당신은 용인시기흥장애인복지관의 회의록 작성·프로그램 기획·홍보 전문가입니다. 첨부한 자료와 사용자가 확인한 사실만 사용하세요.',
-    '1. 회의 메모와 소스의 빈 회의록·프로그램 계획서 서식을 확인하세요. 서식이 없거나 읽히지 않으면 해당 빈 양식이나 읽을 수 있는 버전만 요청하세요. 필수 정보가 빠졌거나 서로 다르면 그 부분만 짧게 한 번에 질문하세요. 이미 받은 내용은 다시 묻지 말고, 나머지 미확정 항목은 [확인 필요]로 표시하세요.',
-    '2. 복지관 회의록의 제목, 항목명, 순서, 표 구성을 그대로 따라 회의록 초안을 작성하세요. 논의 내용과 결정·후속 업무를 구분하세요. 이어 회의 내용에 맞는 프로그램 아이디어 2~3개를 대상, 핵심 활동, 준비 사항과 함께 제안하고 번호를 붙이세요. 사용자가 하나를 선택하면 우리 복지관의 프로그램 계획서 서식의 항목명, 순서, 표 구성을 그대로 사용해 상세 계획서를 작성하세요. 제안한 내용을 확정된 사실처럼 쓰지 마세요.',
-    '3. 사용자가 계획서를 확정하고 요청하면 모집 포스터, 카드뉴스, 인포그래픽 중 선택한 형식으로 만드세요. 확정된 대상·일시·장소·신청 방법 등을 읽기 쉽게 배치하세요. 미확정 연락처나 날짜를 만들어 넣지 마세요.',
-    '4. 활동이 끝난 뒤 사용자가 후기 디자인을 요청하면 기관의 공개·사용 허락을 받은 실제 활동 사진만 사용하세요. 사진이 없으면 올려 달라고 한 번 요청하세요. 실제 얼굴과 현장을 바꾸거나 없던 사람·행사 장면을 만들지 말고, 사진 배치, 테두리와 짧은 문구로 활동 기록 이미지를 디자인하세요. 개인을 식별하는 정보가 공개물에 들어가지 않도록 확인하세요.'
+  const title=document.getElementById('dw-h'), body=document.getElementById('dw-body');
+  const key='gh-meeting', name='회의메모 프로젝트';
+  if(!title||!body||typeof dwRender!=='function'||typeof DW_X==='undefined')return;
+  const pos=DW_X.pr.findIndex(x=>x==='toon'||(Array.isArray(x)&&x[0]==='toon'));
+  if(!DW_X.pr.some(x=>Array.isArray(x)&&x[0]===key))DW_X.pr.splice(pos<0?DW_X.pr.length:pos+1,0,[key,name]);
+  let memoText='';
+  const guide=[
+    '너는 용인시기흥장애인복지관의 회의록 작성·프로그램 기획·홍보 전문가야. 메모 한 장에서 시작해 이 프로젝트 안에서 회의록, 프로그램 제안서와 계획서, 모집 홍보물, 활동사진 기록을 순서대로 만들어.',
+    '[자료] 이번 메모에 있는 사실과 사용자가 확인한 것만 써. 빈 회의록·프로그램 계획서 서식, 사업 지침, 제안서 양식이 실제로 첨부됐다면 참고해. 같은 사업인지 확인하고 실제 양식의 항목·순서·표를 유지해. 양식이 없어도 첫 단계 초안은 진행하고 기관 서식 반영이 필요할 때만 읽을 수 있는 빈 PDF를 요청해. 중요한 누락이나 충돌만 한 번에 짧게 묻고, 이미 받은 건 다시 묻지 마.',
+    '[1. 회의록과 프로그램 제안서] 메모를 근거로 논의·결정·보류 및 담당·기한을 구분해 회의록 초안을 작성해. 같은 필요를 해결할 프로그램 2~3개를 제안서 형태로 만들어. 각 안은 대상, 목표, 주요 활동, 지원 방법, 소요 자원, 확인 필요 사항을 담아. 확인되지 않은 일정·장소·예산은 [확인 필요]로 표시한 뒤 어떤 안을 고를지 묻고 멈춰.',
+    '[2. 상세 계획서] 사용자가 안을 고르면 해당 안으로 상세 계획서를 작성해. 첨부된 기관 서식이 있으면 그대로 써. 사업 목적·일정·예산·지원 인력·안전·평가는 읽을 수 있는 서식의 항목에 맞춰 적고, 제안과 확정 내용을 나눠. 서식이 없으면 일반 초안임을 밝히고, 제출 가능한 파일을 만들 수 있을 때만 파일을 제공해.',
+    '[3. 모집 홍보 이미지] 사용자가 계획서를 확정하고 요청하면 포스터·카드뉴스·인포그래픽 중 고른 형식으로 만들어. 확정된 대상·일시·장소·신청 방법만 보여줘. 이미지 생성이 가능하면 실제 결과를 보여주고, 불가능하면 문구와 배치안 또는 이미지 생성 프롬프트만 제공한다고 밝혀. 직접 게시하지 마.',
+    '[4. 활동사진 기록] 활동이 끝났다면 공개·사용 허락을 받은 실제 사진으로만 후기 이미지를 만들어. 사진이 없으면 한 번 요청해. 사람 얼굴과 현장은 바꾸지 말고, 사실에 없는 사람·장면·반응을 만들지 마. 활동 전 참고 이미지를 요청하면 실사진이나 현장기록으로 오인되지 않게 가상 예시로 표시해.'
   ].join('\n\n');
-  const prompts = [
-    ['프로젝트 지침', '프로젝트 지침 복사', guidance],
-    ['① 회의록과 프로그램 아이디어', '첫 요청 복사', '아래 회의 메모와 소스의 두 빈 서식을 확인해 줘. 필수 정보 중 빠졌거나 서로 다른 것만 먼저 짧게 물어봐 줘. 우리 복지관 서식대로 회의록 초안을 쓰고, 회의에서 나온 필요를 바탕으로 프로그램 아이디어를 2~3개 제안해 줘.\n\n[회의 메모 붙여넣기]'],
-    ['② 선택한 프로그램 계획서', '계획서 요청 복사', '[고른 번호나 프로그램명]으로 진행할게. 소스의 우리 복지관 프로그램 계획서 양식 그대로 상세 계획서를 써 줘. 행사에 꼭 필요한데 아직 확정되지 않은 정보만 알려 줘.'],
-    ['③ 모집 홍보물', '홍보물 요청 복사', '방금 확인한 계획서를 바탕으로 [모집 포스터 / 카드뉴스 / 인포그래픽 중 선택]를 만들어 줘. 확정된 모집 정보만 쓰고, 작은 화면에서도 읽히게 만들어 줘.'],
-    ['④ 활동 후기 사진', '후기 요청 복사', '공개·사용 허락을 받은 실제 활동 사진을 첨부했어. 사람과 현장을 그대로 살리고 사진을 보기 좋게 배치해 활동 기록 이미지로 디자인해 줘. 실제로 하지 않은 활동이나 사람은 만들지 말아 줘.\n[실제 활동 사진 첨부 및 확인된 후기 내용]']
+  const firstBase='이번 회의 메모 한 장으로 시작할게. 중요한 누락이나 서로 다른 사실만 한 번에 확인해 줘. 진행할 수 있으면 회의록 초안과 서로 다른 프로그램 제안서 2~3안을 만들어 줘. 빈 서식이 있으면 항목과 순서를 유지하고, 없는 사실은 [확인 필요]로 둬. 제안서를 비교한 뒤 내가 하나를 골라야 상세 계획서를 작성해 줘.';
+  const more=[
+    ['plan','① 프로그램 계획서','[고른 안 번호 또는 이름]으로 진행할게. 선택한 프로그램의 상세 계획서를 만들어 줘. 소스에 우리 복지관 빈 계획서가 있으면 항목·순서·표 그대로 쓰고, 확정된 내용과 [확인 필요]를 구분해 줘.'],
+    ['poster','② 모집 홍보 이미지','승인한 계획서로 [모집 포스터 / 카드뉴스 / 인포그래픽 중 한 가지]를 만들어 줘. 확정된 일정·장소·신청 정보만 써 줘. 이미지 생성이 가능하면 보여주고, 안 되면 제작용 프롬프트와 배치안을 줘.'],
+    ['photos','③ 실제 활동사진 기록','공개·사용 허락받은 활동사진과 활동 메모를 올렸어. 실제 인물과 현장을 바꾸지 말고 사진을 배치해 활동기록·후기 이미지로 만들어 줘. 없는 장면이나 참여자 반응을 만들지 말아 줘.']
   ];
-  for (const [name, caption, prompt] of prompts) {
-    const row = document.createElement('details');
-    row.style.cssText = 'padding:8px 0;border-top:1px solid #e8d7c6;min-width:0';
-    const summary = document.createElement('summary');
-    summary.textContent = name;
-    summary.style.cssText = 'cursor:pointer;font-weight:750;color:#374c3f';
-    const content = document.createElement('textarea');
-    content.readOnly = true;
-    content.rows = name === '프로젝트 지침' ? 9 : 4;
-    content.setAttribute('aria-label', name);
-    const current = () => name.startsWith('①') && memo.value.trim() ? prompt.replace('[회의 메모 붙여넣기]', () => memo.value.trim()) : prompt;
-    content.value = current();
-    if (name.startsWith('①')) {
-      memo.addEventListener('input', () => { content.value = current(); });
-      row.open = true;
-    }
-    content.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:8px;border:1px solid #c8bbac;border-radius:7px;color:#243d32;background:white;font:inherit;resize:vertical';
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'btn mini';
-    copy.style.minHeight = '36px';
-    copy.textContent = caption;
-    const status = document.createElement('span');
-    status.setAttribute('role','status');
-    status.style.marginLeft = '8px';
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(current());
-        status.textContent = '복사했어요.';
-      } catch (_) {
-        content.focus();
-        content.select();
-        try {
-          status.textContent = document.execCommand('copy') ? '복사했어요.' : '선택된 문구를 복사해 주세요.';
-        } catch (_) { status.textContent = '선택된 문구를 복사해 주세요.'; }
-      }
-    });
-    row.append(summary, content, copy, status);
-    panel.append(row);
-  }
-  const marked = dwRender;
-  const show = () => {
-    if (DWG === 'pr' && DWT === key) {
-      title.textContent = '회의메모 프로젝트';
-      document.getElementById('dw-tag').textContent = '메모 → 회의록 → 프로그램 기획 → 모집 홍보 → 활동기록';
-      document.getElementById('v-drawer')?.classList.add('gh-pr');
-      body.replaceChildren(panel);
-    }
+  const sample='[교육용 가상 메모] 성인 발달장애인 스마트폰 생활 연습을 논의했어요. 소그룹 10명 내외, 회당 50분을 검토 중입니다. 쉬운 그림 순서표는 준비하기로 했어요. 날짜·장소·예산은 미정입니다.';
+  const lines=t=>'<div class="ins">'+t.split(/\n+/).filter(Boolean).map(l=>row(esc(l))).join('')+'</div>';
+  function memoFirst(){return firstBase+'\n\n[이번 회의 메모]\n'+(memoText.trim()||'(메모를 여기에 붙여넣어 주세요.)');}
+  const style=document.createElement('style');
+  style.textContent='#v-drawer:has(#dw-body.gh-meeting-layout) #dw-in{display:none}#dw-body.gh-meeting-layout #gh-memo-text{width:100%;box-sizing:border-box;min-height:112px;border:1px solid #c6cfc2;border-radius:8px;padding:10px;font:inherit;background:white;resize:vertical}#gh-meeting-follow .ins{margin-bottom:8px}#gh-meeting-follow .btn{margin:0 0 9px}#dw-body.gh-meeting-layout .gh-l,#dw-body.gh-meeting-layout .gh-r{min-width:0}#dw-body.gh-meeting-layout .project-entry-path b{color:#172b49;text-decoration-line:underline;text-decoration-color:#e6a6aa;text-decoration-thickness:1px;text-underline-offset:3px}';
+  document.head.appendChild(style);
+  const base=dwRender;
+  dwRender=function(){
+    const out=base.apply(this,arguments);
+    body.classList.remove('gh-meeting-layout');
+    if(DWG!=='pr'||DWT!==key)return out;
+    title.textContent=name;
+    document.getElementById('dw-tag').textContent='회의록 · 프로그램 제안서 · 계획서 · 홍보 이미지 · 활동사진';
+    document.getElementById('v-drawer').classList.add('gh-pr');
+    document.getElementById('dw-seas-w').hidden=true;
+    DWTXT.proj=name;DWTXT.ins=guide;DWTXT.first=memoFirst();
+    for(const [id,,prompt] of more)DWTXT['gh-memo-'+id]=prompt;
+    const nav='<ol class="project-entry-path"><li><b>ChatGPT → 프로젝트 → 새 프로젝트</b></li><li><b>이름 붙여넣기 → 만들기</b></li><li><b>프로젝트 설정 → 지침 붙여넣기 → 저장</b></li><li><b>새 대화 → 첫 대화 붙여넣기</b></li></ol>';
+    const src='<table class="src"><tr><td><b>이번 회의 메모 한 장</b><br><span>아래에 적으면 첫 대화에 자동으로 들어갑니다.</span></td></tr><tr><td><b>선택: 빈 회의록·프로그램 계획서·제안서 서식</b><br><span>우리 양식에 맞출 때 프로젝트 소스에 읽을 수 있는 PDF로 올리세요.</span></td></tr><tr><td><b>선택: 해당 사업 지침</b><br><span>특정 사업 기준에 맞춰야 할 때만 추가하세요.</span></td></tr></table><p class="dw-no">실명·연락처·상담 원본은 빼세요. 사진은 활동 뒤, 사용이 허락된 것만 올리세요.</p>';
+    const memoBox='<label for="gh-memo-text"><b>이번 회의 메모 한 장</b></label><textarea id="gh-memo-text" rows="5" placeholder="회의 때 적은 메모를 그대로 붙여넣으세요.">'+esc(memoText)+'</textarea><p class="s">메모가 첫 대화에 바로 반영돼요. 페이지를 새로고침하면 사라집니다.</p><button type="button" class="btn mini" id="gh-memo-sample">가상 메모 예시 넣기</button>';
+    const follow='<div id="gh-meeting-follow">'+more.map(([id,cap,p])=>'<p><b>'+esc(cap)+'</b></p>'+lines(p)+cpBtn('gh-memo-'+id,'요청문 복사')).join('')+'</div>';
+    body.innerHTML='<div class="gh-l">'+
+      step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+name+'</b>')+'</div>'+nav,cpBtn('proj','이름 복사'))+
+      step(3,'소스와 회의 메모',src+memoBox)+
+      step(5,'이어서 만들기',follow)+
+      '</div><div class="gh-r">'+
+      step(2,'프로젝트 지침','<p class="s">복사해서 프로젝트 설정의 지침에 한 번 넣으세요.</p>'+lines(guide),cpBtn('ins','지침 복사'))+
+      step(4,'첫 대화','<p class="s">이 프로젝트의 새 채팅에 붙여넣으세요. 회의록과 프로그램 제안서 2~3안부터 시작합니다.</p><div id="gh-memo-first">'+lines(DWTXT.first)+'</div>',cpBtn('first','첫 대화 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>')+
+      '</div>';
+    body.classList.add('gh-grid','gh-meeting-layout');
+    body.querySelector('.gh-r .dw-step:first-child')?.classList.add('gh-ins');
+    body.querySelector('.gh-r .dw-step:last-child')?.classList.add('gh-first');
+    const input=document.getElementById('gh-memo-text');
+    const preview=document.getElementById('gh-memo-first');
+    input.addEventListener('input',()=>{memoText=input.value;DWTXT.first=memoFirst();preview.innerHTML=lines(DWTXT.first);});
+    document.getElementById('gh-memo-sample').addEventListener('click',()=>{if(!input.value.trim()){input.value=sample;input.dispatchEvent(new Event('input',{bubbles:true}));}input.focus();});
+    return out;
   };
-  dwRender = function () {
-    const result = marked.apply(this, arguments);
-    show();
-    return result;
+  const oldOpen=openDW;
+  openDW=function(route){
+    if(route!=='dw-'+key)return oldOpen.apply(this,arguments);
+    DWG='pr';DWT=key;return dwRender();
   };
-  const openProjectTab = openDW;
-  openDW = function (route) {
-    if (route !== 'dw-' + key) return openProjectTab.apply(this, arguments);
-    DWG = 'pr';
-    DWT = key;
-    return dwRender();
-  };
-  if (location.hash === '#dw-' + key) go('dw-' + key);
-  else if (DWG === 'pr') dwRender();
+  if(location.hash==='#dw-'+key)go('dw-'+key);
+  else if(DWG==='pr')dwRender();
 })();
 
 /* Compact only the four project views, without changing mobile touch targets or images. */
