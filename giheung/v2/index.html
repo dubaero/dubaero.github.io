@@ -429,7 +429,7 @@ table.form.sm2 th,table.form.sm2 td{font-size:14px;padding:5px 7px}
 .d-table{width:100%;border-collapse:collapse;margin:.4em 0;font-size:.95em}.d-table th,.d-table td{border:1px solid #666;padding:7px 9px;vertical-align:top;text-align:left;word-break:keep-all;line-height:1.6}.d-table th{background:#EEF2EA;text-align:center;vertical-align:middle;white-space:nowrap;width:1%}
 .d-sign{text-align:right;margin-top:8px;line-height:1.9}.d-sign p{margin:0;white-space:pre}.d-sign-n{display:inline-block;min-width:6em;border-bottom:1px solid #999;text-align:center}
 
-.mst u,.vbr u,.nbg u,.hwpn u,.dkt u,.sc u,.ins u,.out u,.pjsrc u{background:none!important;text-decoration:underline;text-decoration-color:#e03131;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.mst u,.vbr u,.nbg u,.hwpn u,.dkt u,.sc u,.ins u,.out u,.pjsrc u{background:#FEF9C3!important;text-decoration:underline;text-decoration-color:#DC2626;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .ins{display:grid;gap:2px}.ins .r{display:grid;grid-template-columns:1fr 250px;gap:10px;align-items:start}.ins .r.solo{grid-template-columns:1fr}.ins .r>div:first-child{font-size:15.5px;line-height:1.65}
 .ins mark.hl{background:#fff3a0;font-weight:800;padding:1px 3px;border-radius:3px}.ins .note{font-size:13.5px;line-height:1.5;color:#5c4a12;background:#fffbe6;border:1px solid #f3e3a0;border-radius:8px;padding:6px 9px}.ins .note b{display:block;color:#ad7a00}
 .pjw{margin:6px 0;font-size:14.5px;color:var(--sub)}.pjw b{color:var(--ink)}
@@ -729,7 +729,12 @@ const F=(k,d)=>V(k)||('['+(d||FIELDS[k]||k)+']');
 const M=s=>'⟦'+s+'⟧';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tight=t=>String(t).replace(/\n[ \t]*(\n[ \t]*)+/g,'\n');
-const fmt=s=>esc(s).replace(/⟦(.*?)⟧/g,'<mark>$1</mark>');
+const fmt=s=>{let t=esc(String(s==null?'':s));
+ t=t.replace(/(^|\n)([ \t]*)(너는[^\n]{0,180}?[.。])(?=\n|$)|(\[(?:확인\s*필요|판독\s*불가|불명확)\])|(지어내지[^.\n⟦⟧]{0,24}(?:마|말고|않)[^.\n⟦⟧]{0,12})|((?:서식|칸 이름|칸|항목)[^.\n⟦⟧]{0,14}그대로)|((?:실명|가명)[^.\n0-9⟦⟧]{0,24})|((?:단계마다|각 단계|단계가 끝날)[^.\n⟦⟧]{0,24}(?:멈추|기다)[^.\n⟦⟧]{0,18})|(개인정보[^.\n⟦⟧]{0,24})/gm,function(m,a,b,c,d,e,f,g,h){
+  if(c){return (a||'')+(b||'')+'<span class="khl">'+c+'</span>'}
+  return '<span class="khl">'+m+'</span>';
+ });
+ return t.replace(/⟦([\s\S]*?)⟧/g,'<mark>$1</mark>')};
 const plain=s=>String(s).replace(/[⟦⟧]/g,'');
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 async function copyTxt(t){t=plain(t);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('복사했어요')}
@@ -2972,10 +2977,10 @@ if(typeof VIEW!=='undefined'&&VIEW==='photo')render();
   #app .view .xbox,
   #app .view .ins .note{
     text-decoration:underline;
-    text-decoration-color:rgba(180,83,9,.62);
-    text-decoration-thickness:1px;
+    text-decoration-color:#DC2626;
+    text-decoration-thickness:1.5px;
     text-underline-offset:3px;
-    -webkit-text-decoration-color:rgba(180,83,9,.62);
+    -webkit-text-decoration-color:#DC2626;
   }
   /* 지침 박스 안의 제목은 밑줄 한 번만(자식 밑줄 겹침 방지) */
   #app .view .tipbox .tt,
@@ -2983,6 +2988,25 @@ if(typeof VIEW!=='undefined'&&VIEW==='photo')render();
   #app .view .warnl b,
   #app .view .hwpn b{text-decoration:none}
 }
+</style>
+<style id="hl-red-1203">
+/* 2026.12.03 중요 표현(역할·규칙·맥락): 연한 노란 바탕 + 가는 붉은 밑줄 · 주황 강조 제거 */
+mark,.out mark,.pbox mark,.docv mark,.jxpv mark,.bb mark,.d-table mark,.pane mark,
+.ins mark,.ins mark.hl,.khl,.out .khl,.pbox .khl{
+ background:#FEF9C3!important;
+ color:#1d2826!important;
+ text-decoration:underline!important;
+ text-decoration-color:#DC2626!important;
+ -webkit-text-decoration-color:#DC2626!important;
+ text-decoration-thickness:1.5px!important;
+ text-underline-offset:3px!important;
+ font-weight:800;
+ border-radius:3px;
+ padding:0 2px;
+ box-shadow:none!important;
+ -webkit-box-decoration-break:clone;
+ box-decoration-break:clone}
+.stp{background:#FEF9C3!important;color:#1d2826!important;text-decoration:underline!important;text-decoration-color:#DC2626!important;-webkit-text-decoration-color:#DC2626!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important;font-weight:700}
 </style>
 </body>
 </html>

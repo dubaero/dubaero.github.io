@@ -312,7 +312,7 @@ a.b-how{text-decoration:none;display:inline-block}
 .aig ul.ok li::marker{content:"✓  ";color:var(--ok);font-weight:700}
 .aig ul.miss li::marker{content:"!  ";color:var(--point);font-weight:700}
 .aig-p{white-space:pre-wrap;font-family:inherit;font-size:15.7px;line-height:1.7;background:var(--soft2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-height:430px;overflow:auto}
-.aig-p mark,.box pre mark{background:#FCE3D3;color:#7A2E14;padding:0 2px;border-radius:3px}
+.aig-p mark,.box pre mark{background:#FEF9C3;color:#1d2826;padding:0 2px;border-radius:3px}
 .aig-acts .btn{padding:8px 12px}
 .navy-note{background:#EEF2F8;border:1px solid #CBD5E6;color:#24324F;border-radius:10px;padding:10px 13px;font-size:15.2px;margin-top:12px;line-height:1.65}
 .tscroll{overflow-x:auto}
@@ -2124,7 +2124,7 @@ function aiMiss(mode){var a=['서식을 첨부하지 않고 "써 줘"만 하면 
   if(mode==='rec')a.push('받아쓴 글을 확인하지 않고 바로 서식을 채우면, 잘못 들은 말이 그대로 기록에 남아요.');
   if(CF.cat==='상담')a.push('실제 상담 녹음·메모는 기관 지침에서 외부 AI 사용이 허용되는지 먼저 확인해요.');return a;}
 var FIXM=/^(확인 필요|불명확|판독 불가|이용자A|가족A|메모|자료|청소년C|받아쓴 글.*|행사 정보.*|1단계.*|2단계.*)$/;
-function markP(t){return esc(t).replace(/\[([^\]\n]{1,40})\]/g,function(m,x){return FIXM.test(x)?m:'<mark>['+x+']</mark>';});}
+function markP(t){return esc(t).replace(/\[([^\]\n]{1,40})\]/g,function(m,x){return FIXM.test(x)?(/^(확인 필요|불명확|판독 불가)$/.test(x)?'<span class="chk">'+m+'</span>':m):'<mark>['+x+']</mark>';});}
 function renderAI(){
   if(!CF||CF.id==='budget'){$('#f-aig').hidden=true;return;}$('#f-aig').hidden=false;
   var hasRec=!!RECW[CF.id];var modes=CF.id==='satis'?[['memo','응답이 모였어요']]:[['memo',CF.cat==='사업'?'자료가 있어요':'메모·글이 있어요']].concat(hasRec?[['rec','녹음이 있어요']]:[]).concat([['none','아직 자료가 없어요']]);if(CF.id==='satis')AMODE='memo';
@@ -6146,9 +6146,63 @@ main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:a
 <style id="giheung-guideline-ul-1202">
 /* 2026.12.02 안내·지침·주의 문구에 밑줄(화면 표시용) */
 @media screen{
-  .warn,.guide p,.ins .note,.gdesc,.tipbox{text-decoration:underline;text-decoration-color:rgba(180,83,9,.62);text-decoration-thickness:1px;text-underline-offset:3px;-webkit-text-decoration-color:rgba(180,83,9,.62)}
+  .warn,.guide p,.ins .note,.gdesc,.tipbox{text-decoration:underline;text-decoration-color:#DC2626;text-decoration-thickness:1.5px;text-underline-offset:3px;-webkit-text-decoration-color:#DC2626}
   .gdesc b,.tipbox .tt,.guide p b{text-decoration:none}
 }
 </style>
+<style id="hl-red-1203">
+/* 2026.12.03 중요 표현(역할·규칙·맥락): 연한 노란 바탕 + 가는 붉은 밑줄 · 주황 강조 제거 */
+mark,.aig-p mark,.box pre mark,.ins mark,.ins mark.hl,.guide mark,.khl{
+ background:#FEF9C3!important;
+ color:#1d2826!important;
+ text-decoration:underline!important;
+ text-decoration-color:#DC2626!important;
+ -webkit-text-decoration-color:#DC2626!important;
+ text-decoration-thickness:1.5px!important;
+ text-underline-offset:3px!important;
+ font-weight:800;
+ border-radius:3px;
+ padding:0 2px;
+ box-shadow:none!important;
+ -webkit-box-decoration-break:clone;
+ box-decoration-break:clone}
+.khl,.chk{background:#FEF9C3;color:#1d2826;border-radius:3px;padding:0 2px;text-decoration:underline;text-decoration-color:#DC2626;-webkit-text-decoration-color:#DC2626;text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:800;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#dw-body .stp{background:#FEF9C3;color:#1d2826;text-decoration:underline;text-decoration-color:#DC2626;text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:700}
+</style>
+<script id="hl-red-1203-js">
+/* 2026.12.03 화면 표시용 강조: 복사·전달되는 원문 텍스트는 그대로 두고, 보이는 글에만 붉은 밑줄을 입힘 */
+(function(){
+ var RE=new RegExp('\\[(확인\\s*필요|판독\\s*불가|불명확)\\]|(너는[^\\n.]{0,180}[.。])|(지어내지[^.\\n]{0,24}(?:마|말고|않)[^.\\n]{0,12})|((?:서식|칸 이름|칸|항목)[^.\\n]{0,14}그대로)|((?:실명|가명)[^.\\n0-9]{0,24})|((?:단계마다|각 단계|단계가 끝날)[^.\\n]{0,24}(?:멈추|기다)[^.\\n]{0,18})|(개인정보[^.\\n]{0,24})','g');
+ var SEL='#dw-body,.aig-p,.box pre,.guide,.warn,.gdesc,.tipbox,.ins .r>div:first-child';
+ function skip(el){for(var n=el;n&&n.nodeType===1;n=n.parentNode){var c=' '+n.className+' ';if(/ (khl|chk|stp) /.test(c))return true;var t=n.tagName;if(t==='MARK'||t==='BUTTON'||t==='A'||t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA')return true}return false}
+ function one(node){
+  var t=node.nodeValue;if(!t||t.length<2)return;RE.lastIndex=0;
+  var m,last=0,frags=null;
+  while((m=RE.exec(t))){
+   if(!m[0]){RE.lastIndex++;continue}
+   if(!frags)frags=[];
+   if(m.index>last)frags.push(document.createTextNode(t.slice(last,m.index)));
+   var sp=document.createElement('span');sp.className='khl';sp.textContent=m[0];frags.push(sp);
+   last=m.index+m[0].length;
+  }
+  if(!frags)return;
+  if(last<t.length)frags.push(document.createTextNode(t.slice(last)));
+  var f=document.createDocumentFragment();frags.forEach(function(x){f.appendChild(x)});
+  node.parentNode.replaceChild(f,node);
+ }
+ function scan(){
+  var roots=document.querySelectorAll(SEL);if(!roots.length)return;
+  for(var r=0;r<roots.length;r++){
+   var w=document.createTreeWalker(roots[r],NodeFilter.SHOW_TEXT,null),list=[];
+   while(w.nextNode())list.push(w.currentNode);
+   for(var i=0;i<list.length;i++){if(!skip(list[i].parentNode))one(list[i])}
+  }
+ }
+ var tm=null;
+ function soon(){clearTimeout(tm);tm=setTimeout(scan,60)}
+ if(document.body){new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});scan()}
+ else document.addEventListener('DOMContentLoaded',function(){new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});scan()});
+})();
+</script>
 </body>
 </html>
