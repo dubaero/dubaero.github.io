@@ -1,0 +1,155 @@
+/* One site frame for the legacy dashboard and the independent tool pages. */
+html:root { zoom:1!important; scrollbar-gutter:stable both-edges; }
+body { margin-inline:0; }
+:root { --gh-page-gutter:clamp(28px,3vw,42px); --gh-page-width:1340px; }
+@media(max-width:700px){:root{--gh-page-gutter:18px;}}
+body > .wrap,
+body > header.top > .wrap {
+  box-sizing:border-box!important;
+  inline-size:100%!important;
+  min-inline-size:0!important;
+  max-inline-size:var(--gh-page-width)!important;
+  margin-inline:auto!important;
+  padding-inline:var(--gh-page-gutter)!important;
+  padding-left:var(--gh-page-gutter)!important;
+  padding-right:var(--gh-page-gutter)!important;
+}
+body > main.wrap > [id^="v-"] { zoom:1!important; }
+body > .wrap > #app { min-inline-size:0; max-inline-size:none; margin-inline:0; }
+body > main.wrap > [id^="v-"]:not([hidden]) { box-sizing:border-box; min-width:0; }
+
+body :is(
+  .gh-tabs a,.gh-tools a,.gh-apps a,.gh-category-links a,.gh-shortcut a,.gh-b3d,.gnb nav button,.qgrid .qm,.qgrid .qm b,
+  .tabs button,.ptabs button,.rtabs button,.atabs .at,.atabs .at b,.gh-tabs a b,.gh-tools a b,.gh-apps a b,
+  .mfx-rtabs button,.gset-apps button,.gset-options button,.aig-app button,.chip,.choose button,.rgrid button b,
+  #dw-tabs button,.dw-tabs button,.htabs button,.htabs button b,.vbar button,.vbar button b,
+  .ghp-tabs button,.gh-vent-cats button,.gb-tabs button,.st-steps button,.nav-tabs a,.nav-tabs button,
+  .fpage .fnav button,.fpage .fnav button b,.fpage [role="tab"],.tpage [role="tab"],[role="tablist"] > button,[role="tablist"] > button b
+) {font-weight:450!important;}
+body :is(.gh-tabs>b,.qb b,.gl,.gbox-h h2,.pane .hd h2,[role="heading"]) {font-weight:700!important;}
+
+/* Readable Korean body copy: emphasize with placement and color, not heavy labels. */
+body :is(#app,main.wrap) :is(button,select,option) {font-weight:450!important;}
+body :is(#app,main.wrap) button :is(b,small,strong) {font-weight:450!important;}
+body :is(#app,main.wrap) :is(
+  p,small,figcaption,dd,.hint,.gh-lead,.gl2,.sub2,.gdesc,.mfx-ih .tip,
+  .work-select-row label span,.dck,.dlab label,.ftb td,.aig-path span,.gset-aside li,
+  .dw-step .s,.src td span,.fr-hint,.fr-t small,.pr-body .muted,.note,.gh-phelp
+) {font-weight:400!important;}
+body :is(#app,main.wrap) :is(
+  h1,h2,h3,h4,[role="heading"],.qb b,.gl,.gh-question legend,.work-pedit label,
+  .mfx-ih b,.bar .t,.d-title,.gh-tabs>b,.gset-subhead,.gset-history b,
+  .gh-project-edit-actions strong
+) {font-weight:700!important;}
+
+/* AI launch accents and generator entry point. */
+body :is(button,a):is([data-ai-brand="gpt"],[data-ai="gpt"],[data-recai="gpt"],[data-myfai="gpt"],[onclick*="workPromptUse('gpt'"],[onclick*="openAI('gpt'"],[href^="https://chatgpt.com/"],[data-project-chatgpt]:not([data-ai-brand]),[href^="https://chatgpt.com/?"]):not([href*="/download"]){--ai-bg:#E5F5ED;--ai-outline:#89BDA9;--ai-ink:#11543E;--ai-hover:#CFEBDC;--ai-logo:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICAgIDxwYXRoIGZpbGw9IiMxNDdiNjYiIGQ9Ik0yMi4yODE5IDkuODIxMWE1Ljk4NDcgNS45ODQ3IDAgMCAwLS41MTU3LTQuOTEwOCA2LjA0NjIgNi4wNDYyIDAgMCAwLTYuNTA5OC0yLjlBNi4wNjUxIDYuMDY1MSAwIDAgMCA0Ljk4MDcgNC4xODE4YTUuOTg0NyA1Ljk4NDcgMCAwIDAtMy45OTc3IDIuOSA2LjA0NjIgNi4wNDYyIDAgMCAwIC43NDI3IDcuMDk2NiA1Ljk4IDUuOTggMCAwIDAgLjUxMSA0LjkxMDcgNi4wNTEgNi4wNTEgMCAwIDAgNi41MTQ2IDIuOTAwMUE1Ljk4NDcgNS45ODQ3IDAgMCAwIDEzLjI1OTkgMjRhNi4wNTU3IDYuMDU1NyAwIDAgMCA1Ljc3MTgtNC4yMDU4IDUuOTg5NCA1Ljk4OTQgMCAwIDAgMy45OTc3LTIuOTAwMSA2LjA1NTcgNi4wNTU3IDAgMCAwLS43NDc1LTcuMDczem0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz4KICA8L3N2Zz4=");background:var(--ai-bg)!important;color:var(--ai-ink)!important;border-color:var(--ai-outline)!important;}
+body :is(button,a):is([data-ai-brand="gpt"],[data-ai="gpt"],[data-recai="gpt"],[data-myfai="gpt"],[onclick*="workPromptUse('gpt'"],[onclick*="openAI('gpt'"],[href^="https://chatgpt.com/"],[data-project-chatgpt]:not([data-ai-brand]),[href^="https://chatgpt.com/?"]):not([href*="/download"]):hover{background:var(--ai-hover)!important;}
+body :is(button,a):is([data-ai-brand="gpt"],[data-ai="gpt"],[data-recai="gpt"],[data-myfai="gpt"],[onclick*="workPromptUse('gpt'"],[onclick*="openAI('gpt'"],[href^="https://chatgpt.com/"],[data-project-chatgpt]:not([data-ai-brand]),[href^="https://chatgpt.com/?"]):not([href*="/download"]):not(:has(img,svg)):not([data-no-brand-icon])::before{content:"";display:inline-block;width:1em;height:1em;margin-inline-end:.35em;vertical-align:-.14em;background:var(--ai-logo) center/contain no-repeat;}
+body :is(button,a):is([data-ai-brand="gpt"],[data-ai="gpt"],[data-recai="gpt"],[data-myfai="gpt"],[onclick*="workPromptUse('gpt'"],[onclick*="openAI('gpt'"],[href^="https://chatgpt.com/"],[data-project-chatgpt]:not([data-ai-brand]),[href^="https://chatgpt.com/?"]):not([href*="/download"]):focus-visible{outline:2px solid var(--ai-ink);outline-offset:2px;}
+body :is(button,a):is([data-ai-brand="gem"],[data-ai="gem"],[data-recai="gem"],[data-myfai="gem"],[onclick*="workPromptUse('gem'"],[onclick*="openAI('gemini'"],[href^="https://gemini.google.com/app"]):not([href*="/download"]){--ai-bg:#ECF1FF;--ai-outline:#A8BDF0;--ai-ink:#284A91;--ai-hover:#DBE6FF;--ai-logo:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiPgogICAgPGRlZnM+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVHdWlkZUdlbUdyYWQiIHgxPSIxMiIgeTE9Ijg4IiB4Mj0iODgiIHkyPSIxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRDOTdGRiIvPgogICAgICAgIDxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM0Mjg1RjQiLz4KICAgICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5Qjg0QzQiLz4KICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwvZGVmcz4KICAgIDxwYXRoIGZpbGw9InVybCgjZHVHdWlkZUdlbUdyYWQpIiBkPSJNNTAgNWMyLjcgMjQuNCAxNy45IDM5LjYgNDIuMyA0Mi4zdjUuNEM2Ny45IDU1LjQgNTIuNyA3MC42IDUwIDk1Yy0yLjctMjQuNC0xNy45LTM5LjYtNDIuMy00Mi4zdi01LjRDMzIuMSA0NC42IDQ3LjMgMjkuNCA1MCA1WiIvPgogIDwvc3ZnPg==");background:var(--ai-bg)!important;color:var(--ai-ink)!important;border-color:var(--ai-outline)!important;}
+body :is(button,a):is([data-ai-brand="gem"],[data-ai="gem"],[data-recai="gem"],[data-myfai="gem"],[onclick*="workPromptUse('gem'"],[onclick*="openAI('gemini'"],[href^="https://gemini.google.com/app"]):not([href*="/download"]):hover{background:var(--ai-hover)!important;}
+body :is(button,a):is([data-ai-brand="gem"],[data-ai="gem"],[data-recai="gem"],[data-myfai="gem"],[onclick*="workPromptUse('gem'"],[onclick*="openAI('gemini'"],[href^="https://gemini.google.com/app"]):not([href*="/download"]):not(:has(img,svg)):not([data-no-brand-icon])::before{content:"";display:inline-block;width:1em;height:1em;margin-inline-end:.35em;vertical-align:-.14em;background:var(--ai-logo) center/contain no-repeat;}
+body :is(button,a):is([data-ai-brand="gem"],[data-ai="gem"],[data-recai="gem"],[data-myfai="gem"],[onclick*="workPromptUse('gem'"],[onclick*="openAI('gemini'"],[href^="https://gemini.google.com/app"]):not([href*="/download"]):focus-visible{outline:2px solid var(--ai-ink);outline-offset:2px;}
+body :is(button,a):is([data-ai-brand="cla"],[data-ai="cla"],[data-recai="cla"],[data-myfai="cla"],[onclick*="workPromptUse('cla'"],[onclick*="openAI('claude'"],[href^="https://claude.ai/new"]):not([href*="/download"]){--ai-bg:#FFF1E6;--ai-outline:#D8A78E;--ai-ink:#743B24;--ai-hover:#F9E0D2;--ai-logo:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiPgogICAgPGcgc3Ryb2tlPSIjQjg1NzM2IiBzdHJva2Utd2lkdGg9IjkuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDMwIDUwIDUwKSIvPgogICAgICA8bGluZSB4MT0iNTAiIHkxPSI0IiB4Mj0iNTAiIHkyPSIzMiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNTAgNTApIi8+CiAgICAgIDxsaW5lIHgxPSI1MCIgeTE9IjQiIHgyPSI1MCIgeTI9IjMyIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDEyMCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDE1MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDE4MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDIxMCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDI0MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDI3MCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDMwMCA1MCA1MCkiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNCIgeDI9IjUwIiB5Mj0iMzIiIHRyYW5zZm9ybT0icm90YXRlKDMzMCA1MCA1MCkiLz4KICAgIDwvZz4KICA8L3N2Zz4=");background:var(--ai-bg)!important;color:var(--ai-ink)!important;border-color:var(--ai-outline)!important;}
+body :is(button,a):is([data-ai-brand="cla"],[data-ai="cla"],[data-recai="cla"],[data-myfai="cla"],[onclick*="workPromptUse('cla'"],[onclick*="openAI('claude'"],[href^="https://claude.ai/new"]):not([href*="/download"]):hover{background:var(--ai-hover)!important;}
+body :is(button,a):is([data-ai-brand="cla"],[data-ai="cla"],[data-recai="cla"],[data-myfai="cla"],[onclick*="workPromptUse('cla'"],[onclick*="openAI('claude'"],[href^="https://claude.ai/new"]):not([href*="/download"]):not(:has(img,svg)):not([data-no-brand-icon])::before{content:"";display:inline-block;width:1em;height:1em;margin-inline-end:.35em;vertical-align:-.14em;background:var(--ai-logo) center/contain no-repeat;}
+body :is(button,a):is([data-ai-brand="cla"],[data-ai="cla"],[data-recai="cla"],[data-myfai="cla"],[onclick*="workPromptUse('cla'"],[onclick*="openAI('claude'"],[href^="https://claude.ai/new"]):not([href*="/download"]):focus-visible{outline:2px solid var(--ai-ink);outline-offset:2px;}
+
+.gh-generator-primary .qb {background:#E9F6F2!important;border:1px solid #A5C8BA!important;border-radius:9px;}
+.gh-generator-primary .qb i {background:#286D59!important;color:#fff!important;}
+.gh-generator-primary .chip {background:#F2FAF6!important;color:#21483A!important;border-color:#B9D6C9!important;}
+.gh-generator-primary .chip.on {background:#D1EDE1!important;border-color:#287158!important;color:#173F32!important;box-shadow:inset 0 -2px 0 #287158;}
+
+
+
+/* Common typeface on every screen. Do not restyle lettering inside logos or screenshots. */
+@font-face{font-family:"Pretendard Variable";src:url("https://ai-biseo.github.io/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap;}
+:root{--gh-ui-font:"Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+html body,html body :not(svg,svg *){font-family:var(--gh-ui-font)!important;}
+.gh-apps a .gh-canva-logo,.atabs .at .gh-canva-logo{width:22px;height:22px;flex:none;display:inline-block;object-fit:contain;margin-inline:2px;}
+
+/* Prompt generator only: pale question bars use navy ink; active choices use white. */
+#app .view:has(.gh-generator-primary) .qrow .qb {
+ background:#e4f4ef!important;color:#122d4d!important;border:1px solid #b5d6cb!important;box-shadow:none!important;flex-wrap:wrap;
+}
+#app .view:has(.gh-generator-primary) .qrow .qb :is(b,small,em) {color:#122d4d!important;}
+#app .view:has(.gh-generator-primary) .qrow .qb i {color:#fff!important;background:#24536a!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip:not(.on) {background:#f6fcfa!important;color:#122d4d!important;border-color:#b6d2cc!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip.on {background:#24536a!important;color:#fff!important;border-color:#24536a!important;box-shadow:none!important;font-weight:650!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip.on :is(b,span,small) {color:inherit!important;}
+#app .view:has(.gh-generator-primary) .qrow .chip:focus-visible {outline:2px solid #122d4d;outline-offset:2px;}
+
+
+/* Home-only hierarchy: destination names stand out; ordinary copy stays light. */
+body #app .ghome :is(.gh-tabs a,.gh-tabs a b,.gboard .bd-btn,.gboard .bd-btn b,.qgrid button,.qgrid a,.qgrid button b,.qgrid a b,.gh-tools a,.gh-apps a,.gh-apps a b,.gh-tools a b,.bd-up button) {font-weight:750!important;}
+body #app .ghome .gh-apps small{font-weight:500!important;}
+body #app .ghome .gboard .bd-btn{color:#183a30!important;}
+.gh-home-app-icon,.atabs .at .gh-home-app-icon{display:inline-block;width:21px;height:21px;flex:none;color:#164454;vertical-align:middle;}
+.gh-apps :is(.gh-logo,.gh-canva-logo){width:22px!important;height:22px!important;flex:none}
+.atabs .at .gh-home-app-icon{width:24px;height:24px}
+
+/* Marker backgrounds only, not panel, button, badge, or comparison table colors. */
+body mark:not(:is(#R .work-pout mark,#R .docv mark)),
+body #dw-body mark.hl,
+body .jx :is(.jx-pv,.jx-msg pre) .o,body #jx-p-pv .o,body .jx .jx-legend .lo {
+ background:linear-gradient(transparent 49%,#ffe35e 49%)!important;color:#192d2a!important;
+}
+
+/* Compact controls, with whitespace where the reassurance and action are read. */
+#v-heart #h2-tool{padding:10px 12px!important;}
+#v-heart #h2-tool .htabs{margin:0 auto 8px!important;gap:8px!important;}
+#v-heart #h2-tool .htabs button{min-height:35px!important;padding:4px 7px!important;gap:5px!important;font-size:14px!important;line-height:1.2!important;border-radius:10px!important;}
+#v-heart #h2-tool .htabs .htab-t{font-size:14px!important;}
+#v-heart #h2-tool .htabs .htab-ic{width:24px!important;height:24px!important;}
+#v-heart #h2-tool .hk{margin:3px 0!important;}
+#v-heart #h2-tool .hcols{gap:14px;align-items:start;min-height:0;}
+#v-heart #h2-tool .hcols #h2-in{min-height:60px!important;height:65px!important;font-size:14px!important;padding:7px 9px!important;resize:vertical;}
+#v-heart #h2-tool .hcols .hk-m{margin:4px 0!important;font-size:14px!important;}
+#v-heart #h2-tool #h2-mood{gap:4px!important;}
+#v-heart #h2-tool #h2-mood button,#v-heart #h2-tool .hcols .mic{padding:3px 8px!important;font-size:13.5px!important;min-height:26px!important;margin:0!important;line-height:1.3!important;}
+#v-heart #h2-tool .hcols .warn{font-size:13px!important;margin-block:5px!important;}
+#v-heart #h2-out.five{padding:10px 12px!important;}
+#v-heart #h2-out.five h4{margin:0 0 9px!important;}
+#v-heart #h2-out.five>p{margin:0 0 8px!important;font-size:14.5px!important;line-height:1.5!important;white-space:normal;}
+#v-heart #h2-out .rest-row{margin:10px 0 6px!important;padding:8px 0 0;gap:9px!important;border-top:1px solid #e1d6c8;}
+#v-heart #h2-out .rest-row svg.zz{width:75px!important;height:80px!important;}
+#v-heart #h2-out .rest-row p.rest{flex:1 1 142px;min-width:0;font-size:14px!important;line-height:1.5!important;border-radius:10px;}
+#v-heart #h2-out .rest-next{font-size:13px!important;}
+#v2-tool .sgrid>div:first-child :is(.lvbtns,#v2-cats,.vsg){gap:4px!important;}
+#v2-tool .sgrid>div:first-child :is(.lvbtns,#v2-cats,.vsg) button {font-size:13.5px!important;line-height:1.3!important;padding:4px 7px!important;min-height:25px!important;}
+#v2-tool #v2-emp .v3 {white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15px!important;line-height:1.55!important;padding:7px 9px!important;margin:0 0 7px!important;}
+#v2-tool #v2-emp p {font-size:14.5px!important;line-height:1.55!important;margin:8px 0 0!important;}
+#v2-tool .zzv{gap:7px!important;}
+#v2-tool .zzv-f{width:120px!important;height:131px!important;}
+#v2-tool .zzv-f svg{width:121px!important;height:132px!important;}
+@media(min-width:900px){
+ #v-heart #h2-tool .hcols{grid-template-columns:minmax(0,0.83fr) minmax(0,1.17fr)!important;}
+ #v2-tool.fitbox>.sgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;}
+}
+@media(max-width:640px){
+ #v-heart #h2-tool .htabs button{flex-direction:row!important;min-height:39px!important;padding:4px 5px!important;gap:4px!important;}
+ #v-heart #h2-tool .htabs .htab-ic{width:17px!important;height:17px!important;}
+ #v-heart #h2-tool .htabs .htab-t{font-size:13px!important;line-height:1.18;word-break:keep-all;overflow-wrap:anywhere;}
+}
+
+/* The home artwork should show the full source, even on shorter screens. */
+body.home-mode .ghome .gvis-img{min-width:0;padding:0!important;}
+body.home-mode .ghome .gvis-img img{
+  display:block;inset:0;inline-size:100%;block-size:100%;margin:0!important;
+  object-fit:contain!important;object-position:center center!important;
+}
+body.home-mode .ghome .gvis-img::before{display:none!important}
+@media(max-width:899px){
+  body.home-mode .ghome .gvis{grid-template-columns:minmax(0,1fr)!important}
+  body.home-mode .ghome .gvis-txt{min-width:0;padding-inline:clamp(12px,4vw,22px)!important}
+  body.home-mode .ghome .gvis-img{width:100%;max-width:100%;aspect-ratio:900/484}
+}
+
+/* giheung-interior-type-1201: guide copy only, not navigation or captures. */
+@media screen {
+  #app #R :is(.gh-lesson,.gh-lesson p,.gh-l-steps li,.gh-l-result figcaption strong,.aig,.aig-steps li,.ap2 .ai-hero p,.howslide li p) {font-size:15px}
+  #app #R .gh-overview-source table,
+  #app #R .gh-focus-detail :is(th,td),
+  #app #R .gh-source-hint {font-size:14px}
+}
