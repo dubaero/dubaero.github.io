@@ -841,7 +841,7 @@ VIEWS.home=()=>`<div class="hp">
 <section class="col"><h3>업무 바로가기</h3><div class="qg" id="hq">${HQ.map(([k,ic,n,d])=>`<button class="q" data-k="${n} ${d}" onclick="go('${k}')">${sv(ic)}<b>${n}</b><span>${d}</span></button>`).join('')}</div>
 </section>
 <section class="col"><h3>AI 앱 활용법<small>기능 · 사용법 · 프롬프트</small></h3><div class="hai">${HA.map((h,i)=>`<button data-aib="x" data-k="${h[0]}" style="--c:${h[2]}" onclick="S.app=${i};S.fc=0;save();go('apps')"><span class="lg lgo" aria-hidden="true">${GIHEUNG_GROUP_HOME_ICONS[h[0]]||h[3]}</span><b>${h[0]}</b><span class="d">${h[1]}</span><span class="go">›</span></button>`).join('')}</div>
-<div class="ghelp"><b>꼭 지켜요</b> 실명 대신 이용자A · 주민번호·진단명·연락처 넣지 않기 · AI 초안은 직접 확인</div></section>
+<div class="ghelp"><b>꼭 지켜요</b> 실명 대신 이용자A · 주민번호·연락처·상담 내용 넣지 않기 · AI 초안은 직접 확인</div></section>
 </div></div>`;
 function hsearch(q){q=q.trim();document.querySelectorAll('#hl li,#hq .q,.hai button').forEach(e=>{const m=!q||e.dataset.k.includes(q);e.style.opacity=m?1:.3;e.classList.toggle('on',!!q&&m)})}
 
@@ -983,7 +983,7 @@ function blocksHTML(B){  return B.map(b=>{
 
 
 /* ---- 서식 미리보기·결재란·서명·항목 넣고 빼기 (그룹홈 방식) ---- */
-const SGD={0:[],2:['담당','관장'],3:['담당','팀장','관장'],4:['담당','팀장','부장','관장']};
+const SGD={0:[],2:['담당','센터장'],3:['담당','팀장','센터장'],4:['담당','팀장','부장','센터장']};
 function sgc(){S.sg=S.sg||{n:3,labels:SGD[3].slice(),sign:true};return S.sg}
 function sgN(n){const c=sgc();c.n=n;c.labels=SGD[n].slice();save();RIGHT()}
 function sgL(i,v){sgc().labels[i]=v;save()}
@@ -1093,9 +1093,9 @@ admin:['{p} 관련 지침(「2026 가족사업안내」)과 올해 변경 사항
 function planSteps(k,bn,p){const K=KIND[k],I=(ITY[itype(bn,p)]||ITY.day).map(x=>x.replace('{p}',p));return K.steps.map((s,i)=>[s[0],s[1],i===0?I[0]+'. '+s[2]:i===2?s[2]+'. '+I[1]:i===3?s[2]+'. '+I[2]:s[2]])}
 const pastS=t=>t.split('. ').map(x=>toPast(x)).join('. ');
 function stepTxt(k,past,bn,p){return planSteps(k,bn||BN(),p||P()).map((s,i)=>`${i+1}. ${s[0]}${s[1]?'('+s[1]+'분)':''}: ${past?pastS(s[2]):s[2]}.`).join('\n')}
-const GX=['사회성 향상','자기결정 경험','여가 활용 능력','지역사회 참여','자존감·성취감','정서 안정','보호자 연계 강화','건강 관리'];
+const GX=['가족과 대화 늘리기','양육 자신감 높이기','돌봄 부담 줄이기','이웃·지역 관계 넓히기','자존감·성취감','정서 안정','생활 안정','건강 관리'];
 function GG(b){const a=(b.g||[]).slice();GX.forEach(x=>{if(!a.includes(x))a.push(x)});return a}
-const QT=['아동','청소년','성인','중장년','보호자·가족','지역 주민'];
+const QT=['영유아 자녀 가족','초등 자녀 가족','청소년 자녀 가족','부모·보호자','전체 가족','지역 주민'];
 const QM=['개별','소그룹(3~5명)','집단(6명 이상)','가족 참여','지역 연계'];
 const QL=['가족센터 프로그램실','야외','지역사회 시설','가정 방문','온라인'];
 const QH=['40분','60분','90분','120분'];
@@ -1200,7 +1200,7 @@ VIEWS.month=()=>{if(S.mm==null)S.mm=Math.min(11,new Date().getMonth()+1)%12;S.mt
  `<div class="gl">월</div>${chips('mm',[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>m+'월'))}${bizPick()}<div class="gl">대상</div>${chips('mt',b.t)}<div class="gl">목표</div>${chips('mtg',b.g)}<div class="gl">활동 <small>고르면 추천 5가지가 바뀌어요</small></div>${chips('mk',KN)}<div class="gl">추가 입력 정보</div>${field('people','인원')}${field('place','장소')}`,
  ()=>{const m=S.mm+1,p=P(),list=ideaFull(m,BN(),p),tg=b.t[S.mt]||b.t[0],g=b.g[S.mtg]||b.g[0];
  const rowsOf=(I,lg)=>lg?[['프로그램명',I.t],['일시·장소',`${m}월 [일시] / ${F('place')}`],['참여자',`${tg} ${F('people','인원')}`],['활동 목표',g],['진행 내용',I.steps.map((s,i)=>`${i+1}. ${s[0]}${s[1]?'('+s[1]+'분)':''}: ${pastS(s[2])}.`).join('\n')],['참여 모습','참여자들이 처음부터 끝까지 즐겁게 참여하였다. [기억에 남는 모습 한 줄]'],['평가',`"${g}" 목표에 맞게 진행되었으며, [보완할 점]을 다음 회기에 반영한다.`],['다음 회기','[다음 활동·보완점]']]
-  :[['프로그램명',I.t],['대상',`${tg} ${F('people','인원')}`],['목적',`${I.kind} 활동을 통해 ${KIND[I.kind].goal}. "${g}"에 중점을 둔다.`],['일시·장소',`${m}월 [일시] / ${F('place')}`],['진행 방법',I.how],['진행 순서',I.steps.map((s,i)=>`${i+1}. ${s[0]}${s[1]?'('+s[1]+'분)':''}: ${s[2]}.`).join('\n')],['준비물',I.items.join(', ')],['기대 효과',I.eff+'.'],['안전·접근성',I.safe.join(' · ')+' · 이동·감각·의사소통 지원 확인']];
+  :[['프로그램명',I.t],['대상',`${tg} ${F('people','인원')}`],['목적',`${I.kind} 활동을 통해 ${KIND[I.kind].goal}. "${g}"에 중점을 둔다.`],['일시·장소',`${m}월 [일시] / ${F('place')}`],['진행 방법',I.how],['진행 순서',I.steps.map((s,i)=>`${i+1}. ${s[0]}${s[1]?'('+s[1]+'분)':''}: ${s[2]}.`).join('\n')],['준비물',I.items.join(', ')],['기대 효과',I.eff+'.'],['안전·접근성',I.safe.join(' · ')+' · 이동 동선·영유아 동반 자리·쉬운 안내 확인']];
  const op=S.mo??-1,lg=S.mlg??0;let pr=`너는 ${ORG} 프로그램 기획 전문가야. ${m}월 ${p} 추천 프로그램 5가지 중 하나를 골라 우리 서식에 맞춘 프로그램 계획서로 자세히 써 줘.\n`+list.map((x,i)=>`${i+1}. ${x.t}: ${x.how}`).join('\n');
  if(op>=0&&list[op]){const R=rowsOf(list[op],lg);DOCB=docB(lg?'프로그램 일지':'프로그램 계획서',R);DOCN=(lg?'프로그램 일지_':'프로그램 계획서_')+list[op].t;pr=`너는 ${ORG} 프로그램 기획 전문가야. 아래 추천 프로그램으로 ${lg?'프로그램 일지':'프로그램 계획서'}를 첨부한 우리 서식에 맞춰 완성해 줘.\n[필수] 진행 내용은 서술형 · 자료에 없는 숫자는 [확인 필요] · 가족 유형·돌봄 여건(이동·언어·돌봄) 고려\n`+R.map(r=>`[${r[0]}] ${r[1]}`).join('\n')}
  return aiBar(`${m}월 추천 프로그램 5가지 · ${esc(p)}`,()=>pr)+`<div class="mcards">${list.map((I,i)=>`<section class="mcard${op===i?' open':''}"><div class="mch"><span class="no">${i+1}</span><b>${esc(I.t.replace(p+' · ',''))}</b><small>${esc(I.kind)}</small></div>
@@ -1284,7 +1284,7 @@ function home(){const p=P();return `[제목] ${BN()} ${p} 활동 이야기\n\n${
 function promoText(){const s=S.pr??0,p=P(),bn=BN();
  const info=`행사명: ${F('name')}\n일시: ${F('date')}\n장소: ${F('place')}\n대상·인원: ${F('people')}\n모집 기간: ${F('recruit')}\n신청 방법: ${F('apply')}\n문의: ${F('staff')} ${F('tel')}`;
  const img=(kind,extra)=>`너는 가족센터 ${M('홍보 디자인 전문가')}야.\n${M(bn)} · ${M(p)} ${M(kind)}을(를) 만들어 줘.\n${info}\n[필수]\n- 위 정보는 ${M('크고 또렷하게')}, 모르는 칸은 [확인 필요]\n- 큰 글씨·고대비·쉬운 말, 색은 2~3가지\n- 가족·아동을 도움받는 대상이 아니라 ${M('주인공')}으로\n- ${M('서로 다른 시안 2개')} 먼저 보여 주고 고른 것으로 완성${extra?'\n'+extra:''}`;
- const M2={2:home(),3:`[보도자료] ${ORG}, ${M(p)} 운영\n\n${ORG}(관장 [관장명])은 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()} 등이 참여한 가운데 ${p}을(를) 진행했다고 밝혔다.\n\n이번 프로그램은 ${V('act')||'[활동 내용]'}으로 구성됐으며, 참여자들은 [참여 소감]을 전했다.\n\n가족센터 관계자는 "[관계자 한마디]"라며 "앞으로도 지역사회와 함께하겠다"고 말했다.\n\n문의: ${F('staff')} ${F('tel')}\n※ 사진: 촬영 동의 받은 사진만 첨부`,
+ const M2={2:home(),3:`[보도자료] ${ORG}, ${M(p)} 운영\n\n${ORG}(센터장 [센터장명])은 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()} 등이 참여한 가운데 ${p}을(를) 진행했다고 밝혔다.\n\n이번 프로그램은 ${V('act')||'[활동 내용]'}으로 구성됐으며, 참여자들은 [참여 소감]을 전했다.\n\n가족센터 관계자는 "[관계자 한마디]"라며 "앞으로도 지역사회와 함께하겠다"고 말했다.\n\n문의: ${F('staff')} ${F('tel')}\n※ 사진: 촬영 동의 받은 사진만 첨부`,
  4:`[${bn} 안내문]\n\n${greet(1)}\n${M(p)}을(를) 아래와 같이 안내드립니다.\n\n${info}\n\n${V('more')||'[참고 사항]'}\n\n${ORG}장`,
  5:`[쉬운 글 안내문]\n\n${p}에 와요.\n\n📅 언제: ${F('date')}\n📍 어디서: ${F('place')}\n🎒 가져와요: ${F('prep')}\n☎ 궁금하면: ${F('tel')}\n\n같이 해요!\n\n※ AI로 그림과 함께 만들기: "한 문장에 한 내용, 쉬운 낱말, 그림 함께, 큰 글씨"로 요청하세요`,
  6:`[모집] ${M(bn)} ${M(p)} 참여자를 모집합니다\n\n${info}\n\n${V('more')||'[프로그램 소개 한두 줄]'}\n\n많은 관심과 참여 부탁드립니다.\n${ORG}`};
@@ -1759,7 +1759,7 @@ const APPS=[
 - 바꿀 내용: [예: 11월 20일 → 12월 18일]
 [유지] {b} 포스터의 나머지 글자·색·인물·배치·글꼴은 1픽셀도 바꾸지 마.
 [확인] 바뀐 부분의 한글이 정확한지 다시 확인해 줘.`},
-{n:'움짤 GIF',f:1,mock:'gif',what:'활동 사진이나 캐릭터 그림을 3초짜리 움직이는 GIF로 만들어요.',how:['입력창 <b>+</b> → 활동 사진 또는 캐릭터 그림 <b>첨부</b> (촬영 동의 받은 사진만)','왼쪽에서 <b>움직임</b>(걸어오기·손 흔들기 등) 고르기','오른쪽 프롬프트 붙여넣기 → 전송 (1~2분)','완성된 GIF를 눌러 <b>다운로드</b> → 카카오톡·인스타에 바로 올리기','"더 천천히", "배경은 그대로"로 다시 요청 가능'],res:'처음과 끝이 이어져 계속 반복되는 GIF 파일이 나와요. 카톡 채널 공지·인스타 스토리에 올리면 눈에 확 띄어요.',ex:[['아침 인사 움짤','공동육아나눔터 캐릭터가 손 흔들며 "좋은 아침!"'],['캠페인 박수','가족 참여 캐릭터가바니가 박수'],['후원 감사','이용자 일러스트가 고개 숙여 "고맙습니다"']],ol:'움직임',o:['앞으로 걸어오기','하늘 쳐다보기','빙글 돌기','신나게 춤추기','손 흔들며 인사','박수 치기'],p:`[목표] 첨부한 {b} 활동 사진(또는 캐릭터 그림)을 움직이는 GIF로 만든다.
+{n:'움짤 GIF',f:1,mock:'gif',what:'활동 사진이나 캐릭터 그림을 3초짜리 움직이는 GIF로 만들어요.',how:['입력창 <b>+</b> → 활동 사진 또는 캐릭터 그림 <b>첨부</b> (촬영 동의 받은 사진만)','왼쪽에서 <b>움직임</b>(걸어오기·손 흔들기 등) 고르기','오른쪽 프롬프트 붙여넣기 → 전송 (1~2분)','완성된 GIF를 눌러 <b>다운로드</b> → 카카오톡·인스타에 바로 올리기','"더 천천히", "배경은 그대로"로 다시 요청 가능'],res:'처음과 끝이 이어져 계속 반복되는 GIF 파일이 나와요. 카톡 채널 공지·인스타 스토리에 올리면 눈에 확 띄어요.',ex:[['아침 인사 움짤','공동육아나눔터 캐릭터가 손 흔들며 "좋은 아침!"'],['캠페인 박수','가족 참여 캐릭터가 박수 치며 응원'],['후원 감사','이용자 일러스트가 고개 숙여 "고맙습니다"']],ol:'움직임',o:['앞으로 걸어오기','하늘 쳐다보기','빙글 돌기','신나게 춤추기','손 흔들며 인사','박수 치기'],p:`[목표] 첨부한 {b} 활동 사진(또는 캐릭터 그림)을 움직이는 GIF로 만든다.
 [움직임] 인물이 {o} — 동작은 크게, 속도는 천천히
 [길이] 3초, 처음과 끝이 자연스럽게 이어져 무한 반복
 [유지] 배경·카메라 위치 고정, 얼굴 생김새·옷 색 그대로
