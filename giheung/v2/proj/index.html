@@ -804,7 +804,7 @@ return {html:html,bind:bind};})();
 <style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style><style id="result-edit-color">
 button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]){background:#e3f3e8!important;border:1px solid #a9cdb6!important;color:#225238!important}
 button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]):hover{background:#d3eadb!important;border-color:#87b49a!important}
-</style></head>
+</style><style id="one-project-frame">.app-inline-result:focus{outline:2px solid #aacdb6;outline-offset:-2px;background:inherit}[data-app-project-revert][hidden]{display:none!important}</style></head>
 <body>
 <header class="top"><div class="wrap">
   <span class="tl"><a class="back" href="../">← 이서정 강사 홈페이지</a><button type="button" id="tophome" class="tophome" data-home hidden>⌂ 업무도우미 홈으로</button></span>
@@ -6212,14 +6212,16 @@ mark,.aig-p mark,.box pre mark,.ins mark,.ins mark.hl,.guide mark,.khl{
 function mark(){
  const root=document.getElementById('dw-body');if(!root)return;
  for(const copy of root.querySelectorAll('[data-cp]')){
-  const key=copy.dataset.cp,k=DWT+':'+key;const text=keep.get(k)??DWTXT[key];
+  const key=copy.dataset.cp,k=DWT+':'+key,original=DWTXT[key];const text=keep.get(k)??original;
   if(typeof text!=='string'||!text.trim()||copy.dataset.inlineReady)continue;
   const area=copy.closest('.it')?.querySelector('p')||copy.closest('.dw-step')?.querySelector('.ins');if(!area||area.dataset.inlineBound)continue;
   area.dataset.inlineBound=key;copy.dataset.inlineReady='1';
   area.setAttribute('contenteditable','plaintext-only');area.setAttribute('role','textbox');area.setAttribute('aria-label','프로젝트 결과 문구');area.tabIndex=0;area.classList.add('app-inline-result');
   area.textContent=text;DWTXT[key]=text;
-  area.addEventListener('input',()=>{const v=area.innerText;keep.set(k,v);DWTXT[key]=v;});
-  const edit=document.createElement('button');edit.type='button';edit.className='btn mini app-result-edit';edit.textContent='수정';edit.onclick=()=>area.focus();copy.before(edit);
+  const restore=document.createElement('button');restore.type='button';restore.className='btn mini';restore.dataset.appProjectRevert=key;restore.textContent='되돌리기';restore.hidden=!keep.has(k);
+  restore.onclick=()=>{keep.delete(k);area.textContent=original;DWTXT[key]=original;restore.hidden=true;};
+  area.addEventListener('input',()=>{const v=area.innerText;keep.set(k,v);DWTXT[key]=v;restore.hidden=false;});
+  const edit=document.createElement('button');edit.type='button';edit.className='btn mini app-result-edit';edit.textContent='수정';edit.onclick=()=>area.focus();copy.before(edit,restore);
  }}
 const root=document.getElementById('dw-body');if(root){new MutationObserver(mark).observe(root,{childList:true,subtree:true});mark();}
 })();
