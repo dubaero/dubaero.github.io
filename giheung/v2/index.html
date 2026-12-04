@@ -817,7 +817,7 @@ function outBox(title,txt){
  return aiBar(title,()=>appInlineDrafts.get(k)??txt).replace('</div>','<button type="button" class="btn app-result-edit" onclick="document.getElementById(\'app-current-result\').focus()">수정</button></div>')+
  '<div id="app-current-result" class="out app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" aria-label="'+esc(title)+'" data-app-draft="'+esc(k)+'">'+(draft===undefined?fmt(tight(txt)):esc(draft))+'</div>';
 }
-document.addEventListener('input',e=>{const k=e.target.dataset?.appDraft;if(k!==undefined)appInlineDrafts.set(k,e.target.innerText);});
+document.addEventListener('input',e=>{const k=e.target.dataset?.appDraft;if(k!==undefined){appInlineDrafts.set(k,e.target.innerText);if(e.target.dataset.appChannel!==undefined)W4[+e.target.dataset.appChannel]=e.target.innerText;}});
 const pick=(a,seed)=>a[Math.abs(seed)%a.length];
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
 
@@ -898,7 +898,7 @@ VIEWS.project=()=>{S.doc=S.doc??0;S.ps=S.ps??0;const d=S.doc,D=PJ[d];
  <p class="pjw"><b>${DOCS[d]} 프로젝트</b> · 언제 여나요? ${D.when}</p>
  <section class="pjs"><h4><span>1</span>프로젝트 만들기<button class="sm sp" onclick="copyTxt('${DOCS[d]} 프로젝트 - '+BN())">이름 복사</button></h4><div class="pjn">프로젝트 이름: <b>${DOCS[d]} 프로젝트 - ${esc(BN())}</b></div><ol class="pjo"><li>ChatGPT 왼쪽 메뉴 <b>프로젝트 → 새 프로젝트</b></li><li>이름 붙여 넣고 만들기 · 메모리는 <b>프로젝트 전용</b></li><li>오른쪽 <b>② 지침</b>을 프로젝트 <b>지침</b> 칸에 붙여 넣기</li></ol></section>
  <section class="pjs"><h4><span>3</span>소스에 넣으면 좋은 자료 <small>넣은 것에 체크하면 첫 프롬프트에 들어가요</small></h4><table class="pjsrc">${D.src.map((s,i)=>`<tr><td><input type="checkbox" ${S['pjc'+d+'_'+i]?'checked':''} onchange="S['pjc${d}_${i}']=this.checked;save();RIGHT()"></td><td><b>${esc(s[0])}</b>${s[2]?'<em>꼭 넣기</em>':''}<br><span>${esc(s[1])}</span></td></tr>`).join('')}</table><div class="pjno"><b>넣지 마세요</b> ${esc(D.no)}</div><div class="hwpn"><b>한글(HWP) 파일 주의</b> Claude·제미나이는 HWP를 못 읽어요 → <u>PDF로 저장</u>해 넣기 · 서식에 채워 받을 땐 <u>HWPX로 저장</u> (ChatGPT는 HWP도 읽어요)</div></section>`,
- ()=>{const t=S.ps?pjFirst(d):pjInstr(d);CUR=()=>t;return `<div class="ptabs r"><button class="pt${S.ps?'':' on'}" onclick="S.ps=0;save();RIGHT()">② 프로젝트 지침</button><button class="pt${S.ps?' on':''}" onclick="S.ps=1;save();RIGHT()">④ 첫 대화 프롬프트</button></div>`+aiBar(S.ps?'프로젝트 안 새 채팅에 붙여 넣기':'프로젝트 지침 칸에 붙여 넣기 · 노란색이 핵심',()=>t)+`<div class="out" style="white-space:normal">${pjHtml(t,d,S.ps)}${S.ps&&d<2?'<div class="pjafter"><b>AI 첫 답변 모양</b> ① 분석 요약 표 ② 추가하면 좋은 자료 표 ③ "추가할 자료가 있나요?" → "초안을 작성할까요?"<br><b>이후 진행</b> 자료를 더 넣거나 「작성해 줘」 → 꼭 필요한 수치만 확인 → 초안(▶ 반영) → 검토 → 한글 파일. 고칠 곳은 말로 요청하세요.</div>':''}<div class="pjafter"><b>다른 업무에 응용하기</b> 노란색 두 줄(역할·맥락)만 바꾸면 다른 업무 프로젝트가 돼요. 나머지 규칙은 그대로 두세요.</div></div>`})};
+ ()=>{const t=S.ps?pjFirst(d):pjInstr(d);CUR=()=>t;return `<div class="ptabs r"><button class="pt${S.ps?'':' on'}" onclick="S.ps=0;save();RIGHT()">② 프로젝트 지침</button><button class="pt${S.ps?' on':''}" onclick="S.ps=1;save();RIGHT()">④ 첫 대화 프롬프트</button></div>`+outBox(S.ps?'프로젝트 안 새 채팅에 붙여 넣기':'프로젝트 지침 칸에 붙여 넣기',t)+`<div class="out" style="white-space:normal">${S.ps&&d<2?'<div class="pjafter"><b>AI 첫 답변 모양</b> ① 분석 요약 표 ② 추가하면 좋은 자료 표 ③ "추가할 자료가 있나요?" → "초안을 작성할까요?"<br><b>이후 진행</b> 자료를 더 넣거나 「작성해 줘」 → 꼭 필요한 수치만 확인 → 초안(▶ 반영) → 검토 → 한글 파일. 고칠 곳은 말로 요청하세요.</div>':''}<div class="pjafter"><b>다른 업무에 응용하기</b> 처음 두 줄(역할·맥락)만 바꾸면 다른 업무 프로젝트가 돼요. 나머지 규칙은 그대로 두세요.</div></div>`})};
 const xe = s => String(s).replace(/[⟦⟧]/g,'').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function wRun(text,{bold,size}={}){
   const rpr=`<w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕"/>${bold?"<w:b/>":""}${size?`<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>`:""}</w:rPr>`;
@@ -1310,9 +1310,9 @@ function promoText(){const s=S.pr??0,p=P(),bn=BN();
 VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns=S.pr<=1;return view('홍보·안내',
  v2PromoLeft(),
  ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
- W4=[bl,ig,kk,hm];CUR=()=>prm;
+ W4=[bl,ig,kk,hm].map((t,i)=>appInlineDrafts.get('promo:'+S.pr+':'+i)??t);CUR=()=>prm.slice(0,-bl.length||undefined)+W4[0];
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" data-ai="gpt" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
- <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb">${fmt(t)}</div></div>`).join('')}</div>`}
+ <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="this.closest('.box').querySelector('[data-app-channel]').focus()">수정</button><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-label="${n}" aria-multiline="true" data-app-channel="${i}" data-app-draft="promo:${S.pr}:${i}">${appInlineDrafts.has('promo:'+S.pr+':'+i)?esc(W4[i]):fmt(t)}</div></div>`).join('')}</div>`}
  const t=promoText();return outBox(PROMOS[S.pr],t)})};
 let W4=[];
 
