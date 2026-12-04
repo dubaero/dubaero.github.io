@@ -1,7 +1,7 @@
 /* 2026.12.03 가족센터 v2 · 엔터 한 칸 입력 개편 (v2: 오른쪽 입력칸에 왼쪽 항목 줄과 맞춘 연한 가로줄)
    - 왼쪽 항목 라벨 + 오른쪽 하나의 큰 textarea(엔터로 줄바꿈) + 가상 예시 넣기
    - 계획서·일지 공통 구조, 오른쪽 상단 서식 보기 / 결재란·서명란 / 항목 빼기·추가
-   - dubaero.kr/family/v2/ 전용 (홈·/lectures/·/family/ v1은 건드리지 않음) */
+   - dubaero.kr/family/ 전용 (홈·/lectures/·/family/ v1은 건드리지 않음) */
 (function () {
   'use strict';
   if (window.__v2enter) return;

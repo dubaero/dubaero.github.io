@@ -277,7 +277,7 @@ function art(){var T=[['문서','#3D6FD8','안내문·보고서·회의록','송
  '<div class="ac-r"><ol class="cvw-l one"><li><b>전체 · 내 항목 · 공유받음</b>내가 만든 것과 공유받은 결과물을 나눠 보기</li><li><b>검색 · 정렬 · 보기 · +</b>결과물 찾기, + 로 새로 만들기</li><li><b>새로운 무언가 만들기</b>아래 6가지 중 골라서 바로 시작</li><li><b>아래쪽 카드 목록</b>만든 결과물이 카드로 모여 다시 열고 고치기</li></ol></div></div>'+
  '<div class="ac-t">'+T.map(function(t,i){return '<div class="ac-c"><span class="ac-n" style="background:'+t[1]+'">'+(i+1)+'</span><b style="color:'+t[1]+'">'+t[0]+'</b><small>'+t[2]+'</small><p><em>예시</em>'+t[3]+'</p></div>'}).join('')+'</div>'+
  '<p class="hub-n">Claude Design·Slides로 만든 것도 이제 아티팩트로 저장돼요. 메뉴 이름은 업데이트에 따라 바뀔 수 있어요.</p></section>'}
-function mot(){return '<section class="cvw"><h4>이런 화면이 나와요 (실제 재생)</h4><div class="mv"><div class="mv-f"><iframe src="/family/v2/demo/motion.html" title="모션그래픽 결과 예시" loading="lazy"></iframe></div>'+
+function mot(){return '<section class="cvw"><h4>이런 화면이 나와요 (실제 재생)</h4><div class="mv"><div class="mv-f"><iframe src="/family/demo/motion.html" title="모션그래픽 결과 예시" loading="lazy"></iframe></div>'+
  '<div class="mv-t"><p><b>"모집 안내가 제목→일시→장소→문의 순서로 하나씩 나타나는 15초 화면 만들어 줘"</b>라고 하면 왼쪽처럼 글자가 차례로 나타나는 화면이 만들어져요.</p><ol class="cvw-l one"><li><b>재생 확인</b> 아티팩트 창에서 바로 재생</li><li><b>고치기</b> "더 천천히", "글자 더 크게"라고 말하기</li><li><b>전체 화면</b> 로비 TV에 띄우기</li><li><b>녹화</b> Win + Alt + R로 영상 파일 만들기</li></ol></div></div></section>'}
 function post(){if(typeof VIEW==='undefined'||VIEW!=='apps')return;var A=APPS[S.app||0];if(!A||A.n!=='Claude')return;var C=A.cards[S.fc||0];if(!C)return;
  var f=C.n==='아티팩트'?art:C.n==='모션그래픽'?mot:null;if(!f)return;var p=document.querySelector('#R .sld .sld-path');if(!p||document.querySelector('#R .cvw'))return;p.insertAdjacentHTML('afterend',f())}
