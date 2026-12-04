@@ -546,7 +546,10 @@ table.form.sm2 th,table.form.sm2 td{font-size:14px;padding:5px 7px}
 /* 상단 배너 사진: 인물·새싹 화분이 가운데로 오게 하고, 왼쪽 경계는 초록 바탕에 서서히 어우러지게 */
 #app .hp .hhero .ph{background-position:center 30%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 96%,transparent 100%)}
 </style>
-<style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style></head>
+<style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style><style id="result-edit-color">
+button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]){background:#e3f3e8!important;border:1px solid #a9cdb6!important;color:#225238!important}
+button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]):hover{background:#d3eadb!important;border-color:#87b49a!important}
+</style></head>
 <body>
 <div class="wrap">
 <header>
@@ -1068,7 +1071,7 @@ function dlPdf(){const w=window.open('','_blank');if(!w){toast('팝업이 막혔
 .hp .hai .d{font-size:14px}
 .hp .hhero .srch span{font-size:14px!important}
 </style></head><body>${blocksHTML(DOCB)}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);w.document.close();toast('인쇄 창에서 "PDF로 저장"을 고르세요')}
-function dlBtns(){return `<span class="dlb"><button class="dlx" type="button" onclick="document.querySelector('#R [data-app-row]')?.focus()">수정</button><button class="dlx w" onclick="dlDoc()" title="워드(.docx)로 받기"><i>W</i>워드</button><button class="dlx h" onclick="dlHwp()" title="한글(.hwpx)로 받기"><i>ㅎ</i>한글</button><button class="dlx p" onclick="dlPdf()" title="PDF로 받기"><i>PDF</i>PDF</button></span>`}
+function dlBtns(){return `<span class="dlb"><button class="dlx app-result-edit" type="button" onclick="document.querySelector('#R [data-app-row]')?.focus()">수정</button><button class="dlx w" onclick="dlDoc()" title="워드(.docx)로 받기"><i>W</i>워드</button><button class="dlx h" onclick="dlHwp()" title="한글(.hwpx)로 받기"><i>ㅎ</i>한글</button><button class="dlx p" onclick="dlPdf()" title="PDF로 받기"><i>PDF</i>PDF</button></span>`}
 
 let DOCB=[],DOCN='';document.addEventListener('input',e=>{const id=e.target.dataset?.appRow;if(!id)return;const [b,r,c]=id.split(':').map(Number);const field=DOCB[b]?.rows?.[r]?.[c];if(field)field.text=e.target.innerText;});function dlDoc(){saveFile(DOCN+'.docx',new Blob([zipStore(Object.entries(docxFiles(blocksDocx(DOCB))))],{type:MIME.docx}),null)}
 
@@ -1312,7 +1315,7 @@ VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns
  ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm].map((t,i)=>appInlineDrafts.get('promo:'+S.pr+':'+i)??t);CUR=()=>prm.slice(0,-bl.length||undefined)+W4[0];
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" data-ai="gpt" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
- <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp" onclick="this.closest('.box').querySelector('[data-app-channel]').focus()">수정</button><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-label="${n}" aria-multiline="true" data-app-channel="${i}" data-app-draft="promo:${S.pr}:${i}">${appInlineDrafts.has('promo:'+S.pr+':'+i)?esc(W4[i]):fmt(t)}</div></div>`).join('')}</div>`}
+ <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp app-result-edit" onclick="this.closest('.box').querySelector('[data-app-channel]').focus()">수정</button><button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-label="${n}" aria-multiline="true" data-app-channel="${i}" data-app-draft="promo:${S.pr}:${i}">${appInlineDrafts.has('promo:'+S.pr+':'+i)?esc(W4[i]):fmt(t)}</div></div>`).join('')}</div>`}
  const t=promoText();return outBox(PROMOS[S.pr],t)})};
 let W4=[];
 
