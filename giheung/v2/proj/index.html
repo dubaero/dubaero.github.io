@@ -801,7 +801,7 @@ return {html:html,bind:bind};})();
   main.wrap > #v-drawer {padding-inline:8px}
 }
 </style>
-</head>
+<style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style></head>
 <body>
 <header class="top"><div class="wrap">
   <span class="tl"><a class="back" href="../">← 이서정 강사 홈페이지</a><button type="button" id="tophome" class="tophome" data-home hidden>⌂ 업무도우미 홈으로</button></span>
@@ -6204,5 +6204,21 @@ mark,.aig-p mark,.box pre mark,.ins mark,.ins mark.hl,.guide mark,.khl{
  else document.addEventListener('DOMContentLoaded',function(){new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});scan()});
 })();
 </script>
-</body>
+<script id="app-inline-project-results">
+(()=>{const keep=new Map();
+function mark(){
+ const root=document.getElementById('dw-body');if(!root)return;
+ for(const copy of root.querySelectorAll('[data-cp]')){
+  const key=copy.dataset.cp,k=DWT+':'+key;const text=keep.get(k)??DWTXT[key];
+  if(typeof text!=='string'||!text.trim()||copy.dataset.inlineReady)continue;
+  const area=copy.closest('.it')?.querySelector('p')||copy.closest('.dw-step')?.querySelector('.ins');if(!area||area.dataset.inlineBound)continue;
+  area.dataset.inlineBound=key;copy.dataset.inlineReady='1';
+  area.setAttribute('contenteditable','plaintext-only');area.setAttribute('role','textbox');area.setAttribute('aria-label','프로젝트 결과 문구');area.tabIndex=0;area.classList.add('app-inline-result');
+  area.textContent=text;DWTXT[key]=text;
+  area.addEventListener('input',()=>{const v=area.innerText;keep.set(k,v);DWTXT[key]=v;});
+  const edit=document.createElement('button');edit.type='button';edit.className='btn mini app-result-edit';edit.textContent='수정';edit.onclick=()=>area.focus();copy.before(edit);
+ }}
+const root=document.getElementById('dw-body');if(root){new MutationObserver(mark).observe(root,{childList:true,subtree:true});mark();}
+})();
+</script></body>
 </html>
