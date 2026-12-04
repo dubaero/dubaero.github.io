@@ -801,7 +801,10 @@ return {html:html,bind:bind};})();
   main.wrap > #v-drawer {padding-inline:8px}
 }
 </style>
-<style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style></head>
+<style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style><style id="result-edit-color">
+button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]){background:#e3f3e8!important;border:1px solid #a9cdb6!important;color:#225238!important}
+button:is(.app-result-edit,.gh-edit-cue,[data-gh-edit="focus"],[data-project-action="focus"],[data-do="focus-output"]):hover{background:#d3eadb!important;border-color:#87b49a!important}
+</style></head>
 <body>
 <header class="top"><div class="wrap">
   <span class="tl"><a class="back" href="../">← 이서정 강사 홈페이지</a><button type="button" id="tophome" class="tophome" data-home hidden>⌂ 업무도우미 홈으로</button></span>
