@@ -547,7 +547,7 @@ table.form.sm2 th,table.form.sm2 td{font-size:14px;padding:5px 7px}
 /* 상단 배너 사진: 인물·새싹 화분이 가운데로 오게 하고, 왼쪽 경계는 초록 바탕에 서서히 어우러지게 */
 #app .hp .hhero .ph{background-position:center 30%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 96%,transparent 100%)}
 </style>
-</head>
+<style>.app-inline-result{cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.5em}.app-inline-result:focus{outline:2px solid #4c8978;outline-offset:-2px;background:#f2faf5}.app-result-edit{font-weight:650;cursor:pointer}</style></head>
 <body>
 <div class="wrap">
 <header>
@@ -808,7 +808,13 @@ function v2reset(){
 }
 function pane(title,body){return `<section class="pane"><div class="hd"><button class="back" onclick="go('home')">← 홈</button><h2>${title}</h2>${RSTV[VIEW]?'<button class="rst" onclick="v2reset()" title="입력한 내용과 고른 항목을 모두 지우고 처음 상태로 돌아갑니다">↻ 지우기</button>':''}</div><div class="bd">${body}</div></section>`}
 function rpane(inner){return `<section class="pane" id="R">${inner}</section>`}
-function outBox(title,txt){return aiBar(title,()=>txt)+`<div class="out">${fmt(tight(txt))}</div>`}
+const appInlineDrafts=new Map();
+function outBox(title,txt){
+ const k=VIEW+':'+title, draft=appInlineDrafts.get(k);
+ return aiBar(title,()=>appInlineDrafts.get(k)??txt).replace('</div>','<button type="button" class="btn app-result-edit" onclick="document.getElementById(\'app-current-result\').focus()">수정</button></div>')+
+ '<div id="app-current-result" class="out app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" aria-label="'+esc(title)+'" data-app-draft="'+esc(k)+'">'+(draft===undefined?fmt(tight(txt)):esc(draft))+'</div>';
+}
+document.addEventListener('input',e=>{const k=e.target.dataset?.appDraft;if(k!==undefined)appInlineDrafts.set(k,e.target.innerText);});
 const pick=(a,seed)=>a[Math.abs(seed)%a.length];
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
 
@@ -973,7 +979,7 @@ function apprDocx(labels){
 
 /* 서식 칸 글자: ⟦…⟧ 는 노란 형광펜, [ ] 칸은 주황으로 */
 function dcell(t){return esc(String(t==null?'':t)).replace(/\n/g,'<br>').replace(/⟦([^⟧]*)⟧/g,'<mark>$1</mark>')}
-function blocksHTML(B){  return B.map(b=>{
+function blocksHTML(B,editable=false){  return B.map((b,bi)=>{
     if(b.t==="title") return `<h3 class="d-title">${esc(b.text)}</h3>`;
     if(b.t==="approval") return `<table class="d-appr"><tr><th rowspan="2" class="d-appr-h">결<br>재</th>${b.labels.map(l=>`<th>${esc(l)}</th>`).join("")}</tr><tr>${b.labels.map(()=>"<td></td>").join("")}</tr></table>`;
     if(b.t==="sign") return `<div class="d-sign"><p>${esc(b.date)}</p><p>작성자 <span class="d-sign-n">${esc(b.name||"")}</span> (서명)</p></div>`;
@@ -981,7 +987,7 @@ function blocksHTML(B){  return B.map(b=>{
     if(b.t==="line") return `<hr class="d-line">`;
     if(b.t==="gap") return `<div class="d-gap"></div>`;
     if(b.t==="p") return `<p class="d-p${b.bold?" b":""}" style="padding-left:${(b.indent||0)*0.9}em">${esc(b.text)}</p>`;
-    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map(r=>`<tr>${r.map(c=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
+    if(b.t==="table") return `<table class="d-table">${b.w?`<colgroup>${b.w.map(x=>`<col style="width:${(100*x/b.w.reduce((a,y)=>a+y,0)).toFixed(1)}%">`).join("")}</colgroup>`:""}${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<${c.label?"th":"td"}${c.span?` colspan="${c.span}"`:""}${c.q?' class="d-q"':c.opt?' class="d-opt"':c.tall?' class="d-tall"':""}>${editable&&!c.label?`<span class="app-inline-result" style="display:block" tabindex="0" role="textbox" aria-label="${esc(r[0]?.text||'내용')}" contenteditable="plaintext-only" data-app-row="${bi}:${ri}:${ci}">${dcell(c.text)}</span>`:dcell(c.text)}</${c.label?"th":"td"}>`).join("")}</tr>`).join("")}</table>`;
     return "";
   }).join("");
 }
@@ -1060,9 +1066,9 @@ function dlPdf(){const w=window.open('','_blank');if(!w){toast('팝업이 막혔
 .hp .hai .d{font-size:14px}
 .hp .hhero .srch span{font-size:14px!important}
 </style></head><body>${blocksHTML(DOCB)}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);w.document.close();toast('인쇄 창에서 "PDF로 저장"을 고르세요')}
-function dlBtns(){return `<span class="dlb"><button class="dlx w" onclick="dlDoc()" title="워드(.docx)로 받기"><i>W</i>워드</button><button class="dlx h" onclick="dlHwp()" title="한글(.hwpx)로 받기"><i>ㅎ</i>한글</button><button class="dlx p" onclick="dlPdf()" title="PDF로 받기"><i>PDF</i>PDF</button></span>`}
+function dlBtns(){return `<span class="dlb"><button class="dlx" type="button" onclick="document.querySelector('#R [data-app-row]')?.focus()">수정</button><button class="dlx w" onclick="dlDoc()" title="워드(.docx)로 받기"><i>W</i>워드</button><button class="dlx h" onclick="dlHwp()" title="한글(.hwpx)로 받기"><i>ㅎ</i>한글</button><button class="dlx p" onclick="dlPdf()" title="PDF로 받기"><i>PDF</i>PDF</button></span>`}
 
-let DOCB=[],DOCN='';function dlDoc(){saveFile(DOCN+'.docx',new Blob([zipStore(Object.entries(docxFiles(blocksDocx(DOCB))))],{type:MIME.docx}),null)}
+let DOCB=[],DOCN='';document.addEventListener('input',e=>{const id=e.target.dataset?.appRow;if(!id)return;const [b,r,c]=id.split(':').map(Number);const field=DOCB[b]?.rows?.[r]?.[c];if(field)field.text=e.target.innerText;});function dlDoc(){saveFile(DOCN+'.docx',new Blob([zipStore(Object.entries(docxFiles(blocksDocx(DOCB))))],{type:MIME.docx}),null)}
 
 /* ================= ② 계획·일지 (선택 → 서술형) ================= */
 const KIND={
@@ -1212,7 +1218,7 @@ VIEWS.month=()=>{if(S.mm==null)S.mm=Math.min(11,new Date().getMonth()+1)%12;S.mt
  <div class="mcb"><div><span class="lb">진행 방법</span>${esc(I.how)}</div><div><span class="lb">준비물</span>${I.items.map(x=>`<i>${esc(x)}</i>`).join('')}</div></div>
  <ol class="mst">${I.steps.map(s=>`<li><u>${esc(s[0])}${s[1]?' '+s[1]+'분':''}</u> ${esc(s[2])}</li>`).join('')}</ol>
  <div class="mct"><button class="pt${op===i&&!lg?' on':''}" onclick="S.mo=(S.mo===${i}&&!S.mlg)?-1:${i};S.mlg=0;save();RIGHT()">프로그램 계획서</button><button class="pt${op===i&&lg?' on':''}" onclick="S.mo=(S.mo===${i}&&S.mlg)?-1:${i};S.mlg=1;save();RIGHT()">프로그램 일지</button>${op===i?'<span style="margin-left:auto"></span>'+dlBtns():''}</div>
- ${op===i?`<div class="mform"><div class="dpaper">${blocksHTML(DOCB)}</div></div>`:''}</section>`).join('')}</div>`})};
+ ${op===i?`<div class="mform"><div class="dpaper">${blocksHTML(DOCB,true)}</div></div>`:''}</section>`).join('')}</div>`})};
 /* ================= ④ 문자·소통 ================= */
 const MSGS=['프로그램 참여 안내','일정 변경 안내','접수·대기 결과','가족께 근황','상담·면담 안내','활동·수업 결과 안내','어려운 이야기 전하기','자원봉사자 안내','협력기관 협조 요청','명절·절기 인사','기타'];
 const TONE=['따뜻하게','정중하게','쉬운 말로','밝고 경쾌하게'];
@@ -2028,13 +2034,11 @@ const GEN=[
 function gopt(i,j,o,multi){const k='go'+i+'_'+j;return multi?mchips(k,o):chips(k,o)}
 const genEdits=new Map(),genOpen=new Set();
 function genEditBox(i,title,t){
- const edited=genEdits.has(i), open=genOpen.has(i);
- return aiBar(title,()=>genEdits.get(i)??t).replace('</div>',`<button type="button" class="btn prompt-edit-yellow" aria-expanded="${open}" onclick="genToggleEdit(${i})">${open?'수정 닫기':'프롬프트 수정'}</button></div>`)+
- (open?`<label class="gen-edit-label" for="gen-prompt-edit">프롬프트 수정</label><textarea id="gen-prompt-edit" spellcheck="false" oninput="genInput(${i},this.value)">${esc(genEdits.get(i)??plain(t))}</textarea><button type="button" class="btn" onclick="genRestore(${i})">자동 작성 내용으로 되돌리기</button>`:`<div class="out">${edited?esc(genEdits.get(i)):fmt(tight(t))}</div>`);
+ const v=genEdits.get(i);
+ return aiBar(title,()=>genEdits.get(i)??t).replace('</div>',`<button type="button" class="btn app-result-edit" onclick="document.getElementById('gen-prompt-edit').focus()">수정</button></div>`)+
+ `<div id="gen-prompt-edit" class="out app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" aria-label="${esc(title)}" oninput="genInput(${i},this.innerText)">${v!==undefined?esc(v):fmt(tight(t))}</div>`;
 }
-window.genToggleEdit=i=>{genOpen.has(i)?genOpen.delete(i):genOpen.add(i);RIGHT();document.getElementById('gen-prompt-edit')?.focus()};
 window.genInput=(i,v)=>genEdits.set(i,v);
-window.genRestore=i=>{if(!genEdits.has(i)||confirm('수정한 내용을 지우고 자동 작성 내용으로 되돌릴까요?')){genEdits.delete(i);RIGHT();document.getElementById('gen-prompt-edit')?.focus()}};
 const fastKinds=['홍보 이미지','포스터','인포그래픽','이모티콘','소식지','짧은 영상','레퍼런스 따라 만들기','홍보물','블로그 썸네일','현장 사진 재디자인','프로그램 후기','모집 안내','안내지','카드뉴스'];
 function shortPromotion(G,i,purpose,n){
  if(!fastKinds.includes(G.t))return '';
