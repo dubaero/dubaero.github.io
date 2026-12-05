@@ -133,7 +133,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     {keep:true,card:true,date:'2026.12.12 신마산',st:'예정',org:'제일요양보호사교육원',edu:'AI 활용 업무역량강화교육 업무비서 웹앱 실습',link:''},
     {img:'/img/lec-giheung.jpg',keep:true,card:true,date:'2026.12.02',st:'예정',org:'용인시기흥장애인복지관',edu:'반복 업무의 빠른 길 안내, 친절한 AI 비서',link:'/giheung/v2/',code:'f037893010a61f811555d791a220f2e0aa2b46125428c168b10d14b6abd27fca'},
     {date:'2026.11.23 ~ 12.03',st:'진행 중',org:'마산여성인력개발센터',edu:'구직·경력단절 여성 NCS AI 기초 역량 강화 과정',link:''},
-    {date:'2026.12.07 ~ 12.17',st:'예정',org:'마산여성인력개발센터',edu:'AI&챗GPT 활용(기초) · 6회 과정',link:'/masan-course/',code:'8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'},
+    {date:'2026.12.07 ~ 12.17',st:'예정',org:'마산여성인력개발센터',edu:'AI&챗GPT 활용(기초) · 6회 과정',img:'/img/banner/20.jpg',link:'/masan-course/',code:'8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'},
     {img:'/img/lec-masan-1120.jpg',keep:true,date:'2026.11.20',st:'완료',org:'마산여성새로일하기센터',edu:'취업팡팡 집단상담 · AI 맞춤형 입사지원서 완성',link:'/masan/',code:'43cce5d2f89e9987210baf8b16ac6b75916c5d081c442d51637f7009cea2e8b5',card:true},
     {img:'/img/lec-jeonbuk-family.jpg',date:'2026.11.19',st:'완료',org:'전북특별자치도 가족센터',edu:'시군가족센터 종사자 AI 실무 워크숍',link:'/family/',code:'27782676119a0706a707ff64a30386cdf9bdea6ef1033726fbd8b36a5a55caff',card:true},
     {img:'/img/lec-masan-1117.jpg',date:'2026.11.17',st:'완료',org:'마산여성새로일하기센터',edu:'경력단절 여성 구직자 AI 리터러시',link:'/masan/',code:'58610cf8357f0868fdd4bee0a42894aadfa6b73a8a2aaac0e8a7459e9fdf3491',card:true},
@@ -212,6 +212,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     bot.appendChild(el('span','rc-date',shortDate(L.date)));
     bot.appendChild(el('span','rc-go','자료실 들어가기 →'));
     bd.appendChild(bot);
+    if(L.img){var pw=el('span','rc-ph');var pi=document.createElement('img');pi.src=L.img;pi.alt='';pi.loading='lazy';pi.style.cssText='display:block;width:100%;height:118px;object-fit:cover;border-radius:10px;margin-bottom:8px';pw.appendChild(pi);a.appendChild(pw);}
     a.appendChild(bd);
     return a;}
   /* 2026.11.20 강의 자료실 배너: 넓은 화면은 6개씩 — 첫 줄은 고정, 아래는 표지 배너 2줄(#lec-fx)이 흐름 */
