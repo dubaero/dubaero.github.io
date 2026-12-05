@@ -2046,7 +2046,7 @@ function bizP(mode){
   L.push('- 숫자·날짜·인원·금액은 자료에 있는 것만 쓰고, 없으면 지어내지 말고 [확인 필요]로 표시해. 계산했으면 계산식을 괄호로.');
   L.push('- 지침이나 자료를 근거로 쓸 때는 (자료 이름·쪽)을 붙여.');
   L.push('- 사람 이름은 쓰지 말고 가명(이용자A, 가족A)으로.');
-  L.push('- 마지막에 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.');
+  L.push('- 마지막에 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 내려받는 한글 결과 파일의 상·하·좌·우 여백만 각각 20mm로 설정하고, 올린 원본은 바꾸지 말며 표와 항목 순서는 유지해 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.');
   if(mode==='memo')L.push('\n[올해 자료 — 자료에 없는 올해 방향·바뀐 점이 있으면 여기에]\n(올해 실적표·예산표·일정·참여 인원을 붙여 넣거나 엑셀·PDF로 첨부하세요)');
   if(AFORM==='base')L.push('\n'+outline(f));
   return L.join('\n');
@@ -2097,7 +2097,7 @@ function aiP(mode){
   L.push('- 자료에 없는 날짜·숫자·결정·담당자는 지어내지 말고 [확인 필요]로 표시해.');
   if(f.extra)L.push('- '+f.extra);
   L.push('- 다 쓰면 '+(CHECKER[f.cat]||'센터장')+' 입장에서 빠진 항목, 근거 없는 표현, 내가 확인할 것을 3줄로 점검해 줘.');
-  L.push('- 마지막에 첨부한 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.');
+  L.push('- 마지막에 첨부한 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 내려받는 한글 결과 파일의 상·하·좌·우 여백만 각각 20mm로 설정하고, 올린 원본은 바꾸지 말며 표와 항목 순서는 유지해 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.');
   if(mode==='memo')L.push(f.cat==='사업'?'\n[올해 자료]\n(올해 실적표·예산표·일정·참여 인원을 붙여 넣거나 엑셀·PDF로 첨부하세요)':'\n[메모]\n(여기에 메모를 붙여 넣거나, 손메모 사진을 첨부하세요)');
   if(mode==='rec')L.push('\n[받아쓴 글 — 클로바노트·Gemini 노트북에서 바꿨을 때만 붙여 넣기]\n');
   if(AFORM==='base')L.push('\n'+outline(f));
@@ -2166,7 +2166,7 @@ function genP(name,where,mine){
    (/척도/.test(name)?'- 척도 문항과 점수 기준은 바꾸지 마. 점수 합계는 계산식을 보여 줘.\n':'')+
    (/계획서|결과보고|실적|정산/.test(name)?'- 바로 쓰지 말고 자료 분석부터 해 줘. 그다음 더 필요한 참고 자료가 있으면 이름을 콕 집어 알려 주고 「이 자료를 추가하실까요, 아니면 다음으로 갈까요?」 묻고 멈춰(필요한 자료가 없으면 건너뛰어). 그다음 자료로 알 수 없어 확인할 내용을 번호·보기를 붙여 한 번에 질문하고(개수는 꼭 필요한 만큼), 내 답을 받으면 바로 서식에 맞춰 써 줘.\n':(/사정|사례|종결|상담|기록|일지/.test(name)?'- 바로 채우지 말고 메모를 항목별로 정리한 표부터 보여 줘. 그다음 더 필요한 참고 자료가 있으면 이름을 콕 집어 알려 주고 「이 자료를 추가하실까요, 아니면 다음으로 갈까요?」 묻고 멈춰(필요한 자료가 없으면 건너뛰어). 그다음 자료로 알 수 없어 확인할 내용을 번호·보기를 붙여 한 번에 질문하고(개수는 꼭 필요한 만큼), 내 답을 받으면 바로 서식을 채워 줘.\n':''))+
    '- 다 쓰면 '+chk+' 입장에서 빠진 항목과 확인할 것을 3줄로 점검해 줘.\n'+
-   '- 마지막에 첨부한 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.\n\n[자료]\n('+(/계획서|결과보고|실적|정산/.test(name)?'전년도 자료·실적표·예산표·집행 내역':'메모·관련 자료')+'를 붙여 넣거나 파일로 첨부하세요)';}
+   '- 마지막에 첨부한 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 내려받는 한글 결과 파일의 상·하·좌·우 여백만 각각 20mm로 설정하고, 올린 원본은 바꾸지 말며 표와 항목 순서는 유지해 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.\n\n[자료]\n('+(/계획서|결과보고|실적|정산/.test(name)?'전년도 자료·실적표·예산표·집행 내역':'메모·관련 자료')+'를 붙여 넣거나 파일로 첨부하세요)';}
 var ALLMINE=false;
 function renderAll(q){
   var sw=$('#all-src');if(sw&&!sw._b){sw._b=1;sw.querySelectorAll('button').forEach(function(b){b.onclick=function(){ALLMINE=b.dataset.v==='1';sw.querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===b);});};});}
@@ -2749,7 +2749,7 @@ function meetP(){var t=($('#mt-in').value||'').trim()||'(3단계 전사본을 �
   L.push('- 발언하지 않은 내용은 넣지 말고, 전사본의 [불명확]은 그대로 [불명확]으로 둬.');
   L.push('- 전사본에 없는 날짜·숫자·결정·담당자는 지어내지 말고 [확인 필요]로 표시해.');
   L.push('- 결정 사항은 "무엇을 / 누가(역할) / 언제까지"가 모두 있는지 마지막에 센터장 입장에서 3줄로 점검해 줘.');
-  L.push('- 마지막에 첨부한 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.');
+  L.push('- 마지막에 첨부한 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 내려받는 한글 결과 파일의 상·하·좌·우 여백만 각각 20mm로 설정하고, 올린 원본은 바꾸지 말며 표와 항목 순서는 유지해 줘. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.');
   return L.join('\n')+'\n\n[전사본]\n'+t;}
 function renderMeet(){
   $('#mt-tp').textContent=TP;
@@ -3316,7 +3316,7 @@ DW_COMMON.doc=[
  '② 확인 질문: 작성에 꼭 필요한 것만 한 번에 최대 {q}개로 요약해서 번호와 보기를 붙여 묻고 멈춰. 더 있으면 좋은 자료는 이때 한 줄로만 추천해.',
  '③ 작성: 내가 답하거나 "더 줄 정보 없어"라고 하면, 서식 항목 순서대로 전체를 한 번에 작성해. 모르는 내용은 지어내지 말고 [확인 필요]로 둬.',
  '④ 검토: 작성이 끝나면 {rv} 입장의 검토 담당자로 전체를 다시 검토해서 문제점 3~5가지를 제시하고, 바로 보완한 최종본을 보여 줘.',
- '⑤ 파일: 최종본은 서식과 같은 모양(항목명·순서·표)의 한글(.hwpx) 파일로 만들어 줘. 한글 파일이 안 되면 워드(.docx)로 만들어 줘.',
+ '⑤ 파일: 최종본은 서식과 같은 모양(항목명·순서·표)의 한글(.hwpx) 파일로 만들어 줘. 내려받는 한글 결과 파일의 상·하·좌·우 여백만 각각 20mm로 설정하고, 올린 원본은 바꾸지 말며 표와 항목 순서는 유지해 줘. 한글 파일이 안 되면 워드(.docx)로 만들어 줘.',
  '우리 기관 서식이 있으면 항목명·순서·표 모양을 그대로 따르고, 없으면 {base}으로 써. 서식에 없는 항목이나 표는 만들지 마.',
  '자료에 없는 인원·날짜·횟수·금액·실적은 만들지 말고 [확인 필요]로 둬. 계산한 숫자는 계산식을 함께 보여 줘.',
  '근거가 있는 문장 끝에 (자료 이름·쪽)을 붙여. 쪽을 확인하지 못했으면 자료 이름만 붙여.',
@@ -4594,12 +4594,12 @@ img{filter:contrast(1.12) saturate(1.18)}
 @media(max-width:640px){.post .pc-g>b{font-size:17.7px!important}}
 .post .pc-g>b .pcn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:#A94E22;color:#fff;font-style:normal;font-size:19.7px;font-weight:900;margin-right:4px;align-self:center;box-shadow:0 2px 0 #7d3815}
 </style>
-<script src="/js/hwpx-lib.js?v=1"></script>
+<script src="/js/hwpx-lib.js?v=20261205-margin20"></script>
 <style id="pvdl-css">#aig-ex{display:none!important}.pvt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.pvt .pvdl{display:inline-flex;gap:6px;flex-wrap:wrap}.pvt #f-src{margin-left:auto}</style>
 <script id="pvdl-js">
 (function(){
 function nm(){try{return ((O().set?O().name+'_':'')+CF.name).replace(/[^\w가-힣]+/g,'_')}catch(e){return '서식'}}
-function hw(suffix){if(!window.HWPX){toast('잠시 후 다시 눌러 주세요.');return}try{HWPX.save(document.getElementById('f-doc'),nm()+(suffix||''));toast('한글 파일을 받았어요. 한글 2014 이후 버전에서 열려요.')}catch(e){toast('한글 저장 오류: '+e.message)}}
+function hw(suffix){if(!window.HWPX){toast('잠시 후 다시 눌러 주세요.');return}try{HWPX.save(document.getElementById('f-doc'),nm()+(suffix||''),{margin20:true});toast('한글 파일을 받았어요. 한글 2014 이후 버전에서 열려요.')}catch(e){toast('한글 저장 오류: '+e.message)}}
 document.getElementById('f-hwp').onclick=function(){hw(typeof PEX!=='undefined'&&PEX?'_예시':'')};
 document.getElementById('f-word2').onclick=function(){document.getElementById('f-word').click()};
 var PEX=false;function pexLbl(){var b=document.getElementById('f-pex');if(b){b.textContent=PEX?'예시 빼기':'예시 넣기';b.classList.toggle('fill',PEX)}}
@@ -5788,7 +5788,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   '③ 확인 질문: 자료를 추가했거나 "다음"이라고 하면, 자료로 알 수 없어 확인할 내용을 번호·보기를 붙여 한 번에 질문하고 멈춰. 개수는 정하지 말고 꼭 필요한 것만 물어. 내 답을 받으면 바로 ④로 가.',
   '④ 작성: 서식의 항목명·순서·표 모양 그대로 전체를 작성해. 추가한 자료와 내 답을 그대로 반영하고, 내가 모른다고 한 칸은 [확인 필요]로 둬.',
   '⑤ 검토: {rv} 입장의 검토 담당자로 문제점 3~5가지를 브리핑하고 멈춰. 내가 승인하면 보완한 최종본을 보여 줘.',
-  '⑥ 파일: 최종본을 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 소스에 서식 파일(한글·워드)이 있으면 그 파일에 그대로 채워. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.',
+  '⑥ 파일: 최종본을 서식과 같은 모양의 한글(.hwpx) 파일로 만들어 줘. 내려받는 한글 결과 파일의 상·하·좌·우 여백만 각각 20mm로 설정하고, 올린 원본은 바꾸지 말며 표와 항목 순서는 유지해 줘. 소스에 서식 파일(한글·워드)이 있으면 그 파일에 그대로 채워. 만든 뒤 파일을 다시 열어 내용이 다 들어갔는지 확인하고, 안 되면 숨기지 말고 알린 뒤 워드(.docx)로 만들어 줘.',
   '우리 기관 서식이 있으면 항목명·순서·표 모양을 그대로 따르고, 없으면 {base}으로 써. 서식에 없는 항목·표·안내문은 만들지 마.',
   '소스의 전년도 자료(실적·회의록·수요조사·예산 집행)는 실제 자료처럼 근거로 쓰고, 단가·수량·횟수는 올해 산출 근거로 가져와.',
   '자료에도 내 답에도 없는 인원·날짜·횟수·금액·실적은 만들지 말고 [확인 필요]로 둬. 계산한 숫자는 계산식을 함께 보여 줘.',

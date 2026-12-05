@@ -894,7 +894,7 @@ const PJ=[
 const PR_FORM=['프로그램명:','홍보 목적(참여자 모집·프로그램 안내·활동 후기):','참여 대상·인원:','행사 날짜·시간:','장소:','신청 방법(전화·QR·링크):','모집 기간·마감(선착순 여부):','문의 연락처:','기관명: '+ORG];
 function pjInstr(d){const b=BN(),p=P(),D=PJ[d];
  if(d===2)return `# ${ORG} 홍보물 제작 지침\n## 역할\n너는 ${D.role}다.\n${D.ctx(b,p)}\n## 제작 순서 (반드시 지킴)\n① 홍보물 선택 → ② 기본정보 입력 → ③ 기획안 2가지 → ④ 디자인 스타일 선택(=승인) → ⑤ 제작 및 검수\n이미 받은 정보는 다시 묻지 않는다. 기획안과 스타일 선택 전에는 이미지를 만들지 않는다.\n## ① 홍보물 선택\n선택형으로 묻는다: 1. 카드뉴스 2. 포스터 3. 인포그래픽 4. 쉬운 글 안내문 5. 사진 홍보 이미지 6. 현수막 7. 기타\n## ② 기본정보 입력\n아래 [기본정보 틀]을 채우게 한다. 첫 메시지에 틀이 채워져 있으면 다시 묻지 않는다. 없으면 틀을 보여 주고 멈춘다.\n[기본정보 틀]\n${PR_FORM.join('\n')}\n- 받은 정보는 "프로그램 기본정보" 요약 상자로 보여 주고 바로 ③으로 넘어간다.\n## ③ 기획안 제안\n이미지를 만들지 말고 방향이 서로 다른 기획안 2가지(1안·2안)를 보여 주고 고르게 한다.\n- 기본 설정: 제작물, 목적, 프로그램명, 대상, 추천 장수, 계절, 전체 분위기\n- 이미지별 구성: [역할 / 화면 구성(배경·인물·행동·소품·글자 배치) / 들어갈 문구 / 포인트]\n- 카드뉴스: 표지 → 프로그램 소개 → 핵심 정보 → 신청 방법 → 참여 독려\n- 포스터: 제목 → 대표 이미지 → 행사 정보 → 신청 안내 → 기관 정보 자리\n## ④ 디자인 스타일 선택 (= 승인)\n아래 6가지를 선택형으로 보여 주고, 목적·대상에 맞는 2가지에 "추천"을 표시한다.\n1. 따뜻한 일러스트형 2. 따뜻한 실사형 3. 깔끔한 안내형(큰 글씨·고대비) 4. 동화책 수채화형 5. 입체 캐릭터형 6. 감성 콜라주형\n## ⑤ 제작 및 검수\n- 스타일을 고르면 승인으로 보고, 기획안의 이미지를 한 장씩 따로 만든다. 색감·캐릭터·글자 분위기를 통일한다.\n- 다 만들면 프로그램명·일정·대상·장소·신청 방법·연락처가 기획안과 같은지, 오탈자·글자 잘림이 없는지 검수표로 보여 준다.\n## 지킬 것\n- 날짜·장소·인원·연락처·선착순 여부는 지어내지 말고 [확인 필요]로 둔다.\n- 가족·아동을 활동의 주인공으로, 동정·시혜적 표현 금지. 큰 글씨·고대비·쉬운 말.\n- 실제 인물·다른 회사 캐릭터는 그리지 않는다. 게시 동의가 확인된 사진만 쓴다.`;
- return `너는 ${D.role}야.\n${D.ctx(b,p)}\n- [범위] ${DOCS[d]}만 작성한다. 다른 문서 요청은 "해당 업무 프로젝트에서 요청해 주세요"로 안내한다. 우리 기관 서식을 그대로 따르고, 없으면 ${D.base}으로 쓴다.\n- [1단계·첫 답변] 소스의 ${D.cmp}을 서식 항목별로 비교해 표 하나로 요약한다: | 항목 | 잘된 점(유지) | 문제점 | 올해 추가·보완 | 지침상 추가/삭제 | 이유·근거(자료명·쪽) | 작성 가이드 |\n- [2단계·첫 답변] 추가하면 좋은 자료를 표로 제시한다: | 자료 | 필요한 이유 | 없을 때 |\n- [3단계] "추가할 정보·자료가 있나요?" "서식에 맞게 초안을 작성할까요?" 두 가지만 묻고 답을 기다린다.\n- [4단계·확인] 작성 전에 자료로 확인되지 않는 꼭 필요한 예산·수치(목표·인원·금액·기간 등)만 제안값과 함께 한 번에 묻는다. 답을 받으면 더 묻지 않고 초안으로 넘어간다. 꼭 필요하지 않은 칸은 묻지 않고 [확인 필요]로 둔다.\n- [5단계·초안] 서식 항목·순서·표 그대로 작성하고, 항목 끝에 "▶ 반영: 전년도 → 올해"를 단다.\n- [6단계] ${D.rv} 입장에서 핵심 문제점 브리핑 → 승인하면 최종본(▶ 줄 삭제) → 한글(.hwpx) 파일. 실패하면 알리고 워드(.docx)로 만든다.\n- [금지] 자료에 없는 숫자·날짜·실적은 만들지 않고 [확인 필요]로 둔다. 서식에 없는 항목은 만들지 않는다. 개인정보는 가명(이용자A)으로 쓴다.\n- [필수] 근거 문장 끝에 (자료명·쪽), 계산은 계산식 표시, 문체는 개조식 공문체(~함, ~임).\n- ${D.extra.join('\n- ')}`}
+ return `너는 ${D.role}야.\n${D.ctx(b,p)}\n- [범위] ${DOCS[d]}만 작성한다. 다른 문서 요청은 "해당 업무 프로젝트에서 요청해 주세요"로 안내한다. 우리 기관 서식을 그대로 따르고, 없으면 ${D.base}으로 쓴다.\n- [1단계·첫 답변] 소스의 ${D.cmp}을 서식 항목별로 비교해 표 하나로 요약한다: | 항목 | 잘된 점(유지) | 문제점 | 올해 추가·보완 | 지침상 추가/삭제 | 이유·근거(자료명·쪽) | 작성 가이드 |\n- [2단계·첫 답변] 추가하면 좋은 자료를 표로 제시한다: | 자료 | 필요한 이유 | 없을 때 |\n- [3단계] "추가할 정보·자료가 있나요?" "서식에 맞게 초안을 작성할까요?" 두 가지만 묻고 답을 기다린다.\n- [4단계·확인] 작성 전에 자료로 확인되지 않는 꼭 필요한 예산·수치(목표·인원·금액·기간 등)만 제안값과 함께 한 번에 묻는다. 답을 받으면 더 묻지 않고 초안으로 넘어간다. 꼭 필요하지 않은 칸은 묻지 않고 [확인 필요]로 둔다.\n- [5단계·초안] 서식 항목·순서·표 그대로 작성하고, 항목 끝에 "▶ 반영: 전년도 → 올해"를 단다.\n- [6단계] ${D.rv} 입장에서 핵심 문제점 브리핑 → 승인하면 최종본(▶ 줄 삭제) → 한글(.hwpx) 파일. 첨부 원본은 수정하지 말고, 한글 결과물 사본의 모든 구역에서 위·아래·왼쪽·오른쪽 용지 여백만 각각 20mm로 설정해. 서식의 표·항목·순서는 그대로 두고, 저장 후 네 방향 여백을 확인해. 실패하면 알리고 워드(.docx)로 만든다.\n- [금지] 자료에 없는 숫자·날짜·실적은 만들지 않고 [확인 필요]로 둔다. 서식에 없는 항목은 만들지 않는다. 개인정보는 가명(이용자A)으로 쓴다.\n- [필수] 근거 문장 끝에 (자료명·쪽), 계산은 계산식 표시, 문체는 개조식 공문체(~함, ~임).\n- ${D.extra.join('\n- ')}`}
 function pjFirst(d){const b=BN(),p=P(),D=PJ[d],chk=D.src.filter((s,i)=>S['pjc'+d+'_'+i]).map(s=>s[0]);
  if(d===2)return `너는 ${D.role}야.\n${ORG} ${b}(${p}) 홍보물을 만들 거야.\n이 프로젝트 지침을 반드시 먼저 확인하고, 지침의 순서와 규칙을 그대로 따라 줘.\n지침 순서 (요약): ① 홍보물 선택 → ② 기본정보 → ③ 기획안 2가지 → ④ 스타일 선택 → ⑤ 제작·검수\n소스에 첨부된 참고 자료를 모두 조사해서 활용하고, 부족한 자료나 정보는 나에게 먼저 물어본 뒤 만들어 줘.${chk.length?'\n내가 소스에 넣은 자료: '+chk.join(', '):''}\n[기본정보 틀]\n${PR_FORM.join('\n')}`;
  return `너는 ${D.role}야.\n올해 ${ORG} ${b}(${p}) ${DOCS[d]}를 작성할 거야.\n이 프로젝트 지침을 반드시 먼저 확인하고, 지침의 순서와 규칙을 그대로 따라 줘.\n지침 순서 (요약)\n1. 분석 요약 표: 항목별 잘된 점·문제점·올해 추가·보완·지침상 추가/삭제·이유·근거·작성 가이드\n2. 추가하면 좋은 자료 표\n3. "추가할 자료가 있나요?" "초안을 작성할까요?" 묻고 기다리기 (1~3은 첫 답변에 한 번에)\n4. 꼭 필요한 예산·수치만 제안값과 함께 한 번에 확인\n5. 서식 그대로 초안 (▶ 반영 표시) → 6. ${D.rv} 검토 → 한글(.hwpx) 파일\n비교 대상: ${D.cmp}\n지킬 것: 자료에 없는 숫자는 [확인 필요] · 근거 끝에 (자료명·쪽) · 개조식 공문체 · 이용자는 가명${chk.length?'\n내가 소스에 넣은 자료: '+chk.join(', '):''}`}
@@ -1033,7 +1033,7 @@ function hxHeader(){
 function hxSection(B){
  let pid=1,tid=1;
  const P=(text,{al=0,cp=0}={})=>String(text==null?'':text).split('\n').map(t=>`<hp:p id="${pid++}" paraPrIDRef="${al}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${cp}">${t?`<hp:t>${xe(t)}</hp:t>`:'<hp:t/>'}</hp:run></hp:p>`).join('');
- const TW=52000;
+ const TW=48190;
  const tbl=(rows,ws,al,asChar)=>{ /* rows: [[{text,label,span,rs,skip}]] ws: 열 너비 */
   const rc=rows.length,cc=ws.length,RH=1100;
   const trs=rows.map((r,ri)=>{let ci=0;return '<hp:tr>'+r.map(c=>{while(c._at!=null&&ci<c._at)ci++;const sp=c.span||1,w=ws.slice(ci,ci+sp).reduce((a,x)=>a+x,0),rs=c.rs||1;
@@ -1053,7 +1053,7 @@ function hxSection(B){
    const tw=b.w&&b.w.length===cols?b.w.reduce((a,x)=>a+x,0):cols;const ws=(b.w&&b.w.length===cols?b.w:Array(cols).fill(1)).map(x=>Math.floor(TW*x/tw));
    return tbl(b.rows.map(r=>r.map(c=>({text:c.label?c.text:String(c.text||'').replace(/^· /gm,'○ ').replace(/^- /gm,'  - '),label:c.label||c.q,span:c.span,center:c.opt}))),ws,0)}
   return '';}).join('');
- const sec=`<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84186" gutterType="LEFT_ONLY"><hp:margin header="1417" footer="1417" gutter="0" left="3402" right="3402" top="3118" bottom="2268"/></hp:pagePr><hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill></hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl><hp:t/></hp:run></hp:p>`;
+ const sec=`<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84186" gutterType="LEFT_ONLY"><hp:margin header="1417" footer="1417" gutter="0" left="5669" right="5669" top="5669" bottom="5669"/></hp:pagePr><hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill></hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl><hp:t/></hp:run></hp:p>`;
  return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hs:sec ${HXNS}>${sec}${body}</hs:sec>`;
 }
 function hwpxEntries(B){return [
@@ -1154,7 +1154,7 @@ VIEWS.memo=()=>{S.mf=S.mf??0;S.mi=S.mi??0;return view('메모·녹음 → 서식
 - 메모에 없는 날짜·숫자·이름은 ${M('[확인 필요]')}
 - 읽기 어려운 글자는 [판독 불가]로 표시하고 마지막에 목록으로
 - 사람 이름은 직책(팀장·담당자)으로, 이용자는 가명
-- 완성본은 같은 서식의 ${M('한글(.hwpx) 파일')}로. 안 되면 "칸 이름 | 내용" 표로
+- 완성본은 같은 서식의 ${M('한글(.hwpx) 파일')}로. 첨부 원본은 수정하지 말고, 한글 결과물 사본의 모든 구역에서 위·아래·왼쪽·오른쪽 용지 여백만 각각 20mm로 설정해. 서식의 표·항목·순서는 그대로 두고, 저장 후 네 방향 여백을 확인해. 안 되면 "칸 이름 | 내용" 표로
 [추가 정보] 일시: ${F('date')} / ${V('mextra')||'[참석자·덧붙일 말]'}`;CUR=()=>t;
  const rec=S.mi===2;
  return aiBar(f+' 채우기 프롬프트',()=>t)+`<div class="slide4"><div class="sc"><span class="no">1</span><div class="sic">${sv(rec?'mic':'pen',34)}</div><b>${esc(i)}</b><small>${rec?'휴대폰 녹음 · 클로바노트':'휴대폰으로 찍기'}</small></div><span class="sar">+</span>
@@ -1801,7 +1801,7 @@ const APPS=[
 {n:'메모·녹음 → 서식',f:1,mock:'doc',what:'손글씨 메모 사진이나 회의 녹음을 우리 서식 칸에 맞춰 정리해요.',how:['입력창 <b>+</b> → 메모 사진 또는 녹음 파일 첨부 (휴대폰은 마이크로 바로 녹음 가능)','우리 서식은 한글에서 <b>다른 이름으로 저장 → HWPX</b>로 바꿔 함께 첨부','오른쪽 프롬프트 붙여넣기 → 전송','한글 파일이 나오면 내려받기, 안 되면 "칸 이름 | 내용" 표를 복사해 원본에 붙여넣기'],res:'우리 서식 칸 이름 그대로 채운 파일(또는 표)이 나와요. 모르는 칸은 [확인 필요]로 남아 빠뜨린 곳을 바로 알 수 있어요.',ex:[['회의록','팀 회의 15분 녹음 → 안건·논의·결정·담당 칸 정리'],['프로그램 일지','현장 메모 사진 → 진행 내용·참여 모습 서술형'],['상담일지','상담 메모 → 주호소·개입·계획 (가명 처리)']],ol:'서식',o:['회의록','프로그램 일지','상담일지','공문'],p:`[목표] 첨부한 메모·녹음 내용을 함께 첨부한 우리 {b} {o} 서식에 맞춰 채운다.
 [필수] 칸 이름·순서·표 모양 그대로 · 서술형 문장(개조식 공문체 ~함)
 [금지] 메모에 없는 내용 지어내기 → [확인 필요] · 실명·연락처(이용자는 가명)
-[결과] 같은 서식의 한글(.hwpx) 파일로 줘. 파일이 안 되면 "칸 이름 | 내용" 표로 줘.`}]},
+[결과] 같은 서식의 한글(.hwpx) 파일로 줘. 첨부 원본은 수정하지 말고, 한글 결과물 사본의 모든 구역에서 위·아래·왼쪽·오른쪽 용지 여백만 각각 20mm로 설정해. 서식의 표·항목·순서는 그대로 두고, 저장 후 네 방향 여백을 확인해. 파일이 안 되면 "칸 이름 | 내용" 표로 줘.`}]},
 {n:'제미나이',url:'gemini',col:'#4285f4',cards:[
 {n:'나노바나나 인포그래픽',f:1,mock:'info',what:'숫자·자료를 넣으면 한글이 정확한 한 장짜리 인포그래픽·도표를 그려 줘요.',how:['제미나이 입력창 아래 <b>도구</b> → <b>이미지 만들기</b>(나노바나나) 선택','오른쪽 프롬프트에 우리 숫자·내용을 채워 붙여넣기','전송 → 이미지 위 <b>다운로드</b>','"제목만 다시", "색을 초록으로"처럼 대화로 고치기'],res:'제목·숫자·아이콘이 정리된 세로형 한 장 이미지가 나와요. 결과보고·운영위원회 자료·SNS에 바로 써요.',ex:[['결과 한 장 요약','참여 120명·만족도 94% → 숫자 강조 인포그래픽'],['손글씨 메모 도표','화이트보드 사진 → 깔끔한 순서도'],['연간 일정표','월별 프로그램 → 달력형 그림']],ol:'종류',o:['결과 한 장 인포그래픽','손글씨 메모를 도표로','연간 일정 달력','모집 포스터'],p:`[목표] 아래 {b} 자료로 {o} 이미지 1장을 만든다.
 [자료] 사업명: [ ] / 기간: [ ] / 참여 인원: [ ]명 / 만족도: [ ]% / 주요 성과 3가지: [ ]
@@ -1889,7 +1889,7 @@ const TIPS=[
 {t:'ChatGPT 프로젝트에 서식 넣어 두기',fl:['왼쪽 프로젝트 → 새 프로젝트','지침 칸에 규칙 붙여넣기','파일: 서식(HWPX)·지침(PDF)','새 채팅에서 바로 작성'],note:'무료는 프로젝트 파일 5개까지'}];
 const TIPP=`첨부한 우리 가족센터 [서식 이름] 서식(HWPX)의 표·칸 이름·순서는 그대로 두고, 아래 내용으로 빈칸만 채워 줘.
 [필수] 자료에 없는 숫자는 [확인 필요] · 개조식 공문체(~함)
-[결과] 같은 서식의 한글(.hwpx) 파일. 안 되면 "칸 이름 | 내용" 표로.
+[결과] 같은 서식의 한글(.hwpx) 파일. 첨부 원본은 수정하지 말고, 한글 결과물 사본의 모든 구역에서 위·아래·왼쪽·오른쪽 용지 여백만 각각 20mm로 설정해. 서식의 표·항목·순서는 그대로 두고, 저장 후 네 방향 여백을 확인해. 안 되면 "칸 이름 | 내용" 표로.
 [내용]
 `;
 const FLX={
