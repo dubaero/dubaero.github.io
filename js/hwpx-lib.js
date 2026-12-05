@@ -5,12 +5,12 @@ var pid=1,tid=0;
 function X(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function runs(t,cp,cb){return String(t).split(/(\[[^\]\n]*\])/).filter(Boolean).map(function(s){return '<hp:run charPrIDRef="'+(/^\[/.test(s)?cb:cp)+'"><hp:t>'+X(s)+'</hp:t></hp:run>'}).join('')}
 function P(t,o){o=o||{};var cp=o.cp||7,cb=o.cb||9;return String(t==null?'':t).split('\n').map(function(l,k){return '<hp:p id="'+(pid++)+'" paraPrIDRef="'+(o.pp||20)+'" styleIDRef="0" pageBreak="'+(o.pb&&k===0?1:0)+'" columnBreak="0" merged="0">'+(l?runs(l,cp,cb):'<hp:run charPrIDRef="'+cp+'"><hp:t/></hp:run>')+'</hp:p>'}).join('')}
-function T(rows,ws){var nC=ws.length,nR=rows.length,occ=[],RH=2000,out='';for(var r=0;r<nR;r++)occ.push([]);
+function T(rows,ws,margin20){var nC=ws.length,nR=rows.length,occ=[],RH=2000,out='';for(var r=0;r<nR;r++)occ.push([]);
  rows.forEach(function(row,r){var c=0,cells='';row.forEach(function(cell){while(occ[r][c])c++;if(c>=nC)return;var cs=Math.min(cell.span||1,nC-c),rs=Math.min(cell.rs||1,nR-r),w=0;for(var k=0;k<cs;k++)w+=ws[c+k]*5;for(var a=0;a<rs;a++)for(var b=0;b<cs;b++)occ[r+a][c+b]=1;
   cells+='<hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="'+(cell.head?4:3)+'"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'+P(cell.t==null||cell.t===''?' ':cell.t,{pp:cell.center?25:23,cp:cell.head?15:14,cb:16})+'</hp:subList><hp:cellAddr colAddr="'+c+'" rowAddr="'+r+'"/><hp:cellSpan colSpan="'+cs+'" rowSpan="'+rs+'"/><hp:cellSz width="'+w+'" height="'+(RH*rs)+'"/><hp:cellMargin left="560" right="560" top="300" bottom="300"/></hp:tc>';c+=cs});
   out+='<hp:tr>'+cells+'</hp:tr>'});
  var W=ws.reduce(function(a,b){return a+b},0)*5;tid++;
- return '<hp:p id="'+(pid++)+'" paraPrIDRef="20" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="7"><hp:tbl id="'+(2000+tid)+'" zOrder="'+tid+'" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="'+nR+'" colCnt="'+nC+'" cellSpacing="0" borderFillIDRef="3" noAdjust="0"><hp:sz width="'+W+'" widthRelTo="ABSOLUTE" height="'+(RH*nR)+'" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="560" right="560" top="300" bottom="300"/>'+out+'</hp:tbl></hp:run><hp:run charPrIDRef="7"><hp:t/></hp:run></hp:p>'}
+ return '<hp:p id="'+(pid++)+'" paraPrIDRef="20" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="7"><hp:tbl id="'+(2000+tid)+'" zOrder="'+tid+'" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="'+nR+'" colCnt="'+nC+'" cellSpacing="0" borderFillIDRef="3" noAdjust="0"><hp:sz width="'+W+'" widthRelTo="ABSOLUTE" height="'+(RH*nR)+'" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="'+(margin20?'0':'1')+'" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="560" right="560" top="300" bottom="300"/>'+out+'</hp:tbl></hp:run><hp:run charPrIDRef="7"><hp:t/></hp:run></hp:p>'}
 function txt(el){var c=el.cloneNode(true);c.querySelectorAll('.ck>span,.ck>label').forEach(function(s){s.appendChild(document.createTextNode('   '))});c.querySelectorAll('br').forEach(function(b){b.replaceWith('\n')});c.querySelectorAll('div,p,li').forEach(function(d){d.appendChild(document.createTextNode('\n'))});
  return (c.textContent||'').replace(/[ \t ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'')}
 function tableXml(tb,docW,margin20){var rows=[].slice.call(tb.rows);if(!rows.length)return '';
@@ -18,7 +18,7 @@ function tableXml(tb,docW,margin20){var rows=[].slice.call(tb.rows);if(!rows.len
  rows.forEach(function(tr,r){var c=0;[].slice.call(tr.cells).forEach(function(td){while(occ[r][c])c++;var cs=td.colSpan||1,rs=td.rowSpan||1;for(var a=0;a<rs&&r+a<rows.length;a++)for(var b=0;b<cs;b++)occ[r+a][c+b]=1;if(cs===1){var w=td.getBoundingClientRect().width;colW[c]=Math.max(colW[c]||0,w)}c+=cs;nC=Math.max(nC,c)})});
  var tw=tb.getBoundingClientRect().width||docW,known=0,unk=0;for(var i=0;i<nC;i++){if(colW[i])known+=colW[i];else unk++}
  for(i=0;i<nC;i++)if(!colW[i])colW[i]=unk?Math.max(20,(tw-known)/unk):20;
- var sum=colW.reduce(function(a,b){return a+b},0),limit=margin20?9638:9700,total=Math.min(limit,Math.round(limit*Math.min(1,tw/(docW||tw))));if(total<1500)total=1500;
+ var sum=colW.reduce(function(a,b){return a+b},0),limit=margin20?9638:9700,total=Math.min(limit,Math.round(limit*Math.min(1,tw/(docW||tw))));if(margin20)total=limit;else if(total<1500)total=1500;
  var ws=colW.map(function(w){return Math.max(300,Math.round(w/sum*total))});
  if(margin20){
   // Preserve column proportions, but keep rounded widths within the 170 mm text area.
@@ -29,7 +29,7 @@ function tableXml(tb,docW,margin20){var rows=[].slice.call(tb.rows);if(!rows.len
   else for(var k=ws.length-1;k>=0&&balance<0;k--){var reduce=Math.min(ws[k]-1,-balance);ws[k]-=reduce;balance+=reduce;}
  }
  var R=rows.map(function(tr){return [].slice.call(tr.cells).map(function(td){return {t:txt(td),head:td.tagName==='TH'||/\bsec\b/.test(tr.className),span:td.colSpan||1,rs:td.rowSpan||1,center:td.tagName==='TH'&&td.colSpan<2}})});
- return T(R,ws)}
+ return T(R,ws,margin20)}
 function walk(el,docW,margin20){var out='';[].slice.call(el.children).forEach(function(e){var tg=e.tagName,cls=e.className||'';
  if(/^(SCRIPT|STYLE|BUTTON|INPUT|SELECT|TEXTAREA|SVG)$/i.test(tg)||e.hidden||getComputedStyle(e).display==='none')return;
  if(tg==='TABLE'){out+=tableXml(e,docW,margin20);return}
