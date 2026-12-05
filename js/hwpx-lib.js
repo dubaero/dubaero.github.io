@@ -48,7 +48,8 @@ function zip(files){var enc=new TextEncoder(),parts=[],cen=[],off=0;function u16
  var cs=cen.reduce(function(a,b){return a+b.length},0);var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cs),u32(off),u16(0)));
  return new Blob(parts.concat(cen,[end]),{type:'application/hwp+zip'})}
 function pack(body,margin20){
- var section=margin20?HX.secp.replace(/<hp:pagePr\b[^>]*>[\s\S]*?<\/hp:pagePr>/,function(page){return page.replace(/\b(left|right|top|bottom)="[0-9]+"/g,'$1="5669"')}):HX.secp;
+ var section=margin20?HX.secp.replace(/<hp:pagePr\b[^>]*>[\s\S]*?<\/hp:pagePr>/,function(page){/* The shared template has no header or footer content. Do not reserve extra body space. */
+return page.replace(/\b(left|right|top|bottom|header|footer|gutter)="[0-9]+"/g,function(_,key){return key+'="'+(/^(left|right|top|bottom)$/.test(key)?'5669':'0')+'"'})}):HX.secp;
  var sec=HX.open+section+'<hp:run charPrIDRef="7"><hp:t/></hp:run></hp:p>'+body+'</hs:sec>';
  var pv=body.replace(/<\/hp:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').slice(0,1000);
  return zip([['mimetype','application/hwp+zip'],['version.xml',HX.ver],['Contents/header.xml',HX.head],['Contents/section0.xml',sec],['Preview/PrvText.txt',pv],['settings.xml',HX.set],['META-INF/container.rdf',HX.rdf],['Contents/content.hpf',HX.hpf],['META-INF/container.xml',HX.cont],['META-INF/manifest.xml',HX.man]])}
