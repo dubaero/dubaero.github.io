@@ -669,9 +669,11 @@ body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
     });
     var p=document.querySelector('.panel[data-panel="'+cur+'"]');
     var n=p?+(p.getAttribute('data-shown')||0):0;
+    var sideN=AI.reduce(function(s2,a){return s2+D.sidebar[a.key].length;},0);
+    var plusN=AI.reduce(function(s2,a){return s2+D.plus[a.key].length;},0);
     hint.textContent=(term||filter==='paid')
       ? ('조건에 맞는 줄 '+n+'개 · [자세히]를 누르면 설명이 열립니다')
-      : ('메뉴 '+totalRows()+'줄 · [자세히]를 누르면 어디에 있고 어떻게 쓰는지 열립니다');
+      : ('기능 '+D.features.length+' · 사이드바 '+sideN+' · ＋·더보기 '+plusN+' — 표 '+totalRows()+'줄. [자세히]를 누르면 설명이 열립니다');
   }
   function goTab(k){
     cur=k;
