@@ -1,4 +1,23 @@
 (()=>{
+ const dirty=new Set();
+ const section=()=>{try{return ROUNDS[view.r]?.blocks[view.b]?.code||'';}catch{return '';}};
+ document.addEventListener('input',event=>{
+  if(!event.isTrusted||!event.target?.closest('#lesson-panel .studio-choice,#lesson-panel .studio-prompt'))return;
+  if(!event.target.matches('input:not([type]),input[type=text],textarea,[contenteditable]'))return;
+  const k=section();if(!k)return;dirty.add(k);try{localStorage.setItem('masan-handtyped:'+k,'yes');}catch{}
+ },true);
+ const sensitive=/(?:\b(?:01[016789]|0[2-6]\d?)[-. ]?\d{3,4}[-. ]?\d{4}\b|\b\d{6}[- ]?[1-8]\d{6}\b|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i;
+ window.masanFollow=(url,text)=>{
+  const s=String(text||'').trim();
+  if(url!=='https://chatgpt.com/'||!s||sensitive.test(s))return url;
+  const q=encodeURIComponent(s);
+  if(q.length>6900)return url;
+  const k=section();let custom=dirty.has(k);try{custom||=localStorage.getItem('masan-handtyped:'+k)==='yes';}catch{}
+  if((custom||k==='3K')&&!window.confirm(custom?'직접 입력한 내용이 ChatGPT로 전달되며 브라우저 주소에 남을 수 있어요. 개인정보가 없는 내용만 넘길까요?':'예약 요청문을 ChatGPT에 넘길까요? 열린 화면에서 요청 내용과 예약 여부를 확인해 주세요.'))return url;
+  return 'https://chatgpt.com/?q='+q;
+ };
+})();
+(()=>{
 const F=(n,items)=>({n,items:items.split('|')});
 const topic={
 5:[
@@ -240,8 +259,8 @@ render();
  const old=render;
  function copy(txt,status,url){
   const p=navigator.clipboard?.writeText(txt);
-  if(url)window.open(url,'_blank','noopener,noreferrer');
-  if(p)p.then(()=>status.textContent='복사했어요. 열린 AI 입력창에 붙여넣으세요.',()=>status.textContent='복사 권한이 없어요. 오른쪽 문장을 선택해 직접 복사하세요.');
+  if(url){url=window.masanFollow(url,txt);window.open(url,'_blank','noopener,noreferrer');}
+  if(p)p.then(()=>status.textContent=url?.includes('?q=')?'프롬프트를 함께 넘겼어요. 빈 화면이면 붙여넣으세요.':'복사했어요. 열린 AI 입력창에 붙여넣으세요.',()=>status.textContent='복사 권한이 없어요. 오른쪽 문장을 선택해 직접 복사하세요.');
   else status.textContent='오른쪽 문장을 직접 선택해 복사해 주세요.';
  }
  function block([name,items],initial,fn,i){
@@ -382,7 +401,7 @@ render();
  const gpt='https://chatgpt.com/',gem='https://gemini.google.com/';
  function clipboard(txt,msg,url){
   let task;try{task=navigator.clipboard.writeText(txt);}catch{}
-  if(url)window.open(url,'_blank','noopener,noreferrer');
+  if(url){url=window.masanFollow(url,txt);window.open(url,'_blank','noopener,noreferrer');}
   if(task)task.then(()=>msg.textContent=url?'복사했어요. 열린 AI 채팅창에 붙여넣으세요.':'복사했어요. 카카오톡 채팅 탭 위 ‘ChatGPT’에 붙여넣으세요.',()=>msg.textContent='복사 권한이 없어요. 아래 문장을 직접 선택해 복사하세요.');
   else msg.textContent='아래 문장을 직접 선택해 복사하세요.';
  }
@@ -483,7 +502,7 @@ render();
  };
  const clr=['cfg-person','cfg-answer','cfg-unknown','cfg-source','cfg-emoji'];const gpt='https://chatgpt.com/',gem='https://gemini.google.com/';
  function button(text,css,fn){let x=e('button',css,text);x.type='button';x.onclick=fn;return x;}
- function openCopy(text,status,url){let p;try{p=navigator.clipboard.writeText(text);}catch{}if(url)window.open(url,'_blank','noopener,noreferrer');if(p)p.then(()=>status.textContent='복사했어요. AI 입력창에서 붙여넣으세요.',()=>status.textContent='복사 권한이 없어 아래 문장을 직접 복사해 주세요.');else status.textContent='아래 문장을 직접 복사해 주세요.';}
+ function openCopy(text,status,url){let p;try{p=navigator.clipboard.writeText(text);}catch{}if(url){url=window.masanFollow(url,text);window.open(url,'_blank','noopener,noreferrer');}if(p)p.then(()=>status.textContent=url?.includes('?q=')?'프롬프트를 함께 넘겼어요. 빈 화면이면 붙여넣으세요.':'복사했어요. AI 입력창에서 붙여넣으세요.',()=>status.textContent='복사 권한이 없어 아래 문장을 직접 복사해 주세요.');else status.textContent='아래 문장을 직접 복사해 주세요.';}
  function build(d,code){
   const card=code==='1A',project=code==='3A',image=!card&&!project,title=card?'카드뉴스 만들기':project?'프로젝트 만들기':'이미지 만들기';
   const kinds=card?C:project?P:I, kindKey='무엇을 만들까요?'; const demo=d.querySelector('.studio-example,.learn-preview');
@@ -557,7 +576,7 @@ render();
   const label=prompt.previousElementSibling?.tagName==='LABEL'?prompt.previousElementSibling:null;
   const existing=right.querySelector('.prompt-actions,.studio-actions');
   const bar=node('div','prompt-actions'), status=node('p','muted',''), top=node('section','usecard');
-  function run(url){const value=prompt.value??prompt.textContent;let p;try{p=navigator.clipboard.writeText(value);}catch{}if(url)window.open(url,'_blank','noopener,noreferrer');if(p)p.then(()=>status.textContent=url?'복사했어요. 열린 AI 입력창에 붙여넣으세요.':'프롬프트를 복사했어요.',()=>status.textContent='복사가 막혀 아래 문장을 직접 선택해 주세요.');else status.textContent='아래 문장을 직접 선택해 복사해 주세요.';}
+  function run(url){const value=prompt.value??prompt.textContent;let p;try{p=navigator.clipboard.writeText(value);}catch{}if(url){url=window.masanFollow(url,value);window.open(url,'_blank','noopener,noreferrer');}if(p)p.then(()=>status.textContent=url?(url.includes('?q=')?'프롬프트를 함께 넘겼어요. 빈 화면이면 붙여넣으세요.':'복사했어요. 열린 AI 입력창에 붙여넣으세요.'):'프롬프트를 복사했어요.',()=>status.textContent='복사가 막혀 아래 문장을 직접 선택해 주세요.');else status.textContent='아래 문장을 직접 선택해 복사해 주세요.';}
   for(const [i,label,url] of [[0,'복사',null],[1,'ChatGPT','https://chatgpt.com/'],[2,'제미나이','https://gemini.google.com/']]){
    const x=node('button',i?'btn':'btn ghost',label);x.type='button';x.onclick=()=>run(url);bar.append(x);
   }
