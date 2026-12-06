@@ -1148,9 +1148,10 @@ const SHORT_LESSON={
  '6A':'종합 실무','6B':'증명사진 만들기','6C':'입사지원서 완성','6D':'미래 직업 사진','6E':'발표와 파일 정리'
 };
 function roundMenu(R){
- const a=R.blocks.map((b,i)=>({b,i})).filter(({b})=>!isHomeBlock(R.n,b.code));
- const rows=a.map(({b,i},j)=>'<button type="button" role="tab" id="lesson-tab-'+i+'" aria-controls="lesson-panel" aria-selected="'+String(i===view.b)+'" class="li'+(i===view.b?' on':'')+'" aria-pressed="'+String(i===view.b)+'" title="'+esc(b.title)+'" onclick="goBlock('+i+')"><span class="lnum">실습 '+(j+1)+'</span> <span class="topic-title">'+esc(SHORT_LESSON[b.code]||b.title.split(/[·:]/)[0].trim())+'</span></button>').join('');
- return '<div class="round-choices"><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="수업 실습">'+rows+'</div></div>';
+ const groups=R.blocks.map((b,i)=>({b,i}));
+ const a=groups.filter(({b})=>!isHomeBlock(R.n,b.code)),review=groups.filter(({b})=>isHomeBlock(R.n,b.code));
+ const rows=(list,prefix)=>list.map(({b,i},j)=>'<button type="button" role="tab" id="lesson-tab-'+i+'" aria-controls="lesson-panel" aria-selected="'+String(i===view.b)+'" class="li'+(i===view.b?' on':'')+'" aria-pressed="'+String(i===view.b)+'" title="'+esc(b.title)+'" onclick="goBlock('+i+')"><span class="lnum">'+prefix+' '+(j+1)+'</span> <span class="topic-title">'+esc(prefix==='복습'?b.title:(SHORT_LESSON[b.code]||b.title.split(/[·:]/)[0].trim()))+'</span></button>').join('');
+ return '<div class="round-choices"><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="수업 실습">'+rows(a,'실습')+'</div>'+(review.length?'<section class="home-bucket"><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="복습">'+rows(review,'복습')+'</div></section>':'')+'</div>';
 }
 function roundTitle(R,B){const flag=isHomeBlock(R.n,B.code), i=R.blocks.filter(b=>isHomeBlock(R.n,b.code)===flag).findIndex(b=>b.code===B.code);return (flag?'집에서 복습 ':'실습 ')+(i+1);}
 (function(){
