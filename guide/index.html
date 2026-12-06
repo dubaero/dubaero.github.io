@@ -30,6 +30,13 @@
 .gd-peek-result strong{color:#17304F;font-size:11.5px;margin-right:4px}
 @media(max-width:900px){.gd-hero .gd-real-laptop{max-width:390px}}
 @media(max-width:620px){.gd-hero .gd-real-laptop{max-width:370px}.gd-practice-peek{padding:10px 11px}}
+/* 강사 연구실 전용 카드 */
+.gc.lab{--c:#5B4791;--tint:#F4EFFC;--bd:#DCCFF3;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 18px;min-height:0;padding:16px 20px}
+.gc.lab .gc-hd{grid-row:1/3;grid-column:1}
+.gc.lab .gc-d{margin:0;font-size:13.5px}
+.gc.lab .gc-go{grid-row:1/3;grid-column:3;margin:0;padding:0;white-space:nowrap}
+.gc.lab .lab-only{grid-column:2;font-size:12px;color:#7B6A96;margin-top:4px}
+@media(max-width:620px){.gc.lab{grid-template-columns:auto minmax(0,1fr);padding:14px 15px}.gc.lab .gc-go{grid-row:3;grid-column:1/-1;padding-top:10px}.gc.lab .lab-only{grid-column:1/-1}}
 </style>
 </head>
 <body><script src="/js/fs.js?v=1"></script>
@@ -43,8 +50,8 @@
     <div>
       <span class="kick">FREE GUIDE</span>
       <h2>AI 가이드</h2>
-      <p>강의에서 함께 다룬 AI 도구를 집에서도 그대로 다시 해 볼 수 있도록, 화면을 누르며 따라 하는 무료 실습 자료입니다. 네 가지 실습 웹앱 모두 강의 때 안내받은 비밀번호로 열립니다.</p>
-      <div class="pills"><span>무료</span><span>실습 웹앱</span><span>4가지 가이드</span></div>
+      <p>강의에서 함께 다룬 AI 도구를 집에서도 그대로 다시 해 볼 수 있도록, 화면을 누르며 따라 하는 무료 실습 자료입니다. 네 가지 실습 웹앱과 강사 연구실 모두 안내받은 비밀번호로 열립니다.</p>
+      <div class="pills"><span>무료</span><span>실습 웹앱</span><span>4가지 가이드</span><span>강사 연구실</span></div>
     </div>
     
 <svg class="gd-art gd-real-laptop" viewBox="0 0 430 268" width="430" height="268" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guide-laptop-title">
@@ -129,11 +136,17 @@
       <span class="gd-practice-peek"><span class="gd-peek-heading">강의 자료 미리보기 · <b>회의록 정리</b></span><span class="gd-peek-prompt">“회의 내용을 결정된 것·할 일(담당·기한)·다음 회의 안건으로 나눠 줘. 모르는 건 ‘확인 필요’로 표시해 줘.”</span><span class="gd-peek-result"><strong>결과물</strong> 담당자와 기한이 보이는 회의록 초안<br>할 일 예시: 신청서 배포(담당자 · 11/25)</span></span>
       <span class="gc-go">가이드 열기 →</span>
     </button>
+    <button class="gc lab" type="button" data-lab="/guide/lab/" aria-label="강사 연구실 열기 (별도 비밀번호)">
+      <span class="gc-hd"><span class="gc-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="5"/><path d="M5 17h38"/><path d="M11 13.5h.02M15 13.5h.02"/><rect x="17" y="25" width="7" height="6" rx="1.4"/><path d="M19 25v-2.2a1.5 1.5 0 0 1 3 0V25"/></svg></span><span class="gc-tt"><small>TEACHER&#39;S LAB</small><b class="gc-t">강사 연구실</b></span></span>
+      <p class="gc-d">챗GPT 왼쪽 사이드바·위쪽 메뉴 해부부터 세 AI의 ＋ 버튼 메뉴 전수까지 · 강의 준비용 상세판 6파트</p>
+      <span class="gc-go">연구실 열기 →</span>
+      <span class="lab-only">별도 비밀번호로 열립니다 · 인쇄·PDF 저장</span>
+    </button>
   </div>
 
   <div class="lock-bar">
     <span class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.2" width="15.6" height="10" rx="2.4"/><path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/></svg></span>
-    <div><b>실습 자료 이용 방법</b><p>네 가지 가이드 모두 강의 시간에 안내받은 비밀번호로 열립니다. 한 번 입력하면 90일 동안은 다시 묻지 않아요.</p></div>
+    <div><b>실습 자료 이용 방법</b><p>네 가지 가이드는 강의 시간에 안내받은 비밀번호로 열립니다. 강사 연구실은 별도 비밀번호로 열리고, 한 번 입력하면 90일 동안은 다시 묻지 않아요.</p></div>
   </div>
 </div></section>
 <section class="ask-band"><div class="wrap"><div class="ct"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="b4 orange" href="/contact/">강의 문의하기</a></div></div></section>
@@ -204,6 +217,9 @@
     });
   }
 
+  document.querySelectorAll('.gc[data-lab]').forEach(function(card){
+    card.addEventListener('click',function(){ location.href = card.getAttribute('data-lab'); });
+  });
   document.querySelectorAll('.gc[data-deck]').forEach(function(card){
     card.addEventListener('click',function(){
       openGate(card.getAttribute('data-deck'),card.querySelector('.gc-t').textContent);
