@@ -714,3 +714,22 @@ render();
  };
  render();
 })();
+(()=>{
+ const r=ROUNDS[1],existing=r.blocks.find(x=>x.code==='2C'),pos=r.blocks.indexOf(existing);
+ const photo=P('2PHOTO','','나만의 사진관','용인 사진관 원본에서 사진 실습을 합니다.','본인 사진','사진관에서 설정한 요청문',['왼쪽에서 사진의 용도와 스타일을 선택합니다.'],'원하는 사진 프롬프트 하나','','사진 한 장');
+ if(existing&&!r.blocks.some(b=>b.code==='2PHOTO'))r.blocks.splice(pos+1,0,photo);
+ SHORT_LESSON['2PHOTO']='나만의 사진관';SHORT_LESSON['3L']='AI 작곡실';
+ const map={'2PHOTO':['studio','나만의 사진관'],'2N':['prompt','프롬프트 디자인실'],'3L':['song','AI 작곡실']};
+ const old=render;
+ render=function(){
+  old();
+  if(view.tab!=='home'||view.r<0)return;
+  const b=ROUNDS[view.r]?.blocks[view.b],p=map[b?.code];if(!p)return;
+  const panel=document.getElementById('lesson-panel'),d=panel?.querySelector('.det');if(!d)return;
+  const f=document.createElement('iframe');f.className='native-tool';
+  f.title=p[1];f.src='tools/yongin-original.html?v=1#'+p[0];f.allow='clipboard-write; microphone';
+  f.style.cssText='width:100%;min-height:680px;height:85vh;border:0;display:block;background:transparent';
+  d.style.cssText='background:transparent;border:0;padding:0;box-shadow:none';d.replaceChildren(f);
+ };
+ render();
+})();
