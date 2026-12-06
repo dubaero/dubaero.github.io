@@ -92,6 +92,30 @@ textarea{min-height:90px}
 .studio-example.scene-photo{max-width:275px}
 .studio-card-example{background:linear-gradient(90deg,#1c4438ee,#1c4438d9 51%,transparent 100%),url('assets/practice-scenes.webp') left top/300% 300% no-repeat;border-radius:14px;padding:15px 18px 16px;max-width:590px;color:#fff;min-height:111px;display:flex;flex-direction:column;gap:4px}.studio-card-example span:first-child{font-size:20px;font-weight:800}.studio-card-example span:not(:first-child){font-size:14px}
 @media(max-width:740px){.click-studio{grid-template-columns:1fr;gap:9px}.studio-choice,.studio-prompt{padding:10px}.studio-chip{font-size:13px;min-height:42px}.studio-example{margin-top:6px}}
+
+.lesson-mast{display:block;margin:15px 0 12px}
+.date-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:9px;overflow:visible;padding:3px 0}
+.date-tabs .date-tab{width:100%;min-width:0;min-height:76px;align-items:center;text-align:center;padding:8px 5px;line-height:1.25;letter-spacing:-.025em}
+.date-tab b{font-size:clamp(17px,2.05vw,25px);white-space:nowrap}.date-tab small{font-size:clamp(14px,1.65vw,18px);font-weight:800}
+.utility-tabs{display:flex;width:100%;justify-content:flex-end;flex-wrap:wrap;gap:6px;border-top:1px solid #dbe6df;margin:10px 0 0;padding:8px 0 0;overflow:visible}
+.utility-tabs .utility-tab{display:inline-flex;align-items:center;gap:5px;justify-content:center;min-height:38px;font-size:13px;padding:4px 8px}
+.util-icon{width:23px;height:23px;object-fit:contain;flex:none}
+#view>.two{display:grid;grid-template-columns:clamp(190px,23vw,252px) minmax(0,1fr);align-items:start;gap:14px}
+#view>.two>.list{padding:8px;margin:0;min-width:0;position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow-y:auto;scrollbar-gutter:stable}
+#view>.two>div:last-child{min-width:0;overflow-wrap:anywhere}
+.lesson-tabs{flex-direction:column;gap:5px;overflow:visible;scroll-snap-type:none;padding:1px}
+.lesson-tabs .li{width:100%;flex:none;min-height:44px;scroll-snap-align:none;margin:0}
+.lesson-tabs .li .topic-title{display:inline;margin:0 0 0 6px}
+.studio-own{margin:7px 0 0;border-color:#8fb4a0}.studio-own[hidden]{display:none}
+@media(max-width:760px){
+ .date-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.date-tabs .date-tab{min-height:62px}.date-tab b{font-size:18px}
+ .utility-tabs{justify-content:center}.utility-tabs .utility-tab{font-size:12px;min-height:42px;padding:4px 5px;gap:3px}.util-icon{width:18px;height:18px}
+ #view>.two{grid-template-columns:clamp(94px,29vw,175px) minmax(0,1fr);gap:6px}
+ #view>.two>.list{padding:3px;scrollbar-gutter:auto}
+ .round-bucket{padding:3px 1px}.round-label{font-size:11px;line-height:1.28;margin-left:2px}
+ .lesson-tabs .li{padding:5px 3px 5px 5px;font-size:12px;line-height:1.35;border-left-width:3px}.lesson-tabs .li .topic-title{display:block;margin:2px 0 0;font-size:11px}
+ #lesson-panel .det{padding:8px}.click-studio>*{min-width:0}.studio-live{font-size:14px}
+}
 </style></head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -102,6 +126,12 @@ textarea{min-height:90px}
 </div>
 <script>
 const TABS=[['anger','빡침 번역기'],['calm','마음 쉼터'],['guide','AI 앱 활용 설명']];
+const ORIGINAL_UTILITIES={anger:'/giheung/v2/mind/#vent',calm:'/giheung/v2/mind/#heart',guide:'/giheung/v2/app-help.html?v=4#gpt'};
+const UTIL_ICONS=[
+ '<img class="util-icon" alt="" src="/img/giheung/fire.svg">',
+ '<svg class="util-icon" aria-hidden="true" viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#E5395B"/></linearGradient></defs><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="url(#hg)"/><ellipse cx="8.5" cy="9.5" rx="1.6" ry="1" fill="#fff" opacity=".6" transform="rotate(-30 8.5 9.5)"/></svg>',
+ '<img class="util-icon" alt="" src="/img/giheung/apps.webp">'
+];
 const LINKS={chatgpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/',notebooklm:'https://notebooklm.google.com/'};
 // 각 실습: code, time, title, feat(기능 설명), ex(입력 자료 예시), prompt(요청문), steps, check(완료 기준), tip, out
 function P(code,time,title,feat,ex,prompt,steps,check,tip,out){return {code,time,title,feat,fields:[{n:'자료',ex:ex}],prompt:prompt+'\n\n자료:\n{자료}',steps,check,tip,out};}
@@ -338,14 +368,19 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function key(r,b){return 'masan-'+r+'-'+b;}
 function fl(f){return typeof f==='string'?{n:f,ex:''}:f;}
 function renderTabs(){
- const dates=ROUNDS.map((R,i)=>'<button type="button" class="tab date-tab'+(view.tab==='home'&&view.r===i?' on':'')+'" aria-pressed="'+(view.tab==='home'&&view.r===i)+'" onclick="goRound('+i+')"><b>'+esc(R.date)+'</b><small>'+R.n+'회차</small></button>').join('');
- const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+i+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+esc(t)+'</button>').join('');
+ const dates=ROUNDS.map((R,i)=>'<button type="button" class="tab date-tab'+(view.tab==='home'&&view.r===i?' on':'')+'" aria-pressed="'+(view.tab==='home'&&view.r===i)+'" onclick="goRound('+i+')"><b>'+esc(R.date.replace(/^12\//,'12월 ').replace(' (','일 ('))+'</b><small>'+R.n+'회차</small></button>').join('');
+ const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+i+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+UTIL_ICONS[i]+'<span>'+esc(t)+'</span></button>').join('');
  document.getElementById('tabs').innerHTML='<nav class="date-tabs" aria-label="강의 날짜">'+dates+'</nav><nav class="utility-tabs" aria-label="공통 도구">'+tools+'</nav>';
 }
 function goTab(k){view.tab=k;if(k!=='home'){view.r=-1;} render();}
 function goRound(i){view={tab:'home',r:i,b:0};render();}
 function goHome(){view={tab:'home',r:-1,b:0};render();}
-function goBlock(i){view.b=i;render();}
+function goBlock(i){
+ const y=document.querySelector('#view>.two>.list')?.scrollTop||0;
+ view.b=i;render();const list=document.querySelector('#view>.two>.list');
+ if(list)list.scrollTop=y;
+ document.getElementById('lesson-tab-'+i)?.focus({preventScroll:true});
+}
 function render(){
   renderTabs();
   const v=document.getElementById('view');
@@ -1049,7 +1084,7 @@ function roundMenu(R){
  const inClass=[],atHome=[];
  R.blocks.forEach((b,i)=>(isHomeBlock(R.n,b.code)?atHome:inClass).push({b,i}));
  function rows(a,prefix){return a.map(({b,i},j)=>'<button type="button" role="tab" id="lesson-tab-'+i+'" aria-controls="lesson-panel" aria-selected="'+(i===view.b?'true':'false')+'" class="li'+(i===view.b?' on':'')+'" aria-pressed="'+(i===view.b?'true':'false')+'" onclick="goBlock('+i+')"><span class="lnum">'+prefix+' '+(j+1)+'</span><span class="topic-title">'+esc(b.title)+'</span></button>').join('');}
- return '<div class="round-choices"><section class="round-bucket"><div class="round-label">수업에서 같이 하기</div><div class="lesson-tabs" role="tablist" aria-label="수업에서 같이 하기">'+rows(inClass,'실습')+'</div></section><section class="round-bucket home-bucket"><div class="round-label">집에서 더 해보기</div><div class="lesson-tabs" role="tablist" aria-label="집에서 더 해보기">'+rows(atHome,'복습')+'</div></section></div>';
+ return '<div class="round-choices"><section class="round-bucket"><div class="round-label">수업에서 같이 하기</div><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="수업에서 같이 하기">'+rows(inClass,'실습')+'</div></section><section class="round-bucket home-bucket"><div class="round-label">집에서 더 해보기</div><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="집에서 더 해보기">'+rows(atHome,'복습')+'</div></section></div>';
 }
 function roundTitle(R,B){const flag=isHomeBlock(R.n,B.code), i=R.blocks.filter(b=>isHomeBlock(R.n,b.code)===flag).findIndex(b=>b.code===B.code);return (flag?'집에서 복습 ':'실습 ')+(i+1);}
 (function(){
@@ -1231,16 +1266,17 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 
 
 (function(){
- const themes=['동네 책 나눔','가족 안부 엽서','나의 취미 생활','여행 기념 이미지','작은 가게 홍보'];
- const feels=['따뜻한 실사','맑고 밝은 실사','차분한 실사','잡지 화보풍 실사'];
+ const themes=['동네 책 나눔','가족 안부 엽서','나의 취미 생활','여행 기념 이미지','작은 가게 홍보','반려동물과 나','미래 직업 포스터','생일 축하 카드','계절 인사','집 꾸미기','요리·메뉴 사진'];
+ const feels=['따뜻한 실사','맑고 밝은 실사','차분한 실사','자연광 인물 실사','잡지 화보풍 실사','필름 사진풍','영화 포스터풍','수채화','동화책 그림','깔끔한 그래픽','귀여운 3D'];
  const ratios=['정사각형 1:1','가로 16:9','세로 9:16','세로 4:5'];
- const bg=['바닷가','모래사장','제주 오름','스위스 알프스','싱가포르 야경','파리 카페','가을 공원','꽃이 핀 정원'];
+ const bg=['바닷가','모래사장','제주 오름','스위스 알프스','싱가포르 야경','파리 카페','가을 공원','꽃이 핀 정원','한옥 마당','벚꽃길','도서관','숲속 산책로','겨울 눈밭','사진관 스튜디오'];
+ const place=['장소 지정 안 함','동네 도서관','주민센터','카페','공원','집','해외 여행지'];
  const names={cards:'카드뉴스 만들기',image:'이미지 만들기',background:'사진 배경 바꾸기',fashion:'사진·패션: 옷·가방·신발',kakao:'카카오톡에서 이미지 만들기'};
  const by={'1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
  const groupData={
- cards:[['무엇을 만들까요?',['책 모임 안내','수업 모집','가게 홍보','작품 소개']],['장수',['표지 1장','3장 카드뉴스','4장 카드뉴스']],['분위기',feels],['크기',ratios]],
- image:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios]],
- kakao:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios]],
+ cards:[['무엇을 만들까요?',['책 모임 안내','수업 모집','가게 홍보','작품 소개','동아리 모집','계절 행사','지역 축제','행사 후기','봉사 모집','온라인 모임']],['장수',['표지 1장','3장 카드뉴스','4장 카드뉴스']],['분위기',feels],['크기',ratios],['장소',place]],
+ image:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios],['장소·배경',place]],
+ kakao:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios],['장소·배경',place]],
  background:[['어디로 배경을 바꿀까요?',bg],['빛과 시간',['맑은 낮','노을','부드러운 아침','야경']],['구도',['원본 구도 유지','가로로 여백 추가','세로로 여백 추가']]],
  fashion:[['무엇을 바꿔 볼까요?',['옷·가방·신발 모두','옷만','가방만','신발만','헤어스타일만']],['원하는 스타일',['단정한 출근룩','편안한 여행룩','따뜻한 산책룩','잡지 화보'],],['남길 것',['얼굴·자세·배경 유지','얼굴·배경 유지']]]
  };
@@ -1255,11 +1291,13 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  ['1B','1D'].forEach(x=>{if(!HOME_CODES[1].includes(x))HOME_CODES[1].push(x);});
  function e(tag,cls,t){const n=document.createElement(tag);if(cls)n.className=cls;if(t)n.textContent=t;return n;}
  function build(kind,vals,extra){
+  const placeLine=vals[4]&&vals[4]!==place[0]?'\n행사 장소: '+vals[4]+'.':'';
+  const sceneLine=vals[3]&&vals[3]!==place[0]?' 배경 장소: '+vals[3]+'.':'';
   const suffix=extra.trim()?'\n추가 조건: '+extra.trim():'';
   if(kind==='background')return '첨부한 사진의 뒤쪽 배경만 '+vals[0]+'로 바꿔 줘. 빛과 시간은 '+vals[1]+', 구도는 '+vals[2]+'로 해 줘.\n앞 인물의 얼굴·머리·옷·자세는 그대로 유지해 줘. 글자, 로고, 새 인물은 넣지 말고 실사 이미지 한 장만 만들어 줘.'+suffix;
   if(kind==='fashion')return '1번은 내 사진이고, 추가한 사진은 바꿀 부분의 참고 이미지야. 다른 부위는 건드리지 말고 '+vals[0]+' 바꿔 줘.\n스타일: '+vals[1]+' / '+vals[2]+'. 사진의 원래 인물 특징이 달라지지 않도록 실사풍 이미지 한 장만 만들어 줘.'+suffix;
-  if(kind==='cards')return vals[0]+'용 '+vals[1]+' 시안을 만들어 줘. 분위기 '+vals[2]+', 크기 '+vals[3]+'야.\n표지에는 읽기 쉬운 큰 제목과 실제 사진처럼 보이는 장면을 넣고, 여러 장이면 핵심 정보와 신청 방법을 분리해 줘. 날짜·장소·연락처를 지어내지 않고 없는 건 [확인 필요]로 두며, 글자가 틀리면 편집할 수 있게 문구도 따로 적어 줘.'+suffix;
-  return vals[0]+'에 쓸 '+vals[1]+' 이미지 한 장을 만들어 줘. 크기는 '+vals[2]+'. 자연스러운 빛, 알아보기 쉬운 구도로 배치해 줘. 별도 요청이 없으면 글자와 로고는 넣지 마.'+suffix;
+  if(kind==='cards')return vals[0]+'용 '+vals[1]+' 시안을 만들어 줘. 분위기 '+vals[2]+', 크기 '+vals[3]+'야.\n표지에는 읽기 쉬운 큰 제목과 선택한 분위기에 맞는 장면을 넣고, 여러 장이면 핵심 정보와 신청 방법을 분리해 줘. 날짜·장소·연락처를 지어내지 않고 없는 건 [확인 필요]로 두며, 글자가 틀리면 편집할 수 있게 문구도 따로 적어 줘.'+placeLine+suffix;
+  return vals[0]+'에 쓸 '+vals[1]+' 이미지 한 장을 만들어 줘. 크기는 '+vals[2]+'. 자연스러운 빛, 알아보기 쉬운 구도로 배치해 줘. 별도 요청이 없으면 글자와 로고는 넣지 마.'+sceneLine+suffix;
  }
  function say(msg,t){msg.textContent=t;}
  async function cp(txt,status){
@@ -1268,20 +1306,24 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  }
  function buildDesk(kind,B){
   const groups=groupData[kind], key=B.code;
-  if(!state.has(key))state.set(key,{i:groups.map(()=>0),x:''});
+  if(!state.has(key))state.set(key,{i:groups.map(()=>0),own:groups.map(()=>''),x:''});
   const s=state.get(key);
   const grid=e('div','click-studio'), left=e('section','studio-choice'), right=e('section','studio-prompt');
   const live=e('textarea','studio-live');live.readOnly=true;live.rows=8;live.setAttribute('aria-label','선택이 반영된 이미지 요청문');
   const status=e('div','ex');status.setAttribute('role','status');
-  function update(){live.value=build(kind,groups.map((q,j)=>q[1][s.i[j]]),s.x);status.textContent='';}
+  function update(){live.value=build(kind,groups.map((q,j)=>q[1][s.i[j]] ?? (s.own[j].trim()||'['+q[0]+' 직접 입력]')),s.x);status.textContent='';}
   groups.forEach(([label,opts],j)=>{
    const f=e('fieldset','studio-group'), l=e('legend','',label), row=e('div','studio-chips');
-   opts.forEach((val,k)=>{
+   const own=e('input','studio-own');own.type='text';own.maxLength=120;
+   own.setAttribute('aria-label',label+' 직접 입력');own.placeholder='예: '+(label.includes('장소')?'내가 정한 장소':label==='분위기'?'색연필로 그린 풍경':opts[0]+' 대신 넣을 내용');
+   own.value=s.own[j];own.hidden=s.i[j]!==opts.length;
+   own.addEventListener('input',()=>{s.own[j]=own.value;update();});
+   [...opts,'기타 · 직접 입력'].forEach((val,k)=>{
     const b=e('button','studio-chip',val);b.type='button';b.setAttribute('aria-pressed',String(s.i[j]===k));
-    b.addEventListener('click',()=>{s.i[j]=k;row.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',String(x===k)));update();});
+    b.addEventListener('click',()=>{s.i[j]=k;row.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',String(x===k)));own.hidden=k!==opts.length;if(!own.hidden)own.focus({preventScroll:true});update();});
     row.append(b);
    });
-   f.append(l,row);left.append(f);
+   f.append(l,row,own);left.append(f);
   });
   const id='studio-extra-'+B.code, label=e('label','studio-extra-label','더 넣고 싶은 내용 (선택)');
   label.htmlFor=id;const inp=e('input','studio-extra');inp.id=id;inp.value=s.x;
@@ -1322,5 +1364,17 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 })();
 
 
+(function(){
+ const prior=render;
+ render=function(){
+  const src=ORIGINAL_UTILITIES[view.tab];
+  if(!src){prior();return;}
+  renderTabs();
+  const f=document.createElement('iframe');f.className='native-tool';
+  f.title=TABS.find(([id])=>id===view.tab)[1];f.src=src;
+  f.setAttribute('allow','clipboard-write; microphone');
+  document.getElementById('view').replaceChildren(f);
+ };
+})();
 render();
 </script></body></html>
