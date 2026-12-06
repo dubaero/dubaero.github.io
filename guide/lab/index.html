@@ -230,6 +230,8 @@ tr.none td{text-align:center; color:#8a8478; font-size:12px; padding:14px 8px; f
   font-size:11.5px; font-weight:900; padding:6px 11px; cursor:pointer; box-shadow:0 3px 0 #dbe8f6}
 .d-copy:active{transform:translateY(2px); box-shadow:0 1px 0 #dbe8f6}
 .d-copy.done{background:var(--gpt-hd); border-color:var(--gpt-bd); color:var(--gpt-ink); box-shadow:0 3px 0 var(--gpt-sh)}
+.d-copyhint{font-size:11.5px; font-weight:700; color:#6e7889; margin:0}
+body[data-mini] .d-copy{display:none}
 .d-warn{font-size:12px; color:#a5450f; margin:14px 0 0; line-height:1.65; font-weight:600;
   background:#fff6ee; border:1px dashed #f3c9ad; border-radius:10px; padding:8px 10px}
 .d-pay{font-size:12px; color:#3e4a5c; margin:9px 0 0; line-height:1.6; font-weight:700;
@@ -504,6 +506,7 @@ body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
 <script>
 (function(){
   var D=window.__LAB__, AI=D.ai, BADGE=D.badge, DET=D.details;
+  var MINI=document.body.hasAttribute('data-mini');
   var A={}; AI.forEach(function(a){A[a.key]=a;});
   var TABNAME={all:'전체 한눈에'};
 
@@ -713,7 +716,8 @@ body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
     if(d.apps&&d.apps.length){
       h+='<h2><span class="n">4</span>응용 방법</h2><ul class="d-apps">'+d.apps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>';
     }
-    if(d.prompt)h+='<h2><span class="n">5</span>복사용 프롬프트</h2><div class="d-pr"><p>'+esc(d.prompt)+'</p><button class="d-copy" type="button">📋 프롬프트 복사</button></div>';
+    if(d.prompt)h+='<h2><span class="n">5</span>복사용 프롬프트</h2><div class="d-pr"><p>'+esc(d.prompt)+'</p>'+
+      (MINI?'<p class="d-copyhint">프롬프트를 길게 눌러 복사하세요.</p>':'<button class="d-copy" type="button">📋 프롬프트 복사</button>')+'</div>';
     if(d.warn)h+='<p class="d-warn"><b>주의</b> · '+esc(d.warn)+'</p>';
     if(d.pay)h+='<p class="d-pay"><b>요금</b> · '+esc(d.pay)+'</p>';
     h+='<p class="d-stamp">'+esc(D.stamp)+' · 강사 연구실</p>';
