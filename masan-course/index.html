@@ -116,6 +116,8 @@ textarea{min-height:90px}
  .lesson-tabs .li{padding:5px 3px 5px 5px;font-size:12px;line-height:1.35;border-left-width:3px}.lesson-tabs .li .topic-title{display:block;margin:2px 0 0;font-size:11px}
  #lesson-panel .det{padding:8px}.click-studio>*{min-width:0}.studio-live{font-size:14px}
 }
+
+.lab-picks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 7px}.lab-picks .studio-chip{min-height:35px;font-size:13px;padding:5px 7px}.lab-own-ready{outline:2px solid #79a88b;outline-offset:1px}
 </style></head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1376,5 +1378,71 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
   document.getElementById('view').replaceChildren(f);
  };
 })();
+
+(function(){
+ const bank={
+ cfg:['AI를 처음 배우는 사람','취업 준비 중인 사람','회사에 다시 다니기 시작한 사람','소모임을 운영하는 사람','일상에 AI를 써 보고 싶은 사람'],
+ tone:['쉬운 말로 세 단계','짧게 요점부터','예시를 먼저, 설명은 나중에','비교표와 추천 한 줄','틀린 정보는 확인 필요로 표시','정중하고 다정하게'],
+ job:['도서관 안내','카페 운영','교육 과정 지원','일반 사무·문서 정리','고객 안내','온라인 쇼핑몰 운영','사진관 운영'],
+ image:['동네 꽃길 산책','나의 취미 포스터','반려견과 주말','가족 안부 엽서','우리 집 정원','미래의 나 화보'],
+ news:['책 나눔 모임','동네 걷기 모임','바자회 안내','배움 동아리 모집','소상공인 가게 소개','모임 활동 후기'],
+ plan:['동네 책 모임','반려식물 나눔','주말 산책 모임','사진 정리 계획','자격증 공부 계획','가족 여행 계획'],
+ write:['고마움을 전하는 글','모임 초대','일정 변경 안내','함께 일한 동료에게','부드럽게 부탁하기','오랜 친구에게 안부'],
+ source:['행사 날짜와 요일','신청 마감일','수업 시작 시각','장소와 신청 방법','숫자와 출처 링크','표와 원문 비교'],
+ numbers:['가계부 식비·교통비','여행 경비','장보기 영수증','동호회 회비','한 주 지출','가게 재료비'],
+ music:['부모님께 드리는 감사곡','나 자신에게 보내는 응원곡','아이에게 전하는 위로곡','수료 축하곡','친구 생일 연주곡','가족 영상 배경음'],
+ video:['주말 나들이 세 장','반려동물 하루','내 취미 소개','우리 동네 가게 홍보','소모임 하루 후기','나에게 보내는 응원'],
+ story:['길 잃은 고양이','할머니의 작은 정원','나의 첫 출근','별을 찾는 아이','친구와 용기 내기','행복한 가족 여행'],
+ calm:['다시 시작하는 새 출발','오늘 해낸 작은 일','낯선 일터 첫날','친구에게 보내는 응원','스스로를 격려하는 한마디'],
+ tasks:['매일 아침 일정과 날씨','일요일 다음 주 챙길 일','매일 따뜻한 문장 한 줄','부모님께 안부 전할 날','주말 장보기 목록','면접 하루 전 체크'],
+ canvas:['가족 일정 보드','가계부 입력표','동네 퀴즈','기억력 카드 게임','나의 취미 소개 페이지','취업 준비 체크리스트']
+ };
+ const mapped={resume:'job',interview:'job',portfolio:'job',image:'image',news:'news',plan:'plan',write:'write',source:'source',numbers:'numbers',music:'music',video:'video',story:'story',calm:'calm',tasks:'tasks',canvas:'canvas',project:'job',edit:'write',excel:'numbers',sheet:'numbers',budget:'numbers',slides:'plan',gif:'video',kakao:'write',search:'source'};
+ const specific={'1E':'tasks','1G':'write','1H':'calm','1I':'music','1J':'canvas','2A':'job','2B':'write','2D':'calm','2E':'job','2F':'job','2K':'job','3L':'music','4F':'music','4H':'calm','5I':'music','6F':'calm'};
+ function ideas(B,f){
+  if(B.code==='1M')return f.n==='대상'?bank.cfg:bank.tone;
+  if(f.n==='역할')return ['친절한 생활 도우미','쉬운 글 선생님','취업 준비 동료','일정 정리 도우미','홍보 콘텐츠 기획자','꼼꼼한 검토자'];
+  if(f.n==='원하는 결과')return ['표로 정리','비교표와 추천 한 줄','순서대로 체크리스트','예시를 포함한 3단계','복사해서 쓸 완성 문구','빠진 점을 표시한 초안'];
+  const k=MASAN_LESSON.mapping[Number(B.code[0])-1]?.split(' ')[B.code.charCodeAt(1)-65];
+  const topic=(B.title||'').match(/지원|면접|직업|적성|사원증/)?'job':(B.title||'').match(/이모티콘|엽서|사진|이미지/)?'image':(B.title||'').match(/동화|스토리북/)?'story':null;
+  const opts=bank[specific[B.code]||topic||mapped[k]||'plan'];
+  return [...new Set([f.ex&&!f.ex.includes('\n')&&f.ex.length<27?f.ex:'',...opts].filter(Boolean))];
+ }
+ function apply(B){
+  const d=document.querySelector('#lesson-panel .det');
+  if(!d||d.querySelector('.click-studio'))return;
+  B.fields.map(fl).forEach(f=>{
+   const input=document.getElementById('f-'+f.n.replace(/\s/g,''));
+   if(!input)return;
+   const row=document.createElement('div');row.className='lab-picks';row.setAttribute('role','group');row.setAttribute('aria-label',f.n+' 연습 선택');
+   function add(value,custom){
+    const b=document.createElement('button');b.type='button';b.className='studio-chip';b.textContent=value;
+    b.setAttribute('aria-pressed',String(!custom&&input.value===value));
+    b.onclick=()=>{
+     if(custom){input.classList.add('lab-own-ready');input.focus({preventScroll:true});input.select();return;}
+     input.classList.remove('lab-own-ready');input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    row.append(b);return b;
+   }
+   const buttons=ideas(B,f).map(x=>[x,add(x,false)]);add('기타 · 직접 입력',true);
+   input.addEventListener('input',()=>buttons.forEach(([v,b])=>b.setAttribute('aria-pressed',String(input.value===v))));
+   input.before(row);
+  });
+ }
+ function attach(){
+  document.querySelectorAll('iframe[src^="tools/"]').forEach(f=>{
+   if(f.dataset.choiceLoader)return;f.dataset.choiceLoader='yes';
+   f.addEventListener('load',()=>{
+    try{
+     const doc=f.contentDocument;if(!doc?.body||!doc.defaultView.location.pathname.startsWith('/masan-course/tools/'))return;
+     if(doc.getElementById('masan-options'))return;
+     const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=1';doc.body.append(sc);
+    }catch(e){}
+   });
+  });
+ }
+ const prior=render;render=function(){prior();if(view.tab==='home'&&view.r>=0)apply(ROUNDS[view.r].blocks[view.b]);attach();};
+})();
+
 render();
 </script></body></html>
