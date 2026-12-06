@@ -601,11 +601,18 @@ function toast(msg){
 }
 function currentPrompt(){ var it = DAYS[curDay].items[curItem]; return (it.opts ? fillTpl(it) : it.p).replace(/\\n/g, "\n"); }
 
+function unlockApp(){
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  renderAll();
+}
+/* 한 번 맞게 입력하면 이 브라우저에서는 다음부터 자동으로 열립니다 */
+var UNLOCK_KEY = "masan-course-unlocked-20261207";
+try { if (localStorage.getItem(UNLOCK_KEY) === PW) unlockApp(); } catch (e) {}
 document.getElementById("enter").addEventListener("click", function(){
   if (document.getElementById("pw").value.trim() === PW) {
-    document.getElementById("gate").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    renderAll();
+    try { localStorage.setItem(UNLOCK_KEY, PW); } catch (e) {}
+    unlockApp();
   } else {
     document.getElementById("pwmsg").textContent = "암호가 맞지 않습니다.";
   }
