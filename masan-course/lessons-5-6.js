@@ -85,3 +85,114 @@ render=function(){
 };
 render();
 })();
+(()=>{
+ const r=ROUNDS[0], code='1XMAS', line=SHORT_LESSON;
+ const groups=[
+ ['캐릭터','산타 모자 쓴 눈사람|목도리 두른 펭귄|선물 배달하는 루돌프|트리 장식하는 고양이'],
+ ['상황','친구에게 크리스마스 인사|가족에게 따뜻한 안부|수강생에게 감사 인사|연말 단톡방에 보내기'],
+ ['그림체','폭신한 3D 스티커|말랑한 클레이|깔끔한 웹툰풍|따뜻한 수채화'],
+ ['움직임','오른손 살짝 흔들기|한 번 눈 깜빡이기|작은 하트가 커지기|선물상자 리본 흔들기'],
+ ['인사말','메리 크리스마스!|올해도 수고했어요!|따뜻한 연말 보내요|올해도 함께해서 좋았어요'],
+ ['배경','연한 아이보리 단색|하늘색 단색|연한 분홍 단색|눈송이가 있는 밝은 배경']
+ ].map(([n,s])=>({n,opts:s.split('|')}));
+ const B={code,title:'크리스마스 이모티콘·움짤',feat:'카카오톡 ChatGPT에서 그림 3장을 만들고 실습실에서 GIF로 이어요.',fields:groups.map(g=>({n:g.n,initial:g.opts[0]})),prompt:'',steps:['채팅 탭 → 상단 ChatGPT → 그림 만들기 요청','같은 대화에서 다음 컷 만들기 → 파일 3장 저장','저장한 컷으로 GIF 만들기 → 나와의 채팅에서 재생 확인'],check:'같은 캐릭터의 움직이는 GIF 한 개',out:'반복 재생 GIF 한 개'};
+ const idx=r.blocks.findIndex(b=>b.code==='1O');if(idx<0)return;
+ r.blocks.splice(idx+1,0,B);line[code]=B.title;
+ const e=(tag,cls,value)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(value!=null)x.textContent=value;return x;};
+ function gif(frames,w,h,delay){
+  const a=[],str=s=>{for(const c of s)a.push(c.charCodeAt(0));},word=n=>a.push(n&255,n>>8&255);
+  str('GIF89a');word(w);word(h);a.push(247,0,0);
+  for(let i=0;i<256;i++)a.push(Math.round((i>>5)*255/7),Math.round((i>>2&7)*255/7),Math.round((i&3)*255/3));
+  a.push(33,255,11);str('NETSCAPE2.0');a.push(3,1,0,0,0);
+  for(const f of frames){
+   a.push(33,249,4,0);word(delay);a.push(0,0,44);word(0);word(0);word(w);word(h);a.push(0,8);
+   const bytes=[];let holding=0,bits=0;
+   const emit=n=>{holding|=n<<bits;bits+=9;while(bits>=8){bytes.push(holding&255);holding>>>=8;bits-=8;}};
+   for(let i=0;i<f.length;i+=4){if(i%720===0)emit(256);emit(((f[i]>>5)<<5)|((f[i+1]>>5)<<2)|(f[i+2]>>6));}
+   emit(257);if(bits)bytes.push(holding&255);
+   for(let j=0;j<bytes.length;j+=255){const piece=bytes.slice(j,j+255);a.push(piece.length,...piece);}
+   a.push(0);
+  }
+  a.push(59);return new Blob([new Uint8Array(a)],{type:'image/gif'});
+ }
+ function exampleFrames(){
+  const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d',{willReadFrequently:true});
+  return [-.46,.16,.54].map(tilt=>{
+   const circle=(a,b,r,color)=>{x.fillStyle=color;x.beginPath();x.arc(a,b,r,0,7);x.fill();};
+   x.fillStyle='#f9efe6';x.fillRect(0,0,240,240);
+   for (const [a,b] of [[30,28],[54,61],[193,31],[210,82],[25,140],[192,157],[47,207],[199,211]])circle(a,b,3,'#fff');
+   circle(115,165,45,'#fff');circle(115,105,35,'#fff');circle(102,104,3,'#232a39');circle(124,104,3,'#232a39');circle(117,115,5,'#ca6a26');
+   x.fillStyle='#b32e48';x.beginPath();x.moveTo(76,83);x.lineTo(147,83);x.lineTo(129,36);x.closePath();x.fill();circle(129,38,9,'#fff');
+   x.fillStyle='#176753';x.fillRect(83,131,64,11);x.fillRect(132,138,13,27);circle(115,158,3,'#1d3338');circle(115,177,3,'#1d3338');
+   x.save();x.translate(146,149);x.rotate(tilt);x.strokeStyle='#654133';x.lineWidth=5;x.beginPath();x.moveTo(0,0);x.lineTo(47,-26);x.stroke();x.restore();
+   return x.getImageData(0,0,240,240).data;
+  });
+ }
+ let active=[],url=null;
+ function clearUrls(){ for(const u of active)URL.revokeObjectURL(u);active=[];url=null; }
+ function pushUrl(blob){const u=URL.createObjectURL(blob);active.push(u);return u;}
+ async function pixels(file){
+  if(file.size>15*1024*1024)throw Error('이미지 한 장은 15MB 이하로 골라 주세요.');
+  const pic=await createImageBitmap(file);
+  try{const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d',{willReadFrequently:true});
+   x.fillStyle='#fff8ed';x.fillRect(0,0,320,320);const scale=Math.min(320/pic.width,320/pic.height),w=pic.width*scale,h=pic.height*scale;
+   x.drawImage(pic,(320-w)/2,(320-h)/2,w,h);return x.getImageData(0,0,320,320).data;}
+  finally{pic.close();}
+ }
+ const old=render;
+ render=function(){
+  old();clearUrls();if(view.tab!=='home'||view.r!==0||r.blocks[view.b]?.code!==code)return;
+  const d=document.querySelector('#lesson-panel .det');if(!d)return;
+  const inp=groups.map(g=>document.getElementById('f-'+g.n)?.value||g.opts[0]);
+  d.replaceChildren(e('h2','','크리스마스 이모티콘·움짤'),e('p','muted',B.feat));
+  const desk=e('div','click-studio lab-desk'),left=e('section','studio-choice'),right=e('section','studio-prompt');desk.append(left,right);d.append(desk);
+  const checks=e('div','usecard');checks.append(e('b','','카카오톡에서 어디를 누르나요?'),e('p','','카카오톡 채팅 탭 → 상단 ChatGPT → AI와 대화 → 프롬프트 붙여넣기. 개인 AI 대화에서 먼저 만들고, 실제 채팅방에는 완성본만 직접 공유해요.'));
+  const ref=e('a','','카카오 PC 공식 안내');ref.href='https://www.kakaocorp.com/page/detail/12082';ref.target='_blank';ref.rel='noopener';checks.append(ref);
+  const guide=e('p','muted','카카오용 ChatGPT로는 그림을 만듭니다. GIF 직접 생성은 공식 안내로 확인되지 않아, 아래 만들기 도구로 3장을 이어 저장합니다. 카카오 이모티콘 상품 등록이 아니라 채팅방에 보낼 그림 파일을 만드는 실습이에요.');checks.append(guide);right.append(checks);
+  const demo=e('div','usecard');demo.append(e('b','','완성 예시 · 손 흔드는 눈사람'));
+  try{const im=e('img');im.src=pushUrl(gif(exampleFrames(),240,240,45));im.width=150;im.height=150;im.style.cssText='display:block;margin-top:8px;border-radius:12px';im.alt='교육용 예시: 산타 모자를 쓴 눈사람이 손을 흔드는 반복 움짤';demo.append(im);}catch{}
+  right.append(demo);
+  const pre=e('pre','prompt');pre.style.whiteSpace='pre-wrap';const follow=e('pre','prompt');follow.style.whiteSpace='pre-wrap';
+  function pbox(title,out){
+   const box=e('div','usecard'),b=e('button','btn','프롬프트 복사'),msg=e('small','','');
+   b.type='button';b.onclick=()=>navigator.clipboard.writeText(out.textContent).then(()=>msg.textContent=' 복사했어요. 카카오톡 ChatGPT에 붙여넣으세요.',()=>msg.textContent=' 문장을 직접 선택해 복사해 주세요.');
+   box.append(e('b','',title),out,b,msg);right.append(box);
+  }
+  pbox('1단계 · 기준 이모티콘 한 장 만들기',pre);pbox('2단계 · 같은 대화에서 움직임 컷 2장 추가',follow);
+  function redraw(){
+   const [c,s,t,m,word,bg]=inp;
+   pre.textContent='카카오톡 채팅에 보낼 크리스마스 캐릭터 이미지 1장을 직접 만들어 줘.\n\n[어디에 쓸까] '+s+'\n[주인공] '+c+'\n[화풍] '+t+'\n[배경] '+bg+'\n[기준 컷] 캐릭터가 정면을 보고 다음 동작을 준비하는 첫 자세. 나중에 '+m+' 동작을 이어 쓰기 쉽게 배치해 줘.\n[크기·구도] 1:1 정사각형, 캐릭터 한 명, 얼굴과 몸이 중앙에 있고 가장자리 15%는 비워 줘. 작은 채팅창에서도 표정이 잘 읽히게 만들어 줘.\n[글자] 이미지에 글자·로고·워터마크를 넣지 마. 채팅에 붙일 인사말은 이미지 밖에 딱 한 줄: “'+word+'”\n결과는 콜라주가 아니라 독립 이미지 1장으로 줘.';
+   follow.textContent='바로 앞에서 만든 첫 컷을 기준으로, 캐릭터 얼굴·옷·색·화풍·배경·프레임 크기와 카메라를 그대로 유지해 줘. 움직임은 “'+m+'” 하나만 바꿔 줘.\n\n[2컷] 움직임이 가장 뚜렷한 순간을 독립 이미지 한 장으로 생성해 줘.\n[3컷] 처음 자세로 자연스럽게 돌아오기 직전 모습을 독립 이미지 한 장으로 생성해 줘.\n세 칸을 한 이미지에 합치지 말고, 이 요청에 한 장만 만들 수 있으면 2컷부터 생성한 뒤 내가 “3컷 만들어 줘”라고 할 때 이어서 만들어 줘. 글자는 넣지 마.\n\n보낼 때 함께 붙일 인사말: “'+word+'”';
+  }
+  const colors=['cfg-target','cfg-style','cfg-format','cfg-verify','cfg-emoji','cfg-style'];
+  groups.forEach((g,i)=>{
+   const box=e('section','cfg-group '+colors[i]),label=e('label','',g.n),row=e('div','lab-picks'),inEl=e('input');inEl.type='text';inEl.value=inp[i];inEl.setAttribute('aria-label',g.n+' 직접 입력');
+   const pick=g.opts.map(val=>{const b=e('button','studio-chip',val);b.type='button';b.onclick=()=>{inEl.value=val;sync();};row.append(b);return [b,val];});
+   const custom=e('button','studio-chip','기타 · 직접 입력');custom.type='button';custom.onclick=()=>{inEl.focus();inEl.select();};row.append(custom);
+   function sync(){inp[i]=inEl.value||g.opts[0];pick.forEach(([b,val])=>b.setAttribute('aria-pressed',String(inp[i]===val)));try{let k=key(1,code),raw=JSON.parse(localStorage.getItem(k)||'{}');raw[g.n]=inp[i];localStorage.setItem(k,JSON.stringify(raw));}catch{}redraw();}
+   inEl.addEventListener('input',sync);box.append(label,row,inEl);left.append(box);pick.forEach(([b,val])=>b.setAttribute('aria-pressed',String(inp[i]===val)));
+  });
+  redraw();
+  const maker=e('section','usecard');maker.append(e('b','','3단계 · 내 그림 3장으로 GIF 만들기'),e('p','muted','그림을 순서대로 넣으세요. 사진은 이 브라우저 안에서만 처리하며 서버로 올리지 않아요. 파일 크기는 한 컷당 15MB까지예요.'));
+  const msg=e('p','', ''),save=e('a','btn gold','GIF 내려받기'),preview=e('img');save.hidden=true;save.style.display='none';preview.hidden=true;preview.width=156;preview.height=156;preview.alt='만든 GIF 미리 보기';preview.style.cssText='display:none;margin:8px 0;border-radius:8px';
+  const files=[null,null,null];
+  ['1컷 · 준비','2컷 · 움직임','3컷 · 돌아오기'].forEach((txt,i)=>{
+   const lab=e('label','',txt),x=e('input');x.type='file';x.accept='image/png,image/jpeg,image/webp';x.style.maxWidth='100%';lab.append(x);x.onchange=()=>{files[i]=x.files[0]||null;save.hidden=true;save.style.display='none';save.removeAttribute('href');preview.hidden=true;preview.style.display='none';msg.textContent=files[i]?' '+txt+'를 선택했어요.':'';};maker.append(lab);
+  });
+  const make=e('button','btn','움짤 만들기');make.type='button';
+  make.onclick=async()=>{
+   if(files.some(f=>!f)){msg.textContent='세 칸에 그림을 한 장씩 넣어 주세요.';return;}
+   const selected=files.slice();make.disabled=true;msg.textContent='그림을 잇고 있어요…';
+   try{
+    const frames=await Promise.all(selected.map(pixels));if(!maker.isConnected)return;
+    if(url)URL.revokeObjectURL(url);url=pushUrl(gif([frames[0],frames[1],frames[2],frames[1]],320,320,40));
+    preview.src=url;preview.hidden=false;preview.style.display='block';save.href=url;save.download='크리스마스_이모티콘.gif';save.hidden=false;save.style.display='inline-block';
+    msg.textContent='완성! 내려받고 카카오톡 ‘나와의 채팅’에 파일로 첨부해 움직이는지 확인해 보세요.';
+   }catch(err){msg.textContent=err?.message==='이미지 한 장은 15MB 이하로 골라 주세요.'?err.message:'파일을 읽지 못했어요. PNG·JPG·WebP 그림을 다시 골라 주세요.';}
+   finally{make.disabled=false;}
+  };
+  maker.append(make,preview,save,msg,e('p','muted','움짤이 움직이지 않으면 GIF 파일로 다시 첨부해 확인하세요. 꼭 영상 파일이 필요하면 그림 3장을 영상 편집기에 약 0.5초씩 넣고 MP4로 내보낼 수 있어요.'));
+  right.append(maker);
+ };
+ render();
+})();
