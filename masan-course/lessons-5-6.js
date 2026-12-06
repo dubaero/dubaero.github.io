@@ -275,7 +275,7 @@ render();
   path.append(e('b','','누르는 순서'),e('p','',L.path));
   if(b.code==='3K'){const a=e('a','','예약 작업 공식 도움말');a.href='https://help.openai.com/ko-kr/articles/10291617-scheduled-tasks-in-chatgpt';a.target='_blank';a.rel='noopener';path.append(a);}
   if(b.code==='3B'){const a=e('a','','Gemini 캔버스 공식 도움말');a.href='https://support.google.com/gemini/answer/16047321?hl=ko';a.target='_blank';a.rel='noopener';path.append(a);}
-  left.append(detail);right.append(path,show,output,status);
+  left.append(detail);right.append(output,status,show);
   function paintFields(){
    detail.replaceChildren();const fields=[...L.groups,...(L.extra?.(saved[primary]??L.groups[0][1][0])??[]),F('추가 요청','추가 요청 없음')];
    const s=Object.fromEntries(fields.map(([n,items])=>[n,saved[n]??items[0]]));
@@ -288,7 +288,7 @@ render();
     output.replaceChildren(...L.outputs(s).map(([title,text],i)=>{
      const x=e('section','usecard'),pre=e('pre','prompt',text);pre.style.whiteSpace='pre-wrap';
      const row=e('div','prompt-actions'),cb=e('button','btn ghost',b.code==='3A'&&i===0?'지침 복사':'프롬프트 복사'),op=e('button','btn','복사하고 '+(L.tool==='gpt'?'ChatGPT':'Gemini')+' 열기');
-     cb.type=op.type='button';cb.onclick=()=>copy(pre.textContent,status);op.onclick=()=>copy(pre.textContent,status,target);row.append(cb,op);x.append(e('b','',title),pre,row);return x;
+     cb.type=op.type='button';cb.onclick=()=>copy(pre.textContent,status);op.onclick=()=>copy(pre.textContent,status,target);const ch=e('button','btn','ChatGPT'),ge=e('button','btn','제미나이');ch.type=ge.type='button';ch.onclick=()=>copy(pre.textContent,status,'https://chatgpt.com/');ge.onclick=()=>copy(pre.textContent,status,'https://gemini.google.com/');cb.textContent='복사';row.append(cb,ch,ge);x.append(row,e('b','',title),pre);return x;
     }));
    }
    fields.forEach((f,i)=>detail.append(block(f,s[f[0]],x=>{saved[f[0]]=s[f[0]]=x;update(f[0]===primary&&f[1].includes(x));},i)));
@@ -390,16 +390,10 @@ render();
   const box=E('section','usecard'),bar=E('div','prompt-actions'),msg=E('p','muted','버튼을 누르면 현재 문장이 복사됩니다. 카카오톡 실습은 카카오톡 앱에 붙여넣으세요.');
   const label=E('b','','선택이 바로 반영되는 프롬프트'),pre=E('pre','prompt');
   pre.tabIndex=0;pre.setAttribute('aria-label','현재 프롬프트');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;margin-top:8px';
-  [['복사',null],['복사하고 ChatGPT 열기',gpt],['복사하고 Gemini 열기',gem]].forEach(([t,url],i)=>{
+  [['복사',null],['ChatGPT',gpt],['제미나이',gem]].forEach(([t,url],i)=>{
    const b=E('button',i?'btn':'btn ghost',t);b.type='button';b.onclick=()=>clipboard(pre.textContent,msg,url);bar.append(b);
   });
   box.append(bar,label,pre,msg);out.prepend(box);return {box,label,pre};
- }
- function kakaoPath(){
-  const x=E('section','usecard');
-  x.append(E('b','','실제 카카오톡에서는 이렇게'),E('p','','카카오톡 앱 → 채팅 탭 상단 ‘ChatGPT’ → AI와 개인 대화 → 방금 복사한 문장 붙여넣기 → 이미지 저장 → ‘나와의 채팅’에서 확인.'));
-  x.append(E('p','muted','상단 ChatGPT·Gemini 버튼은 같은 프롬프트로 비교 실습할 때 쓰세요. 카카오톡 안에서 만들려면 일반 웹 ChatGPT 버튼이 아니라 카카오톡 앱의 ChatGPT를 여세요.'),A('카카오톡 공식 화면 안내','https://www.kakaocorp.com/page/detail/12082'));
-  return x;
  }
  function phoneImage(d){
   const oldExample=d.querySelector('.studio-example')||d.querySelector('.learn-preview');
@@ -409,7 +403,7 @@ render();
   demo.append(E('b','','예시와 완성 기준'),demoText);
   if(oldExample)demo.append(oldExample);
   demo.append(E('p','muted','그림 한 장이 나왔나요? 같은 사람인지, 손이 자연스러운지, 작은 채팅창에서도 표정이 보이는지 확인하세요. 글자는 이미지에 억지로 넣기보다 카카오톡 메시지로 따로 보내면 또렷해요.'));
-  right.append(kakaoPath(),demo);
+  right.append(demo);
   const stateKey='masan-kakao-image-choices';let s={};try{s=JSON.parse(localStorage.getItem(stateKey)||'{}');}catch{}
   function update(){
    try{localStorage.setItem(stateKey,JSON.stringify(s));}catch{}
@@ -454,7 +448,6 @@ render();
    :'[결과물]\n카카오톡에 보낼 크리스마스 이모티콘 3컷 중 첫 번째 기준 그림을 이미지 한 장으로 만들어 줘. 3장 콜라주나 설명만 주지 말고 지금은 기준 컷 1장만 만들어.\n\n[내가 고른 설정]\n상황: '+v('상황','친구에게 크리스마스 인사')+'\n캐릭터: '+c+'\n그림체: '+style+'\n배경: '+bg+'\n다음 컷 움직임: '+w+'\n\n[기준 컷 규격]\n정면 상반신, 1:1 화면, 캐릭터 한 명. 작은 채팅창에서 잘 보이게 얼굴을 선명하게 하고, 모자·손·소품이 잘리지 않도록 15% 여백을 남겨. 다음 컷에서 동작할 방향에 공간을 두고, 첫 컷은 움직이기 직전의 준비 자세로 그려. 배경은 단정하게 유지하고 글자·로고·워터마크를 넣지 마.\n\n[채팅에 함께 보낼 문구]\n그림에 넣지 말고 한 줄만 따로 써 줘: “'+msg+'”';
   }
   oldIn.addEventListener('input',()=>queueMicrotask(draw));oldIn.addEventListener('click',()=>queueMicrotask(draw));draw();
-  oldOut.append(kakaoPath());
   if(firstExample)oldOut.append(firstExample);
   if(maker)oldOut.append(maker);
  }
@@ -499,7 +492,7 @@ render();
   const columns=e('div','click-studio lab-desk'),left=e('div','studio-choice'),right=e('div','studio-prompt');columns.append(left,right);d.append(columns);
   const text=e('textarea','studio-live');text.rows=15;text.setAttribute('aria-label','선택에 맞춘 프롬프트 또는 지침');
   const top=e('section','usecard'),bar=e('div','prompt-actions'),st=e('p','muted',''),head=e('b','','오른쪽 결과 · 선택 즉시 반영'),stageBox=e('div','lab-picks'),demoBox=e('section','usecard'),demoP=e('p'),dire=e('p','muted','');
-  bar.append(button('복사','btn ghost',()=>openCopy(text.value,st)),button('복사하고 ChatGPT 열기','btn',()=>openCopy(text.value,st,gpt)),button('복사하고 Gemini 열기','btn',()=>openCopy(text.value,st,gem)));
+  bar.append(button('복사','btn ghost',()=>openCopy(text.value,st)),button('ChatGPT','btn',()=>openCopy(text.value,st,gpt)),button('제미나이','btn',()=>openCopy(text.value,st,gem)));
   top.append(bar,stageBox,head,text,st);right.append(top);
   demoBox.append(e('b','','따라 하기와 완성 기준'),demoP,dire);if(demo)demoBox.append(demo);right.append(demoBox);
   let stage=0,kind=Object.keys(kinds)[0],values={},chosen=new Set();
@@ -550,6 +543,32 @@ render();
   prior();if(view.tab!=='home'||view.r<0)return;
   const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
   if(d&&((view.r===0&&['1A','1N'].includes(b?.code))||(view.r===2&&b?.code==='3A')))build(d,b.code);
+ };
+ render();
+})();
+(()=>{
+ // Keep existing prompt elements in place logically, but put the single copy/open bar directly above each main result.
+ const modern=new Set(['1A','1N','1O','1XMAS','3A','3B','3K','3L','1P']);
+ const prior=render;
+ const node=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt)x.textContent=txt;return x;};
+ function pin(d,b){
+  const right=d.querySelector('.studio-prompt');if(!right)return;
+  const prompt=right.querySelector('#prompt, textarea.studio-live');if(!prompt)return;
+  const label=prompt.previousElementSibling?.tagName==='LABEL'?prompt.previousElementSibling:null;
+  const existing=right.querySelector('.prompt-actions,.studio-actions');
+  const bar=node('div','prompt-actions'), status=node('p','muted',''), top=node('section','usecard');
+  function run(url){const value=prompt.value??prompt.textContent;let p;try{p=navigator.clipboard.writeText(value);}catch{}if(url)window.open(url,'_blank','noopener,noreferrer');if(p)p.then(()=>status.textContent=url?'복사했어요. 열린 AI 입력창에 붙여넣으세요.':'프롬프트를 복사했어요.',()=>status.textContent='복사가 막혀 아래 문장을 직접 선택해 주세요.');else status.textContent='아래 문장을 직접 선택해 복사해 주세요.';}
+  for(const [i,label,url] of [[0,'복사',null],[1,'ChatGPT','https://chatgpt.com/'],[2,'제미나이','https://gemini.google.com/']]){
+   const x=node('button',i?'btn':'btn ghost',label);x.type='button';x.onclick=()=>run(url);bar.append(x);
+  }
+  top.append(bar);if(label)top.append(label);top.append(prompt,status);right.prepend(top);
+  if(existing)existing.remove();
+  d.querySelector('.learn-top-actions')?.remove();
+ }
+ render=function(){
+  prior();if(view.tab!=='home'||view.r<0)return;
+  const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
+  if(d&&b&&!modern.has(b.code))pin(d,b);
  };
  render();
 })();

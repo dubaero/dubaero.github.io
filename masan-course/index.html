@@ -1382,7 +1382,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
   const placeLine=vals[4]&&vals[4]!==place[0]?'\n행사 장소: '+vals[4]+'.':'';
   const sceneLine=vals[3]&&vals[3]!==place[0]?' 배경 장소: '+vals[3]+'.':'';
   const suffix=extra.trim()?'\n추가 조건: '+extra.trim():'';
-  if(kind==='background')return '첨부한 사진의 뒤쪽 배경만 '+vals[0]+'로 바꿔 줘. 2번 참고 사진이 첨부됐다면 그 사진의 풍경을 새 배경으로 쓰고 1번 사진의 인물은 그대로 두세요. 빛과 시간은 '+vals[1]+', 구도는 '+vals[2]+'로 해 줘.\n앞 인물의 얼굴·머리·옷·자세는 그대로 유지해 줘. 글자, 로고, 새 인물은 넣지 말고 실사 이미지 한 장만 만들어 줘.'+suffix;
+  if(kind==='background')return '[역할] 인물 사진의 배경만 자연스럽게 교체하는 사진 편집 전문가야.\n[목표·첨부 자료] 첨부한 사진의 뒤쪽 배경만 '+vals[0]+'로 바꿔 줘. 2번 참고 사진이 첨부됐다면 그 사진의 풍경을 새 배경으로 쓰고 1번 사진의 인물은 그대로 두세요. 같은 사람인지 먼저 확인하고, 발밑 접지 그림자와 배경의 빛·원근을 자연스럽게 맞춰. 인물을 새로 생성하거나 옷과 손 모양을 바꾸지 마. 결과는 원본과 비교할 독립 이미지 1장이고, 글자와 워터마크는 넣지 마. 빛과 시간은 '+vals[1]+', 구도는 '+vals[2]+'로 해 줘.\n앞 인물의 얼굴·머리·옷·자세는 그대로 유지해 줘. 글자, 로고, 새 인물은 넣지 말고 실사 이미지 한 장만 만들어 줘.'+suffix;
   if(kind==='fashion')return '1번은 내 사진이고, 추가한 사진은 바꿀 부분의 참고 이미지야. 다른 부위는 건드리지 말고 '+vals[0]+' 바꿔 줘.\n스타일: '+vals[1]+' / '+vals[2]+'. 사진의 원래 인물 특징이 달라지지 않도록 실사풍 이미지 한 장만 만들어 줘.'+suffix;
   if(kind==='cards')return vals[0]+'용 '+vals[1]+' 시안을 만들어 줘. 분위기 '+vals[2]+', 크기 '+vals[3]+'야.\n표지에는 읽기 쉬운 큰 제목과 선택한 분위기에 맞는 장면을 넣고, 여러 장이면 핵심 정보와 신청 방법을 분리해 줘. 날짜·장소·연락처를 지어내지 않고 없는 건 [확인 필요]로 두며, 글자가 틀리면 편집할 수 있게 문구도 따로 적어 줘.'+placeLine+suffix;
   return vals[0]+'에 쓸 '+vals[1]+' 이미지 한 장을 만들어 줘. 크기는 '+vals[2]+'. 자연스러운 빛, 알아보기 쉬운 구도로 배치해 줘. 별도 요청이 없으면 글자와 로고는 넣지 마.'+sceneLine+suffix;
@@ -1589,4 +1589,4 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 })();
 
 render();
-</script><script src="lessons-5-6.js?v=6"></script></body></html>
+</script><script src="lessons-5-6.js?v=7"></script></body></html>
