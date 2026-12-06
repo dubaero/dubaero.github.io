@@ -324,3 +324,40 @@ render();
  };
  render();
 })();
+(()=>{
+ const day1=ROUNDS[0],order=['1O','1XMAS','1N','1K','1A','1P'];
+ const first=day1.blocks.filter(b=>order.includes(b.code)).sort((a,b)=>order.indexOf(a.code)-order.indexOf(b.code));
+ day1.blocks.splice(0,day1.blocks.length,...first,...day1.blocks.filter(b=>!order.includes(b.code)));
+ const later=(r,b)=>isHomeBlock(r.n,b.code)||(r.n===1&&b.code==='1M');
+ const old=render;
+ roundMenu=function(R){
+  const current=R.blocks.map((b,i)=>({b,i})).filter(x=>!later(R,x.b));
+  return '<div class="round-choices"><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="만들기 실습">'+current.map(({b,i},j)=>'<button type="button" role="tab" id="lesson-tab-'+i+'" aria-controls="lesson-panel" aria-selected="'+String(i===view.b)+'" class="li'+(i===view.b?' on':'')+'" aria-pressed="'+String(i===view.b)+'" title="'+esc(b.title)+'" onclick="goBlock('+i+')"><span class="lnum">실습 '+(j+1)+'</span> <span class="topic-title">'+esc(SHORT_LESSON[b.code]||b.title.split(/[·:]/)[0].trim())+'</span></button>').join('')+'</div></div>';
+ };
+ roundTitle=function(R,B){const i=R.blocks.filter(b=>!later(R,b)).findIndex(b=>b.code===B.code);return i<0?'참고 자료':'실습 '+(i+1);};
+ const e=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
+ render=function(){
+  old();
+  if(view.tab!=='home'||view.r<0)return;
+  const r=ROUNDS[view.r],selected=r.blocks[view.b],panel=document.getElementById('lesson-panel');
+  if(!panel||!selected)return;
+  const extra=r.blocks.map((b,i)=>({b,i})).filter(x=>later(r,x.b));
+  if(!extra.length)return;
+  if(later(r,selected)){
+   panel.removeAttribute('aria-labelledby');panel.setAttribute('aria-label',selected.title);
+   const back=e('button','btn ghost','만들기 실습으로 돌아가기');back.type='button';
+   back.onclick=()=>goBlock(r.blocks.findIndex(x=>!later(r,x)));
+   panel.prepend(back);
+  }
+  const fold=e('details','usecard'),s=e('summary','','더 해보기 · 참고 자료'),list=e('div','lab-picks');
+  fold.style.marginTop='14px';fold.append(s);
+  for(const {b,i} of extra.sort((a,b)=>Number(b.b.code==='1M')-Number(a.b.code==='1M'))){
+   const btn=e('button','studio-chip',b.title);btn.type='button';btn.setAttribute('aria-pressed',String(view.b===i));
+   btn.onclick=()=>{goBlock(i);const panel=document.getElementById('lesson-panel');panel?.scrollIntoView({block:'start'});panel?.querySelector('h2,iframe')?.focus?.({preventScroll:true});};
+   list.append(btn);
+  }
+  fold.append(list);panel.append(fold);
+ };
+ view.b=0;
+ render();
+})();
