@@ -196,3 +196,131 @@ render();
  };
  render();
 })();
+(()=>{
+ const e=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!=null)n.textContent=s;return n;};
+ const F=(name,items)=>[name,items.split('|')];
+ const proj={
+ '식단 관리':{topics:[F('재료','달걀·두부·양파|닭고기·양배추·당근|버섯·시금치·잡곡'),F('인원·끼니','1인 저녁|2인 아침|3인 가족 저녁'),F('조건','20분 이내|냉장고 재료 우선|장보기 최소화')],example:'두부 달걀 덮밥 / 2인 / 재료가 부족하면 넣지 않고 대체안 1개',rule:'제공한 재료·인원·알레르기 정보를 먼저 확인하고, 질환 치료나 급격한 감량을 약속하지 마세요. 메뉴, 재료, 조리 순서, 대체안 순으로 답하세요.'},
+ '생활 운동':{topics:[F('선호 운동','가벼운 걷기|의자 스트레칭|실내 저강도 운동'),F('가능 시간','10분|20분|30분'),F('환경','집 안|동네 공원|실내 체육관')],example:'의자 스트레칭 / 준비 2분 → 본운동 6분 → 정리 2분',rule:'강도는 부담 없는 범위의 일반 예시로 제안하고, 현재 통증이나 제한이 있다면 먼저 확인하세요. 준비·본운동·정리 순서와 쉬운 호흡 팁을 알려 주세요.'},
+ '힐링 여행':{topics:[F('장소','제주|부산|경주|창원 근교'),F('동행','혼자|친구와|부모님과|부부'),F('우선할 점','걷는 거리 줄이기|카페와 바다|대중교통|적은 비용')],example:'부모님과 경주 / 한 구역 두 장소 + 중간 휴식',rule:'이동 거리를 줄이고, 일정표에 휴식과 대안을 넣으세요. 바뀔 수 있는 영업시간·요금은 근거를 확인하고 모르면 [확인 필요]를 표시하세요.'},
+ '반복 업무보고서':{topics:[F('보고 종류','주간 업무보고|교육 진행 보고|행사 운영 보고'),F('이번 업무','신청 접수·문의 응대|교육자료 준비·검토|회의 결정사항과 후속 업무'),F('형식','기관 서식 그대로|표와 요약 3줄|업무·진행·다음 할 일')],example:'신청 접수 진행 / 확정 인원 자료 없음 / 다음: 명단 검토',rule:'첨부한 서식이 있으면 항목·순서를 유지하세요. 진행·완료·미정을 구분하고, 주어지지 않은 인원·성과·날짜를 채워 넣지 마세요.'}
+ };
+ const topics={
+ '아침 일정 브리핑':F('받고 싶은 내용','오늘 할 일 3개|일정과 준비물|이번 주 빠진 일정 확인'),
+ '날씨와 옷차림':F('지역·정보','창원 날씨·우산|부산 날씨·겉옷|출강지 날씨·미세먼지'),
+ '아침 응원 한 문장':F('분위기','따뜻하게|유쾌하게|짧고 담백하게'),
+ '외국어 한 문장':F('학습 내용','여행 영어|일본어 인사|면접 영어')
+ };
+ const canvas={
+ '안내문·보고서 편집':{sample:'동네 책 교환 모임',fields:[F('문서 종류','모임 안내문|주간 업무보고|작은 행사 계획'),F('고칠 부분','첫 문단만|제목과 마무리만|어려운 표현만'),F('유지할 부분','날짜·장소·표|인원·수치·항목 순서|자료의 고유명사')],do:'문서 초안을 캔버스에 만들고 지정한 부분만 편집하세요. 원래 내용과 바꾼 문장을 나란히 보여 주고 확인되지 않은 사실은 추가하지 마세요.'},
+ '숫자 맞히기 게임':{sample:'1~10 숫자 맞히기',fields:[F('게임 범위','1~10|1~20|1~50'),F('기능','높아요·낮아요 힌트|힌트와 시도 횟수|힌트·다시 시작 버튼'),F('화면 색','민트·크림|연보라·크림|연하늘·흰색')],do:'한 화면으로 작동하는 초보자용 숫자 맞히기 웹앱을 만들어 주세요. 시작, 숫자 입력, 확인, 결과 메시지, 다시 시작을 크게 보여 주세요. 외부 서비스·로그인·권한 없이 실행되게 하고 잘못된 입력은 쉬운 문구로 안내하세요.'},
+ '여행 경비 계산기':{sample:'교통비 + 식비 + 입장료',fields:[F('항목','교통비·식비·입장료|숙박비·교통비·식비|장보기·간식·교통비'),F('표시','총액만|총액과 1인당 금액|총액과 예산 차이'),F('화면 색','민트·크림|연보라·크림|연하늘·흰색')],do:'항목별 금액을 넣으면 총액을 즉시 보여 주는 웹앱을 만들어 주세요. 빈칸 처리와 숫자 범위를 안내하고, 금액에 원 단위와 천 단위 쉼표를 적용해 주세요. 결제나 외부 접속은 하지 마세요.'},
+ '발표자료 3장':{sample:'제목·핵심 내용·다음 행동',fields:[F('발표 주제','나의 취미|동네 모임|작은 프로젝트 결과'),F('청중','수강생|가족|직장 동료'),F('디자인','진초록과 민트|남색과 크림|연보라와 흰색')],do:'발표 3장을 제목·핵심 내용·다음 행동 순서로 만들어 주세요. 장마다 문장 또는 항목은 3개 이하, 화살표나 카드로 관계를 보여 주고 글자가 잘 보이게 해 주세요.'}
+ };
+ const lessons={
+ '3A':{title:'프로젝트 만들기',intro:'용인 프로젝트와 같은 순서로 지침을 한 번 넣고, 첫 대화는 따로 복사해요.',groups:[F('프로젝트 종류',Object.keys(proj).join('|'))],extra:t=>proj[t]?.topics??proj['식단 관리'].topics,tool:'gpt',sample:s=>proj[s['프로젝트 종류']]?.example??proj['식단 관리'].example,
+ path:'ChatGPT 왼쪽 프로젝트 → 새 프로젝트 → 프로젝트 설정의 지침에 ① 붙여넣기 → 프로젝트 안 새 채팅에서 ② 보내기. 예제 자료는 필요할 때만 첨부하세요.',
+ outputs:s=>{const t=s['프로젝트 종류'],p=proj[t]??proj['식단 관리'],args=p.topics.map(([n])=>n+': '+s[n]).join('\n');return [['① 프로젝트 지침 · 한 번 저장','당신은 ‘'+t+'’의 실습 도우미입니다. '+p.rule+'\n한국어로 쉽고 짧게, 확정한 정보와 제안을 구분하고 꼭 필요한 질문만 한 번에 하세요. 개인정보나 확인되지 않은 실적은 요구하거나 지어내지 마세요.'],['② 첫 대화 프롬프트 · 오늘 실행',t+'을(를) 시작하고 싶어요. 아래 조건과 내가 추가한 자료만 사용해 주세요.\n'+args+'\n추가 요청: '+s['추가 요청']+'\n프로젝트 지침에 맞춰 결과 초안을 보여 주세요.']];}},
+ '3K':{title:'예약 작업 만들기',intro:'받고 싶은 내용·언제·얼마나 자주를 정하고, 만든 예약을 확인해요.',groups:[F('예약 주제',Object.keys(topics).join('|'))],extra:t=>[topics[t]??topics['아침 일정 브리핑'],F('받을 때','매일 아침|평일 아침|매일 저녁|다음 주 월요일 아침 한 번'),F('결과 형식','핵심 3줄|확인할 일 3개|한 줄과 쉬운 예시')],tool:'gpt',sample:s=>s['예약 주제']+' · '+s['받을 때']+' · '+s['결과 형식'],
+ path:'ChatGPT에서 프롬프트를 붙여넣어 요청 → 예약이 만들어졌다는 확인 보기 → 예약 관리에서 다음 실행·반복·알림 확인. 무료는 아침·저녁 같은 시간대를 먼저 선택하세요. 실습 예약은 확인 후 일시 중지하거나 삭제해도 됩니다.',
+ outputs:s=>[['예약 요청문 · ChatGPT에 붙여넣기','한국시간(Asia/Seoul) 기준 '+s['받을 때']+'에 ‘'+s['예약 주제']+'’ 예약 작업을 만들어 줘.\n내용: '+(Object.values(s)[1]||'내가 고른 내용')+'\n결과 형식: '+s['결과 형식']+'\n추가 요청: '+s['추가 요청']+'\n할 수 있는 시간대나 반복 주기를 먼저 확인하고, 반복인지 1회인지 및 다음 실행을 알려 줘. 확인할 수 없는 일정이나 정보는 지어내지 말고, 내가 허락하지 않은 메일 전송은 하지 마. 예약이 불가능하면 불가능하다고 말해 줘.']]},
+ '3B':{title:'Gemini 캔버스 만들기',intro:'문서의 한 부분만 고치거나, 눌러서 작동하는 작은 화면을 만들어요.',groups:[F('무엇을 만들까요?',Object.keys(canvas).join('|'))],extra:t=>canvas[t]?.fields??canvas['안내문·보고서 편집'].fields,tool:'gem',sample:s=>(canvas[s['무엇을 만들까요?']]??canvas['안내문·보고서 편집']).sample,
+ path:'Gemini에서 입력창 도구 → Canvas(캔버스) 선택 → 요청문 붙여넣기 → 오른쪽 결과 확인. 웹앱은 미리보기에서 직접 클릭하고, 문서는 바뀐 부분과 그대로인 부분을 비교하세요.',
+ outputs:s=>{const t=s['무엇을 만들까요?'],p=canvas[t]??canvas['안내문·보고서 편집'];return [['① 캔버스 제작 프롬프트',t+'을(를) Gemini 캔버스에서 만들고 싶어요. '+p.do+'\n'+p.fields.map(([n])=>n+': '+s[n]).join('\n')+'\n추가 요청: '+s['추가 요청']],['② 디자인·부분 수정 프롬프트','지금 만든 결과물에서 제목·버튼·중요 정보가 먼저 보이게 고쳐 줘. 글자 대비를 높이고, 카드 사이 여백을 주고, 전화기 화면에서도 읽히게 해 줘. 내가 선택한 기능과 이미 확정된 날짜·수치·문서 구조는 그대로 유지해. 수정한 부분만 마지막에 세 줄로 알려 줘.']];}},
+ '3L':{title:'Gemini 음악 만들기',intro:'가사를 먼저 만들고, 같은 소재로 가사 있는 노래와 배경음을 비교해요.',groups:[F('누구에게','가족|친구|나 자신|수강생'),F('사용 장면','여행 영상|감사 인사|수업 오프닝|작품 상영'),F('분위기·장르','따뜻한 발라드|밝은 팝|잔잔한 어쿠스틱|경쾌한 재즈'),F('악기','피아노|기타|우쿨렐레|스트링'),F('형식','가사 있는 노래|가사 없는 연주곡'),F('원하는 길이','짧게|30초 안팎|1분 안팎')],tool:'gem',sample:s=>s['사용 장면']+' · '+s['분위기·장르']+' · '+s['악기']+' · '+s['형식'],
+ path:'먼저 가사를 만들고 필요한 경우 두 번째 요청문에 넣으세요. 음악 메뉴가 보이는 계정에서 생성해 듣고, 메뉴가 없으면 가사와 음악 기획안까지 완성합니다. 저장은 화면에 표시되는 형식으로 확인하세요.',
+ outputs:s=>[['① 가사 요청문','‘'+s['누구에게']+'’ 전할 '+s['사용 장면']+'용 쉬운 가사를 만들어 줘. 1절 네 줄, 따라 하기 쉬운 후렴 두 줄, 핵심 메시지는 한 가지야. 추가 요청: '+s['추가 요청']],['② 음악 생성 요청문','용도: '+s['사용 장면']+'\n분위기와 장르: '+s['분위기·장르']+'\n주 악기: '+s['악기']+'\n형식: '+s['형식']+'\n길이: '+s['원하는 길이']+' (도구가 지원하는 범위)\n'+(s['형식']==='가사 없는 연주곡'?'보컬과 가사 없이 만들어 줘.':'가사가 첨부되면 그 문장을 바탕으로 짧은 노래를 만들어 줘.')+' 특정 가수나 기존 곡을 모방하지 말고, 시작과 끝이 자연스럽게 이어지게 해 줘.']]}
+ };
+ const r=ROUNDS[2];
+ HOME_CODES[3]=HOME_CODES[3].filter(c=>c!=='3K');
+ const index=r.blocks.findIndex(b=>b.code==='3A'),taskIndex=r.blocks.findIndex(b=>b.code==='3K');
+ if(index>=0&&taskIndex>=0){const task=r.blocks.splice(taskIndex,1)[0];r.blocks.splice(r.blocks.findIndex(b=>b.code==='3A')+1,0,task);}
+ r.blocks.forEach(b=>{const L=lessons[b.code];if(L){b.title=L.title;SHORT_LESSON[b.code]=L.title;}});
+ const sceneOpts=[F('표정','원본 표정 유지|살짝 미소|밝게 웃기|차분한 표정'),F('손동작','원래 손 위치 유지|가볍게 손 흔들기|꽃 한 송이 들기|가방이 보이게 들기'),F('움직임·자세','원본 자세 유지|카메라 쪽으로 천천히 걸어오기|옆으로 산책하기|뒤돌아 가볍게 인사하기'),F('배경 연출','배경 그대로|흩날리는 벚꽃잎|햇살이 비치는 꽃길|잔잔한 눈송이|부드러운 노을|바람에 흔들리는 풀')];
+ const old=render;
+ function copy(txt,status,url){
+  const p=navigator.clipboard?.writeText(txt);
+  if(url)window.open(url,'_blank','noopener,noreferrer');
+  if(p)p.then(()=>status.textContent='복사했어요. 열린 AI 입력창에 붙여넣으세요.',()=>status.textContent='복사 권한이 없어요. 오른쪽 문장을 선택해 직접 복사하세요.');
+  else status.textContent='오른쪽 문장을 직접 선택해 복사해 주세요.';
+ }
+ function block([name,items],initial,fn,i){
+  const b=e('section','cfg-group '+['cfg-person','cfg-answer','cfg-source','cfg-emoji'][i%4]),label=e('label','',name),row=e('div','lab-picks'),input=e('input');input.type='text';input.value=initial??items[0];input.setAttribute('aria-label',name+' 직접 입력');
+  const btns=items.map(x=>{const z=e('button','studio-chip',x);z.type='button';z.onclick=()=>{input.value=x;sync();};row.append(z);return [z,x];});
+  const own=e('button','studio-chip','기타 · 직접 입력');own.type='button';own.onclick=()=>{input.focus();input.select();};row.append(own);
+  const paint=()=>btns.forEach(([z,x])=>z.setAttribute('aria-pressed',String(input.value===x)));
+  function sync(){paint();fn(input.value||items[0]);}
+  input.oninput=sync;paint();b.append(label,row,input);return b;
+ }
+ function canvasDemo(host,t){
+  if(t!=='숫자 맞히기 게임'&&t!=='여행 경비 계산기')return;
+  const row=e('div','lab-picks'),msg=e('p','muted','');
+  if(t==='여행 경비 계산기'){
+   const labels=['교통비','식비','입장료'], inputs=labels.map((label,i)=>{const x=e('input');x.type='number';x.min='0';x.setAttribute('aria-label',label);x.placeholder=label;x.value=[10000,12000,3000][i];x.oninput=upd;row.append(x);return x;});
+   function upd(){msg.textContent='예시 합계: '+inputs.reduce((a,x)=>a+Math.max(0,Number(x.value)||0),0).toLocaleString('ko-KR')+'원';}upd();
+  }else{
+   const x=e('input');x.type='number';x.min=1;x.max=10;x.placeholder='1~10';x.setAttribute('aria-label','숫자 게임 답');
+   const hit=e('button','studio-chip','숫자 확인'),reset=e('button','studio-chip','다시 시작');hit.type=reset.type='button';let answer=7,attempt=0;
+   hit.onclick=()=>{const v=Number(x.value);if(!Number.isInteger(v)||v<1||v>10){msg.textContent='1부터 10까지 숫자를 넣으세요.';return;}attempt++;msg.textContent=(v===answer?'정답!':v<answer?'더 큰 수예요.':'더 작은 수예요.')+' · 시도 '+attempt+'회';};
+   reset.onclick=()=>{attempt=0;x.value='';answer=1+Math.floor(Math.random()*10);msg.textContent='새 숫자를 정했어요.';};row.append(x,hit,reset);
+  }
+  host.append(e('p','muted','교육용 미리보기 · 캔버스가 생성한 화면이 아닌 예시'),row,msg);
+ }
+ function renderLab(d,b,L){
+  d.replaceChildren(e('h2','',L.title),e('p','muted',L.intro));
+  const desk=e('div','click-studio lab-desk'),left=e('section','studio-choice'),right=e('section','studio-prompt');desk.append(left,right);d.append(desk);
+  const bankKey='masan-guide3:'+b.code;let saved={};try{saved=JSON.parse(localStorage.getItem(bankKey)||'{}');}catch{}
+  const primary=L.groups.length===1?L.groups[0][0]:null;
+  const detail=e('div'),show=e('section','usecard'), path=e('div','usecard'), output=e('div'), status=e('p','muted','');
+  path.append(e('b','','누르는 순서'),e('p','',L.path));
+  if(b.code==='3K'){const a=e('a','','예약 작업 공식 도움말');a.href='https://help.openai.com/ko-kr/articles/10291617-scheduled-tasks-in-chatgpt';a.target='_blank';a.rel='noopener';path.append(a);}
+  if(b.code==='3B'){const a=e('a','','Gemini 캔버스 공식 도움말');a.href='https://support.google.com/gemini/answer/16047321?hl=ko';a.target='_blank';a.rel='noopener';path.append(a);}
+  left.append(detail);right.append(path,show,output,status);
+  function paintFields(){
+   detail.replaceChildren();const fields=[...L.groups,...(L.extra?.(saved[primary]??L.groups[0][1][0])??[]),F('추가 요청','추가 요청 없음')];
+   const s=Object.fromEntries(fields.map(([n,items])=>[n,saved[n]??items[0]]));
+   function update(rebuild){
+    try{localStorage.setItem(bankKey,JSON.stringify(saved));}catch{}
+    if(rebuild){paintFields();return;}
+    show.replaceChildren(e('b','','결과 예시'),e('p','',L.sample(s)));
+    if(b.code==='3B')canvasDemo(show,s['무엇을 만들까요?']);
+    const target=L.tool==='gpt'?'https://chatgpt.com/':'https://gemini.google.com/';
+    output.replaceChildren(...L.outputs(s).map(([title,text],i)=>{
+     const x=e('section','usecard'),pre=e('pre','prompt',text);pre.style.whiteSpace='pre-wrap';
+     const row=e('div','prompt-actions'),cb=e('button','btn ghost',b.code==='3A'&&i===0?'지침 복사':'프롬프트 복사'),op=e('button','btn','복사하고 '+(L.tool==='gpt'?'ChatGPT':'Gemini')+' 열기');
+     cb.type=op.type='button';cb.onclick=()=>copy(pre.textContent,status);op.onclick=()=>copy(pre.textContent,status,target);row.append(cb,op);x.append(e('b','',title),pre,row);return x;
+    }));
+   }
+   fields.forEach((f,i)=>detail.append(block(f,s[f[0]],x=>{saved[f[0]]=s[f[0]]=x;update(f[0]===primary&&f[1].includes(x));},i)));
+   update(false);
+  }
+  paintFields();
+ }
+ function photoChoices(d,b){
+  const left=d.querySelector('.studio-choice'),right=d.querySelector('.studio-prompt');if(!left||!right)return;
+  const box=e('details','usecard'),extra=e('div','usecard');box.append(e('summary','','내 사진이라면 · 표정·동작·배경 연출 고르기'));
+  const s=Object.fromEntries(sceneOpts.map(([n,x])=>[n,x[0]]));
+  const pre=e('pre','prompt');pre.style.whiteSpace='pre-wrap';
+  const copyBtn=e('button','btn ghost','인물 연출 프롬프트 복사'),op=e('button','btn','복사하고 ChatGPT 열기'),status=e('p','muted','');copyBtn.type=op.type='button';
+  const readPrompt=()=>{const n=d.querySelector('.studio-live,#prompt');return (n?.value||n?.textContent||'').trim()||'첨부한 내 사진을 바탕으로 새로운 장면을 만들어 줘.';};
+  const update=()=>{pre.textContent=readPrompt()+'\n\n[첨부한 내 사진으로 인물 연출]\n내가 함께 첨부한 사진의 얼굴 생김새와 정체성은 유지해 줘. 원본을 유지한다고 선택한 부분은 바꾸지 마. 다음 선택은 앞의 서로 다른 조건보다 우선해 적용해 줘.\n'+Object.entries(s).map(([n,x])=>n+': '+x).join('\n')+'\n머리와 손이 부자연스럽게 잘리지 않게 하고, 장면을 가리는 글자는 넣지 마.';};
+  sceneOpts.forEach((f,i)=>box.append(block(f,s[f[0]],x=>{s[f[0]]=x;update();},i)));left.append(box);
+  copyBtn.onclick=()=>{update();copy(pre.textContent,status);};op.onclick=()=>{update();copy(pre.textContent,status,'https://chatgpt.com/');};
+  const out=e('details','usecard');out.append(e('summary','','내 사진 연출 프롬프트'),pre,copyBtn,op,status);right.append(out);
+  box.addEventListener('toggle',()=>{out.open=box.open;update();});left.addEventListener('click',()=>queueMicrotask(update));left.addEventListener('input',()=>queueMicrotask(update));update();
+ }
+ render=function(){
+  old();if(view.tab!=='home'||view.r<0)return;
+  const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');if(!b||!d)return;
+  if(view.r===2&&lessons[b.code])renderLab(d,b,lessons[b.code]);
+  if(b.code==='1N'||b.code==='6UX2')photoChoices(d,b);
+  if(b.code==='1K'){
+   const host=d.querySelector('.studio-prompt')||d;
+   const panel=e('section','usecard'),link=e('a','btn gold','해외 배경 사진 ZIP 받기 · 9장');
+   link.href='assets/travel-backgrounds.zip';link.download='해외_여행지_배경사진_9장.zip';
+   panel.append(e('b','','여행지 연습 사진'),e('p','muted','ZIP 압축을 풀고 ChatGPT에 내 사진을 1번, 고른 여행지 사진을 2번으로 첨부하세요. 실제 위치 대신 연습용 배경으로 사용해요.'),link);
+   host.prepend(panel);
+  }
+ };
+ render();
+})();
