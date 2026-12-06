@@ -118,6 +118,60 @@ textarea{min-height:90px}
 }
 
 .lab-picks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 7px}.lab-picks .studio-chip{min-height:35px;font-size:13px;padding:5px 7px}.lab-own-ready{outline:2px solid #79a88b;outline-offset:1px}
+
+.wrap{padding-inline:14px}.hero .t{font-size:clamp(20px,2.4vw,32px);line-height:1.25;font-weight:760;letter-spacing:-.028em}.hero .k{font-size:13px}.hero .muted{font-size:13px}.hero{min-height:153px;padding:20px 24px}
+.date-tabs .date-tab{min-height:63px;gap:4px;border-radius:13px;border:1px solid var(--linec);background:linear-gradient(#fff,var(--softc));box-shadow:0 3px 0 var(--linec),inset 0 1px 0 #fff;transform:none}
+.date-tab b{font-size:clamp(15px,1.55vw,20px);font-weight:800}.date-tab small{font-size:clamp(12px,1.2vw,15px);color:#40574d}
+.date-tabs .date-tab.on{background:linear-gradient(#fffbf0,#fff3cd);border-color:#a58f45;box-shadow:0 3px 0 #d0bb70,inset 0 1px 0 #fff;transform:none}.date-tabs .date-tab.on small{color:#57481e}
+@media(hover:hover){.date-tabs .date-tab:hover{transform:translateY(-2px)}}
+#view>.two{grid-template-columns:clamp(155px,18vw,220px) minmax(0,1fr);gap:10px}
+.lesson-tabs .li{height:51px;min-height:51px;max-height:51px;padding:4px 7px;border-radius:9px;display:flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.22;background:linear-gradient(#fff,var(--tint,#eef8f0));box-shadow:0 2px 0 #dce8df}
+.lesson-tabs .li .lnum{font-size:11px;color:#476257}.lesson-tabs .li .topic-title{display:block;margin:0;font-size:13px;font-weight:720;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#lesson-panel .det h2{font-size:clamp(17px,1.65vw,22px)}
+.cfg-explain{display:block;border:1px solid #b8cfe2;border-left:4px solid #759cba;border-radius:12px;padding:11px 13px;margin:2px 0 12px;background:#edf5fb;color:#25485d;font-size:14px;line-height:1.55}
+.cfg-explain b{display:block;font-size:15px;margin-bottom:4px}.cfg-explain span{display:block;margin-top:4px;color:#385567;font-size:13px}
+.cfg-group{padding:9px 11px;margin:3px 0 10px;border:1px solid var(--cfg-line);border-radius:12px;background:var(--cfg-bg)}
+.cfg-group label{margin-top:0;color:var(--cfg-text);font-size:15px}.cfg-group label+small{display:block;color:var(--cfg-text);font-size:12px}
+.cfg-person{--cfg-bg:#eef7f0;--cfg-line:#bfd8c7;--cfg-text:#285743;--chip-bg:#f9fffb;--chip-on:#d1ead9}
+.cfg-answer{--cfg-bg:#fff4ed;--cfg-line:#e7c6b4;--cfg-text:#6e4635;--chip-bg:#fffaf6;--chip-on:#f5dbcb}
+.cfg-group .studio-chip{background:var(--chip-bg);border-color:var(--cfg-line);color:var(--cfg-text)}.cfg-group .studio-chip[aria-pressed=true]{background:var(--chip-on);box-shadow:0 0 0 1px var(--cfg-line) inset}
+.prompt-desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.prompt-desk .studio-prompt{position:sticky;top:8px;min-width:0}.prompt-desk .studio-group{margin-bottom:7px}
+.prompt-desk .studio-group:nth-child(3n+1){--pg-bg:#eef7f0;--pg-line:#b6d2c1}.prompt-desk .studio-group:nth-child(3n+2){--pg-bg:#f2effa;--pg-line:#d6c7e8}.prompt-desk .studio-group:nth-child(3n){--pg-bg:#fff4e8;--pg-line:#e5cdb3}
+.prompt-desk .studio-chip{background:var(--pg-bg);border-color:var(--pg-line)}
+.prompt-desk .studio-chip[aria-pressed=true]{box-shadow:0 0 0 2px #6c9d85 inset}
+.prompt-desk .btn{font-size:13px;margin:2px 0}
+@media(max-width:760px){
+ .wrap{padding-inline:6px}.hero{min-height:108px;padding:12px 10px}.hero .t{font-size:20px}.hero .muted{font-size:12px}
+ .date-tabs .date-tab{min-height:56px}.date-tab b{font-size:15px}.date-tab small{font-size:12px}
+ #view>.two{grid-template-columns:clamp(114px,29vw,154px) minmax(0,1fr);gap:5px}
+ #view>.two>.list{padding:2px}.lesson-tabs .li{padding-inline:3px;font-size:11px;height:47px;min-height:47px;max-height:47px}
+ .lesson-tabs .li .topic-title{font-size:10.5px;letter-spacing:-.035em}.lesson-tabs .li .lnum{font-size:10px}
+ #lesson-panel .det{padding:6px}.cfg-explain{padding:7px 8px;font-size:13px}.cfg-explain b{font-size:14px}.cfg-explain span{font-size:12px}.cfg-group{padding:6px}
+ .prompt-desk{gap:4px}.prompt-desk .studio-choice,.prompt-desk .studio-prompt{padding:4px}
+ .prompt-desk .studio-chip{font-size:11px;padding:3px 5px;min-height:33px;line-height:1.25}.prompt-desk .studio-group legend,.prompt-desk .studio-prompt h3{font-size:12px}
+ .prompt-desk .studio-live{font-size:12px;padding:5px;min-height:175px}.prompt-desk .btn{font-size:11px;padding:5px;white-space:normal}.prompt-desk .studio-note{font-size:11px}.prompt-desk input{font-size:12px;padding:5px;min-width:0}
+}
+
+#lesson-panel .click-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px;margin-top:8px}
+#lesson-panel .studio-choice,#lesson-panel .studio-prompt{min-width:0}
+#lesson-panel .studio-prompt>.studio-example,#lesson-panel .studio-prompt>.studio-card-example{margin-top:12px}
+.lab-desk #prompt{margin:0 0 5px;padding:8px;border-style:solid;border-color:#bbd3c4;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.lab-desk .learn-preview{margin-top:10px}.lab-desk .studio-choice>label:first-child{margin-top:0}
+.lab-desk .studio-prompt>label:first-child{margin-top:0;color:#285d4a}.lab-desk .prompt-actions .btn{font-size:13px}
+.lab-desk .learn-settings .learn-image img{height:clamp(75px,12vw,170px)}
+.lab-desk .learn-settings .learn-image{padding:4px}.lab-desk .learn-settings{gap:5px}
+#lesson-panel .inline-more{margin-top:10px}
+@media(max-width:760px){
+ #lesson-panel .click-studio{gap:4px}#lesson-panel .studio-choice,#lesson-panel .studio-prompt{padding:4px}
+ #lesson-panel .studio-chip{font-size:11px;padding:3px 5px;min-height:33px;line-height:1.3}
+ #lesson-panel .studio-group legend,#lesson-panel .studio-prompt h3{font-size:12px}#lesson-panel .studio-live{font-size:12px;padding:5px}
+ #lesson-panel .studio-actions .btn,.lab-desk .prompt-actions .btn{font-size:11px;padding:5px 4px;white-space:normal}
+ .lab-desk #prompt{font-size:12px;padding:5px}.lab-desk .studio-prompt>label{font-size:12px;line-height:1.3}
+ .lab-desk .learn-settings{grid-template-columns:1fr}.lab-desk .learn-settings figcaption{font-size:10px}
+ .studio-example.learn-pair{grid-template-columns:1fr;gap:5px}.studio-group{min-inline-size:0}.studio-group legend{max-width:100%}
+ .cfg-group .studio-chip{min-height:26px}.cfg-group label{font-size:12px}.cfg-group label+small{font-size:11px}
+}
 </style></head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -406,7 +460,7 @@ function render(){
   const saved=JSON.parse(localStorage.getItem(key(R.n,B.code))||'{}');
   const inputs=fields.map(f=>`<label for="f-${f.n.replace(/\s/g,'')}">${esc(f.n)}:</label><input id="f-${f.n.replace(/\s/g,'')}" value="${esc(saved[f.n]||'')}" oninput="syncPrompt()">${f.ex?`<div class="ex">예시: ${esc(f.ex)}</div>`:''}`).join('');
   const detail=`<div class="det">
-    <h2>${B.code==='1M'?'맞춤 설정이란?':esc(B.title)}</h2>
+    <h2>${B.code==='1M'?'맞춤 설정':esc(B.title)}</h2>
 
     <div><a class="btn" href="${LINKS.chatgpt}" target="_blank">ChatGPT 열기</a><button class="btn" onclick="copyPrompt()">ChatGPT 복사</button><a class="btn" href="${LINKS.gemini}" target="_blank">제미나이 열기</a><button class="btn" onclick="copyPrompt()">제미나이 복사</button><a class="btn ghost" href="${LINKS.notebooklm}" target="_blank">NotebookLM 열기</a></div>
     ${inputs}
@@ -1042,7 +1096,9 @@ function addPreview(B){
   const row=node('div','learn-settings');
   [['c3','1 내 이름'],['c3b','2 설정'],['c3p','3 개인 맞춤 설정'],['c6','4 사용자 지정 지침 옆 Edit']].forEach(([a,b])=>row.append(mkFig('/img/aig/'+a+'.webp',b)));
   preview.classList.add('is-settings');
-  preview.append(node('p','learn-one-line','AI가 앞으로 답할 말투와 형식을 미리 정해 두는 기능이에요.'),row);
+  const info=node('aside','cfg-explain');
+  info.append(node('b','','맞춤 설정이란?'),node('div','','AI가 앞으로 나에게 답할 때 지킬 규칙과 말투, 답변 형식을 미리 정해 두는 기능이에요. ‘쉬운 말로 세 단계로 알려 줘’처럼 내게 맞는 답변 방식을 정할 수 있어요.'),node('span','','‘모르는 내용은 추측하지 말고 확인이 필요하다고 알려 줘’라는 규칙은 그럴듯한 오답(할루시네이션)을 줄이는 데 도움이 돼요. 중요한 사실은 원문과 꼭 대조하세요.'));
+  preview.append(info,row);
  }else if(['1K','2C'].includes(B.code)){
   const fashion=B.code==='2C',row=node('div','learn-pair');
   row.append(pairPhoto(false,fashion),pairPhoto(true,fashion));
@@ -1082,11 +1138,19 @@ const HOME_CODES={
  6:['6F','6G','6H','6I','6J']
 };
 function isHomeBlock(r,code){return (HOME_CODES[r]||[]).includes(code);}
+
+const SHORT_LESSON={
+ '1M':'맞춤 설정','1P':'맞춤형 프롬프트 생성','1A':'카드뉴스 만들기','1K':'사진 배경 바꾸기','1N':'이미지 만들기','1O':'카카오톡 이미지',
+ '2A':'공고 읽고 정리','2K':'구직 프로젝트','2N':'프롬프트 디자인실','2C':'사진·패션 바꾸기','2B':'말의 온도','2E':'지원동기 쓰기',
+ '3A':'프로젝트 만들기','3B':'문단 고치기','3C':'생활 가계부','3L':'나만의 노래','3D':'메모로 계획서','3E':'채널별 홍보',
+ '4A':'녹음과 회의 메모','4B':'회의 문서 만들기','4C':'가계부 검산','4D':'스토리북 만들기','4E':'이모티콘 만들기',
+ '5A':'구글 도구 연결','5B':'Canva 홍보물','5C':'발표 만들기','5D':'작곡과 출처 확인','5E':'짧은 영상 만들기',
+ '6A':'종합 실무','6B':'증명사진 만들기','6C':'입사지원서 완성','6D':'미래 직업 사진','6E':'발표와 파일 정리'
+};
 function roundMenu(R){
- const inClass=[],atHome=[];
- R.blocks.forEach((b,i)=>(isHomeBlock(R.n,b.code)?atHome:inClass).push({b,i}));
- function rows(a,prefix){return a.map(({b,i},j)=>'<button type="button" role="tab" id="lesson-tab-'+i+'" aria-controls="lesson-panel" aria-selected="'+(i===view.b?'true':'false')+'" class="li'+(i===view.b?' on':'')+'" aria-pressed="'+(i===view.b?'true':'false')+'" onclick="goBlock('+i+')"><span class="lnum">'+prefix+' '+(j+1)+'</span><span class="topic-title">'+esc(b.title)+'</span></button>').join('');}
- return '<div class="round-choices"><section class="round-bucket"><div class="round-label">수업에서 같이 하기</div><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="수업에서 같이 하기">'+rows(inClass,'실습')+'</div></section><section class="round-bucket home-bucket"><div class="round-label">집에서 더 해보기</div><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="집에서 더 해보기">'+rows(atHome,'복습')+'</div></section></div>';
+ const a=R.blocks.map((b,i)=>({b,i})).filter(({b})=>!isHomeBlock(R.n,b.code));
+ const rows=a.map(({b,i},j)=>'<button type="button" role="tab" id="lesson-tab-'+i+'" aria-controls="lesson-panel" aria-selected="'+String(i===view.b)+'" class="li'+(i===view.b?' on':'')+'" aria-pressed="'+String(i===view.b)+'" title="'+esc(b.title)+'" onclick="goBlock('+i+')"><span class="lnum">실습 '+(j+1)+'</span> <span class="topic-title">'+esc(SHORT_LESSON[b.code]||b.title.split(/[·:]/)[0].trim())+'</span></button>').join('');
+ return '<div class="round-choices"><div class="lesson-tabs" role="tablist" aria-orientation="vertical" aria-label="수업 실습">'+rows+'</div></div>';
 }
 function roundTitle(R,B){const flag=isHomeBlock(R.n,B.code), i=R.blocks.filter(b=>isHomeBlock(R.n,b.code)===flag).findIndex(b=>b.code===B.code);return (flag?'집에서 복습 ':'실습 ')+(i+1);}
 (function(){
@@ -1274,8 +1338,9 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  const bg=['바닷가','모래사장','제주 오름','스위스 알프스','싱가포르 야경','파리 카페','가을 공원','꽃이 핀 정원','한옥 마당','벚꽃길','도서관','숲속 산책로','겨울 눈밭','사진관 스튜디오'];
  const place=['장소 지정 안 함','동네 도서관','주민센터','카페','공원','집','해외 여행지'];
  const names={cards:'카드뉴스 만들기',image:'이미지 만들기',background:'사진 배경 바꾸기',fashion:'사진·패션: 옷·가방·신발',kakao:'카카오톡에서 이미지 만들기'};
- const by={'1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
+ const by={'1P':'prompt','1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
  const groupData={
+ prompt:[['무엇을 만들까요?',['동네 행사 안내','카드뉴스','응원 엽서','가계부 표','여행 계획','SNS 글','자기소개','발표 자료','짧은 영상']],['누가 볼까요?',['나 자신','가족·친구','동네 이웃','수강생','처음 보는 사람','직장 동료','채용 담당자']],['어떤 말투로?',['친근하고 쉽게','따뜻하게','간단하고 명확하게','정중하게','유쾌하게','차분하게']],['어떤 형식으로?',['짧은 문장','한눈에 보는 표','따라 하기 3단계','체크리스트','비교표','슬라이드 3장']]],
  cards:[['무엇을 만들까요?',['책 모임 안내','수업 모집','가게 홍보','작품 소개','동아리 모집','계절 행사','지역 축제','행사 후기','봉사 모집','온라인 모임']],['장수',['표지 1장','3장 카드뉴스','4장 카드뉴스']],['분위기',feels],['크기',ratios],['장소',place]],
  image:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios],['장소·배경',place]],
  kakao:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios],['장소·배경',place]],
@@ -1293,6 +1358,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  ['1B','1D'].forEach(x=>{if(!HOME_CODES[1].includes(x))HOME_CODES[1].push(x);});
  function e(tag,cls,t){const n=document.createElement(tag);if(cls)n.className=cls;if(t)n.textContent=t;return n;}
  function build(kind,vals,extra){
+  if(kind==='prompt')return '초보자도 이해할 수 있게 '+vals[0]+' 결과물을 만들어 줘.\n읽는 사람: '+vals[1]+'\n말투: '+vals[2]+'\n결과 형식: '+vals[3]+'\n내가 알려주지 않은 내용은 지어내지 말고 [확인 필요]로 표시해 줘.'+(extra.trim()?'\n꼭 넣을 내용: '+extra.trim():'');
   const placeLine=vals[4]&&vals[4]!==place[0]?'\n행사 장소: '+vals[4]+'.':'';
   const sceneLine=vals[3]&&vals[3]!==place[0]?' 배경 장소: '+vals[3]+'.':'';
   const suffix=extra.trim()?'\n추가 조건: '+extra.trim():'';
@@ -1310,7 +1376,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
   const groups=groupData[kind], key=B.code;
   if(!state.has(key))state.set(key,{i:groups.map(()=>0),own:groups.map(()=>''),x:''});
   const s=state.get(key);
-  const grid=e('div','click-studio'), left=e('section','studio-choice'), right=e('section','studio-prompt');
+  const grid=e('div',kind==='prompt'?'click-studio prompt-desk':'click-studio'), left=e('section','studio-choice'), right=e('section','studio-prompt');
   const live=e('textarea','studio-live');live.readOnly=true;live.rows=8;live.setAttribute('aria-label','선택이 반영된 이미지 요청문');
   const status=e('div','ex');status.setAttribute('role','status');
   function update(){live.value=build(kind,groups.map((q,j)=>q[1][s.i[j]] ?? (s.own[j].trim()||'['+q[0]+' 직접 입력]')),s.x);status.textContent='';}
@@ -1333,32 +1399,43 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
   inp.addEventListener('input',()=>{s.x=inp.value;update();});left.append(label,inp);
   const actions=e('div','studio-actions');
   const button=e('button','btn ghost','요청문 복사');button.type='button';button.onclick=()=>cp(live.value,status);
-  const open=e('a','btn',kind==='kakao'?'카카오톡에서 여는 방법':'복사하고 ChatGPT 이미지 열기');
+  const open=e('a','btn',kind==='prompt'?'ChatGPT 열기':kind==='kakao'?'카카오톡에서 여는 방법':'복사하고 ChatGPT 이미지 열기');
   open.target='_blank';open.rel='noopener';open.href=kind==='kakao'?kakaoHelp:'https://chatgpt.com/images/';
-  if(kind!=='kakao')open.addEventListener('click',()=>cp(live.value,status));
-  actions.append(button,open);
-  const note=kind==='background'||kind==='fashion'?'ChatGPT에서 ＋를 눌러 원본 사진을 먼저 올리세요. 그다음 요청문을 붙여넣으면 됩니다.':kind==='kakao'?'카카오톡 앱 → 채팅 탭 위쪽 ChatGPT → 복사한 요청문 붙여넣기.':'ChatGPT에 붙여넣어 생성한 뒤 완성 이미지를 저장하세요.';
+  if(kind!=='kakao'){
+   const g=e('a','btn ghost','제미나이 열기');g.target='_blank';g.rel='noopener';g.href='https://gemini.google.com/app';
+   open.href=kind==='prompt'?LINKS.chatgpt:'https://chatgpt.com/images/';
+   open.addEventListener('click',()=>{if(kind==='prompt'){const q=encodeURIComponent(live.value);open.href=q.length<11000?LINKS.chatgpt+'?q='+q:LINKS.chatgpt;}cp(live.value,status);});
+   g.addEventListener('click',()=>cp(live.value,status));actions.append(open,g,button);
+  }else{
+   if(kind!=='kakao')open.addEventListener('click',()=>cp(live.value,status));
+   actions.append(button,open);
+  }
+  const note=kind==='prompt'?'제미나이는 요청문을 복사해 열어요. 열린 입력창에 붙여넣으세요.':kind==='background'||kind==='fashion'?'ChatGPT에서 ＋를 눌러 원본 사진을 먼저 올리세요. 그다음 요청문을 붙여넣으면 됩니다.':kind==='kakao'?'카카오톡 앱 → 채팅 탭 위쪽 ChatGPT → 복사한 요청문 붙여넣기.':'ChatGPT에 붙여넣어 생성한 뒤 완성 이미지를 저장하세요.';
   right.append(e('h3','','선택한 조건으로 만든 요청문'),live,actions,status,e('p','studio-note',note));
   grid.append(left,right);update();return grid;
  }
  function mount(B,kind){
   const d=document.querySelector('#view .det');if(!d)return;
-  const title=e('h2','',kind==='cards'&&B.code!=='1A'?B.title:kind==='image'&&B.code!=='1N'?B.title:names[kind]);
+  const title=e('h2','',kind==='prompt'?'맞춤형 프롬프트 생성기':kind==='cards'&&B.code!=='1A'?B.title:kind==='image'&&B.code!=='1N'?B.title:names[kind]);
   const hero=d.querySelector('.learn-preview');
   const pair=hero?.querySelector('.learn-pair');const photo=hero?.querySelector('.scene-photo');
   const sample=pair||photo;
   const group=buildDesk(kind,B);
   const header=e('div','studio-heading');
   header.append(title);
+  if(kind==='prompt'){
+   header.append(e('p','studio-note','왼쪽에서 고르거나 직접 쓰면 오른쪽 요청문이 바로 완성돼요.'));
+   d.replaceChildren(header,group);return;
+  }
   if(kind==='background')header.append(e('p','studio-note','원본을 올린 뒤 원하는 배경을 고르면 요청문이 바로 바뀝니다.'));
   if(sample){
    sample.classList.add('studio-example');sample.setAttribute('aria-label','교육용 결과 예시');
-   d.replaceChildren(header,sample,group);
+   d.replaceChildren(header,group);group.querySelector('.studio-prompt').append(sample);
   }else{
    const block=e('div','studio-card-example');
    const show=kind==='cards'?['책 한 권, 이웃 한 명','12월 12일 · 배움방','책 한 권을 가져오세요.']:['실사 사진 하나','내가 고른 분위기와 비율'];
    show.forEach(t=>block.append(e('span','',t)));
-   d.replaceChildren(header,block,group);
+   d.replaceChildren(header,group);group.querySelector('.studio-prompt').append(block);
   }
  }
  const prior=render;
@@ -1410,7 +1487,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  }
  function apply(B){
   const d=document.querySelector('#lesson-panel .det');
-  if(!d||d.querySelector('.click-studio'))return;
+  if(!d||d.querySelector('.click-studio')||B.code==='1P')return;
   B.fields.map(fl).forEach(f=>{
    const input=document.getElementById('f-'+f.n.replace(/\s/g,''));
    if(!input)return;
@@ -1426,7 +1503,50 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
    }
    const buttons=ideas(B,f).map(x=>[x,add(x,false)]);add('기타 · 직접 입력',true);
    input.addEventListener('input',()=>buttons.forEach(([v,b])=>b.setAttribute('aria-pressed',String(input.value===v))));
-   input.before(row);
+   const label=input.previousElementSibling;
+   if(B.code==='1M'&&label?.tagName==='LABEL'){
+    const box=document.createElement('section'),about=f.n==='대상',tip=document.createElement('small');
+    box.className='cfg-group '+(about?'cfg-person':'cfg-answer');
+    label.textContent=about?'나를 소개하기 (대상)':'답변 방식';
+    tip.textContent=about?'예: AI를 처음 배우는 수강생이에요.':'예: 쉬운 말로 설명하고, 모르면 추측하지 말아 주세요.';
+    label.before(box);box.append(label,tip,row,input);
+    const duplicate=box.nextElementSibling;if(duplicate?.classList.contains('ex'))duplicate.remove();
+   }else input.before(row);
+  });
+ }
+ function layout(B){
+  const d=document.querySelector('#lesson-panel .det');
+  if(!d||d.querySelector('.click-studio'))return;
+  const prompt=d.querySelector('#prompt');if(!prompt)return;
+  const heading=d.querySelector('h2');
+  const left=document.createElement('section'),right=document.createElement('section'),desk=document.createElement('div');
+  left.className='studio-choice';right.className='studio-prompt';desk.className='click-studio lab-desk';
+  left.setAttribute('aria-label','실습 선택 및 입력');right.setAttribute('aria-label','실습 결과 및 프롬프트');
+  desk.append(left,right);heading.after(desk);
+  const prev=d.querySelector('.learn-preview');
+  const info=prev?.querySelector('.cfg-explain');if(info)desk.before(info);
+  B.fields.map(fl).forEach(f=>{
+   const inp=document.getElementById('f-'+f.n.replace(/\s/g,''));if(!inp)return;
+   const cfg=inp.closest('.cfg-group');
+   if(cfg){left.append(cfg);return;}
+   const lab=d.querySelector('label[for="'+inp.id+'"]'),chips=inp.previousElementSibling,ex=inp.nextElementSibling;
+   if(lab)left.append(lab);if(chips?.matches('.lab-picks'))left.append(chips);left.append(inp);if(ex?.matches('.ex'))left.append(ex);
+  });
+  const promptTitle=prompt.previousElementSibling;
+  const copy=d.querySelector('.prompt-actions'),msg=d.querySelector('#copymsg');
+  if(promptTitle?.tagName==='LABEL')right.append(promptTitle);
+  right.append(prompt);if(copy)right.append(copy);if(msg)right.append(msg);
+  if(copy&&!(B.code==='1M'||copy.querySelector('a[href*="gemini.google"]'))){
+   const gem=document.createElement('a');gem.className='btn ghost';gem.textContent='제미나이 열기';gem.href=LINKS.gemini;gem.target='_blank';gem.rel='noopener';gem.addEventListener('click',copyPrompt);copy.append(gem);
+  }
+  if(prev)right.append(prev);
+  const step=d.querySelector('ol');if(step){const head=step.previousElementSibling;if(head?.tagName==='LABEL')right.append(head);right.append(step);}
+  for(const item of [...d.children])if(item.matches('.check,.tip,.re-fold')&&item!==desk)right.append(item);
+  const input=d.querySelector('#result');
+  if(input){const title=input.previousElementSibling, save=input.nextElementSibling;if(title?.tagName==='LABEL')right.append(title);right.append(input);if(save)right.append(save);}
+  d.querySelectorAll(':scope > iframe.inline-lesson-tool').forEach(f=>{
+   const more=document.createElement('details'),caption=document.createElement('summary');
+   more.className='usecard inline-more';caption.textContent=f.title+' 도구 더 보기';f.before(more);more.append(caption,f);
   });
  }
  function attach(){
@@ -1441,7 +1561,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
    });
   });
  }
- const prior=render;render=function(){prior();if(view.tab==='home'&&view.r>=0)apply(ROUNDS[view.r].blocks[view.b]);attach();};
+ const prior=render;render=function(){prior();if(view.tab==='home'&&view.r>=0){const B=ROUNDS[view.r].blocks[view.b];apply(B);layout(B);}attach();};
 })();
 
 render();
