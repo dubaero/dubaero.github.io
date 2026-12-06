@@ -6,444 +6,267 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf7ee">
-<title>강사 연구실 · 챗GPT·제미나이·클로드 완전 정복 가이드</title>
+<title>강사 연구실 · 챗GPT·제미나이·클로드 3열 비교</title>
 <style>
+
 :root{
-  color-scheme: light;
-  --cream:#fbf7ee;
-  --paper:#fffdf8;
-  --ink:#27324a;
-  --ink-2:#4d586e;
-  --muted:#7f7a6e;
-  --line:#ece4d5;
-  --line-2:#f2ecdf;
+  color-scheme:light;
+  --cream:#fbf7ee; --paper:#fffdf8;
+  --ink:#27324a; --ink-2:#4d586e; --muted:#7f7a6e;
+  --line:#ece4d5; --line-2:#f2ecdf;
   --mint:#dcf1e5; --mint-2:#bfe4d1; --mint-ink:#1f6b52;
-  --lav:#e9e3f8;  --lav-2:#d5cbf0;  --lav-ink:#4b3d82;
-  --peach:#ffe6d3;--peach-2:#ffd2b4;--peach-ink:#8c4a26;
-  --sky:#e2eefb;  --sky-2:#c8dff6;  --sky-ink:#2b5c88;
-  --sun:#fff3cd;  --sun-ink:#7a5a11;
+  --lav:#e9e3f8; --lav-2:#d5cbf0; --lav-ink:#4b3d82;
+  --peach:#ffe6d3; --peach-2:#ffd2b4; --peach-ink:#8c4a26;
+  --sky:#e2eefb; --sky-2:#c8dff6; --sky-ink:#2b5c88;
+  --sun:#fff3cd; --sun-ink:#7a5a11;
   --shadow:0 1px 0 rgba(58,48,30,.035), 0 10px 26px -20px rgba(58,48,30,.42);
-  --r:18px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--cream); color:var(--ink);
   font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  font-size:15px; line-height:1.75; letter-spacing:-.1px;
-  word-break:keep-all; overflow-wrap:break-word;
-  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  font-size:15px; line-height:1.7; letter-spacing:-.1px;
+  word-break:keep-all; overflow-wrap:anywhere;
+  padding-bottom:calc(26px + env(safe-area-inset-bottom));
 }
 body::before{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
   background:
-    radial-gradient(58% 30% at 6% -4%, rgba(200,223,246,.55), transparent 70%),
-    radial-gradient(50% 26% at 96% 0%, rgba(233,227,248,.62), transparent 70%),
-    radial-gradient(52% 26% at 45% 102%, rgba(220,241,229,.5), transparent 70%);
+    radial-gradient(58% 26% at 4% -6%, rgba(200,223,246,.5), transparent 70%),
+    radial-gradient(50% 24% at 98% -2%, rgba(233,227,248,.55), transparent 70%),
+    radial-gradient(46% 22% at 40% 104%, rgba(220,241,229,.4), transparent 70%);
 }
-.wrap{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:16px 16px 0}
 p{margin:0 0 8px}
-strong{font-weight:700}
-mark{background:linear-gradient(180deg,transparent 56%, var(--sun) 56%); color:inherit; padding:0 1px}
+b,strong{font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:14px 14px 0}
 
-/* ---------- cover ---------- */
-.cover{
-  position:relative; overflow:hidden;
-  background:linear-gradient(168deg,#fffaf0 0%,#f3f8fd 55%,#f9f4fe 100%);
-  border:1px solid var(--line); border-radius:24px;
-  padding:24px 20px 20px; box-shadow:var(--shadow);
+/* ---------- head ---------- */
+.head{
+  display:grid; gap:12px;
+  background:linear-gradient(166deg,#fffaf0 0%,#f4f9fd 58%,#faf5ff 100%);
+  border:1px solid var(--line); border-radius:22px; padding:16px 14px 14px;
+  box-shadow:var(--shadow);
 }
-.kicker{
-  display:inline-flex; align-items:center; gap:6px;
-  font-size:11.5px; font-weight:700; letter-spacing:.02em;
-  color:var(--sky-ink); background:rgba(255,255,255,.72);
-  border:1px solid var(--line); border-radius:999px; padding:4px 10px;
-}
-.cover h1{
+.kick{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--sky-ink); margin:0 0 8px}
+.head h1{
   font-family:"Jua","Pretendard",sans-serif; font-weight:400;
-  font-size:24px; line-height:1.32; letter-spacing:-.8px;
-  margin:14px 0 8px;
+  font-size:21px; line-height:1.3; letter-spacing:-.6px; margin:0 0 7px;
 }
-.cover .sub{font-size:14.5px; color:var(--ink-2); margin:0 0 14px; max-width:36em}
-.meta{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
-.meta span{font-size:11.5px; font-weight:600; color:var(--ink-2); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:3px 9px}
-.aichips{display:grid; gap:8px; grid-template-columns:1fr}
-.aichip{display:flex; align-items:flex-start; gap:9px; background:rgba(255,255,255,.78); border:1px solid var(--line); border-radius:14px; padding:10px 12px}
-.aichip .dot{flex:0 0 auto; width:10px; height:10px; border-radius:50%; margin-top:7px}
-.aichip.gpt .dot{background:var(--mint-2)} .aichip.gem .dot{background:var(--lav-2)} .aichip.cla .dot{background:var(--peach-2)}
-.aichip b{font-size:13.5px; display:block; line-height:1.4}
-.aichip p{font-size:12px; color:var(--muted); margin:1px 0 0; line-height:1.55}
-body[data-tab="p2"] .cover, body[data-tab="p3"] .cover, body[data-tab="p4"] .cover, body[data-tab="p5"] .cover, body[data-tab="p6"] .cover{ display:none }
-.spine{display:flex; gap:5px; margin-top:16px}
-.spine i{display:block; height:7px; border-radius:99px; flex:1}
-.spine i:nth-child(1){background:var(--mint-2)} .spine i:nth-child(2){background:var(--sky-2)}
-.spine i:nth-child(3){background:var(--lav-2)} .spine i:nth-child(4){background:var(--peach-2)}
-.spine i:nth-child(5){background:var(--sun)} .spine i:nth-child(6){background:#dcebf7}
-
-.trial{
-  margin:14px 0 0; background:rgba(255,253,248,.9); border:1px dashed #ddd2bd;
-  border-radius:14px; padding:11px 13px;
-}
-.trial b{font-size:12.5px; color:var(--peach-ink)}
-.trial p{font-size:12.5px; color:var(--ink-2); margin:3px 0 0}
-
-/* ---------- tab bar ---------- */
-.tabbar{
-  position:sticky; top:0; z-index:20;
-  margin:14px -16px 0; padding:9px 16px;
-  background:rgba(251,247,238,.94);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  display:flex; gap:8px; align-items:stretch;
-}
-.tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; flex:1; min-width:0}
-.tab{
-  appearance:none; -webkit-appearance:none;
-  border:1px solid var(--line); background:var(--paper); color:var(--ink-2);
-  border-radius:12px; padding:7px 4px; cursor:pointer;
-  font-family:inherit; font-size:11.5px; font-weight:600; line-height:1.3;
-  display:flex; align-items:center; justify-content:center; text-align:center;
-  transition:none;
-}
-.tab[aria-selected="true"]{color:var(--ink); border-color:transparent}
-.tab[aria-selected="true"][data-tab="p1"]{background:var(--sky)}
-.tab[aria-selected="true"][data-tab="p2"]{background:var(--mint)}
-.tab[aria-selected="true"][data-tab="p3"]{background:var(--lav)}
-.tab[aria-selected="true"][data-tab="p4"]{background:var(--peach)}
-.tab[aria-selected="true"][data-tab="p5"]{background:var(--sun)}
-.tab[aria-selected="true"][data-tab="p6"]{background:#dcebf7}
-.tab:focus-visible{outline:2px solid var(--sky-2); outline-offset:2px}
+.head h1 em{font-style:normal; font-size:.8em; color:var(--ink-2); display:inline-block; margin-top:2px}
+.head .sub{font-size:12.6px; color:var(--ink-2); margin:0; line-height:1.6}
+.head .sub b{color:var(--ink)}
+.tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 .print-btn{
   flex:0 0 auto; border:1px solid var(--line); background:var(--paper); color:var(--ink);
-  border-radius:12px; padding:8px 10px; cursor:pointer;
-  font-family:inherit; font-size:12.5px; font-weight:700; white-space:nowrap;
+  border-radius:12px; padding:9px 13px; cursor:pointer;
+  font-family:inherit; font-size:12.8px; font-weight:700; white-space:nowrap;
 }
-.print-btn:active{background:var(--sun)}
-.print-btn .pb-more{display:none}
+.print-btn:hover{background:#fff7e8}
+.filters{display:inline-flex; border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:3px; gap:2px}
+.filters button{
+  border:0; background:transparent; color:var(--ink-2); cursor:pointer;
+  font-family:inherit; font-size:12.4px; font-weight:700; border-radius:9px; padding:6px 11px;
+}
+.filters button[aria-pressed="true"]{background:var(--sky); color:var(--sky-ink)}
+.filters button[data-f="free"][aria-pressed="true"]{background:var(--mint); color:var(--mint-ink)}
+.filters button[data-f="paid"][aria-pressed="true"]{background:var(--peach); color:var(--peach-ink)}
+.search{flex:1 1 170px; min-width:150px; display:block}
+.search input{
+  width:100%; border:1px solid var(--line); border-radius:12px; background:var(--paper);
+  padding:9px 12px; font-family:inherit; font-size:13px; color:var(--ink);
+}
+.search input:focus{outline:2px solid var(--sky-2); outline-offset:1px}
+.hint{flex:1 1 100%; font-size:11.5px; color:var(--muted); margin:0}
 
-/* ---------- panels ---------- */
-.panel{display:none; padding:20px 0 4px; scroll-margin-top:112px}
-.panel.is-active{display:block}
-.phead{margin-bottom:14px}
-.phead h2{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:23px; line-height:1.3; letter-spacing:-.3px; margin:0 0 6px}
-.phead .lead{font-size:13.5px; color:var(--ink-2); margin:0}
-.print-tag{display:none; font-size:11px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin:0 0 4px}
-.sec{
-  font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:18.5px; letter-spacing:-.2px;
-  margin:28px 0 10px; display:flex; align-items:center; gap:8px; line-height:1.4;
-}
-.sec::before{content:""; width:9px; height:9px; border-radius:3px; background:var(--sky-2); flex:0 0 auto}
-.sec .n{font-size:12px; color:var(--muted); font-family:"Pretendard",sans-serif; font-weight:600; letter-spacing:.02em}
+/* ---------- 12월 변동 ---------- */
+.cold-strip{display:none}
+.cold{margin:14px 0 0}
+.cold-h{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.04em; margin:0 0 7px}
+.chgs{display:grid; gap:7px; grid-template-columns:1fr}
+.chg{background:rgba(255,253,248,.86); border:1px solid var(--line); border-radius:13px; padding:9px 12px}
+.chg-d{display:block; font-size:10.5px; font-weight:800; color:var(--peach-ink); letter-spacing:.02em}
+.chg b{font-size:12.8px; display:block; line-height:1.4}
+.chg p{font-size:11.8px; color:var(--muted); margin:1px 0 0; line-height:1.55}
 
-/* ---------- cards ---------- */
-.card{
-  background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
-  padding:16px; box-shadow:var(--shadow); margin:0 0 14px;
+/* ---------- board ---------- */
+.board{
+  margin:14px 0 0; background:var(--paper); border:1px solid var(--line);
+  border-radius:18px; box-shadow:var(--shadow); overflow:clip;
 }
-.card.gpt{border-top:4px solid var(--mint-2)}
-.card.gem{border-top:4px solid var(--lav-2)}
-.card.cla{border-top:4px solid var(--peach-2)}
-.card-head{display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:6px}
-.card h3{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:18px; margin:0; letter-spacing:-.2px; line-height:1.4}
-.badges{display:flex; flex-wrap:wrap; gap:5px}
-.badge{font-size:10.8px; font-weight:700; padding:3px 7px; border-radius:999px; line-height:1.4; white-space:nowrap}
-.badge.ok{background:#e2f4e9; color:#1f6b52}
-.badge.cond{background:#fff0da; color:#8a5a12}
-.badge.no{background:#f2efe8; color:#8b8478}
-.card h4{font-size:13px; font-weight:700; color:var(--muted); margin:14px 0 4px; letter-spacing:.01em}
-.meta-list{display:grid; grid-template-columns:66px 1fr; gap:3px 10px; font-size:13.5px; margin:12px 0 0; padding:0}
-.meta-list dt{font-weight:700; color:var(--muted); font-size:12.5px; padding-top:1px}
-.meta-list dd{margin:0; color:var(--ink-2)}
-.steps{margin:6px 0 0; padding:0; list-style:none; counter-reset:s}
-.steps li{position:relative; padding:0 0 7px 28px; counter-increment:s; font-size:13.8px; color:var(--ink-2)}
-.steps li:last-child{padding-bottom:0}
-.steps li::before{
-  content:counter(s); position:absolute; left:0; top:3px;
-  width:19px; height:19px; border-radius:50%; background:var(--sky);
-  color:var(--sky-ink); font-size:11px; font-weight:700;
-  display:flex; align-items:center; justify-content:center;
+.mhead{
+  position:sticky; top:0; z-index:20;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  background:rgba(251,247,238,.97);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
 }
-.card.gpt .steps li::before{background:var(--mint); color:var(--mint-ink)}
-.card.gem .steps li::before{background:var(--lav); color:var(--lav-ink)}
-.card.cla .steps li::before{background:var(--peach); color:var(--peach-ink)}
-.card b.k{color:var(--ink)}
+.mhead .corner{display:none}
+.hcol{
+  display:flex; align-items:center; gap:6px; justify-content:center;
+  font-size:12.4px; font-weight:800; color:var(--ink); padding:9px 4px;
+}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.d-gpt{background:var(--mint-2)} .d-gem{background:var(--lav-2)} .d-cla{background:var(--peach-2)}
+.mrow{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-bottom:1px solid var(--line-2);
+  scroll-margin-top:52px;
+}
+.mrow:last-child{border-bottom:0}
+.rlab{
+  grid-column:1 / -1;
+  display:flex; align-items:center; gap:7px;
+  padding:11px 12px 5px; background:#fdfaf3;
+  border-top:1px solid var(--line);
+}
+.mrow:first-child .rlab{border-top:0}
+.ri{font-size:14px; line-height:1}
+.rn{font-size:13.2px; font-weight:800; color:var(--ink); letter-spacing:-.2px}
+.cell{
+  appearance:none; -webkit-appearance:none; text-align:left; cursor:pointer;
+  display:flex; flex-direction:column; align-items:flex-start; gap:4px;
+  border:0; border-left:1px solid var(--line-2); background:transparent;
+  padding:7px 8px 10px; font-family:inherit; color:var(--ink);
+  min-height:66px; transition:none;
+}
+.mrow .cell:first-of-type{border-left:0}
+.cell .who{display:none}
+.cell .cl{font-size:11.2px; line-height:1.5; color:var(--ink-2)}
+.cell.st-no .cl{color:#98938a}
+.cell:hover{background:#fffaf1}
+.cell:focus-visible{outline:2px solid var(--sky-2); outline-offset:-2px}
+.cell[aria-pressed="true"]{background:var(--sky); box-shadow:inset 0 0 0 2px var(--sky-2)}
+.cell[aria-pressed="true"] .cl{color:var(--ink)}
+.cell.dim{opacity:.32}
+.empty{margin:0; padding:18px 14px; font-size:13px; color:var(--muted); text-align:center}
 
-/* ---------- prompt ---------- */
-.prompt{
-  position:relative; display:block;
-  background:#fffdf4; border:1px dashed #e0d5be; border-radius:14px;
-  padding:10px 12px 12px; margin:10px 0 0;
+.bd{
+  display:inline-block; font-size:10px; font-weight:800; letter-spacing:.01em;
+  border-radius:999px; padding:2px 7px; white-space:nowrap; font-style:normal;
 }
-.prompt-body{min-width:0}
-.prompt-label{display:block; font-size:10.8px; font-weight:700; letter-spacing:.04em; color:#a08a5e; margin:0; padding-right:86px; line-height:24px}
-.prompt-text{margin:5px 0 0; font-size:13.5px; line-height:1.68; color:#3b4457; word-break:keep-all}
-.copy{
-  position:absolute; top:8px; right:8px; cursor:pointer;
-  border:1px solid #d8cdb7; background:#fff; color:var(--ink);
-  border-radius:9px; padding:3px 9px; line-height:1.5;
-  font-family:inherit; font-size:12px; font-weight:700; white-space:nowrap;
-}
-.copy.done{background:#e2f4e9; border-color:#bfe4d1; color:#1f6b52}
-.copy.hint{background:var(--sun); border-color:#e7d49a; color:var(--sun-ink); min-width:96px}
-.prompt-text{-webkit-user-select:text; user-select:text}
-.copy:active{background:var(--sun)}
+.bd.neutral{background:#f3ede1; color:#6f685c}
+.mrow[hidden]{display:none}
+.b-free{background:var(--mint); color:var(--mint-ink)}
+.b-cond{background:var(--sun); color:var(--sun-ink)}
+.b-paid{background:var(--peach); color:var(--peach-ink)}
+.b-no{background:#eef0f3; color:#6d7686}
 
-/* ---------- changes ---------- */
-.changes{display:grid; grid-template-columns:1fr; gap:10px; margin:0 0 6px}
-.change{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:13px 14px; box-shadow:var(--shadow)}
-.change .date{display:inline-block; font-family:"Jua",sans-serif; font-size:14px; background:var(--sun); color:var(--sun-ink); border-radius:999px; padding:1px 10px; margin-bottom:6px}
-.change b{display:block; font-size:14px; line-height:1.45; margin-bottom:2px}
-.change p{font-size:12.8px; color:var(--ink-2); margin:0}
-
-/* ---------- feature table ---------- */
-.legend{display:flex; flex-wrap:wrap; gap:10px; font-size:11.8px; color:var(--muted); margin:0 0 10px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 12px; margin:12px 2px 0; font-size:11.5px; color:var(--muted)}
 .legend span{display:inline-flex; align-items:center; gap:5px}
-.ftable{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
-.fhead,.frow{display:grid; grid-template-columns:minmax(0,1fr) 54px 54px 54px; align-items:center; column-gap:2px}
-.who{display:block; font-size:9.6px; font-weight:700; color:#a49d8f; line-height:1.2; letter-spacing:0}
-.ftable.cmp .fhead{display:none}
-.ftable.cmp .fcell{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:2px 0}
-@media (max-width:719.98px){
-  .ftable.cmp .frow{grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:2px}
-  .ftable.cmp .fname{grid-column:1/-1; padding:0 0 5px}
-  .ftable.cmp .fcell{background:#fbf8f1; border:1px solid var(--line-2); border-radius:10px; padding:6px 2px}
-  .ftable.cmp .who{font-size:10px}
-  .ftable.cmp .fnote{padding-top:7px}
-}
-.fhead{padding:9px 12px; background:#fbf7ec; border-bottom:1px solid var(--line); font-size:10.8px; font-weight:700; color:var(--muted); text-align:center}
-.fhead span:first-child{text-align:left}
-.frow{padding:9px 12px 6px; border-top:1px solid var(--line-2)}
-.frow:first-of-type{border-top:0}
-.fname{font-size:13.5px; font-weight:700; padding-right:4px; line-height:1.45}
-.fcell{text-align:center}
-.fnote{grid-column:1/-1; font-size:11.8px; color:var(--muted); line-height:1.55; padding:2px 0 3px}
-.sym{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:26px; height:26px; border-radius:8px;
-  font-size:12.5px; font-weight:700; line-height:1;
-}
-.sym.y{background:#e2f4e9; color:#1f6b52}
-.sym.c{background:#fff0da; color:#8a5a12}
-.sym.n{background:#f2efe8; color:#8b8478}
-.sub{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:15.5px; letter-spacing:-.1px; margin:18px 0 7px; color:var(--ink); display:flex; align-items:center; gap:7px}
-.sub::after{content:""; flex:1; height:1px; background:var(--line)}
-.note{font-size:12px; color:var(--muted); line-height:1.6; margin:8px 0 0}
-.handnote{
-  background:#fff8e8; border:1px solid #f0e2bd; border-left:4px solid #f3d793;
-  border-radius:0 12px 12px 0; padding:10px 12px; font-size:12.8px; color:#5c5237; margin:12px 0 0;
-}
-.handnote b{color:#7a5a11}
-.qa{margin:8px 0 0; padding:0}
-.qa dt{font-size:13.5px; font-weight:700; margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line-2)}
-.qa dt:first-child{border-top:0; margin-top:0; padding-top:0}
-.qa dd{margin:2px 0 0; font-size:13px; color:var(--ink-2); line-height:1.65}
+.note{font-size:11.5px; color:var(--muted); margin:10px 2px 0; line-height:1.6}
+.foot{margin:22px 0 6px; border-top:1px solid var(--line); padding-top:12px}
+.foot p{font-size:11px; color:#9a9488; margin:0; line-height:1.6}
 
-/* ---------- tiers ---------- */
-.tiers{display:grid; grid-template-columns:1fr; gap:10px}
-.tier-card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:13px 14px; box-shadow:var(--shadow)}
-.tier-card h4{font-family:"Jua",sans-serif; font-weight:400; font-size:16px; margin:0 0 2px; display:flex; align-items:center; gap:6px}
-.tier-card h4 .dot{width:9px; height:9px; border-radius:50%; display:inline-block}
-.tier-card.h-gpt h4 .dot{background:var(--mint-2)} .tier-card.h-gem h4 .dot{background:var(--lav-2)} .tier-card.h-cla h4 .dot{background:var(--peach-2)}
-.tier{border-top:1px solid var(--line-2); padding:7px 0 0; margin-top:7px}
-.tier:first-of-type{border-top:0; margin-top:4px; padding-top:0}
-.tier .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
-.tier .top b{font-size:13px}
-.tier .top span{font-size:12.5px; font-weight:700; color:var(--mint-ink); white-space:nowrap}
-.tier p{font-size:12.3px; color:var(--muted); margin:1px 0 0; line-height:1.6}
-
-/* ---------- mini 3-up ---------- */
-.mini3{display:grid; grid-template-columns:1fr; gap:7px; margin:10px 0 0}
-.mini{background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 11px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:1px 8px}
-.mini b{font-size:12.8px}
-.mini p{grid-column:1/-1; font-size:12.2px; color:var(--muted); margin:0; line-height:1.55}
-
-/* ---------- shots ---------- */
-.shots{display:grid; grid-template-columns:1fr; gap:12px; margin:10px 0 0}
-.shot{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px; box-shadow:var(--shadow)}
-.shot img{display:block; width:100%; height:auto; border-radius:8px}
-.shot figcaption{font-size:11.6px; color:var(--muted); line-height:1.55; padding:7px 3px 2px}
-.shot figcaption b{color:var(--ink-2)}
-
-/* ---------- names list ---------- */
-.names{background:var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:8px 0 0}
-.nrow{display:grid; grid-template-columns:78px minmax(0,1fr); gap:1px 10px; padding:9px 12px; border-top:1px solid var(--line-2)}
-.nrow:first-child{border-top:0}
-.nrow b{font-size:12.8px}
-.nrow span{font-size:12.8px; color:var(--ink-2)}
-.nrow p{grid-column:1/-1; margin:1px 0 0; font-size:11.8px; color:var(--muted); line-height:1.55}
-
-/* ---------- menu map ---------- */
-.menus{display:grid; grid-template-columns:1fr; gap:10px}
-.menu-card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:13px 14px; box-shadow:var(--shadow)}
-.menu-card h4{font-family:"Jua",sans-serif; font-weight:400; font-size:15.5px; margin:0 0 6px}
-.menulist{list-style:none; margin:0; padding:0}
-.menulist li{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr); gap:2px 8px; padding:5px 0; border-top:1px solid var(--line-2)}
-.menulist li:first-child{border-top:0}
-.menulist .mname{font-size:12.8px; font-weight:700}
-.menulist .mdesc{font-size:12px; color:var(--muted); line-height:1.55}
-.menulist .lock{font-size:11px}
-
-/* ---------- roadmap ---------- */
-.road{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
-.rrow{display:grid; grid-template-columns:26px minmax(0,1fr); gap:0 9px; padding:10px 12px; border-top:1px solid var(--line-2)}
-.rrow:first-child{border-top:0}
-.rnum{font-family:"Jua",sans-serif; font-size:13px; color:var(--sky-ink); background:var(--sky); border-radius:8px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; margin-top:2px}
-.rbody b{display:block; font-size:13.5px; line-height:1.45}
-.rbody span{display:inline; font-size:12.2px; color:var(--muted); line-height:1.55}
-.rbody .rtool::after{content:" · "; color:#c9c0ad}
-.rbody .rtool{color:var(--ink-2); font-weight:600}
-
-/* ---------- misc ---------- */
-.checks{list-style:none; margin:8px 0 0; padding:0; font-size:13.5px}
-.checks li{position:relative; padding:0 0 6px 20px; color:var(--ink-2)}
-.checks li::before{content:"□"; position:absolute; left:0; top:-1px; color:#b9ae97; font-size:13px}
-.feedback{
-  display:inline-flex; align-items:center; gap:8px; margin:6px 0 0;
-  background:var(--lav); color:var(--lav-ink); text-decoration:none;
-  border:1px solid var(--lav-2); border-radius:999px; padding:9px 15px;
-  font-size:13.5px; font-weight:700;
-}
-.foot{margin:26px 0 0; padding:14px 2px 0; border-top:1px solid var(--line); font-size:11.6px; color:var(--muted); line-height:1.65}
-
-/* ---------- menu detail ---------- */
-.mlist{display:grid; grid-template-columns:minmax(0,1fr); gap:9px; margin:8px 0 0}
-.mitem{min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:12px 13px; box-shadow:var(--shadow)}
-.mitem-h{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 3px}
-.mitem-h b{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:16px; letter-spacing:-.2px; line-height:1.35}
-.mitem-h .lock{font-size:11px; font-weight:600; color:var(--muted)}
-.mitem-h .badges{margin-left:auto}
-.mitem-d{font-size:13.3px; color:var(--ink-2); margin:2px 0 0; line-height:1.65}
-.mitem .meta-list{margin-top:7px}
-.mitem .meta-list dt{font-size:12px}
-.mitem .meta-list dd{font-size:12.8px}
-.card .mitem{box-shadow:none; background:#fffdf8; margin:0 0 9px}
-.card .mitem:last-child{margin-bottom:0}
-@media(max-width:719.98px){
-  .tabbar{flex-wrap:wrap}
-  .print-btn{flex:1 0 100%; padding:6px 10px; font-size:12px}
-}
-
-/* ---------- print sheet ---------- */
-.sheet[hidden]{display:none}
+/* ---------- summary sheet ---------- */
 .sheet{
-  position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center;
-  background:rgba(39,50,74,.36); padding:16px 12px calc(16px + env(safe-area-inset-bottom));
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  display:flex; justify-content:center;
+  padding:0 8px calc(8px + env(safe-area-inset-bottom));
+  pointer-events:none;
 }
-.sheet-box{
-  width:100%; max-width:420px; background:var(--paper); border-radius:20px;
-   padding:18px 16px 14px; box-shadow:0 18px 40px -18px rgba(20,26,40,.5);
+.sheet[hidden]{display:none}
+.sheet-in{
+  pointer-events:auto; position:relative; width:100%; max-width:720px;
+  background:var(--paper); border:1px solid var(--line); border-radius:18px;
+  box-shadow:0 -2px 0 rgba(58,48,30,.02), 0 18px 44px -16px rgba(20,26,40,.42);
+  padding:14px 14px 12px;
 }
-.sheet-box h2{font-family:"Jua",sans-serif; font-weight:400; font-size:19px; margin:0 0 4px}
-.sheet-box p{font-size:12.8px; color:var(--muted); margin:0 0 12px; line-height:1.6}
-.sheet-btn{
-  display:block; width:100%; margin:0 0 8px; padding:12px 14px; cursor:pointer;
-  border:1px solid var(--line); border-radius:12px; background:var(--sky); color:var(--ink);
-  font-family:inherit; font-size:14px; font-weight:700; text-align:left;
+.sheet-k{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.02em; margin:0 0 2px; padding-right:34px}
+.sheet-in h2{font-family:"Jua",sans-serif; font-weight:400; font-size:16px; margin:0 0 6px; line-height:1.4; padding-right:30px}
+.sheet-path{font-size:12.4px; color:var(--ink); margin:0 0 4px; font-weight:700}
+.sheet-line{font-size:12px; color:var(--ink-2); margin:0 0 3px}
+.sheet-pay{font-size:11.8px; color:var(--muted); margin:0 0 9px}
+.sheet-in .x{
+  position:absolute; right:9px; top:9px; width:28px; height:28px; border-radius:50%;
+  border:1px solid var(--line); background:var(--paper); color:var(--muted);
+  font-family:inherit; font-size:12px; cursor:pointer; line-height:1;
 }
-.sheet-btn:nth-of-type(2){background:var(--mint)}
-.sheet-btn.ghost{background:transparent; color:var(--muted); font-weight:600; text-align:center; margin-bottom:0}
+.go{
+  width:100%; border:0; border-radius:12px; background:var(--sky); color:var(--sky-ink);
+  font-family:inherit; font-size:13.5px; font-weight:800; padding:11px 14px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.go .arr{font-weight:700}
+body.has-sheet .wrap{padding-bottom:190px}
 
-/* ---------- wide ---------- */
-@media (min-width:720px){
-  .wrap{padding:26px 28px 0}
-  .tabbar{margin:18px -28px 0; padding:10px 28px}
-  .tabs{grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
-  .tab{font-size:12.3px; padding:9px 4px}
-  .print-btn{font-size:13.5px; padding:9px 15px}
-  .print-btn .pb-more{display:inline}
-  .panel{padding:26px 0 6px; scroll-margin-top:78px}
-  .cover{padding:34px 34px 28px}
-  .cover h1{font-size:40px; margin:16px 0 10px}
-  .cover .sub{font-size:16px; margin-bottom:18px}
-  .aichips{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .trial{margin-top:18px}
-  .fhead,.frow{grid-template-columns:minmax(0,1fr) 92px 92px 92px}
-  .fhead{font-size:11.5px; padding:10px 16px}
-  .frow{padding:10px 16px 8px}
-  .fname{font-size:14px}
-  .fnote{font-size:12.2px}
-  .tiers,.changes,.menus,.mini3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .mlist{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .phead h2{font-size:26px}
-  .sec{font-size:20px; margin-top:32px}
+/* ---------- detail ---------- */
+.detail{
+  position:fixed; inset:0; z-index:70; background:var(--cream);
+  display:flex; flex-direction:column;
 }
-
-/* ---------- print ---------- */
-@media print{
-  @page{ size:A4; margin:13mm 12mm 15mm; }
-  html,body{ background:#fff !important; }
-  body{ font-size:9.8pt; line-height:1.62; padding:0; color:#1f2735; }
-  body::before{ display:none !important; }
-  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-  .noprint,.tabbar,.print-btn,.copy,.sheet,.print-tag + h2{ }
-  .tabbar,.print-btn,.copy,.sheet,.feedback,.feedback-sec,.print-hide,.trial .no-print{ display:none !important; }
-  .wrap{ max-width:none; padding:0; }
-  .cover{ border:0; background:#fff; box-shadow:none; padding:0 0 6mm; border-radius:0; }
-  .cover h1{ font-size:24pt; }
-  .cover .sub{ font-size:10.5pt; }
-  .aichips{ grid-template-columns:repeat(3,1fr); gap:3mm; }
-  .aichip{ padding:2.5mm 3mm; }
-  .spine i{ height:3px; }
-  .trial{ padding:2.5mm 3mm; }
-  body.print-one .cover{ display:none !important; }
-  body.print-all .cover{ display:block !important; }
-  .panel{ display:none !important; padding:0; }
-  body.print-one .panel.is-active{ display:block !important; }
-  body.print-all .panel{ display:block !important; }
-  body.print-all .panel.first{ break-before:auto; }
-  body.print-all #p2, body.print-all #p3, body.print-all #p4, body.print-all #p5, body.print-all #p6{ break-before:page; }
-  .print-tag{ display:block !important; color:#8a8477; font-size:8pt; margin-bottom:1mm; }
-  .phead h2{ font-size:17pt; }
-  .phead .lead{ font-size:9.5pt; }
-  .sec{ font-size:12.5pt; margin:6mm 0 2.5mm; break-after:avoid; }
-  .sec.pb{ break-before:page; margin-top:0; }
-  .change,.tier-card,.shot,.menu-card,.prompt,.handnote,.ftable,.road,.mini,.mitem{ break-inside:avoid; box-shadow:none; }
-  .card{ break-inside:auto; box-shadow:none; }
-  .card-head,.card h4,.meta-list,.steps li{ break-inside:avoid; }
-  .card-head,.card h4{ break-after:avoid; }
-  .prompt-label{ display:block !important; font-size:6.8pt; line-height:1.6; padding-right:0; color:#9a8558; }
-  .frow,.rrow{ break-inside:avoid; }
-  .card{ padding:3mm 3.5mm; margin-bottom:3mm; }
-  .card h3{ font-size:11.5pt; }
-  .change{ padding:2.5mm 3mm; }
-  .tiers{ grid-template-columns:repeat(3,1fr); gap:3mm; }
-  .changes,.mini3,.menus{ grid-template-columns:repeat(3,1fr); gap:3mm; }
-  .mlist{ grid-template-columns:repeat(2,1fr); gap:3mm; }
-  .mitem{ padding:2.4mm 3mm; }
-  .mitem-h b{ font-size:10.5pt; }
-  .mitem-d,.mitem .meta-list dd{ font-size:8.2pt; line-height:1.45; }
-  .menu-card{ padding:2.5mm 3mm; }
-  .menulist li{ padding:.8mm 0; }
-  .shots{ grid-template-columns:repeat(2,1fr); gap:3mm; }
-  .shot{ padding:0; border:0; background:none; }
-  .shot img{ max-height:47mm; width:auto; max-width:100%; margin:0 auto; object-fit:contain; }
-  .shot figcaption{ font-size:7.5pt; padding-top:1.5mm; }
-  .prompt{ padding:2.2mm 3mm 2.6mm; }
-  .prompt-text{ font-size:9pt; }
-  .fhead,.frow{ grid-template-columns:minmax(0,1fr) 18mm 18mm 18mm; }
-  .fhead{ padding:1mm 3mm; break-after:avoid; }
-  .frow{ padding:.45mm 3mm .35mm; break-inside:avoid; }
-  .fname{ font-size:8.2pt; }
-  .fnote{ font-size:6.5pt; line-height:1.36; }
-  .legend{ font-size:8pt; margin-bottom:1.5mm; }
-  .sub{ font-size:10pt; margin:2mm 0 1mm; break-after:avoid; }
-  .sym{ width:5.5mm; height:5.5mm; font-size:8pt; }
-  .ftable.cmp{ break-inside:auto; }
-  .ftable.cmp .fhead{ display:grid !important; }
-  .ftable.cmp .frow{ grid-template-columns:minmax(0,1fr) 18mm 18mm 18mm !important; row-gap:0 !important; }
-  .ftable.cmp .fname{ grid-column:auto !important; padding:0 !important; }
-  .ftable.cmp .fcell{ display:block !important; background:none !important; border:0 !important; padding:0 !important; }
-  .ftable.cmp .who{ display:none !important; }
-  .names .nrow{ padding:1.5mm 3mm; }
-  .note{ font-size:7.6pt; }
-  .foot{ display:none !important; }
-  a{ color:inherit; text-decoration:none; }
+.detail[hidden]{display:none}
+.d-bar{
+  position:sticky; top:0; z-index:2; flex:0 0 auto;
+  display:flex; align-items:center; gap:8px;
+  padding:10px 12px; background:rgba(251,247,238,.96);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
 }
+.d-back{
+  border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  border-radius:11px; padding:7px 11px; font-family:inherit; font-size:12.2px; font-weight:700; cursor:pointer;
+  white-space:nowrap;
+}
+.d-crumb{flex:1 1 auto; min-width:0; font-size:11.5px; color:var(--muted); font-weight:700;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right}
+.d-x{
+  flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+  border:1px solid var(--line); background:var(--paper); color:var(--muted);
+  font-family:inherit; font-size:13px; cursor:pointer;
+}
+.d-body{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 14px 40px}
+.d-in{max-width:760px; margin:0 auto; padding:18px 0 0}
+.d-top{margin:0 0 16px}
+.d-badges{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px}
+.d-in h1{font-family:"Jua",sans-serif; font-weight:400; font-size:22px; line-height:1.35; margin:0 0 6px; letter-spacing:-.4px}
+.d-in .d-lead{font-size:13.5px; color:var(--ink-2); margin:0}
+.d-sec{margin:18px 0 0; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:13px 14px}
+.d-sec h3{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.03em; margin:0 0 8px}
+.d-sec h3 .n{color:var(--sky-ink)}
+.d-steps{margin:0; padding:0; list-style:none; counter-reset:s}
+.d-steps li{counter-increment:s; position:relative; padding:0 0 8px 26px; font-size:13px; color:var(--ink-2); line-height:1.6}
+.d-steps li:last-child{padding-bottom:0}
+.d-steps li::before{
+  content:counter(s); position:absolute; left:0; top:2px;
+  width:18px; height:18px; border-radius:50%; background:var(--sky); color:var(--sky-ink);
+  font-size:10.5px; font-weight:800; text-align:center; line-height:18px;
+}
+.d-out{font-size:13.4px; color:var(--ink); margin:0; line-height:1.6}
+.d-use{font-size:12.6px; color:var(--muted); margin:6px 0 0}
+.d-apps{margin:0; padding:0 0 0 2px; list-style:none; display:grid; gap:6px}
+.d-apps li{position:relative; padding-left:14px; font-size:12.8px; color:var(--ink-2); line-height:1.6}
+.d-apps li::before{content:"·"; position:absolute; left:2px; top:-1px; color:var(--sky-ink); font-weight:800}
+.d-shot{margin:10px 0 0}
+.d-shot img{width:auto; max-width:100%; max-height:300px; height:auto; margin:0 auto; border:1px solid var(--line); border-radius:12px; background:#fff; display:block}
+@media (min-width:760px){.d-shot img{max-height:340px}}
+.d-shot figcaption{font-size:11.2px; color:var(--muted); line-height:1.6; margin-top:6px}
+.d-pr{
+  background:rgba(226,238,251,.5); border:1px solid var(--line); border-radius:13px;
+  padding:11px 12px; margin:0;
+}
+.d-pr p{font-size:13px; margin:0 0 9px; line-height:1.65}
+.d-copy{
+  border:1px solid var(--line); background:var(--paper); color:var(--ink-2);
+  border-radius:10px; padding:6px 11px; font-family:inherit; font-size:11.8px; font-weight:700; cursor:pointer;
+}
+.d-copy.done{background:var(--mint); color:var(--mint-ink); border-color:var(--mint-2)}
+.d-warn{font-size:12.6px; color:var(--peach-ink); margin:0; line-height:1.65}
+.d-warn b{color:var(--peach-ink)}
+.d-nav{display:flex; gap:8px; margin:18px 0 0}
+.d-nav button{
+  flex:1 1 0; min-width:0; text-align:left; border:1px solid var(--line); background:var(--paper);
+  border-radius:12px; padding:9px 11px; font-family:inherit; font-size:11.8px; color:var(--ink-2);
+  cursor:pointer; line-height:1.4;
+}
+.d-nav button span{display:block; font-size:10.5px; color:var(--muted); font-weight:700}
+.d-nav button:last-child{text-align:right}
+.d-nav button:disabled{opacity:.4; cursor:default}
+body.no-scroll{overflow:hidden}
 
 /* ---------- lab chrome + gate ---------- */
-.labtop{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;gap:10px;font-size:13px}
+.labtop{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:11px 14px 0;display:flex;align-items:center;gap:10px;font-size:13px}
 .labtop a{color:var(--sky-ink);text-decoration:none;font-weight:700;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px}
 .labtop span{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em}
 .lab-gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(168deg,#fffaf0 0%,#f3f8fd 55%,#f9f4fe 100%)}
@@ -460,1334 +283,438 @@ body[data-tab="p2"] .cover, body[data-tab="p3"] .cover, body[data-tab="p4"] .cov
 .lab-back{display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 body.lab-locked{overflow:hidden}
 body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
-@media (min-width:720px){.labtop{padding:16px 28px 0}}
-@media print{.labtop{display:none!important}}
+
+/* ---------- wide ---------- */
+@media (max-width:759px){
+  .wrap{display:flex; flex-direction:column}
+  .head{order:1}
+  .cold-strip{display:block; order:2; margin:10px 2px 0; font-size:11.5px; color:var(--ink-2); line-height:1.6;
+    background:rgba(255,246,224,.9); border:1px solid #f0e3c4; border-radius:12px; padding:8px 11px}
+  .cold-strip b{color:var(--peach-ink)}
+  .cold-strip button{border:0; background:none; color:var(--sky-ink); font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; padding:0 0 0 2px}
+  .board{order:3; margin-top:12px}
+  .cold{order:4; margin-top:18px}
+  .legend{order:5}
+  .note{order:6}
+  .foot{order:7}
+}
+@media (min-width:760px){
+  .wrap{padding:20px 24px 0}
+  .head{padding:26px 28px 22px; border-radius:24px}
+  .head h1{font-size:31px}
+  .head .sub{font-size:14.2px; max-width:62ch}
+  .chgs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board{border-radius:20px}
+  .mhead{grid-template-columns:210px repeat(3,minmax(0,1fr))}
+  .mhead .corner{display:flex; align-items:center; padding:9px 14px; font-size:11.5px; font-weight:800; color:var(--muted)}
+  .mrow{grid-template-columns:210px repeat(3,minmax(0,1fr))}
+  .rlab{grid-column:auto; border-top:0; border-bottom:0; padding:12px 14px; background:#fdfaf3; border-right:1px solid var(--line-2)}
+  .rn{font-size:13.6px; line-height:1.4}
+  .cell{min-height:74px; padding:11px 12px 12px; gap:5px}
+  .cell .cl{font-size:12.2px; line-height:1.55}
+  .bd{font-size:10.4px}
+  .labtop{padding:14px 24px 0}
+  .d-body{padding:0 22px 50px}
+  .d-in h1{font-size:26px}
+  .sheet{padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+  .sheet-in{padding:16px 18px 14px}
+  body.has-sheet .wrap{padding-bottom:210px}
+}
+
+/* ---------- print doc ---------- */
+.pd{display:none}
+
+@media print{
+  @page{ size:A4; margin:14mm 13mm 15mm; }
+  html,body{background:#fff !important;}
+  body{font-size:9.4pt; line-height:1.55; padding:0; color:#1f2735;}
+  body::before{display:none !important;}
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
+  .wrap,.sheet,.detail,.labtop,.lab-gate,.foot{display:none !important;}
+  .pd{display:block !important;}
+  body.has-sheet .wrap, body.lab-locked .wrap{display:none !important;}
+  .pd-cover{break-after:page; padding-top:6mm}
+  .pd-kick{font-size:8pt; letter-spacing:.14em; color:#8a8477; margin:0 0 4mm}
+  .pd-cover h1{font-family:"Jua",sans-serif; font-weight:400; font-size:25pt; line-height:1.32; margin:0 0 4mm; letter-spacing:-.6pt}
+  .pd-cover .pd-sub{font-size:10.2pt; color:#4d586e; margin:0 0 3mm; max-width:150mm}
+  .pd-cover .pd-date{font-size:8.6pt; color:#7f7a6e; margin:0 0 8mm}
+  .pd-toc{margin:0; padding:0; list-style:none; columns:2; column-gap:10mm; font-size:9.4pt}
+  .pd-toc li{break-inside:avoid; padding:1.1mm 0; border-bottom:.3pt solid #ece4d5; display:flex; gap:2mm}
+  .pd-toc .n{color:#8a8477; font-weight:700; min-width:5mm}
+  .pd-matrix{break-after:page}
+  .pd h2{font-family:"Jua",sans-serif; font-weight:400; font-size:14pt; margin:0 0 2.2mm; letter-spacing:-.3pt; break-after:avoid}
+  .pd h2 .n{display:inline-block; min-width:7mm; color:#8a8477; font-size:12pt}
+  .pd-mtable{width:100%; border-collapse:collapse; table-layout:fixed; font-size:7.5pt}
+  .pd-mtable th, .pd-mtable td{border:.3pt solid #e3dbcb; padding:1.3mm 1.6mm; vertical-align:top; text-align:left}
+  .pd-mtable th{background:#f7f2e7; font-size:7.6pt}
+  .pd-mtable td.rlab2{background:#fdfaf3; font-weight:700; font-size:7.8pt}
+  .pd-mtable .bd{font-size:6.4pt; padding:.3mm 1.4mm}
+  .pd-mtable .cl{display:block; margin-top:.6mm; line-height:1.4; color:#4d586e}
+  .pd-legend{font-size:7.4pt; color:#7f7a6e; margin:2.5mm 0 0}
+  .pd-sec{break-before:page}
+  .pd-note{font-size:8pt; color:#7f7a6e; margin:0 0 2.2mm}
+  .pd-ai{break-inside:avoid; border:.4pt solid #e3dbcb; border-radius:2mm; padding:2mm 2.4mm; margin:0 0 2.2mm}
+  .pd-ai h3{font-size:9.6pt; margin:0 0 1.1mm; display:flex; align-items:center; gap:2mm}
+  .pd-ai h3 .bd{font-size:6.6pt; padding:.3mm 1.6mm}
+  .pd-ai .pl{font-size:8pt; color:#27324a; margin:0 0 1mm; font-weight:700; line-height:1.4}
+  .pd-row{display:flex; gap:2.5mm; margin:0 0 1mm; font-size:7.5pt; line-height:1.45}
+  .pd-row .k{flex:0 0 17mm; color:#8a8477; font-weight:700; font-size:7.4pt; padding-top:.2mm}
+  .pd-row .v{flex:1 1 auto; color:#33405a; line-height:1.5}
+  .pd-ol{margin:0; padding:0; list-style:none; counter-reset:pz}
+  .pd-ol li{counter-increment:pz; position:relative; padding-left:4.4mm; line-height:1.5}
+  .pd-ol li::before{content:counter(pz); position:absolute; left:0; top:.2mm; width:3.4mm; height:3.4mm; border-radius:50%; background:#e2eefb; color:#2b5c88; font-size:6pt; text-align:center; line-height:3.4mm; font-weight:700}
+  .pd-ul{margin:0; padding:0; list-style:none}
+  .pd-ul li{position:relative; padding-left:3mm; line-height:1.5}
+  .pd-ul li::before{content:"·"; position:absolute; left:.6mm; color:#2b5c88; font-weight:700}
+  .pd-ai .warn{color:#8c4a26}
+  .pd-ai .pr{background:#f4f8fd; border:.3pt solid #dbe6f3; border-radius:1.5mm; padding:1.2mm 2mm; margin-top:1mm; font-size:7.6pt; line-height:1.45}
+  .pd-ai .pr b{display:block; font-size:7pt; color:#7f7a6e; letter-spacing:.02em}
+  .pd-foot{font-size:7.2pt; color:#9a9488; margin-top:3mm}
+  .pd-shot{max-width:100%; margin:0}
+  .pd-shot img{max-height:21mm; width:auto; max-width:100%; border:.3pt solid #e3dbcb; border-radius:1.5mm}
+  .pd-shot figcaption{font-size:6.8pt; color:#7f7a6e; margin-top:.8mm; line-height:1.4}
+}
+
 </style>
 </head>
 <body class="lab-locked">
-
 <div class="labtop"><a href="/guide/">← AI 가이드</a><span>강사 연구실 · 비밀번호로 열리는 자료</span></div>
 
-<main class="wrap">
+<main class="wrap" id="wrap">
 
-  <header class="cover">
-    <span class="kicker">강사 연구실 · 메뉴 완전 해부판</span>
-    <h1>챗GPT · 제미나이 · 클로드<br>완전 정복 가이드</h1>
-    <p class="sub">같은 질문을 세 AI에 던져도 답이 다릅니다. 챗GPT 왼쪽 메뉴부터 ＋ 버튼 속 도구까지, 무엇이 되고 무엇이 안 되는지와 무료로 어디까지 되는지를 2026년 12월 화면 그대로 정리했습니다.</p>
-    <div class="meta">
-      <span>2026.12.06 기준</span>
-      <span>강사 연구실판</span>
-      <span>전체 6파트</span>
-      <span>인쇄 · PDF 저장</span>
+  <header class="head">
+    <div class="head-l">
+      <p class="kick">강사 연구실 · TEACHER'S LAB</p>
+      <h1>챗GPT · 제미나이 · 클로드<br><em>세 줄로 나란히 보는 메뉴 지도</em></h1>
+      <p class="sub">같은 질문을 세 AI에 던져도 답이 다릅니다. 14개 메뉴를 한 화면에 나란히 놓고, <b>칸을 누르면 요약 → 자세히 보기</b>로 이어집니다. 표지·클릭 경로·결과물·응용법·복사용 프롬프트까지 2026년 12월 6일 화면 기준입니다.</p>
     </div>
-    <div class="aichips">
-      <div class="aichip gpt"><span class="dot"></span><div><b>챗GPT</b><p>대화 · 작업 · 코딩 3모드<br>무료는 GPT-5.6 Luna</p></div></div>
-      <div class="aichip gem"><span class="dot"></span><div><b>제미나이</b><p>채팅 + 태스크, 만들기 도구 한곳<br>무료는 자동 모드</p></div></div>
-      <div class="aichip cla"><span class="dot"></span><div><b>클로드</b><p>문서 · 슬라이드 아티팩트<br>무료는 Sonnet · Haiku</p></div></div>
-    </div>
-    <div class="spine"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="trial">
-      <b>이 판에 담은 것</b>
-      <p>① 챗GPT 왼쪽 사이드바·위쪽 메뉴 10칸 해부 ② 챗GPT·제미나이·클로드 ＋ 버튼 메뉴 전수(용도·클릭 순서·결과물·무료/유료) ③ 무료 vs 유료 한도 비교 ④ 이미지·GIF·영상 ⑤ 음악·동화책·캔버스·아티팩트 ⑥ 실습 로드맵과 인쇄·PDF 저장.</p>
+    <div class="tools noprint">
+      <button class="print-btn" id="printBtn" type="button">🖨️ 인쇄 / PDF 저장</button>
+      <div class="filters" role="group" aria-label="요금제 필터">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="free" aria-pressed="false">무료만</button>
+        <button type="button" data-f="paid" aria-pressed="false">유료만</button>
+      </div>
+      <label class="search">
+        <span class="sr">메뉴 검색</span>
+        <input id="q" type="search" inputmode="search" placeholder="메뉴 검색 — 예: 리서치, 음악" autocomplete="off">
+      </label>
+      <p class="hint" id="hint" aria-live="polite">14개 메뉴 · 42칸</p>
     </div>
   </header>
 
-  <nav class="tabbar noprint" aria-label="가이드 파트">
-    <div class="tabs" role="tablist" aria-label="파트 선택">
-      <button class="tab" role="tab" id="t1" data-tab="p1" aria-controls="p1" aria-selected="true">📊 한눈 비교표</button>
-      <button class="tab" role="tab" id="t2" data-tab="p2" aria-controls="p2" aria-selected="false">🧭 챗GPT 화면</button>
-      <button class="tab" role="tab" id="t3" data-tab="p3" aria-controls="p3" aria-selected="false">➕ 도구 메뉴</button>
-      <button class="tab" role="tab" id="t4" data-tab="p4" aria-controls="p4" aria-selected="false">🎨 이미지·영상</button>
-      <button class="tab" role="tab" id="t5" data-tab="p5" aria-controls="p5" aria-selected="false">🎵 음악·캔버스</button>
-      <button class="tab" role="tab" id="t6" data-tab="p6" aria-controls="p6" aria-selected="false">🗺 로드맵</button>
-    </div>
-    <button class="print-btn" id="printOpen" type="button" aria-haspopup="dialog">🖨️ 인쇄<span class="pb-more"> / PDF 저장</span></button>
-  </nav>
+  <p class="cold-strip" id="coldStrip"><b>12월 변동</b> · 12/8 클로드 Sonnet 4.6 제거 · 12/11 챗GPT GPTs·음성 종료 · 12/14 Claude Design 종료 <button type="button" id="coldMore">자세히 ↓</button></p>
 
-  <!-- ======================= PART 1 ======================= -->
-  <section class="panel is-active first" id="p1" role="tabpanel" aria-labelledby="t1">
-    <div class="phead">
-      <p class="print-tag">Part 1 · 한눈 비교표</p>
-      <h2>📊 한눈 비교표</h2>
-      <p class="lead">세 AI를 같은 잣대로 놓고 봅니다. 2026년 12월 6일 공식 문서와 실제 화면으로 확인한 내용입니다.</p>
-    </div>
-
-    <div class="card">
-      <h3>30초 요약</h3>
-      <ol class="steps">
-        <li>2026년 12월 챗GPT는 <b class="k">대화 · 작업 · 코딩</b> 3모드, 제미나이는 <b class="k">채팅 + 태스크</b>, 클로드는 채팅과 Cowork이 하나로 합쳐지는 중입니다.</li>
-        <li>이미지와 GIF는 <mark>챗GPT · 제미나이</mark>만. 동영상과 음악은 <mark>제미나이</mark>만 할 수 있습니다(동영상은 유료).</li>
-        <li>챗GPT의 캔버스와 Sora는 이미 끝났고, 클로드는 <b class="k">이미지 생성을 아예 하지 않습니다</b>. “안 되는 기능”을 먼저 아는 것이 시간을 아끼는 길입니다.</li>
-      </ol>
-    </div>
-
-    <h3 class="sec">이번 달, 화면이 바뀌는 날 <span class="n">12월 강의 전 필수 확인</span></h3>
-    <div class="changes">
-      <div class="change">
-        <span class="date">12월 8일 (화)</span>
-        <b>클로드 Sonnet 4.6 사라짐</b>
-        <p>채팅·Cowork 모델 선택기에서 제거됩니다. 기존 대화는 남고 Sonnet 5.5로 옮겨갑니다. 강의에서 4.6을 언급하지 마세요.</p>
-      </div>
-      <div class="change">
-        <span class="date">12월 11일 (금)</span>
-        <b>챗GPT 두 가지 종료</b>
-        <p>맞춤형 GPT(GPTs) 서비스가 끝나고, 고급·표준 음성도 끝납니다. 음성은 GPT-Live 하나로 통일됩니다.</p>
-      </div>
-      <div class="change">
-        <span class="date">12월 14일 (월)</span>
-        <b>Claude Design 주소 종료</b>
-        <p>claude.ai/design 독립 사이트가 닫히고 클로드 안 아티팩트로 합쳐집니다. 주소를 안내하지 마세요.</p>
-      </div>
-    </div>
-    <p class="note">이 세 날짜 뒤에 강의가 있다면, 그날의 화면으로 다시 한 번 확인하고 자료를 만드는 것이 안전합니다.</p>
-
-    <h3 class="sec pb">기능별 가능 · 불가</h3>
-    <div class="legend">
-      <span><span class="sym y">✓</span> 됨</span>
-      <span><span class="sym c">△</span> 조건 있음 (유료·한도)</span>
-      <span><span class="sym n">✕</span> 안 됨</span>
-    </div>
-
-    <h4 class="sub">대화하고 자료 다루기</h4>
-    <div class="ftable cmp">
-      <div class="fhead"><span>기능</span><span>챗GPT</span><span>제미나이</span><span>클로드</span></div>
-      <div class="frow">
-        <div class="fname">글 대화</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">셋 다 무료로 충분히 쓸 수 있습니다. 한도에 닿으면 안내가 뜹니다.</div>
-      </div>
-      <div class="frow">
-        <div class="fname">파일 올려 요약</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">챗GPT 파일 512MB · 제미나이 한 번에 10개(무료 3만2천 토큰) · 클로드 500MB·20개·PDF 1,000쪽</div>
-      </div>
-      <div class="frow">
-        <div class="fname">웹 검색</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">답변에 출처 링크가 붙는지로 확인하세요. 클로드 새 화면은 토글 없이 알아서 검색합니다.</div>
-      </div>
-      <div class="frow">
-        <div class="fname">심층 리서치</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT 무료는 제한적 / 제미나이 Deep Research는 무료 포함 / 클로드 Research는 Pro부터</div>
-      </div>
-      <div class="frow">
-        <div class="fname">앱 연결</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym c">△</span></div>
-        <div class="fnote">Drive·Slack·Notion 등. 챗GPT 무료는 플러그인 제한적, 클로드 무료는 1개</div>
-      </div>
-      <div class="frow">
-        <div class="fname">작업방(프로젝트)</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">클로드 무료는 프로젝트 5개까지. 제미나이는 노트북으로 같은 일을 합니다.</div>
-      </div>
-      <div class="frow">
-        <div class="fname">음성 대화</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">제미나이 Live는 휴대폰 앱에서만 됩니다. 웹의 마이크는 받아쓰기입니다.</div>
-      </div>
-      <div class="frow">
-        <div class="fname">한국어 화면</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">셋 다 한국어 UI와 한국어 답변을 지원합니다.</div>
-      </div>
-    </div>
-
-    <h4 class="sub">만들고 자동화하기</h4>
-    <div class="ftable cmp">
-      <div class="fhead"><span>기능</span><span>챗GPT</span><span>제미나이</span><span>클로드</span></div>
-      <div class="frow">
-        <div class="fname">이미지 만들기</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT Images 2.6 / 제미나이 Nano Banana 2 / 클로드는 공식적으로 그림을 생성하지 않습니다</div>
-      </div>
-      <div class="frow">
-        <div class="fname">사진 부분 수정</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT는 댓글 도구로 바꿀 곳을 찍고, 제미나이는 채팅으로 요청합니다. 클로드는 올린 사진을 읽기만 합니다.</div>
-      </div>
-      <div class="frow">
-        <div class="fname">움직이는 GIF</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT “반복 재생되는 GIF로” / 제미나이는 약 3초 GIF</div>
-      </div>
-      <div class="frow">
-        <div class="fname">동영상 만들기</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym n">✕</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym c">△</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT Sora는 2026-04-26 종료 / 제미나이 Omni 3~10초·유료 / 클로드 영상 생성 없음</div>
-      </div>
-      <div class="frow">
-        <div class="fname">음악 만들기</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT는 가사·코드만 / 제미나이는 Lyria로 소리까지(무료 약 1분) / 클로드는 없음</div>
-      </div>
-      <div class="frow">
-        <div class="fname">그림 동화책</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym c">△</span></div>
-        <div class="fnote">제미나이 스토리북 10~12쪽 / 챗GPT는 글+그림 조합 / 클로드는 글·레이아웃만, 그림은 업로드</div>
-      </div>
-      <div class="frow">
-        <div class="fname">문서 · 슬라이드</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">챗GPT Work·슬라이드 / 제미나이 Canvas(무료 포함) / 클로드 Docs·Slides·Design</div>
-      </div>
-      <div class="frow">
-        <div class="fname">예약 작업</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym c">△</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT 무료는 하루 1회(가격표엔 불가로 표시) / 제미나이는 메뉴는 보이나 요금표엔 무료 불가 / 클로드는 Pro부터 — <b>셋 다 유료에서 확실</b></div>
-      </div>
-    </div>
-
-    <p class="note">2026-12-06 공식 도움말과 서정님 제미나이 계정 화면 기준입니다. 계정·국가에 따라 메뉴가 조금씩 다를 수 있어, 강의 전에는 강사 계정에서 한 번 더 확인하세요.</p>
-
-    <h3 class="sec">한도는 어디서 보나 <span class="n">제미나이 화면</span></h3>
-    <div class="shots">
-      <figure class="shot">
-        <img src="assets/gemini-usage-limits.png" alt="제미나이 사용량 한도 화면. 현재 사용량 0퍼센트, 주간 한도 2퍼센트, AI Plus로 사용량 2배 늘리기 안내가 보인다.">
-        <figcaption><b>설정 → 사용량 한도.</b> 지금 쓴 양과 주간 한도, 초기화 시각이 함께 나옵니다. “왜 갑자기 막히지?” 싶을 때 여기를 먼저 봅니다.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/gemini-mode-selector.png" alt="제미나이 모델 선택기. 자동 모드는 선택 가능하고 일상생활 지원, 심층 분석, 코드 및 복잡한 작업은 자물쇠가 걸려 있다.">
-        <figcaption><b>모델 선택기.</b> 무료 계정은 ‘자동 모드’만 열려 있고 나머지 세 모델은 잠겨 있습니다. 잠금은 곧 “유료부터”라는 표시입니다.</figcaption>
-      </figure>
-    </div>
-    <p class="note">캡처: 서정님 제미나이 계정(무료), 2026-12-06. 왼쪽 최근 대화 목록은 잘라냈습니다.</p>
-
-
-    <h3 class="sec">무료 vs 유료 — 요금과 한도</h3>
-    <div class="tiers">
-      <div class="tier-card h-gpt">
-        <h4><span class="dot"></span>챗GPT</h4>
-        <div class="tier">
-          <div class="top"><b>Free</b><span>$0</span></div>
-          <p>GPT-5.6 Luna · 일상 텍스트 무제한(악용 방지) · 이미지·업로드·음성·심층 리서치 제한 · 라이브러리 512MB</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>Go</b><span>가격 미표시</span></div>
-          <p>Free + 도구·업로드·이미지·음성 한도 확대 · 라이브러리 4GB</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>Plus</b><span>$20 / 월</span></div>
-          <p>GPT-6.2 고급 추론 · 프로젝트·예약 작업 · 스페이스·Sites(순차) · 심층 리서치 확장 · 20GB</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>Pro</b><span>$100 · $200 · $500</span></div>
-          <p>GPT-6 Pro(Astra) · 이미지 무제한·빠름 · 최고 사고 수준 · 음성 15시간~무제한</p>
-        </div>
-      </div>
-
-      <div class="tier-card h-gem">
-        <h4><span class="dot"></span>제미나이</h4>
-        <div class="tier">
-          <div class="top"><b>무료</b><span>₩0</span></div>
-          <p>자동 모드 · 이미지·음악·Canvas·Deep Research·스토리북 · 3만2천 토큰 · 저장공간 15GB</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>AI Plus</b><span>₩7,500 / 월</span></div>
-          <p>한도 2배 · 400GB · 동영상 만들기와 예약 작업이 열림</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>AI Pro</b><span>₩29,000 / 월</span></div>
-          <p>한도 4배 · 5TB · Nano Banana Pro · 심층 분석(Neon) 모델</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>AI Ultra</b><span>₩119,000 / ₩300,000</span></div>
-          <p>5배형·20배형 두 가지 · 20~30TB · 코드 모델(Carbon) · 최대 한도</p>
-        </div>
-      </div>
-
-      <div class="tier-card h-cla">
-        <h4><span class="dot"></span>클로드</h4>
-        <div class="tier">
-          <div class="top"><b>Free</b><span>$0</span></div>
-          <p>Sonnet·Haiku · 아티팩트 · 웹 검색 · 커넥터 1개 · 프로젝트 5개 · 5시간·주간 한도</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>Pro</b><span>$20 / 월</span></div>
-          <p>연 결제 시 월 $17 · Opus · Research · Cowork·예약 · Claude Code · Chrome · Sheets·화이트보드</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>Max</b><span>$100 / 월</span></div>
-          <p>Pro의 5배 사용량 · Fable을 주간 한도의 50%까지 · API 크레딧 $100</p>
-        </div>
-        <div class="tier">
-          <div class="top"><b>Ultra</b><span>$200 / 월</span></div>
-          <p>5시간 제한 없음 · 주간 10배 · API 크레딧 $200</p>
-        </div>
-      </div>
-    </div>
-    <p class="note">챗GPT·클로드는 USD 표시(세금 별도)이고, 제미나이만 원화로 표시됩니다. 챗GPT Go 가격은 2026-12-06 한국어 페이지에 숫자가 비어 있었습니다.</p>
-
-    <h3 class="sec">무료로 어디까지 되나</h3>
-    <div class="changes">
-      <div class="change">
-        <b>챗GPT 무료</b>
-        <p>글 대화, 이미지(제한), 파일 요약, 웹 검색까지. GPT-6.2·프로젝트 확장·스페이스는 유료입니다.</p>
-      </div>
-      <div class="change">
-        <b>제미나이 무료</b>
-        <p>이미지·음악·Canvas·Deep Research·스토리북까지. 동영상·Nano Banana Pro·예약·일일 브리핑은 유료입니다.</p>
-      </div>
-      <div class="change">
-        <b>클로드 무료</b>
-        <p>채팅, 아티팩트(문서·슬라이드·디자인), 웹 검색, 커넥터 1개, 프로젝트 5개. 리서치·Opus·예약·Code는 유료입니다.</p>
-      </div>
-    </div>
-
-    <div class="print-hide">
-    <h3 class="sec">같은 질문, 세 AI에 던져보기</h3>
-    <p>강의 도입에 쓰기 좋은 5분 실습입니다. 같은 문장을 셋에 넣고 <b class="k">말투·길이·표</b>가 어떻게 다른지 나란히 보여 주세요.</p>
-    <div class="prompt">
-      <div class="prompt-body">
-        <span class="prompt-label">복사용 문장</span>
-        <p class="prompt-text">우리 기관 12월 행사 공지문을 써 줘. 대상은 지역 주민, 날짜는 12월 20일 오후 2시, 장소는 1층 강당이야. 제목을 넣고 3줄로 짧게, 어려운 말 없이 써 줘.</p>
-      </div>
-      <button class="copy" type="button">📋 복사</button>
-    </div>
+  <section class="cold" aria-label="12월 변동">
+    <h2 class="cold-h">12월, 화면이 바뀌는 날</h2>
+    <div class="chgs">
+      <div class="chg"><span class="chg-d">12월 8일 (화)</span><b>클로드 Sonnet 4.6 사라짐</b><p>채팅·Cowork 모델 선택기에서 제거됩니다. 기존 대화는 남고 Sonnet 5.5로 옮겨갑니다.</p></div>
+      <div class="chg"><span class="chg-d">12월 11일 (금)</span><b>챗GPT 두 가지 종료</b><p>맞춤형 GPT(GPTs) 서비스가 끝나고, 고급·표준 음성도 끝납니다. 음성은 GPT-Live 하나로 통일됩니다.</p></div>
+      <div class="chg"><span class="chg-d">12월 14일 (월)</span><b>Claude Design 주소 종료</b><p>claude.ai/design 독립 사이트가 닫히고 클로드 안 아티팩트로 합쳐집니다. 주소를 안내하지 마세요.</p></div>
     </div>
   </section>
 
-  <!-- ======================= PART 2 ======================= -->
-  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
-    <div class="phead">
-      <p class="print-tag">Part 2 · 챗GPT 화면 해부</p>
-      <h2>🧭 챗GPT 화면 해부</h2>
-      <p class="lead">챗GPT를 열면 화면은 세 칸입니다. 왼쪽은 대화와 자료를 쌓아 두는 곳, 가운데는 말을 거는 곳, 오른쪽은 만들어진 결과물이 열리는 곳. 초보자가 “저게 뭐지?” 하는 순서 그대로 정리했습니다.</p>
+  <section class="board" aria-label="3열 비교표">
+    <div class="mhead" id="mhead">
+      <div class="rlab corner"><span>기능 · 메뉴</span></div>
+      <div class="hcol h-gpt"><span class="dot d-gpt"></span>챗GPT</div>
+      <div class="hcol h-gem"><span class="dot d-gem"></span>제미나이</div>
+      <div class="hcol h-cla"><span class="dot d-cla"></span>클로드</div>
     </div>
-
-    <div class="card">
-      <h3>한 줄 지도</h3>
-      <div class="names">
-        <div class="nrow"><b>왼쪽</b><span>대화·자료를 찾고 쌓아 두는 곳</span><p>새 채팅 · 검색 · 이미지 · 스페이스 · 프로젝트 · 사이트 · 예약됨 · GPTs · 플러그인 · 코드</p></div>
-        <div class="nrow"><b>가운데</b><span>말을 거는 곳</span><p>입력창 + <b>＋</b> 버튼(사진·파일·도구) + 모델 선택기 + 받아쓰기·음성</p></div>
-        <div class="nrow"><b>오른쪽</b><span>만들어진 결과물</span><p>글쓰기 블록 · 코드 블록 · 이미지 · 슬라이드가 대화 옆에 열립니다</p></div>
+    <div class="rows" id="rows">
+      <div class="mrow" id="row-r1" data-s="첫 화면 · 사이드바 세 ai 모두 왼쪽에 대화가 쌓이고 가운데에서 말을 겁니다. 메뉴 이름만 다릅니다. 사이드바 7칸: 새 채팅·이미지·플러그인·심층 리서치·설정 메뉴 지도 한 장(수업 첫 3분에 그대로 띄움) 수강생이 &quot;어디를 눌러야 하죠?&quot;라고 할 때 제일 먼저 보여 주는 화면 이 화면을 처음 보는 60대에게 설명하듯, 왼쪽 메뉴 7개를 한 줄씩 쉬운 말로 소개해 줘. 로그아웃 화면에는 플러그인·프로젝트가 보이지 않습니다. 강의 전에 로그인해 두세요. 왼쪽 위 ☰(사이드바) 아이콘을 누르면 메뉴가 글자로 펼쳐집니다. 위에서부터 새 채팅 → 이미지 → 플러그인 → 플랜 및 가격 보기 → 도움말. 아래쪽에 심층 리서치 · 설정. 가운데는 대화창, 오른쪽은 결과물 창입니다. 로그인하면 프로젝트·예약됨·sites·work가 더 보입니다. 한국은 새 모바일 화면(홈/더 보기)이 빠져 있어 기존 화면 그대로입니다. 대화는 삭제보다 보관을 쓰면 검색으로 다시 찾을 수 있습니다. 새 채팅·라이브러리·이미지·예약·학생 + 입력창 ＋ 메뉴 지도 한 장 제미나이는 사이드바가 길어서 '노트북' 위치를 먼저 짚어 주는 게 좋습니다 제미나이 첫 화면의 왼쪽 메뉴를 초보자용 5단계 투어로 설명해 줘. 각 메뉴에서 뭘 하는지 한 줄씩. 계정·국가에 따라 labs·학생 메뉴가 다릅니다. 화면에 보이는 것만 안내하세요. 왼쪽 위 돋보기는 내 대화 검색입니다. 그 아래 새 채팅 → 라이브러리 → 이미지 → 예약(베타) → 학생. 더보기에는 맞춤설정·동영상·labs. 아래에 노트북 목록이 따로 있습니다. 노트북을 고정해 두면 기관 자료 창고처럼 씁니다. 오른쪽 아래 유령 아이콘이 임시 채팅(기록에 남지 않음)입니다. 입력창 placeholder의 @ 안내가 연결 앱·스킬 호출 방법입니다. 새 대화·최근·프로젝트·아티팩트·예약됨·커스터마이징 메뉴 지도 한 장 클로드는 '아티팩트'라는 이름 때문에 처음에 가장 많이 막힙니다 클로드 화면의 사이드바 항목 6개를 초보자에게 한 줄씩 설명해 줘. 특히 아티팩트가 뭔지 쉽게. 채팅+cowork 통합 화면이 순차 배포 중이라 계정마다 모습이 다릅니다. 왼쪽 위 새 대화로 시작하고, 대화는 최근에 쌓입니다. 사이드바: 최근 → 프로젝트 → 아티팩트 → 예약됨 → 커스터마이징. 왼쪽 아래 이니셜을 누르면 설정·사용량·언어가 나옵니다. 새 통합 화면에서는 채팅과 cowork 작업이 '최근'에 섞여 보입니다. 입력창 위 chat/cowork 글자가 보이면 옛 화면입니다. 사이드바는 접을 수는 있지만 완전히 끌 수는 없습니다.">
+        <div class="rlab"><span class="ri">🧭</span><span class="rn">첫 화면 · 사이드바</span></div>
+        <button class="cell st-free" type="button" data-r="r1" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">사이드바 7칸: 새 채팅·이미지·플러그인·심층 리서치·설정</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r1" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">새 채팅·라이브러리·이미지·예약·학생 + 입력창 ＋</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r1" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">새 대화·최근·프로젝트·아티팩트·예약됨·커스터마이징</span>
+        </button>
       </div>
-      <p class="note">2026년 12월 챗GPT는 <b>대화(Chat) · 작업(Work) · 코딩(Codex)</b> 세 모드로 나뉩니다. 모드를 바꾸는 것이 아니라, 시키는 일에 따라 결과물 창이 달라진다고 이해하면 쉽습니다.</p>
+      <div class="mrow" id="row-r2" data-s="모델 선택 · 사고 수준 같은 ai라도 어떤 모델·얼마나 생각할지를 고를 수 있습니다. 무료는 대부분 자동입니다. 입력창 모델 버튼 → 모델 → 사고 수준(instant~extra high) 같은 질문의 두 가지 답(빠른 답 / 깊게 생각한 답) 답이 얕게 느껴질 때 사고 수준을 올려 같은 질문을 다시 던져 비교 이 답을 초등학생에게 설명하듯 다시 써 줘. 먼저 네가 이해한 순서를 3단계로 적고 답해 줘. 모델 이름이 계정별로 다르게 보입니다(gpt-6.1·6.2 혼재). 화면에 보이는 이름 그대로 안내하세요. 입력창 위 모델 이름을 누르면 모델 목록이 열립니다. 모델을 고르면 사고 수준(instant·medium·high·extra high)을 고릅니다. 무료는 gpt-5.6 luna(instant)만 — 목록에 sol·pro는 없습니다. 같은 질문을 instant와 high로 두 번 던져 차이를 보여 주기 free 컨텍스트 27k, plus 54k — 긴 문서는 잘라 올려야 합니다. 지능형 ui: 답변이 표·차트로 나오는 경우가 있습니다(설정에서 끌 수 있음). 입력창 '자동 모드' → 모델(무료는 자동 모드만) 모델별 답 비교 무료는 자동 모드로 충분하다는 것을 먼저 안심시키고, 어려운 작업에서만 유료를 권합니다 이 문제는 천천히 생각해서 단계별로 풀어 줘. 중간에 검산도 한 번 해 줘. 공식 문서마다 neon·pro·argon 표기가 섞여 있습니다. 화면 이름을 기준으로 안내하세요. 입력창 아래 '자동 모드'를 누르면 모델 목록이 열립니다. 일상생활 지원(4 hydrogen)·심층 분석(4 neon)·코드 및 복잡한 작업(4 carbon). 무료 계정은 자동 모드만 선택되고 나머지는 자물쇠입니다. 유료는 모델과 함께 사고 수준(낮음·중간·높음)을 고릅니다. argon은 pro 이상에서 쓰는 상위 모델입니다. 자동 모드는 프롬프트를 보고 모델과 사고 수준을 알아서 고릅니다. 전송 버튼 옆 모델명 → 모델 · 노력 · 사고 모델·노력별 답 비교 같은 질문을 '노력 낮음'과 '높음'으로 두 번 던져 시간과 품질을 비교 결론부터 한 줄, 그다음 근거를 3개, 마지막에 반대 의견까지 적어 줘. 12월 8일 sonnet 4.6이 선택기에서 사라집니다. 4.6을 언급하지 마세요. 입력창 오른쪽 아래 모델명(예: opus 4.5)을 누릅니다. 같은 창에서 노력(낮음~최대)과 사고 토글을 정합니다. 무료는 sonnet·haiku만 고를 수 있습니다. 노력을 높이면 철저하지만 사용 한도가 빨리 줍니다. fable 5.2·opus 5.5는 사고를 끌 수 없습니다(항상 켜짐). 노력은 모델을 바꾸지 않고도 조절되어 강의 시연에 좋습니다.">
+        <div class="rlab"><span class="ri">🎚️</span><span class="rn">모델 선택 · 사고 수준</span></div>
+        <button class="cell st-cond" type="button" data-r="r2" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">입력창 모델 버튼 → 모델 → 사고 수준(Instant~Extra High)</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r2" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">입력창 '자동 모드' → 모델(무료는 자동 모드만)</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r2" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">전송 버튼 옆 모델명 → 모델 · 노력 · 사고</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r3" data-s="＋ 버튼 — 파일 · 드라이브 · onedrive 세 ai 모두 입력창 왼쪽 ＋에 파일 첨부가 있고, 드라이브는 연결해서 씁니다. ＋ → 사진 추가 · 파일 추가 (한 파일 512mb) 요약문 · 비교표 · 전사록 · 차트 강의계획서·공고문을 한 번에 읽히고 표로 정리할 때 첨부한 공고문에서 자격요건·강사료·제출서류만 뽑아 표로 정리해 줘. 없는 항목은 '없음'이라고 써 줘. onedrive는 sharepoint 연결로만 됩니다(개인 onedrive 불가). 로그아웃 화면엔 5개만 보입니다. 입력창 왼쪽 ＋를 누릅니다. 사진 추가 / 파일 추가 / 웹 검색 / 이미지 생성 / 심층 리서치가 나옵니다. drive는 설정 → 플러그인 → 앱에서 연결한 뒤 대화로 요청합니다. docx·xlsx·pptx·csv·pdf·오디오까지 올라갑니다(한 파일 512mb). 오디오 전사는 6분까지, 유료만 됩니다. drive 폴더 링크로 그 폴더를 기준으로 대화를 시작할 수 있습니다. ＋ → 파일 업로드 · drive에서 파일 추가 (한 번에 10개) 요약·비교·표 · 스프레드시트는 차트까지 자료를 여러 개 올려 한 번에 비교표를 만들 때 가장 편합니다 올린 파일 3개를 비교해서 같은 항목은 하나로, 다른 항목만 표로 보여 줘. google 포토 연결은 미국 18세 이상만. onedrive는 제미나이에 없습니다. 입력창 왼쪽 ＋(업로드 및 도구)를 누릅니다. 파일 업로드 / drive에서 파일 추가 / 업로드 더보기(google 포토·노트북). 한 번에 10개, 파일 100mb, 동영상 1개 2gb·5분까지. 스프레드시트를 올리면 차트 생성·수정까지 합니다. 노트북을 소스로 붙이면 자료를 계속 기억합니다. 업로드 더보기 → 코드 가져오기(폴더·github 저장소)도 있습니다. ＋ → 파일 또는 사진 (500mb · 20개 · pdf 1,000쪽) 요약·분석·표·수정본 pdf가 아주 길 때(1,000쪽) 가장 든든합니다 이 pdf에서 예산 항목만 뽑아 표로 만들고, 합계가 맞는지 계산 과정도 보여 줘. onedrive는 microsoft 365 커넥터(유료)로만 됩니다. 입력창 왼쪽 아래 ＋ → 파일 또는 사진 추가. 끌어다 놓기·붙여넣기도 됩니다. drive·gmail·slack은 ＋ → 커넥터에서 연결합니다. pdf 100쪽까지는 그림·차트까지 읽고, 101쪽부터는 글자만 읽습니다. ＋ → github에서 추가로 저장소를 붙여 코드를 묻습니다. 프로젝트에 넣으면 파일당 30mb·개수 제한 없이 씁니다(대신 글자만).">
+        <div class="rlab"><span class="ri">📎</span><span class="rn">＋ 버튼 — 파일 · 드라이브 · OneDrive</span></div>
+        <button class="cell st-free" type="button" data-r="r3" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 사진 추가 · 파일 추가 (한 파일 512MB)</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r3" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 파일 업로드 · Drive에서 파일 추가 (한 번에 10개)</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r3" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 파일 또는 사진 (500MB · 20개 · PDF 1,000쪽)</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r4" data-s="웹 검색 셋 다 무료로 됩니다. 다만 켜는 방식과 '알아서 검색'이 다릅니다. ＋ → 웹 검색 켜기, 또는 입력창에 @웹 검색 출처 링크가 붙은 최신 답 오늘 날씨·행사 일정·최신 공고처럼 바뀌는 정보 2026년 12월 기준 창원시 가족센터 겨울 프로그램을 찾아 줘. 신청 기간과 링크를 함께 붙여 줘. 출처가 안 붙으면 검색이 꺼진 것입니다. 답변 모양만 보고 판단하지 마세요. ＋ → 웹 검색을 고릅니다(켜짐 표시 확인). 또는 입력창에 @웹 검색을 입력합니다. 답변 아래 출처 링크가 붙었는지 확인합니다. 내 주변 맛집·병원처럼 지역 기반으로 검색합니다. 이미지로 쇼핑·가상 착용은 지원 국가에서만 됩니다. 예약·구매는 판매처에서 끝납니다(챗gpt가 결제하지 않음). ＋ → google 검색 토글 출처 링크가 붙은 최신 답 구글 생태계 자료(지도·유튜브)와 함께 답을 받고 싶을 때 이번 주 창원 지역 축제를 찾아 표로 정리해 줘. 날짜·장소·주차 가능 여부를 함께. 기록이 꺼져 있으면 일부 개인화 기능이 제한됩니다. ＋ → google 검색을 켭니다. 답변에 구글 검색 근거가 붙습니다. 지도·항공편·youtube 공개 정보는 자동으로 참조합니다. 답변에 유튜브 영상·다이어그램이 함께 나올 수 있습니다(기록 켜짐 필요). 쇼핑·호텔·항공 정보는 공개 정보로 자동 참조합니다. 뉴스 요약 태스크와 함께 쓰면 아침 브리핑이 됩니다. 새 화면은 자동, 옛 화면은 ＋ → web search 출처 링크가 붙은 최신 답 긴 글을 쓰며 중간중간 사실 확인을 시킬 때 이 내용이 2026년 12월 기준으로 맞는지 웹에서 확인하고, 틀린 부분만 고쳐 줘. 출처도 붙여 줘. 웹 검색 토글이 안 보이면 새 화면입니다. 정상이니 찾지 마세요. 옛 화면: ＋ → web search를 체크합니다. 새 화면: 토글이 없고 필요할 때 알아서 검색합니다. 답변의 인용 표시를 확인합니다. 이미지 결과도 함께 보여 줍니다(bing 제공). 긴 url 전문 분석은 컨텍스트를 크게 씁니다. 과거 대화 검색(유료)과 결합하면 내 자료+웹을 함께 근거로 씁니다.">
+        <div class="rlab"><span class="ri">🌐</span><span class="rn">웹 검색</span></div>
+        <button class="cell st-free" type="button" data-r="r4" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 웹 검색 켜기, 또는 입력창에 @웹 검색</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r4" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → Google 검색 토글</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r4" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">새 화면은 자동, 옛 화면은 ＋ → Web search</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r5" data-s="심층 리서치 (deep research) '검색'이 아니라 '보고서 한 편'을 맡기는 기능입니다. 위치와 요금이 셋 다 다릅니다. ＋ → 심층 리서치, 또는 /deepresearch 목차·출처·활동 기록이 있는 보고서 · markdown / word / pdf 한 편의 근거 있는 보고서가 필요할 때(30분~) 지역 복지관의 2027년 겨울 프로그램 5개를 조사해 표로 정리하고, 각 프로그램의 신청 방법과 출처 링크를 붙여 줘. 무료는 한도가 제한적입니다. 초기화는 첫 사용일 기준 30일 주기. ＋ → 심층 리서치(로그인 필요). 또는 입력창에 /deepresearch를 입력합니다. 리서치 계획안을 검토·수정한 뒤 시작합니다. 특정 사이트만 우선하도록 쉼표로 여러 개 지정할 수 있습니다. 연결한 drive·sharepoint 문서를 출처로 넣습니다. 진행 중에 중단하거나 출처를 조정할 수 있습니다. ＋ → 도구 더보기 → deep research 출처 붙은 보고서 · docs 내보내기 · ai 오디오 오버뷰로 듣기 무료로 보고서까지 받고 싶을 때 — 셋 중 유일하게 무료입니다 지역 복지관의 2027년 겨울 프로그램 5개를 조사해 표로 정리하고, 각 프로그램의 신청 방법과 출처 링크를 붙여 줘. 무료도 되지만 붐빌 때는 제한될 수 있습니다. 완료 알림은 채팅 목록 옆에 표시됩니다. ＋ → 도구 더보기를 누릅니다. deep research를 고릅니다. 질문 → 조사 계획서 수정 → 조사 시작(보통 5~10분). 소스에 gmail·drive·노트북을 추가합니다(workspace 연결 필요). 완성된 보고서를 캔버스에서 인포그래픽·웹페이지로 바꿉니다. ultra는 보고서에 차트·시뮬레이터를 넣습니다. ＋ → 연구 (pro부터) 출처 붙은 심층 보고서 조사 결과를 바로 문서·슬라이드로 이어 붙일 때 우리 기관 3년치 사업 보고서를 근거로 다음 사업 제안서의 근거 자료를 정리해 줘. 유료 전용입니다. 무료 계정에는 메뉴가 보여도 실행되지 않습니다. ＋ → 연구(파란 표시등)를 고릅니다. /deep-research도 됩니다. 여러 출처를 1~3분 오가며 조사합니다. 결과가 아티팩트로 열려 문서·슬라이드로 이어집니다. research는 켜 둔 커넥터(gmail·drive)를 자동으로 사용합니다. 모바일에서 시작하면 웹만 검색합니다 — 웹이나 데스크톱에서 시작하세요. 모델은 opus 5.5를 씁니다.">
+        <div class="rlab"><span class="ri">🔎</span><span class="rn">심층 리서치 (Deep Research)</span></div>
+        <button class="cell st-cond" type="button" data-r="r5" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">＋ → 심층 리서치, 또는 /DeepResearch</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r5" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 도구 더보기 → Deep Research</span>
+        </button>
+        <button class="cell st-paid" type="button" data-r="r5" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-paid">유료 전용</span>
+          <span class="cl">＋ → 연구 (Pro부터)</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r6" data-s="이미지 생성 · 화풍 · 부분편집 · gif 그림은 챗gpt·제미나이 둘입니다. 클로드는 그림 대신 도식을 그립니다. 사이드바 이미지 → 만들기 / ＋ → 이미지 생성 png · 움직이는 gif · 부분 수정본 카드뉴스·포스터·로고 시안, 사진에서 한 곳만 고치기 12월 가족센터 행사 안내 카드뉴스 1장. 정사각형, 연한 하늘색 배경, 큰 제목 '겨울 마음쉼터', 아래 '12월 20일 오후 2시 · 1층 강당'. 글자는 또렷하게, 여백은 넉넉하게. 선택한 곳 바깥도 바뀔 수 있고, 올린 gif는 편집되지 않습니다. 사고 기반 이미지는 plus부터. 왼쪽 사이드바 이미지 → 만들기. 가로세로 비율을 고르고 설명을 넣습니다. 부분 수정: 이미지를 열고 댓글 도구 → 바꿀 곳 클릭 → 보내기. 화풍: 수채화·3d·실사·만화를 문장으로 지정합니다. 비율: 정사각·가로·세로 선택. 부분 수정: 댓글로 바꿀 곳만 찍어 요청합니다. 기존 사진 변형: 사진을 올리고 배경·옷·머리를 바꿉니다. gif: “반복 재생되는 gif로 만들어 줘”. 글자 넣기·배경 투명도 지시할 수 있습니다. ＋ → 이미지 만들기 / 사이드바 이미지 이미지(무료 1k·유료 2k) · 약 3초 gif · 합성 이미지 템플릿으로 분위기를 빨리 잡고 싶을 때 우리 센터 겨울 프로그램 포스터. 파스텔 민트 배경, 눈사람과 따뜻한 조명, 제목 '겨울 마음쉼터', 아래에 '12월 20일 오후 2시'. 9:16 세로. 이미지 생성은 13세, 편집은 18세 이상. gif는 일부 국가만 되는데 한국은 포함입니다. 사이드바 이미지 또는 ＋ → 이미지 만들기. 비율 1:1·9:16·3:4·4:3·16:9 → 형식 이미지/gif. 템플릿 30종 이상 중 하나를 고르고 설명을 넣습니다. 화풍: 템플릿(페인트·수채화·3d·점토·라벤더 등)으로 즉시 지정. 비율 5종 + 형식 gif(한국 포함). 부분 수정: 라이브러리 → 이미지 → 이미지 아래 채팅으로 요청. 여러 사진 합치기, 내 사진을 다른 장면에 넣기. 아바타를 만들어 매번 사진을 올리지 않기(유료 계정). 없음 — 도식·차트만 (html/svg) svg/html 도식 · 차트 · 인터랙티브 시각자료 절차도·개념도·비교표를 그림처럼 정리할 때 강의 신청 절차 5단계를 한 장 순서도로 그려 줘. 각 단계는 둥근 사각형, 화살표로 연결, 단계 이름은 한국어로. 색은 민트와 라벤더 파스텔로. “그림 그려 줘”라고 하면 도형·색 블록만 나옵니다. 사진·삽화는 챗gpt·제미나이로. 대화에 “이 내용을 순서도로 그려 줘”라고 요청합니다. 오른쪽 아티팩트 패널에 도식이 뜹니다(웹·데스크톱 베타). 복사하거나 다운로드해 슬라이드에 붙입니다. 브랜드 색·글꼴을 디자인 시스템으로 입힐 수 있습니다. 도식을 독립형 html로 내보내 링크로 공유합니다. 표·차트는 연결한 앱 데이터로 그립니다(자동 갱신은 안 됨).">
+        <div class="rlab"><span class="ri">🎨</span><span class="rn">이미지 생성 · 화풍 · 부분편집 · GIF</span></div>
+        <button class="cell st-free" type="button" data-r="r6" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">사이드바 이미지 → 만들기 / ＋ → 이미지 생성</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r6" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 이미지 만들기 / 사이드바 이미지</span>
+        </button>
+        <button class="cell st-no" type="button" data-r="r6" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-no">미지원</span>
+          <span class="cl">없음 — 도식·차트만 (HTML/SVG)</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r7" data-s="동영상 생성 영상은 제미나이만, 그것도 유료입니다. 챗gpt는 sora가 끝나 gif만, 클로드는 코드 애니메이션뿐입니다. 없음 (sora 2026-04-26 종료) 움직이는 gif(영상 파일 아님) 짧게 움직이는 그림으로 수업 자료에 생기를 줄 때 이 카드뉴스를 3초쯤 움직이는 gif로 만들어 줘. 글자는 그대로 두고 눈만 내려오게. sora 웹·앱은 2026-04-26 종료됐습니다. 옛 자료의 sora 안내는 지우세요. 챗gpt에는 영상 생성 메뉴가 없습니다. 대신 “반복 재생되는 gif로 만들어 줘”라고 합니다. gif는 저장·공유됩니다. 이미지를 3초 움직이는 gif로 만들어 카드뉴스에 붙입니다. 영상이 꼭 필요하면 제미나이로 넘어갑니다. ＋ → 동영상 만들기 (무료는 자물쇠) 3~10초 mp4(ultra 15초) · 약 3초 gif 짧은 홍보 영상·움직이는 포스터 우리 센터 겨울 프로그램 5초 홍보 영상. 눈 내리는 창가, 따뜻한 조명, 마지막에 '12월 20일 오후 2시' 글자. gemini 앱의 영상은 omni 1.2 flash입니다. veo는 구글 포토·flow 쪽 표기라 앱에서 찾으면 없습니다. ＋ → 동영상 만들기를 누릅니다(무료 계정은 자물쇠). google ai plus 이상에서 열립니다. 텍스트 또는 이미지(5장)+영상(1개)으로 시작합니다. 이미지→영상, 영상→영상 편집(멀티턴). gif 3초, 아바타로 내 모습을 등장시킵니다. 비율 선택·템플릿, 이어 붙여 길이 연장. 없음 (motion은 team·enterprise 전용) mp4(코드 애니메이션, 해당 요금제만) 숫자·차트가 움직이는 설명 영상이 필요할 때(기업 계정) 이 보고서 핵심 3개를 30초 애니메이션으로 만들어 줘. 숫자는 천천히 올라가게. 개인 요금제에서는 쓸 수 없습니다. 강의에서는 '클로드는 영상 없음'으로 정리하세요. 영상 생성 메뉴가 없습니다. 코드 애니메이션 motion(베타)은 team·enterprise 전용입니다. 실사 영상은 만들지 않습니다. 보고서 핵심 3개를 30초 애니메이션으로 만듭니다. 단어·숫자만 바꿔 다시 만들 수 있습니다.">
+        <div class="rlab"><span class="ri">🎬</span><span class="rn">동영상 생성</span></div>
+        <button class="cell st-no" type="button" data-r="r7" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-no">미지원</span>
+          <span class="cl">없음 (Sora 2026-04-26 종료)</span>
+        </button>
+        <button class="cell st-paid" type="button" data-r="r7" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-paid">유료 전용</span>
+          <span class="cl">＋ → 동영상 만들기 (무료는 자물쇠)</span>
+        </button>
+        <button class="cell st-no" type="button" data-r="r7" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-no">미지원</span>
+          <span class="cl">없음 (Motion은 Team·Enterprise 전용)</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r8" data-s="음악 생성 소리까지 나오는 것은 제미나이뿐입니다. 챗gpt는 가사, 클로드는 상담 수준입니다. 가사·코드만, 소리 파일은 없음 가사 · 구성안 · 코드 제안(오디오 파일 없음) 행사 노래 가사를 먼저 잡을 때 행사 오프닝 송 가사를 써 줘. 2절과 후렴 반복, 따뜻한 말투. 코드는 c-g-am-f로 제안해 줘. mp3·wav를 만들지 못합니다. “노래 만들어 줘”라고 하면 가사만 나옵니다. 대화에 “가사를 써 줘”라고 요청합니다. 곡 구조·코드 진행·편곡 조언을 함께 요청합니다. 소리는 다른 도구로 만듭니다. 동요·행사송 가사를 3가지 말투로 받아 비교합니다. 코드 진행·템포·편곡 포인트를 제안받습니다. 녹음 파일을 올리면 전사·요약은 됩니다(6분, 유료). ＋ → 음악 만들기 (lyria) 커버 이미지가 붙은 mp3 · mp4 행사 오프닝·배경 음악을 직접 만들 때 겨울 행사 오프닝에 쓸 밝은 노래. 여성 보컬, 어쿠스틱 기타와 가벼운 피아노, 1분, 한국어 가사. 주제는 '함께하는 겨울'. 무료는 약 1분. 2~3분 전체 곡은 모델을 pro로 바꿔야 합니다(유료). ai 생성 워터마크가 들어갑니다. ＋ → 음악 만들기를 누릅니다. 길이(짧게/전체)·보컬 유무·장르를 고릅니다. 설명을 넣고 생성 → mp3·mp4로 다운로드. 보컬 있는 노래와 연주곡을 고를 수 있습니다. 장르·분위기 지정, 가사 직접 넣기. 이미지·영상을 첨부해 분위기를 참고시킵니다. 완성곡을 공유 링크로 바로 보냅니다. 없음 — 가사·코드 상담만 가사 · 구성 조언만 가사를 문서로 정리하며 다듬을 때 행사 송 가사를 3절로 다듬고, 부르기 쉬운 발음으로 표시해 줘. 소리 파일은 만들 수 없습니다. 음악은 제미나이로 안내하세요. 음악 생성 기능이 없습니다(도움말 검색에도 없음). 가사·코드 상담은 됩니다. 소리는 제미나이로 넘깁니다. 가사를 문서·슬라이드로 정리합니다. 행사 순서에 맞춰 가사 길이를 조절합니다.">
+        <div class="rlab"><span class="ri">🎵</span><span class="rn">음악 생성</span></div>
+        <button class="cell st-cond" type="button" data-r="r8" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">가사·코드만, 소리 파일은 없음</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r8" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → 음악 만들기 (Lyria)</span>
+        </button>
+        <button class="cell st-no" type="button" data-r="r8" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-no">미지원</span>
+          <span class="cl">없음 — 가사·코드 상담만</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r9" data-s="동화책 (스토리북) 제미나이는 전용 '스토리북'이 있고, 둘은 글+그림을 직접 조립합니다. 전용 기능 없음 — 글 + 그림 + 페이지 조합 pdf · pptx 그림책(직접 조립) 그림체를 내 마음대로 잡고 싶을 때 6세용 10쪽 그림 동화를 만들어 줘. 장면별로 ① 본문 한 줄 ② 그림 설명(영문 프롬프트)을 표로 정리해 줘. 한 번에 책으로 나오지 않습니다. 40분 이상 잡으세요. 이야기를 10장으로 나눠 씁니다. 장면마다 그림 설명(프롬프트)을 만듭니다. 이미지를 한 장씩 생성 → 글쓰기 블록에서 글 다듬기. 스페이스 페이지로 묶어 pdf로 내보냅니다. 같은 주인공이 유지되도록 그림 설명에 외형을 고정합니다. 페이지마다 글 길이를 맞춰 읽기 좋게 만듭니다. 표지·본문 서식을 템플릿으로 통일합니다. gem 아래 스토리북 (10~12쪽) 표지+본문 10~12쪽 · 읽어 주는 음성 · pdf 읽어 주기까지 되는 그림책을 10분 안에 겨울에 길을 잃은 아기 고양이가 따뜻한 집을 찾는 10쪽 그림 동화. 6세 대상, 문장은 한 줄씩, 그림은 파스텔 수채화. 영어로 시작하려면 프롬프트에 'storybook'을 넣어야 합니다. 만 18세 이상. 왼쪽 gem 아래 스토리북(없으면 gem 탐색). 이야기를 적고 제출하면 오른쪽 패널에서 열립니다. 다시 생성·듣기·인쇄/pdf·공개 링크 공유. 듣기: 목소리를 바꿔 가며 읽어 줍니다. 전체 화면·페이지 넘김으로 수업 시연. 공개 링크로 학부모·수강생에게 보냅니다. 사진을 올린 뒤 '스토리북 만들기'로 시작할 수도 있습니다. 글·레이아웃만, 그림은 업로드 pdf · pptx(그림은 직접) 이미 만든 그림을 책으로 엮을 때 이 10장 이야기를 그림책 페이지 레이아웃으로 잡아 줘. 왼쪽은 그림 자리, 오른쪽은 두 줄 글, 아래에 페이지 번호. 삽화를 그려 주지 않습니다. 그림은 챗gpt·제미나이에서 만들어 올리세요. 문서·슬라이드 템플릿으로 페이지 레이아웃을 잡습니다. 그림은 다른 도구로 만들어 업로드합니다. 표지·본문 서식을 정리해 pdf·pptx로 내보냅니다. 같은 레이아웃을 페이지마다 복제합니다. 디자인 시스템으로 글꼴·색을 통일합니다. 페이지 번호·여백을 규칙적으로 잡아 인쇄에 맞춥니다.">
+        <div class="rlab"><span class="ri">📖</span><span class="rn">동화책 (스토리북)</span></div>
+        <button class="cell st-cond" type="button" data-r="r9" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">전용 기능 없음 — 글 + 그림 + 페이지 조합</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r9" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">Gem 아래 스토리북 (10~12쪽)</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r9" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">글·레이아웃만, 그림은 업로드</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r10" data-s="캔버스 · 아티팩트 · 스페이스 (문서/웹/슬라이드) 이름이 셋 다 다르지만 '대화 옆에서 문서·슬라이드를 고치는 창'입니다. 글쓰기 블록·코드 블록 / work / 스페이스 문서 · 슬라이드(pptx·pdf·google slides) · 웹페이지 문서와 슬라이드를 한 번에 만들 때 가족센터 겨울 프로그램 안내를 6장 슬라이드로. 1장 표지, 2~5장 프로그램, 6장 신청 방법. 사진 자리는 비워 두고 글씨는 크게. ‘캔버스’는 2026-06-01 종료 — 초보자에게는 '글쓰기 블록'으로. 무료는 공유 슬라이드 열람이 안 됩니다. 답변에서 글쓰기 블록으로 바로 고칩니다. 문서·슬라이드는 work에서 “chatgpt 슬라이드를 만들어 줘”. 스페이스에 페이지로 저장합니다(plus부터 순차). 코드 블록에서 html·react 미리보기, 파이썬 실행. @documents·@presentations 템플릿 갤러리. 참조 파일로 우리 기관 양식을 그대로 따르게 합니다. ＋ → canvas (문서·앱·슬라이드·코드) 문서 · 슬라이드 · 웹페이지 · 퀴즈 · 인포그래픽 문서 하나로 슬라이드·퀴즈까지 파생시킬 때 가족센터 겨울 프로그램 안내를 6장 슬라이드로 만들어 줘. 사진 자리는 비워 두고 글씨는 크게. 슬라이드→pptx 내보내기 버튼은 화면마다 다릅니다. 없으면 docs로 내보낸 뒤 ppt로 저장하세요. ＋ → canvas를 고르고 “슬라이드로 만들어 줘”처럼 형식까지 적습니다. 오른쪽 패널에서 직접 고칩니다(버전·길이·어조). 만들기 → 퀴즈·인포그래픽·웹페이지·latex·오디오 오버뷰. 길이 변경·어조 변경(친근함·정중함). 선택 후 질문·수정 제안. ai 오디오 오버뷰로 같은 내용을 팟캐스트처럼 듣습니다. 아티팩트 7종 템플릿 문서·슬라이드·디자인(무료) / 데이터·시트·화이트보드(pro) / motion(기업) 문서·슬라이드·디자인을 대화 옆에서 바로 고칠 때 이 계획을 6장 발표 자료로 만들어 줘. 각 장 제목은 12자 안, 본문은 3줄, 색은 민트·라벤더. free는 링크 공유 불가. claude.ai/design 주소는 12월 14일 종료 — 아티팩트로 안내하세요. 입력창 위 출력에서 템플릿을 고릅니다. 또는 대화에서 “문서로 만들어 줘”. 아티팩트 탭에서 타일을 골라 빈 캔버스로 시작합니다. 내보내기: word·pdf·md·google docs / pptx·pdf·slides. 화면에서 직접 편집 + 인라인 댓글. 디자인 시스템(브랜드 색·글꼴)을 입힙니다. 아티팩트를 데스크톱 앱으로 설치(베타).">
+        <div class="rlab"><span class="ri">🖼️</span><span class="rn">캔버스 · 아티팩트 · 스페이스 (문서/웹/슬라이드)</span></div>
+        <button class="cell st-cond" type="button" data-r="r10" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">글쓰기 블록·코드 블록 / Work / 스페이스</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r10" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">＋ → Canvas (문서·앱·슬라이드·코드)</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r10" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">아티팩트 7종 템플릿</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r11" data-s="프로젝트 · 지침 · 메모리 기관별 자료와 말투를 저장해 두는 곳입니다. 이름만 다르고 목적은 같습니다. 사이드바 프로젝트 + 설정의 지침·메모리 기관별 작업방(자료 + 지침) 같은 기관 강의를 반복 준비할 때 이 프로젝트에서는 항상 존댓말로, 표는 3열 이하로, 마지막에 '확인할 점' 3개를 붙여 줘. gpts(맞춤형 gpt)는 12월 11일 종료 — 기존 대화는 남고 새로 만들기는 안 됩니다. 사이드바 프로젝트 → ＋ → 이름·아이콘·색. 파일·drive 링크·slack 링크를 소스로 추가합니다. 프로젝트 지침을 쓰면 대화가 그 지침을 먼저 따릅니다. 맞춤 지침은 free 1,500자 / 유료 5,000자. 메모리에서 '이걸 기억해'를 확인·삭제합니다. 메모리를 지워도 원본 대화는 남습니다 — 개인정보 교육 포인트. 노트북 + 맞춤설정의 스킬 · 개인 인텔리전스 소스를 기억하는 작업방 자료를 계속 넣어 두고 묻는 창고가 필요할 때 이 노트북에서는 우리 기관 자료만 근거로 답하고, 모르면 모른다고 말해 줘. 개인 인텔리전스는 labs 토글 상태에 따라 보이거나 안 보입니다. 사이드바 새 노트북 → 소스(파일·drive·링크) 추가. 맞춤설정 → 스킬 탭에서 나만의 지침을 저장합니다. 채팅에서 @스킬 · @앱으로 호출합니다. 소스 최대 600개(요금제별). 노트북 '요청 사항'으로 말투를 고정합니다. gem은 2026년 11월부터 스킬로 전환 중 — 'gem=스킬의 옛 이름'. 프로젝트 5개 + 지침 + 메모리 프로젝트별 자료 + 지침 기관별로 자료와 말투를 고정할 때 이 프로젝트 답변은 항상 결론 → 근거 → 다음 할 일 순서로, 표는 3열 이하로 써 줘. free는 프로젝트 5개까지, 공유는 안 됩니다. 프로젝트 새 버전은 pro 이상 베타. 사이드바 프로젝트 → 새 프로젝트. 파일을 올리고 프로젝트 지침을 씁니다. 설정 → your claude → 지침에 계정 공통 지침을 둡니다. 대화 검색(과거 채팅 참조)은 유료입니다. 한 대화만 메모리 끄기: ＋ → 메모리 해제. 시크릿 채팅은 기록에 남지 않습니다.">
+        <div class="rlab"><span class="ri">🗂️</span><span class="rn">프로젝트 · 지침 · 메모리</span></div>
+        <button class="cell st-cond" type="button" data-r="r11" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">사이드바 프로젝트 + 설정의 지침·메모리</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r11" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">노트북 + 맞춤설정의 스킬 · 개인 인텔리전스</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r11" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">프로젝트 5개 + 지침 + 메모리</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r12" data-s="플러그인 · 커넥터 · 앱 연동 (canva 등) 드라이브·슬랙·노션 같은 서비스를 ai 안으로 부르는 기능입니다. ＋ → 플러그인 / 설정 → 플러그인 → 앱 연결한 서비스 자료로 답·작업 드라이브·슬랙·노션 자료를 근거로 답하게 할 때 drive에서 '2026 강의계획서' 폴더를 찾아 최신 파일 3개를 요약해 줘. free는 플러그인이 제한적이고 플러그인 만들기·공유는 유료입니다. onedrive는 sharepoint로만. 사이드바 플러그인 → 디렉터리를 엽니다. 설정 → 플러그인 → 앱 → 설치 → 계정 연결·권한 승인. 대화에서 @앱이름 또는 이름으로 호출합니다. 권한 4단계(항상 묻기 ~ 모든 작업 허용). drive 폴더로 대화를 시작합니다. canva·notion·slack·github·box·dropbox 연결. ＋ → @ 로 호출, 맞춤설정 → 커넥터 workspace·노트북·github 자료로 답 gmail·drive·일정까지 한 번에 물을 때 내 gmail에서 이번 주 강의 의뢰 메일만 찾아 표로 정리해 줘. 날짜·기관·강사료를 뽑아 줘. 기록이 꺼져 있으면 workspace 연결이 동작하지 않습니다. 맞춤설정 → 커넥터 탭 → 앱을 추가합니다. 채팅에서 @앱이름 또는 @스킬로 부릅니다. 해제는 더보기 → 연결 해제. workspace: 메일 요약·답장 초안·일정 생성. 한국 실사용: workspace·notebook·github·youtube music. canva·spotify 등은 미국·영어 중심이라 한국에선 제한적입니다. ＋ → 커넥터 · 스킬 (플러그인은 유료) 연결한 앱 데이터로 답·작업 내 드라이브·메일을 근거로 문서를 쓸 때 drive에서 지난달 강의계획서를 찾아 요약하고, 빠진 항목을 알려 줘. 무료는 커넥터 1개까지. microsoft 365 커넥터는 유료입니다. ＋ → 커넥터 → 커넥터 관리 → ＋. 서비스를 고르고 권한을 승인합니다. ＋ → 스킬, 또는 / 로 저장한 절차를 부릅니다. gmail·drive·calendar·notion·slack·canva·figma. 원본 권한을 그대로 물려받습니다(못 보는 파일은 클로드도 못 봄). 플러그인은 유료, 스킬·커넥터는 무료.">
+        <div class="rlab"><span class="ri">🔌</span><span class="rn">플러그인 · 커넥터 · 앱 연동 (Canva 등)</span></div>
+        <button class="cell st-cond" type="button" data-r="r12" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">＋ → 플러그인 / 설정 → 플러그인 → 앱</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r12" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">＋ → @ 로 호출, 맞춤설정 → 커넥터</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r12" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">＋ → 커넥터 · 스킬 (플러그인은 유료)</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r13" data-s="예약 작업 · 사이트(sites) · 코드 '알아서 반복'과 '웹·코드 만들기'입니다. 셋 다 유료 문턱이 있습니다. 사이드바 예약됨 · sites · codex 정해진 시각에 도는 작업 · 웹사이트 · 코드 매주 반복되는 브리핑·모니터링을 맡길 때 매주 월요일 아침 9시에 이번 주 강의 일정과 준비물을 정리해 알려 줘. free는 가격표상 불가, 기능 문서는 1일 1회 — 화면에서 확인해 안내하세요. 사이드바 예약됨 → 새 작업. “매주 월요일 9시에 …”라고 말해도 만들어 줍니다. sites는 plus부터, 코드는 codex·코드 블록. free 3개(1일 1회) / plus 5개(1시간 간격). 이벤트 기반 작업(메일·슬랙·깃허브 트리거)은 유료. sites로 간단한 안내 페이지를 게시합니다. ＋ → 태스크 / 사이드바 예약 (예약은 유료 표기) pdf·문서·시트·ppt 파일 생성 · 브라우저 조작 받은편지함 정리·가격 모니터링을 맡길 때 매주 금요일 오후에 이번 주 강의 후기를 정리해 문서로 만들어 줘. 요금표는 예약을 유료로 표시합니다. 무료 계정에 메뉴가 보여도 실행 여부는 확인되지 않았습니다. 입력창의 채팅/태스크 토글 → 태스크. 사이드바 예약(베타) → 예약 태스크 만들기. 일정·계획·빈도·시간·종료를 정합니다. 결과 파일(.pdf/.docx/.xlsx/.pptx)을 바로 받습니다. 로그인 등 민감한 단계는 사용자에게 인계합니다. canvas 코드로 간단한 웹앱을 만듭니다. 예약됨 · claude code (pro부터) 클라우드에서 도는 반복 작업 컴퓨터가 꺼져 있어도 돌아가는 반복 업무 매주 월요일 9시에 지난주 대화에서 결정된 일만 뽑아 3줄로 정리해 줘. 예약·cowork·code 모두 유료입니다. free에는 메뉴가 없습니다. 아무 대화에서 “매주 월요일 9시에 …”라고 합니다. claude가 이름·주기·지시를 제안 → 예약을 누릅니다. 사이드바 예약됨에서 관리합니다. 매시간·매일·매주·평일 주기. cowork: 병렬 서브에이전트·완성 파일. code: 터미널·ide에서 코드 작업.">
+        <div class="rlab"><span class="ri">⏰</span><span class="rn">예약 작업 · 사이트(Sites) · 코드</span></div>
+        <button class="cell st-cond" type="button" data-r="r13" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">사이드바 예약됨 · Sites · Codex</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r13" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">＋ → 태스크 / 사이드바 예약 (예약은 유료 표기)</span>
+        </button>
+        <button class="cell st-paid" type="button" data-r="r13" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-paid">유료 전용</span>
+          <span class="cl">예약됨 · Claude Code (Pro부터)</span>
+        </button>
+      </div>
+      <div class="mrow" id="row-r14" data-s="음성 · 라이브 · 모바일/카톡 말로 묻고 듣는 기능입니다. 제미나이 live는 휴대폰 앱 전용이라는 점이 핵심입니다. 입력창 마이크(받아쓰기) · live · 카카오톡 말→글 받아쓰기 · 음성 대화 · 카톡 답변 이동 중 손이 없을 때, 어르신 대상 실습 지금 내가 말한 내용을 회의록 형식으로 정리해 줘. 결정된 것과 할 일을 나눠서. 12월 11일 고급·표준 음성 종료 → gpt-live로 통일. 영상·화면 공유는 아직 미지원. 입력창 오른쪽 마이크 = 받아쓰기(말이 글로 들어옴). 음성 모드(live)는 앱·웹에서 대화형으로. 한국은 카카오톡 채팅 탭의 chatgpt 버튼으로도 씁니다. 한국어 목소리 햇살·한울. 카톡에서 카카오맵·선물하기 도구 사용. '소리 내어 읽기'로 답변을 듣습니다. 모바일 앱 live · 웹 마이크는 받아쓰기 음성 대화 · 실시간 화면 설명 현장에서 카메라로 보여 주며 물어볼 때 지금 보이는 안내문을 읽고, 신청 방법만 세 줄로 알려 줘. 웹에서는 live가 안 됩니다. 통역은 구글 번역 앱의 실시간 번역을 쓰세요. 휴대폰 gemini 앱 → 아래 live 탭(또는 왼쪽으로 스와이프). 카메라·화면을 공유하며 대화합니다. 웹의 마이크는 받아쓰기(딕테이션)입니다. 백그라운드 대화·잠금 화면 유지. 시각 보조 가이드(작은 글씨·주변을 읽어 줌). live translate는 구글 번역 앱·meet 쪽 기능입니다. 음파 아이콘 음성 모드 · 마이크 받아쓰기 음성 대화 · 말→글 이동 중 메모를 말로 남길 때 내가 말하는 대로 강의안 목차를 잡아 줘. 한 줄씩 끊어서. 음성 모드는 전 요금제지만 사용 한도를 함께 씁니다. 입력창 오른쪽 음파 아이콘 = 음성 모드. 마이크 = 받아쓰기(한국어 포함). 애플워치에서도 음성 대화. 음성 모드에서 말로 묻고 답을 음성으로 듣습니다. 받아쓰기 언어 26개(한국어 포함). 시크릿 채팅으로 기록 없이 말로 상담합니다.">
+        <div class="rlab"><span class="ri">🎙️</span><span class="rn">음성 · 라이브 · 모바일/카톡</span></div>
+        <button class="cell st-free" type="button" data-r="r14" data-a="gpt" aria-pressed="false">
+          <span class="who w-gpt">챗GPT</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">입력창 마이크(받아쓰기) · Live · 카카오톡</span>
+        </button>
+        <button class="cell st-cond" type="button" data-r="r14" data-a="gem" aria-pressed="false">
+          <span class="who w-gem">제미나이</span>
+          <span class="bd b-cond">무료 일부</span>
+          <span class="cl">모바일 앱 Live · 웹 마이크는 받아쓰기</span>
+        </button>
+        <button class="cell st-free" type="button" data-r="r14" data-a="cla" aria-pressed="false">
+          <span class="who w-cla">클로드</span>
+          <span class="bd b-free">무료 가능</span>
+          <span class="cl">음파 아이콘 음성 모드 · 마이크 받아쓰기</span>
+        </button>
+      </div>
     </div>
-
-    <h3 class="sec">왼쪽 사이드바 10칸 <span class="n">위에서부터 이 순서</span></h3>
-    <div class="mlist">
-      <article class="mitem">
-        <div class="mitem-h"><b>① 새 채팅</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">이전 대화와 상관없이 빈 종이에서 새로 시작합니다. 대화가 길어질수록 앞 내용에 끌려가므로, 주제가 바뀌면 새 채팅이 답이 더 정확합니다.</p>
-        <dl class="meta-list">
-          <dt>누르면</dt><dd>왼쪽 위에 새 대화가 열리고, 하던 대화는 아래 목록에 남습니다.</dd>
-          <dt>강의 팁</dt><dd>“새 채팅 = 새 종이”라고 비유하면 한 번에 이해합니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>② 채팅(스레드) 검색</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">내가 나눈 대화를 찾는 검색입니다. 인터넷 검색이 아니라 <b>내 채팅·프로젝트·이미지·문서</b>를 찾습니다. 웹에서는 <b>Ctrl+K</b>(맥은 <b>Cmd+K</b>)로도 열립니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>검색창에 단어 입력 → 위쪽 필터에서 전체·채팅·이미지·문서·프로젝트 중 고르기.</dd>
-          <dt>되는 것</dt><dd>보관한 채팅도 찾을 수 있고, 연결한 Google Drive의 파일·폴더도 결과에 나올 수 있습니다.</dd>
-          <dt>주의</dt><dd>PIN으로 잠근 채팅은 검색·라이브러리에 나오지 않습니다. PIN를 재설정하면 그 PIN으로만 보호하던 파일은 영구 삭제됩니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>③ 이미지(Images)</b><span class="badge ok">무료 가능</span><span class="badge cond">한도 차등</span></div>
-        <p class="mitem-d">그림을 만드는 전용 화면입니다. 채팅에서 부탁해도 되지만, 여기서는 <b>만들기</b>와 <b>템플릿</b>, <b>내 이미지</b>가 한곳에 있습니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>사이드바 <b>이미지 → 만들기</b> → 가로세로 비율(정사각·가로·세로) 고르기 → 설명 입력 → 생성.</dd>
-          <dt>템플릿</dt><dd><b>이미지 → 템플릿</b>에서 포스터·로고 같은 골격을 고른 뒤 세부 내용만 채우면 됩니다.</dd>
-          <dt>결과물</dt><dd>PNG 이미지, 움직이는 GIF. 부분 수정은 이미지를 열고 <b>댓글</b> 도구로 바꿀 곳을 찍습니다.</dd>
-          <dt>요금</dt><dd>이미지 생성은 모든 요금제에 포함되고 한도만 다릅니다. ‘사고 기반 이미지’·무제한은 Plus·Pro입니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>④ 스페이스(Space)</b><span class="badge cond">Plus 순차 제공</span></div>
-        <p class="mitem-d">업로드한 파일과 만든 결과물을 보관하고, 문서·슬라이드 같은 <b>페이지</b>를 그 안에서 만드는 작업 공간입니다. 원래 있던 <b>라이브러리</b>(파일 보관함)를 대체합니다.</p>
-        <dl class="meta-list">
-          <dt>무료 계정</dt><dd>스페이스가 없으면 <b>라이브러리</b>가 그대로 남아 있습니다. 업로드·생성 파일 보관은 라이브러리로 하면 됩니다.</dd>
-          <dt>공유 열람</dt><dd>공유된 슬라이드를 보려면 스페이스 이용 권한이 필요합니다. <b>무료 계정은 공유 슬라이드 열람이 안 됩니다</b>.</dd>
-          <dt>요금</dt><dd>Plus에 순차 제공 중입니다. 가격표에는 아직 ‘없음’으로 표시되는 계정도 있어, <b>내 화면에 보이면 쓰고 없으면 라이브러리</b>로 안내하는 것이 안전합니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>⑤ 프로젝트(Projects)</b><span class="badge ok">무료 포함</span></div>
-        <p class="mitem-d">하나의 목표 아래 <b>채팅 + 파일 + 지침</b>을 묶어 두는 작업방입니다. “가족센터 겨울 강의”처럼 기관·주제별로 하나씩 만들어 두면 매번 같은 설명을 반복하지 않아도 됩니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>사이드바 <b>프로젝트 → ＋</b> → 이름·아이콘·색 정하기 → 파일 올리기 또는 Drive·Slack 링크 붙이기.</dd>
-          <dt>지침</dt><dd>프로젝트 지침은 계정 전체 맞춤 지침보다 <b>우선</b> 적용됩니다.</dd>
-          <dt>공유</dt><dd>초대·링크 공유가 되고, 협업 한도는 Free 5파일·5명 / Plus·Go 25파일·10명 / Pro 40파일·100명입니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>⑥ 사이트(Sites)</b><span class="badge cond">Plus·Pro부터</span></div>
-        <p class="mitem-d">대화로 <b>웹사이트나 간단한 앱을 만들어 바로 게시</b>하는 기능입니다. 신청 페이지·안내 페이지를 하루 만에 만들 때 씁니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>사이드바 <b>Sites</b> → 만들 내용 설명 → 미리보기 → 게시.</dd>
-          <dt>요금</dt><dd>Plus·Pro·Business·Enterprise 제공, <b>Free·Go는 없음</b>.</dd>
-          <dt>주의</dt><dd>게시한 주소는 공개 주소입니다. 개인정보·내부 자료를 넣지 마세요.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>⑦ 예약됨(Scheduled Tasks)</b><span class="badge cond">무료는 1일 1회</span></div>
-        <p class="mitem-d">“매주 월요일 9시에 이 소식 정리해 줘”처럼 <b>정해진 때 알아서 실행</b>하게 하는 곳입니다. 알림·반복·모니터링이 모두 여기 모입니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>사이드바 <b>예약됨</b> → 새 작업 → 무엇을·언제(매일·매주·특정 시각) 정하기.</dd>
-          <dt>요금</dt><dd>개수는 Free 3 · Go 3 · Plus 5 · Pro 15. <b>Free는 일회성 또는 1일 1회</b>, 유료는 최대 1시간 간격·정확한 시각.</dd>
-          <dt>이벤트 작업</dt><dd>Gmail·Slack·GitHub에 새 소식이 올 때 실행하는 작업은 <b>Plus 이상</b>입니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>⑧ GPTs <span class="lock">맞춤형 GPT</span></b><span class="badge no">12월 11일 종료</span></div>
-        <p class="mitem-d">내 목적에 맞게 만들어 둔 맞춤 챗봇입니다. <b>2026년 12월 11일(금)에 서비스가 종료</b>됩니다. 지금은 기존 GPT를 쓰는 것만 되고, 개인 계정에서는 새로 만들거나 게시할 수 없습니다.</p>
-        <dl class="meta-list">
-          <dt>종료 후</dt><dd>GPT 페이지는 열리지 않지만 <b>기존 대화 기록은 계속 확인</b>됩니다. 맞춤 작업(액션)은 자동으로 옮겨지지 않습니다.</dd>
-          <dt>대신 쓸 것</dt><dd><b>플러그인</b>(지침→스킬, 지식 파일→참조 파일) 또는 <b>프로젝트</b>(지속 작업).</dd>
-          <dt>예외</dt><dd>Enterprise 일부는 2027년 2월 28일까지 연장 운영합니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>⑨ 플러그인 <span class="lock">Canva 등</span></b><span class="badge ok">디렉터리 무료</span><span class="badge cond">설치·제작 차등</span></div>
-        <p class="mitem-d">플러그인은 <b>스킬(지침·작업 절차) + 연결 앱(외부 서비스) + 앱 템플릿</b>을 한 묶음으로 만든 것입니다. Canva·Google Drive·Slack·Teams·Outlook·Notion·GitHub 같은 앱을 챗GPT 안으로 불러옵니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>사이드바 <b>플러그인</b> → 공개·내 워크스페이스·설치됨에서 고르기. 대화에서 <b>@플러그인명</b>으로 부르거나 <b>＋</b>에서 이름 검색.</dd>
-          <dt>앱 연결</dt><dd><b>설정 → 플러그인 → 앱</b>에서 설치 후 계정 연결·권한 승인. Google Drive는 폴더째 연결되고, <b>OneDrive는 SharePoint 연결</b>로 접근합니다(개인 OneDrive 계정은 연결 불가).</dd>
-          <dt>요금</dt><dd>디렉터리 열람은 전 요금제. Free는 설치가 제한적이고, <b>플러그인 만들기·공유는 Free 불가</b>(Go·Plus·Pro 가능).</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>⑩ 코드 <span class="lock">Codex · 코드 블록</span></b><span class="badge ok">무료 제한적</span></div>
-        <p class="mitem-d">코딩 작업은 <b>Codex</b> 모드에서, 짧은 코드는 대화 안 <b>코드 블록</b>에서 다룹니다. 엑셀 수식·홈페이지 코드·파이썬 계산처럼 “글보다 코드가 빠른 일”에 씁니다.</p>
-        <dl class="meta-list">
-          <dt>코드 블록</dt><dd>복사·언어 표시·직접 편집·전체 화면이 되고, <b>HTML·React·SVG·Mermaid·Vega 미리보기</b>와 <b>파이썬 실행</b>(샌드박스, 콘솔 출력)이 됩니다.</dd>
-          <dt>Codex</dt><dd>데스크톱 앱의 Work·Codex에서 저장소 단위 작업. Free는 제한적이고 Plus부터 한도가 늘어납니다.</dd>
-          <dt>주의</dt><dd>실행 결과는 미리보기용입니다. 실제 홈페이지에 올리기 전에는 꼭 직접 확인하세요.</dd>
-        </dl>
-      </article>
-    </div>
-
-    <h3 class="sec">위쪽·입력창 주변 6가지 <span class="n">여기서 사고가 갈립니다</span></h3>
-    <div class="mlist">
-      <article class="mitem">
-        <div class="mitem-h"><b>모델 선택기</b><span class="badge ok">전 요금제</span></div>
-        <p class="mitem-d">입력창 옆 모델 이름을 누르면 모델과 <b>사고 수준</b>을 고릅니다. 무료·Go는 <b>GPT-5.6 Luna</b>가 기본이고, Plus부터 <b>GPT-6.2</b>와 Medium·High 사고가 열립니다.</p>
-        <dl class="meta-list">
-          <dt>사고 수준</dt><dd>Instant(빠른 일상) → Medium·High(Plus 이상) → Extra High·Pro(Pro·Business). 높을수록 느리고 한도를 빨리 씁니다.</dd>
-          <dt>강의 팁</dt><dd>처음엔 <b>Instant</b>로 충분합니다. “답이 얕다” 싶을 때만 한 단계 올리세요.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>임시 채팅</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">기록에 남지 않고 모델 개선에도 쓰이지 않는 대화입니다. 상담 내용·개인정보를 다룰 때 씁니다.</p>
-        <dl class="meta-list">
-          <dt>주의</dt><dd>시작할 때 ‘개인 맞춤 사용/사용 안 함’을 고르면 나중에 바꿀 수 없습니다. 저장하면 일반 대화로 바뀝니다. 안전 목적 사본은 최대 30일 보관됩니다.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>받아쓰기·음성</b><span class="badge ok">무료</span><span class="badge cond">시간 차등</span></div>
-        <p class="mitem-d">마이크(받아쓰기)는 말한 내용을 <b>글로</b> 입력하고, 음파 아이콘(음성)은 <b>말로 대화</b>합니다. 2026년 11월 18일부터 실시간 받아쓰기가 되고 10분 제한이 없어졌습니다.</p>
-        <dl class="meta-list">
-          <dt>12월 11일</dt><dd>고급·표준 음성이 끝나고 <b>Live(GPT-Live)</b> 하나로 통일됩니다. 한국어 목소리는 햇살·한울.</dd>
-          <dt>한도</dt><dd>24시간 기준 Free 제한적 / Go·Plus 3시간 / Pro $100 15시간 / Pro $200 무제한.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>@ 멘션 · / 명령</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">입력창에 <b>@</b>를 치면 부를 수 있는 도구 목록이 뜹니다. <b>/</b>는 명령입니다.</p>
-        <dl class="meta-list">
-          <dt>예</dt><dd><b>@study</b>(공부) · <b>@Sites</b> · <b>@Documents</b>·<b>@Spreadsheets</b>·<b>@Presentations</b>(템플릿 갤러리) · <b>@Template-Creator</b> · 저장한 참조 사진 <b>@Pepper</b> · <b>/DeepResearch</b></dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>맞춤 지침</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">모든 대화에 자동 적용되는 <b>내 말투·상황 지침</b>입니다. 설정 → 개인 맞춤 설정 → 맞춤형 지침.</p>
-        <dl class="meta-list">
-          <dt>글자 수</dt><dd>Free·Go <b>1,500자</b> / Plus 이상 <b>5,000자</b>.</dd>
-          <dt>우선순위</dt><dd>프로젝트 지침 &gt; 계정 맞춤 지침.</dd>
-        </dl>
-      </article>
-
-      <article class="mitem">
-        <div class="mitem-h"><b>메모리</b><span class="badge ok">무료 제한적</span></div>
-        <p class="mitem-d">지난 대화·저장한 메모리·맞춤 지침·라이브러리 파일·연결 앱에서 기억을 모읍니다. 답변 아래 <b>출처</b>로 무엇을 참고했는지 볼 수 있습니다.</p>
-        <dl class="meta-list">
-          <dt>개인정보 교육 포인트</dt><dd><b>메모리를 지워도 원본 대화와 파일은 지워지지 않습니다.</b> 정리는 메모리 + 원본 대화 + 저장 파일 + 앱 연결을 함께 봐야 합니다.</dd>
-        </dl>
-      </article>
-    </div>
-
-    <h3 class="sec">5분 화면 투어 실습</h3>
-    <ol class="steps">
-      <li><b class="k">새 채팅</b>을 누르고, 왼쪽 맨 위부터 맨 아래까지 이름을 소리 내어 읽습니다.</li>
-      <li><b>검색(Ctrl+K)</b>에 “강의”를 넣어 지난 대화가 나오는지 봅니다. 인터넷 검색이 아니라는 점을 확인합니다.</li>
-      <li><b>이미지 → 템플릿</b>을 열어 포스터 골격 하나를 구경만 합니다(생성은 다음 파트에서).</li>
-      <li><b>프로젝트 → ＋</b>로 “오늘 연습” 프로젝트 하나를 만들고, 아무 파일이나 하나 올립니다.</li>
-      <li>입력창 옆 <b>모델 이름</b>을 눌러 사고 수준이 어디까지 열려 있는지 확인합니다.</li>
-    </ol>
-    <p class="note">무료 계정에서 스페이스·사이트·플러그인 설치가 안 보이는 것이 정상입니다. “내 계정에 없는 것은 잠긴 것이지, 없는 기능이 아니다”라고 안내하세요.</p>
+    <p class="empty" id="empty" hidden>찾는 메뉴가 없습니다. ‘리서치’·‘이미지’·‘음악’처럼 짧게 넣어 보세요.</p>
   </section>
 
-  <!-- ======================= PART 3 ======================= -->
-  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
-    <div class="phead">
-      <p class="print-tag">Part 3 · ＋ 버튼 메뉴 전수</p>
-      <h2>＋ 버튼 메뉴 전수</h2>
-      <p class="lead">입력창 왼쪽 <b>＋</b> 하나에 세 AI의 도구가 거의 다 들어 있습니다. 같은 이름이라도 되는 것과 안 되는 것이 다르니, 표로 먼저 보고 아래에서 하나씩 따라 하세요.</p>
-    </div>
+  <div class="legend">
+    <span><i class="bd b-free">무료 가능</i> 무료로 끝까지</span>
+    <span><i class="bd b-cond">무료 일부</i> 무료로 일부, 나머지 유료</span>
+    <span><i class="bd b-paid">유료 전용</i> 결제해야 열림</span>
+    <span><i class="bd b-no">미지원</i> 그 AI에는 없음</span>
+  </div>
+  <p class="note">2026-12-06 공식 한국어 도움말·요금표와 실제 화면을 대조했습니다. 계정·국가·앱 버전에 따라 메뉴와 한도가 다를 수 있습니다. 캡처: 챗GPT·클로드 공식 화면/도움말, 제미나이 서정님 계정(무료).</p>
 
-    <div class="legend">
-      <span><span class="sym y">✓</span> 됨</span>
-      <span><span class="sym c">△</span> 조건 있음 (유료·연결·한도)</span>
-      <span><span class="sym n">✕</span> 안 됨</span>
-    </div>
-
-    <div class="ftable cmp">
-      <div class="fhead"><span>＋ 메뉴</span><span>챗GPT</span><span>제미나이</span><span>클로드</span></div>
-      <div class="frow">
-        <div class="fname">사진 · 파일 추가</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">챗GPT 파일 512MB / 제미나이 한 번에 10개·100MB(영상 2GB) / 클로드 500MB·20개·PDF 1,000쪽</div>
-      </div>
-      <div class="frow">
-        <div class="fname">Google Drive</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym c">△</span></div>
-        <div class="fnote">챗GPT·제미나이는 계정 연결 후 폴더째 / 클로드는 커넥터, 무료는 1개까지</div>
-      </div>
-      <div class="frow">
-        <div class="fname">OneDrive</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym n">✕</span></div><div class="fcell"><span class="who">클로드</span><span class="sym c">△</span></div>
-        <div class="fnote">챗GPT는 SharePoint 연결로만(개인 OneDrive 불가) / 제미나이 없음 / 클로드는 Microsoft 365 커넥터(유료)</div>
-      </div>
-      <div class="frow">
-        <div class="fname">웹 검색</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">답에 출처 링크가 붙는지로 확인 / 클로드 새 화면은 토글 없이 알아서 검색</div>
-      </div>
-      <div class="frow">
-        <div class="fname">심층 리서치</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT 무료는 제한적 / 제미나이 Deep Research 무료 포함 / 클로드 Research는 Pro부터</div>
-      </div>
-      <div class="frow">
-        <div class="fname">이미지 만들기</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT 이미지 2.6 / 제미나이 Nano Banana 2 / 클로드는 공식적으로 그림을 만들지 않음</div>
-      </div>
-      <div class="frow">
-        <div class="fname">동영상 만들기</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym n">✕</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym c">△</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT Sora 종료(2026-04-26) / 제미나이 Omni 3~10초·유료 / 클로드는 영상 생성 없음</div>
-      </div>
-      <div class="frow">
-        <div class="fname">음악 만들기</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym c">△</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT는 가사·코드만, 소리 파일 없음 / 제미나이 Lyria(무료 약 1분) / 클로드 없음</div>
-      </div>
-      <div class="frow">
-        <div class="fname">Canvas · 문서·슬라이드</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">챗GPT는 글쓰기·코드 블록과 Work / 제미나이 Canvas / 클로드 아티팩트(문서·슬라이드·디자인)</div>
-      </div>
-      <div class="frow">
-        <div class="fname">가이드 학습 · 공부</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym n">✕</span></div>
-        <div class="fnote">챗GPT @study·플래시카드 / 제미나이 도구 더보기의 가이드 학습 / 클로드는 전용 학습 모드 없음</div>
-      </div>
-      <div class="frow">
-        <div class="fname">스킬 · 커넥터 · 플러그인</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym c">△</span></div>
-        <div class="fnote">챗GPT 플러그인(만들기는 유료) / 제미나이 @스킬·커넥터 / 클로드 플러그인은 유료, 스킬·커넥터는 무료</div>
-      </div>
-      <div class="frow">
-        <div class="fname">출력 템플릿</div>
-        <div class="fcell"><span class="who">챗GPT</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">제미나이</span><span class="sym y">✓</span></div><div class="fcell"><span class="who">클로드</span><span class="sym y">✓</span></div>
-        <div class="fnote">챗GPT @Documents·@Presentations 갤러리 / 제미나이 Canvas ‘만들기’(퀴즈·인포그래픽·웹페이지) / 클로드 출력 7종</div>
-      </div>
-    </div>
-    <p class="note">2026-12-06 공식 도움말·요금표와 서정님 계정 화면 기준입니다. 계정·국가·앱 버전에 따라 메뉴가 다를 수 있습니다.</p>
-
-    <article class="card gpt">
-      <div class="card-head">
-        <h3>챗GPT — ＋ 메뉴 하나씩</h3>
-        <div class="badges"><span class="badge ok">무료 가능</span><span class="badge no">영상 없음</span></div>
-      </div>
-      <p class="note" style="margin:0 0 10px">로그아웃 화면에서는 <b>사진 추가·웹 검색·이미지 생성·심층 리서치·파일 추가</b> 5개가 보입니다. 로그인하면 여기에 <b>플러그인·앱</b>, <b>공부</b>가 더해집니다.</p>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>사진 · 파일 추가</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">사진, PDF, DOCX, XLSX, PPTX, CSV, 오디오를 올려 요약·비교·표 추출을 시킵니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>사진 추가</b> 또는 <b>파일 추가</b> → 파일 고르기 → “이 파일을 3줄로 요약하고 표로 정리해 줘”.</dd>
-          <dt>결과물</dt><dd>요약문 · 비교표 · 전사록 · 차트. 한 파일 최대 512MB, 오디오 전사는 6분까지(유료).</dd>
-          <dt>주의</dt><dd>Free는 오디오 업로드 불가. 구글 문서(.gdoc)는 PDF·DOCX로 내보내 올려야 합니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>Google Drive · OneDrive</b><span class="badge cond">연결 필요</span></div>
-        <p class="mitem-d">내 드라이브의 자료를 챗GPT가 직접 찾아 읽게 합니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd><b>설정 → 플러그인 → 앱</b> → Google Drive 설치 → 계정 연결·권한 승인 → 대화에서 “Drive에서 지난달 강의계획서 찾아 줘”.</dd>
-          <dt>OneDrive</dt><dd>챗GPT는 <b>SharePoint 연결</b>로 접근합니다. <b>개인 OneDrive 계정은 연결되지 않습니다.</b></dd>
-          <dt>요금</dt><dd>Free는 연결 앱이 제한적입니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>웹 검색</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">최신 소식을 출처와 함께 답합니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>웹 검색</b>을 켜거나 입력창에 <b>@웹 검색</b>.</dd>
-          <dt>결과물</dt><dd>인용 링크가 붙은 답변.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>심층 리서치</b><span class="badge cond">무료 제한적</span></div>
-        <p class="mitem-d">계획을 세우고 여러 출처를 오가며 <b>보고서 한 편</b>을 씁니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>심층 리서치</b>(또는 <b>/DeepResearch</b>) → 리서치 계획안 검토·수정 → 시작.</dd>
-          <dt>결과물</dt><dd>목차·출처·활동 기록이 있는 보고서를 <b>Markdown·Word·PDF</b>로 저장.</dd>
-          <dt>팁</dt><dd>특정 사이트만 우선하도록 쉼표로 지정할 수 있습니다. 한도는 첫 사용일 기준 30일 주기로 초기화.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>이미지 생성</b><span class="badge ok">무료 가능</span></div>
-        <p class="mitem-d">그림·포스터·로고·GIF를 만듭니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>이미지 생성</b> → 비율 고르기 → 설명 입력. 부분 수정은 이미지 열기 → <b>댓글</b> → 바꿀 곳 클릭.</dd>
-          <dt>결과물</dt><dd>PNG · 움직이는 GIF · 부분 수정본.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>동영상 만들기</b><span class="badge no">없음</span></div>
-        <p class="mitem-d">챗GPT에서는 영상을 만들 수 없습니다. Sora 웹·앱이 2026-04-26 종료됐습니다.</p>
-        <dl class="meta-list">
-          <dt>대신</dt><dd>“반복 재생되는 GIF로 만들어 줘”라고 하면 <b>움직이는 이미지</b>는 됩니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>음악 만들기</b><span class="badge cond">가사만</span></div>
-        <p class="mitem-d">가사·곡 구조·코드 진행·편곡 조언은 되지만, <b>소리 파일(MP3·WAV)은 만들지 못합니다.</b></p>
-        <dl class="meta-list">
-          <dt>결과물</dt><dd>가사, 벌스·후렴 구성, C-G-Am-F 같은 코드 제안.</dd>
-          <dt>소리가 필요하면</dt><dd>제미나이 <b>음악 만들기(Lyria)</b>로 넘어가세요.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>글쓰기 블록 · 코드 블록</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">옛 ‘캔버스’ 자리를 대신합니다. 답변을 대화 안에서 바로 고치고, 코드는 실행까지 해 봅니다.</p>
-        <dl class="meta-list">
-          <dt>글쓰기 블록</dt><dd>서식(굵게·제목·링크·목록·체크리스트), 실행 취소, 복사·다운로드, ‘페이지로 저장’.</dd>
-          <dt>코드 블록</dt><dd>전체 화면, HTML·React·SVG·Mermaid·Vega 미리보기, <b>파이썬 실행</b>(샌드박스).</dd>
-          <dt>주의</dt><dd>‘캔버스’라는 이름은 2026-06-01 종료됐습니다. 초보자에게는 “글쓰기 블록”으로 안내하세요.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>공부(Study)</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">소크라테스식으로 되물으며 가르치는 학습 모드입니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>공부</b>를 고르거나 입력창에 <b>@study</b>.</dd>
-          <dt>결과물</dt><dd>퀴즈 · 단계 설명 · 플래시카드.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>플러그인 · 앱</b><span class="badge cond">설치 차등</span></div>
-        <p class="mitem-d">Drive·Slack·Notion·Canva 같은 서비스를 챗GPT 안으로 부릅니다. 플러그인은 스킬+앱+앱 템플릿 묶음입니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → 플러그인 이름 검색, 또는 대화에서 <b>@플러그인명</b>.</dd>
-          <dt>요금</dt><dd>Free는 제한적, 만들기·공유는 유료.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>출력 템플릿</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">문서·스프레드시트·프레젠테이션 골격을 불러 바로 채웁니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>입력창에 <b>@Documents</b>·<b>@Spreadsheets</b>·<b>@Presentations</b> → 갤러리에서 고르기. 내 양식을 따르게 하려면 <b>@Template-Creator</b>.</dd>
-          <dt>결과물</dt><dd>Work에서 만든 문서·시트·슬라이드, PPTX·PDF 내보내기.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="card gem">
-      <div class="card-head">
-        <h3>제미나이 — ＋ (업로드 및 도구) 하나씩</h3>
-        <div class="badges"><span class="badge ok">무료 대부분</span><span class="badge cond">동영상만 잠금</span></div>
-      </div>
-      <p class="note" style="margin:0 0 10px">2026-12-06 서정님 무료 계정 화면에서 <b>＋</b>를 펼쳐 확인한 순서 그대로입니다. 무료에서 자물쇠가 붙은 것은 <b>동영상 만들기 하나</b>뿐이었습니다.</p>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>파일 업로드</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">기기 파일(문서·데이터·코드)을 올립니다.</p>
-        <dl class="meta-list">
-          <dt>한도</dt><dd>한 번에 10개, 파일 100MB, 동영상 1개 2GB·총 5분, 오디오 총 10분.</dd>
-          <dt>결과물</dt><dd>요약·비교·표, 스프레드시트는 차트 생성·수정까지.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>Drive에서 파일 추가 · 업로드 더보기</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">구글 드라이브 파일을 그대로 가져옵니다. <b>업로드 더보기</b>에는 Google 포토·노트북이 있습니다.</p>
-        <dl class="meta-list">
-          <dt>조건</dt><dd>기록이 켜져 있고 Workspace가 연결돼 있어야 Drive 파일이 보입니다.</dd>
-          <dt>주의</dt><dd>Google 포토 연결은 미국 18세 이상만 됩니다. OneDrive는 제미나이에 없습니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>Google 검색</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">답변에 구글 검색 근거를 붙이는 토글입니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>Google 검색</b> 켜기.</dd>
-          <dt>결과물</dt><dd>출처 링크가 붙은 최신 답.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>이미지 만들기</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">Nano Banana 계열로 그림·GIF를 만듭니다. 전용 화면은 사이드바 <b>이미지</b>입니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>이미지 만들기</b> → 비율(1:1·9:16·3:4·4:3·16:9) → 형식(이미지/GIF) → 템플릿 또는 설명.</dd>
-          <dt>결과물</dt><dd>무료 1K · 유료 2K 이미지, 약 3초 GIF.</dd>
-          <dt>주의</dt><dd>이미지 편집은 만 18세 이상. GIF는 일부 국가만 되는데 한국은 포함입니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>동영상 만들기</b><span class="badge cond">유료 · 잠금</span></div>
-        <p class="mitem-d">Gemini Omni로 3~10초 영상을 만듭니다. 무료 계정은 자물쇠가 걸려 있습니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>AI Plus 이상에서 ＋ → <b>동영상 만들기</b>, 또는 더보기 → 동영상.</dd>
-          <dt>결과물</dt><dd>3~10초 MP4(Ultra 15초) · 약 3초 GIF.</dd>
-          <dt>주의</dt><dd>Veo는 Gemini 앱 메뉴에 없습니다. 앱의 영상은 Omni입니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>음악 만들기(Lyria)</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">노래와 연주를 만들어 소리 파일로 내려받습니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>음악 만들기</b> → 길이·보컬 유무·장르 → 설명 → 생성.</dd>
-          <dt>결과물</dt><dd>커버가 붙은 MP3·MP4. 무료는 약 1분, 2~3분 전체 곡은 모델을 Pro로(유료).</dd>
-          <dt>주의</dt><dd>AI 생성 워터마크가 들어갑니다. 만 18세 이상·기록 켜짐.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>Canvas</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">문서·앱·슬라이드·코드를 한 창에서 만들고 고칩니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>Canvas</b> → “슬라이드로 만들어 줘”처럼 <b>형식까지</b> 적기.</dd>
-          <dt>결과물</dt><dd>문서·슬라이드·웹페이지·퀴즈·인포그래픽·LaTeX. Docs로 내보내기, 공유 링크.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>Deep Research <span class="lock">도구 더보기</span></b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">여러 출처를 오래 조사해 보고서를 씁니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>도구 더보기</b> → <b>Deep Research</b> → 질문 → 계획서 수정 → 조사 시작.</dd>
-          <dt>결과물</dt><dd>보통 5~10분 뒤 출처 붙은 보고서. Docs로 내보내기·AI 오디오 오버뷰로 듣기.</dd>
-          <dt>소스</dt><dd>Google 검색 기본 + Gmail·Drive·업로드 파일·노트북 추가 가능.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>가이드 학습 <span class="lock">도구 더보기</span></b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">개인 교사처럼 단계별로 가르칩니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>도구 더보기</b> → <b>가이드 학습</b> → 배우고 싶은 주제·파일 넣기.</dd>
-          <dt>결과물</dt><dd>단계별 설명, 확인 질문, 연습 문제.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>스킬 · 연결 앱(@)</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">입력창에 <b>@</b>를 치면 연결한 앱과 저장한 스킬이 뜹니다. 맞춤설정 → 커넥터에서 추가합니다.</p>
-        <dl class="meta-list">
-          <dt>한국 실사용</dt><dd>Workspace(Gmail·Calendar·Drive·Docs)·Gemini Notebook·GitHub·YouTube Music 정도. Canva·Spotify 등은 미국·영어 중심.</dd>
-          <dt>주의</dt><dd>Gem은 2026년 11월부터 <b>스킬</b>로 자동 전환 중입니다. “Gem = 스킬의 옛 이름”.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <div class="shots">
-      <figure class="shot">
-        <img src="assets/gemini-plus-menu.png" alt="제미나이 + 메뉴. 파일 업로드, Drive에서 파일 추가, 업로드 더보기, Google 검색, 이미지 만들기, 동영상 만들기(자물쇠), 음악 만들기, Canvas, 도구 더보기가 보인다.">
-        <figcaption><b>제미나이 ＋ 메뉴 전체.</b> 동영상 만들기에만 자물쇠가 붙어 있습니다. 2026-12-06, 서정님 계정.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/gemini-tools-more.png" alt="제미나이 도구 더보기 메뉴. Deep Research, 가이드 학습, 개인 인텔리전스(Labs) 항목이 보인다.">
-        <figcaption><b>도구 더보기.</b> Deep Research·가이드 학습·개인 인텔리전스가 여기 숨어 있습니다. 수강생이 가장 많이 놓치는 자리입니다.</figcaption>
-      </figure>
-    </div>
-
-    <article class="card cla">
-      <div class="card-head">
-        <h3>클로드 — ＋ 메뉴 하나씩</h3>
-        <div class="badges"><span class="badge ok">스킬·커넥터 무료</span><span class="badge cond">플러그인·연구 유료</span><span class="badge no">그림·음악 없음</span></div>
-      </div>
-      <p class="note" style="margin:0 0 10px">새 통합 화면에서는 계정·플랫폼에 따라 항목이 조금씩 다르게 보입니다. 아래는 공식 한국어 도움말에 경로가 적힌 순서입니다.</p>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>파일 또는 사진 추가</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">문서·이미지를 읽고 분석합니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → 파일 고르기 / 끌어다 놓기 / 붙여넣기.</dd>
-          <dt>한도</dt><dd>파일당 500MB, 채팅당 20개, PDF 1,000쪽(100쪽 이하만 그림까지 분석).</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>스킬</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">반복 작업의 형식·절차를 저장해 두고 부릅니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>스킬</b> 또는 입력창에 <b>/</b> → 스킬 목록.</dd>
-          <dt>결과물</dt><dd>정해 둔 형식·절차가 적용된 결과물(보고서 양식, 표 양식 등).</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>커넥터</b><span class="badge ok">무료 1개</span></div>
-        <p class="mitem-d">Drive·Gmail·Calendar·Notion·Slack·Microsoft 365·Canva·Figma를 연결합니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>커넥터</b> → 커넥터 관리 → ＋ → 서비스 선택 → 권한 승인.</dd>
-          <dt>요금</dt><dd>무료는 <b>커넥터 1개</b>까지.</dd>
-          <dt>OneDrive</dt><dd>Microsoft 365 커넥터로 SharePoint·OneDrive·Outlook·Teams를 씁니다(유료).</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>플러그인</b><span class="badge cond">유료</span></div>
-        <p class="mitem-d">스킬 + 커넥터 + 서브에이전트를 직무별로 묶은 패키지입니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>커스터마이징 → <b>플러그인</b> → 마켓플레이스에서 설치.</dd>
-          <dt>주의</dt><dd>신뢰할 수 있는 출처만 설치하세요.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>연구(Research)</b><span class="badge cond">Pro부터</span></div>
-        <p class="mitem-d">여러 출처를 1~3분 오가며 출처 붙은 보고서를 씁니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>연구</b>(파란 표시등) 또는 <b>/deep-research</b>.</dd>
-          <dt>주의</dt><dd>모바일에서 시작하면 웹만 검색하고 커넥터는 쓰지 않습니다. 웹이나 데스크톱에서 시작하세요.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>GitHub에서 추가</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">저장소를 대화·프로젝트에 붙여 코드를 물어봅니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>GitHub에서 추가</b> → 저장소 검색 또는 URL. 비공개 저장소는 GitHub App 권한 승인.</dd>
-          <dt>주의</dt><dd>동기화는 파일 이름·내용만. 커밋 이력·PR은 가져오지 않습니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>디자인 시스템</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">브랜드 색·글꼴·컴포넌트를 아티팩트에 적용합니다.</p>
-        <dl class="meta-list">
-          <dt>결과물</dt><dd>브랜드가 일관된 문서·슬라이드·랜딩페이지.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>메모리</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">이 대화에서만 메모리를 끄고 켤 수 있습니다.</p>
-        <dl class="meta-list">
-          <dt>방법</dt><dd>＋ → <b>메모리</b> 체크 해제.</dd>
-          <dt>주의</dt><dd>대화 시작 시점에 고정되어 나중에 바꿀 수 없습니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>폴더 추가 · 기기</b><span class="badge cond">데스크톱</span></div>
-        <p class="mitem-d">데스크톱 앱에서 내 컴퓨터 폴더를 읽고 정리합니다(Cowork).</p>
-        <dl class="meta-list">
-          <dt>요금</dt><dd>Cowork는 유료. 웹에서는 ‘기기’ 항목이 보이는 계정이 있습니다.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>웹 검색</b><span class="badge ok">무료</span></div>
-        <p class="mitem-d">옛 화면에는 ＋ → <b>Web search</b> 토글이 있고, <b>새 화면에는 토글이 없습니다</b>. 클로드가 필요할 때 알아서 검색합니다.</p>
-        <dl class="meta-list">
-          <dt>결과물</dt><dd>인용·출처 링크가 붙은 답.</dd>
-        </dl>
-      </div>
-
-      <div class="mitem">
-        <div class="mitem-h"><b>출력(Output)</b><span class="badge ok">대부분 무료</span></div>
-        <p class="mitem-d">＋가 아니라 입력창의 별도 버튼입니다. 아티팩트 템플릿 7종을 고릅니다.</p>
-        <dl class="meta-list">
-          <dt>7종</dt><dd><b>문서·슬라이드·디자인</b>(무료) · <b>데이터·시트·화이트보드</b>(Pro부터) · <b>Motion</b>(Team·Enterprise).</dd>
-          <dt>내보내기</dt><dd>Word·PDF·Markdown·Google Docs / PPTX·PDF·Google Slides / zip·HTML.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <div class="handnote"><b>확인하고 쓸 것.</b> 챗GPT 로그아웃 화면의 ＋ 메뉴는 5개(사진·웹 검색·이미지·심층 리서치·파일)만 직접 확인됐고, 로그인 뒤 더해지는 플러그인·공부 항목은 공식 도움말 기준입니다. 강의에서는 “계정에 따라 ＋ 메뉴에 플러그인·공부가 더 보인다”로 말하는 것이 정확합니다.</div>
-  </section>
-
-  <!-- ======================= PART 4 ======================= -->
-  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
-    <div class="phead">
-      <p class="print-tag">Part 4 · 이미지·GIF·영상</p>
-      <h2>🎨 이미지 · GIF · 영상</h2>
-      <p class="lead">그림은 챗GPT와 제미나이, 영상은 제미나이 하나입니다. 클로드는 그림 대신 ‘설명 그림(도식)’을 만듭니다.</p>
-    </div>
-
-    <article class="card gpt">
-      <div class="card-head">
-        <h3>챗GPT — 이미지 2.6 + 움직이는 GIF</h3>
-        <div class="badges"><span class="badge ok">무료 가능</span><span class="badge ok">부분 수정</span><span class="badge ok">GIF</span><span class="badge no">영상 없음</span></div>
-      </div>
-      <dl class="meta-list">
-        <dt>언제 쓰나요</dt>
-        <dd>카드뉴스 한 장, 포스터·로고 시안, 사진에서 한 곳만 고치기, 짧게 움직이는 그림이 필요할 때.</dd>
-      </dl>
-      <h4>클릭 순서</h4>
-      <ol class="steps">
-        <li>왼쪽 사이드바 <b class="k">[이미지] → [만들기]</b>. 채팅에서 그냥 부탁해도 됩니다.</li>
-        <li><b class="k">가로세로 비율</b>을 고릅니다(정사각·가로·세로).</li>
-        <li>원하는 그림을 설명하고 생성합니다.</li>
-        <li>부분 수정: 이미지를 열고 <b class="k">[댓글]</b> 도구 → 바꿀 곳 클릭 → “나비를 파란색으로 바꿔 줘” → 보내기.</li>
-        <li>움직이는 그림: “<b class="k">반복 재생되는 GIF로 만들어 줘</b>”라고 덧붙입니다.</li>
-      </ol>
-      <dl class="meta-list">
-        <dt>결과물</dt><dd>PNG 이미지 · 움직이는 GIF · 부분 수정본</dd>
-        <dt>무료·유료</dt><dd>이미지 생성은 모든 요금제(한도만 차등). ‘사고 기반 이미지’와 무제한은 Plus·Pro입니다.</dd>
-        <dt>주의</dt><dd>선택한 곳 바깥도 함께 바뀔 수 있고, 올린 GIF는 편집되지 않습니다.</dd>
-      </dl>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장</span>
-          <p class="prompt-text">12월 가족센터 행사 안내 카드뉴스 1장을 만들어 줘. 정사각형, 연한 하늘색 배경, 큰 제목 ‘겨울 마음쉼터’, 그 아래 ‘12월 20일 오후 2시 · 1층 강당’. 글자는 또렷하게, 여백은 넉넉하게.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-    </article>
-
-    <article class="card gem">
-      <div class="card-head">
-        <h3>제미나이 — Nano Banana 2 · 템플릿 30종+</h3>
-        <div class="badges"><span class="badge ok">무료 가능</span><span class="badge ok">템플릿</span><span class="badge ok">GIF</span><span class="badge cond">동영상 유료</span></div>
-      </div>
-      <dl class="meta-list">
-        <dt>언제 쓰나요</dt>
-        <dd>템플릿으로 분위기를 빨리 잡을 때, 내 사진을 다른 장면에 넣을 때, 여러 사진을 합칠 때, 3초짜리 움직이는 그림이 필요할 때.</dd>
-      </dl>
-      <h4>클릭 순서</h4>
-      <ol class="steps">
-        <li>왼쪽 <b class="k">[이미지]</b> (또는 입력창 <b class="k">+ → [이미지 만들기]</b>).</li>
-        <li><b class="k">[가로세로 비율]</b> 1:1 · 9:16 · 3:4 · 4:3 · 16:9 중 선택 → <b class="k">[형식]</b>에서 이미지 / GIF 선택.</li>
-        <li>아래로 넘어가는 <b class="k">템플릿 카드</b>(페인트·할리우드·도시락·라벤더 등 30종 이상) 중 하나를 고릅니다.</li>
-        <li>설명을 적고 생성합니다.</li>
-        <li>내 사진 수정: <b class="k">[라이브러리]</b> → 이미지 선택 → 이미지 아래 <b class="k">[채팅]</b> → 프롬프트 → 제출.</li>
-      </ol>
-      <dl class="meta-list">
-        <dt>결과물</dt><dd>이미지(무료 1K, 유료 2K) · 약 3초 GIF · 합성 이미지</dd>
-        <dt>무료·유료</dt><dd>Nano Banana 이미지 생성은 무료 포함. Nano Banana Pro로 다시 만들기·2K·동영상은 유료(Plus부터)입니다.</dd>
-        <dt>주의</dt><dd>이미지 편집은 만 18세 이상(생성은 13세 이상). GIF는 일부 국가만 되는데 한국은 포함입니다.</dd>
-      </dl>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장</span>
-          <p class="prompt-text">우리 센터 겨울 프로그램 포스터를 만들어 줘. 파스텔 민트 배경, 눈사람과 따뜻한 조명, 제목 ‘겨울 마음쉼터’, 아래에 ‘12월 20일 오후 2시’. 9:16 세로로.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-    </article>
-
-    <figure class="shot">
-      <img src="assets/gemini-images-page.png" alt="제미나이 이미지 만들기 화면. 설명 입력창, 가로세로 비율과 형식 선택, 템플릿 카드들이 보인다.">
-      <figcaption><b>제미나이 [이미지] 화면.</b> 설명창 아래에 비율·형식이 한 줄로 있고, 그 아래 템플릿 카드가 가로로 이어집니다. 캡처: 서정님 계정, 2026-12-06. 왼쪽 대화 목록은 잘라냈습니다.</figcaption>
-    </figure>
-
-    <article class="card cla">
-      <div class="card-head">
-        <h3>클로드 — 그림 대신 ‘설명 그림’</h3>
-        <div class="badges"><span class="badge no">이미지 생성 불가</span><span class="badge ok">도식·차트</span><span class="badge no">음악 없음</span></div>
-      </div>
-      <dl class="meta-list">
-        <dt>언제 쓰나요</dt>
-        <dd>사진·삽화는 못 만들지만, 절차도·비교표·개념도를 HTML/SVG로 그려 설명할 때는 아주 좋습니다.</dd>
-      </dl>
-      <h4>클릭 순서</h4>
-      <ol class="steps">
-        <li>대화에 “이 내용을 <b class="k">순서도로 그려 줘</b>”라고 요청합니다.</li>
-        <li>오른쪽 <b class="k">아티팩트</b> 패널에 그림이 뜹니다(웹·데스크톱, 베타).</li>
-        <li>복사하거나 다운로드해 슬라이드에 붙입니다.</li>
-      </ol>
-      <dl class="meta-list">
-        <dt>결과물</dt><dd>SVG/HTML 도식 · 차트 · 인터랙티브 시각자료</dd>
-        <dt>무료·유료</dt><dd>아티팩트는 전 요금제에서 됩니다.</dd>
-        <dt>주의</dt><dd>“동화책 삽화를 그려 줘”라고 하면 그림이 아니라 도형·색 블록 수준이 나옵니다. 그림은 다른 도구로 만들어 업로드하세요.</dd>
-      </dl>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장</span>
-          <p class="prompt-text">강의 신청 절차 5단계를 한 장 순서도로 그려 줘. 각 단계는 둥근 사각형, 화살표로 연결, 단계 이름은 한국어로. 색은 민트와 라벤더 파스텔로.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-    </article>
-
-    <h3 class="sec">동영상은 누가 되나</h3>
-    <div class="changes">
-      <div class="change">
-        <span class="date">챗GPT</span>
-        <b>안 됩니다</b>
-        <p>Sora 웹·앱이 2026-04-26 종료됐습니다. 지금 챗GPT에서 영상은 만들 수 없습니다.</p>
-      </div>
-      <div class="change">
-        <span class="date">제미나이</span>
-        <b>유료에서 됩니다</b>
-        <p>Omni 1.2 Flash. 3~10초(Ultra는 15초), 이미지 5장+영상 1개로 시작, GIF 3초. 무료 계정은 자물쇠.</p>
-      </div>
-      <div class="change">
-        <span class="date">클로드</span>
-        <b>다른 것입니다</b>
-        <p>Claude Motion(베타)은 코드로 만드는 애니메이션을 MP4로 내보내는 기능입니다. Team·Enterprise 전용이고, 실사 영상은 못 만듭니다.</p>
-      </div>
-    </div>
-
-    <h3 class="sec">이 파트 20분 실습 순서</h3>
-    <ol class="steps">
-      <li><b class="k">제미나이</b> 템플릿으로 포스터 1장 → 비율 9:16, 형식은 이미지.</li>
-      <li><b class="k">챗GPT</b>에 같은 내용으로 카드뉴스 1장 → 부분 수정 1회(글자 색이나 위치).</li>
-      <li><b class="k">클로드</b>에 “신청 절차 5단계 순서도” → 도식 결과를 캡처해 셋을 나란히 비교.</li>
-      <li>마무리: “그림은 둘, 영상은 하나, 도식은 클로드” 한 줄로 정리합니다.</li>
-    </ol>
-  </section>
-
-  <!-- ======================= PART 3 ======================= -->
-  <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5">
-    <div class="phead">
-      <p class="print-tag">Part 5 · 음악·동화책·캔버스</p>
-      <h2>🎵 음악 · 동화책 · 캔버스</h2>
-      <p class="lead">소리와 그림책은 제미나이 혼자 할 수 있습니다. 문서와 슬라이드는 셋 다 되지만 이름이 다릅니다.</p>
-    </div>
-
-    <article class="card gem">
-      <div class="card-head">
-        <h3>🎵 음악 만들기 — 제미나이 Lyria</h3>
-        <div class="badges"><span class="badge ok">무료 가능</span><span class="badge ok">MP3 · MP4</span><span class="badge cond">전체 곡은 유료</span></div>
-      </div>
-      <div class="mini3">
-        <div class="mini"><b>제미나이</b><span class="sym y">✓</span><p>노래·연주를 만들고 MP3/MP4로 저장</p></div>
-        <div class="mini"><b>챗GPT</b><span class="sym c">△</span><p>가사·코드 진행만. 소리 파일은 못 만듦</p></div>
-        <div class="mini"><b>클로드</b><span class="sym n">✕</span><p>음악 생성 기능 없음</p></div>
-      </div>
-      <h4>클릭 순서</h4>
-      <ol class="steps">
-        <li>입력창 <b class="k">+ → [음악 만들기]</b>.</li>
-        <li>분위기·장르·<b class="k">보컬 유무</b>를 고르고 설명을 적습니다.</li>
-        <li>생성되면 <b class="k">MP3 또는 MP4</b>로 다운로드합니다.</li>
-      </ol>
-      <dl class="meta-list">
-        <dt>결과물</dt><dd>커버 이미지가 붙은 음악 파일(MP3·MP4)</dd>
-        <dt>무료·유료</dt><dd>무료는 약 1분짜리 짧은 곡. 2~3분 전체 곡은 모델을 Pro로 바꿔야 해서 유료입니다.</dd>
-        <dt>주의</dt><dd>AI가 만든 소리라는 워터마크가 들어갑니다. 만 18세 이상, 기록이 켜져 있어야 합니다.</dd>
-      </dl>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장 (제미나이)</span>
-          <p class="prompt-text">겨울 행사 오프닝에 쓸 밝은 노래를 만들어 줘. 여성 보컬, 어쿠스틱 기타와 가벼운 피아노, 1분, 한국어 가사. 주제는 ‘함께하는 겨울’.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장 (챗GPT — 가사만)</span>
-          <p class="prompt-text">행사 오프닝 송 가사를 써 줘. 2절과 후렴 반복, 따뜻한 말투. 코드 진행은 C-G-Am-F로 제안해 줘.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-    </article>
-
-    <article class="card gem">
-      <div class="card-head">
-        <h3>📖 그림 동화책 — 제미나이 스토리북</h3>
-        <div class="badges"><span class="badge ok">10~12쪽</span><span class="badge ok">듣기</span><span class="badge ok">인쇄·PDF</span></div>
-      </div>
-      <div class="mini3">
-        <div class="mini"><b>제미나이</b><span class="sym y">✓</span><p>스토리북 10~12쪽, 1~2분 생성</p></div>
-        <div class="mini"><b>챗GPT</b><span class="sym c">△</span><p>이야기→그림→페이지 조합으로 직접</p></div>
-        <div class="mini"><b>클로드</b><span class="sym c">△</span><p>글·레이아웃만, 그림은 업로드</p></div>
-      </div>
-      <h4>클릭 순서 (제미나이)</h4>
-      <ol class="steps">
-        <li>왼쪽 <b class="k">Gem 아래 [스토리북]</b>. 안 보이면 Gem 탐색에서 찾습니다.</li>
-        <li>이야기를 적고 <b class="k">[제출]</b> → 오른쪽 패널에서 열립니다.</li>
-        <li>마음에 안 들면 <b class="k">다시 생성</b>, 페이지를 넘기며 <b class="k">듣기</b>, <b class="k">인쇄·PDF</b>, 공개 링크 공유.</li>
-      </ol>
-      <dl class="meta-list">
-        <dt>결과물</dt><dd>표지+본문 10~12쪽 그림책 · 읽어 주는 음성 · PDF</dd>
-        <dt>무료·유료</dt><dd>무료 포함. 만 18세 이상.</dd>
-        <dt>주의</dt><dd>회사·학교(Workspace·Student) 계정은 공유가 제한됩니다.</dd>
-      </dl>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장 (제미나이)</span>
-          <p class="prompt-text">겨울에 길을 잃은 아기 고양이가 따뜻한 집을 찾는 10쪽 그림 동화를 만들어 줘. 6세 대상, 문장은 한 줄씩 짧게, 그림은 파스텔 수채화로.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-      <h4>챗GPT로 만들 때는 이 순서</h4>
-      <ol class="steps">
-        <li>이야기를 10장으로 나눠 씁니다.</li>
-        <li>장면마다 그림 설명(프롬프트)을 만듭니다.</li>
-        <li>이미지를 한 장씩 생성합니다.</li>
-        <li>글쓰기 블록에서 글을 다듬습니다.</li>
-        <li>페이지로 묶어 PDF로 내보냅니다.</li>
-      </ol>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h3>🖼 캔버스 — 옆 창의 이름이 다릅니다</h3>
-        <div class="badges"><span class="badge ok">셋 다 가능</span><span class="badge cond">일부 유료</span></div>
-      </div>
-      <h4>같은 기능, 다른 이름</h4>
-      <div class="names">
-        <div class="nrow"><b>챗GPT</b><span>글쓰기 블록 · 코드 블록</span><p>‘캔버스’는 2026-06-01 종료되어 지금은 이 이름으로 대체됐습니다.</p></div>
-        <div class="nrow"><b>제미나이</b><span>Canvas</span><p>문서·앱·슬라이드·코드를 한 창에서 고칩니다.</p></div>
-        <div class="nrow"><b>클로드</b><span>아티팩트</span><p>대화 옆에 열리는 결과물 창. 템플릿이 7가지입니다.</p></div>
-      </div>
-      <h4>제미나이 Canvas</h4>
-      <ol class="steps">
-        <li><b class="k">+ → [Canvas]</b> → “슬라이드로 만들어 줘”처럼 <b class="k">형식까지</b> 적습니다.</li>
-        <li>오른쪽 패널에서 직접 고칩니다. 버전 이동·길이 변경·어조 변경이 있습니다.</li>
-        <li>오른쪽 위 <b class="k">[만들기]</b>로 퀴즈·인포그래픽·웹페이지·LaTeX·오디오 개요를 만듭니다.</li>
-      </ol>
-      <h4>클로드 아티팩트 7종</h4>
-      <p style="font-size:13.5px;color:var(--ink-2)">문서 · 슬라이드 · 디자인 · 데이터 · 시트 · 화이트보드 · Motion. 입력창 위 <b class="k">[출력]</b>에서 템플릿을 고르고, 만든 뒤에는 화면에서 직접 고칩니다. 데이터·시트·화이트보드는 Pro부터, Motion은 Team·Enterprise 전용입니다.</p>
-      <h4>챗GPT</h4>
-      <p style="font-size:13.5px;color:var(--ink-2)">Work에서 “ChatGPT 슬라이드를 만들어 줘” → 스페이스에서 열리고 PPTX·PDF로 내보냅니다. 글은 대화 안 글쓰기 블록에서 바로 고칩니다.</p>
-      <div class="prompt">
-        <div class="prompt-body">
-          <span class="prompt-label">복사용 문장 (제미나이 Canvas)</span>
-          <p class="prompt-text">가족센터 겨울 프로그램 안내를 6장 슬라이드로 만들어 줘. 1장 표지, 2~5장은 프로그램 소개, 6장은 신청 방법. 사진 자리는 비워 두고 글씨는 크게.</p>
-        </div>
-        <button class="copy" type="button">📋 복사</button>
-      </div>
-      <div class="handnote"><b>확인 중인 것 하나.</b> 제미나이 Canvas 슬라이드를 Google Slides나 PPTX로 내보내는 기능은 한국어 도움말에는 없고, 화면 사용 기록에만 있습니다. 강의에서는 “내보내기 버튼이 보이면 쓰고, 없으면 Docs로 내보낸 뒤 PPT로”라고 안내하는 것이 안전합니다.</div>
-    </article>
-
-    <h3 class="sec pb">1시간 수업 조합 예시 <span class="n">제안</span></h3>
-    <p>한 주제(“겨울 마음쉼터”)로 세 도구를 이어 붙이면, 기능 소개가 아니라 <b class="k">완성품</b>이 남습니다.</p>
-    <div class="road">
-      <div class="rrow"><span class="rnum">1</span><div class="rbody"><b>0~15분 · 제미나이 스토리북</b><span class="rtool">10쪽 그림책을 만들고 듣기까지</span><span>읽어 주기 기능으로 소리까지 들어 봅니다.</span></div></div>
-      <div class="rrow"><span class="rnum">2</span><div class="rbody"><b>15~35분 · 챗GPT 이미지</b><span class="rtool">같은 장면 삽화 3장</span><span>두 도구가 같은 장면을 어떻게 다르게 그리는지 비교합니다.</span></div></div>
-      <div class="rrow"><span class="rnum">3</span><div class="rbody"><b>35~50분 · 제미나이 Canvas</b><span class="rtool">수업 안내문 → Docs 내보내기</span><span>문서를 만들고 구글 문서로 넘깁니다.</span></div></div>
-      <div class="rrow"><span class="rnum">4</span><div class="rbody"><b>50~60분 · 클로드 아티팩트</b><span class="rtool">신청 절차 순서도</span><span>도식으로 정리하며 마무리합니다.</span></div></div>
-    </div>
-
-    <article class="card">
-      <div class="card-head"><h3>이 파트에서 자주 막히는 곳</h3><span class="badge ok">Q&amp;A</span></div>
-      <dl class="qa">
-        <dt>동영상 만들기가 잠겨 있어요</dt>
-        <dd>무료 계정은 만들 수 없습니다. Google AI Plus부터 열립니다.</dd>
-        <dt>노래가 1분짜리만 나와요</dt>
-        <dd>무료는 짧은 곡까지입니다. 2~3분 전체 곡은 모델을 Pro로 바꿔야 합니다(유료).</dd>
-        <dt>스토리북 메뉴가 안 보여요</dt>
-        <dd>왼쪽 Gem 아래 또는 Gem 탐색에서 찾습니다. 만 18세 이상, 기록이 켜져 있어야 합니다.</dd>
-        <dt>Canvas 내보내기에 PPT가 없어요</dt>
-        <dd>Docs로 내보낸 뒤 프레젠테이션으로 저장하면 됩니다. 화면에 버튼이 보이면 바로 내보내도 됩니다.</dd>
-        <dt>클로드에 “그림 그려 줘” 했더니 도형만 나와요</dt>
-        <dd>클로드는 이미지 생성을 하지 않습니다. 그림은 챗GPT·제미나이로 만들고 클로드에는 도식만 맡기세요.</dd>
-      </dl>
-    </article>
-  </section>
-
-  <!-- ======================= PART 6 ======================= -->
-  <section class="panel" id="p6" role="tabpanel" aria-labelledby="t6">
-    <div class="phead">
-      <p class="print-tag">Part 6 · 실습 로드맵</p>
-      <h2>🗺 실습 로드맵 · 인쇄</h2>
-      <p class="lead">배운 메뉴를 수업 순서로 엮었습니다. 한 주제(“겨울 마음쉼터”)로 끝까지 가면 기능 소개가 아니라 <b>완성품</b>이 남습니다.</p>
-    </div>
-
-    <h3 class="sec">목적별 실습 로드맵 <span class="n">10단계</span></h3>
-    <div class="road">
-      <div class="rrow"><span class="rnum">1</span><div class="rbody"><b>첫 대화 · 프롬프트 4요소</b><span class="rtool">셋 다</span><span>역할·맥락·상황·결과값을 넣은 내 문장</span></div></div>
-      <div class="rrow"><span class="rnum">2</span><div class="rbody"><b>파일 올려 요약·표 만들기</b><span class="rtool">셋 다</span><span>강의계획서 요약표</span></div></div>
-      <div class="rrow"><span class="rnum">3</span><div class="rbody"><b>웹 검색 vs 심층 리서치</b><span class="rtool">챗GPT · 제미나이</span><span>출처 있는 1장 보고서</span></div></div>
-      <div class="rrow"><span class="rnum">4</span><div class="rbody"><b>이미지 카드뉴스 + 부분 수정</b><span class="rtool">챗GPT · 제미나이</span><span>1:1 카드뉴스와 수정본</span></div></div>
-      <div class="rrow"><span class="rnum">5</span><div class="rbody"><b>문서·슬라이드 → PPTX</b><span class="rtool">셋 다</span><span>6장 덱</span></div></div>
-      <div class="rrow"><span class="rnum">6</span><div class="rbody"><b>프로젝트 · 노트북 만들기</b><span class="rtool">셋 다</span><span>기관별 작업방</span></div></div>
-      <div class="rrow"><span class="rnum">7</span><div class="rbody"><b>맞춤 지침 · 메모리</b><span class="rtool">챗GPT · 클로드</span><span>내 말투 지침 저장</span></div></div>
-      <div class="rrow"><span class="rnum">8</span><div class="rbody"><b>앱 연결해서 파일 찾기</b><span class="rtool">셋 다</span><span>Drive 파일 찾아 요약</span></div></div>
-      <div class="rrow"><span class="rnum">9</span><div class="rbody"><b>음악 · 동화책</b><span class="rtool">제미나이</span><span>1분 노래 + 10쪽 동화</span></div></div>
-      <div class="rrow"><span class="rnum">10</span><div class="rbody"><b>예약 작업</b><span class="rtool">유료 계정</span><span>매주 월요일 9시 브리핑</span></div></div>
-    </div>
-
-    <h3 class="sec">60분 수업 구성 <span class="n">그대로 쓰는 시간표</span></h3>
-    <div class="road">
-      <div class="rrow"><span class="rnum">0</span><div class="rbody"><b>0~10분 · 화면 투어</b><span class="rtool">셋 다</span><span>사이드바 10칸과 ＋ 버튼만 짚고 넘어갑니다.</span></div></div>
-      <div class="rrow"><span class="rnum">1</span><div class="rbody"><b>10~20분 · 파일 요약</b><span class="rtool">셋 다</span><span>강의계획서 PDF를 올려 표로 정리해 비교합니다.</span></div></div>
-      <div class="rrow"><span class="rnum">2</span><div class="rbody"><b>20~35분 · 이미지</b><span class="rtool">챗GPT · 제미나이</span><span>같은 문장으로 카드뉴스 1장씩, 부분 수정 1회.</span></div></div>
-      <div class="rrow"><span class="rnum">3</span><div class="rbody"><b>35~45분 · 문서·슬라이드</b><span class="rtool">셋 다</span><span>Canvas·글쓰기 블록·아티팩트로 6장 덱.</span></div></div>
-      <div class="rrow"><span class="rnum">4</span><div class="rbody"><b>45~55분 · 소리와 그림책</b><span class="rtool">제미나이</span><span>1분 노래와 10쪽 동화를 만들고 듣기까지.</span></div></div>
-      <div class="rrow"><span class="rnum">5</span><div class="rbody"><b>55~60분 · 정리</b><span class="rtool">전체</span><span>“그림은 둘, 영상·음악은 제미나이, 도식은 클로드” 한 줄 정리.</span></div></div>
-    </div>
-
-    <h3 class="sec">인쇄 · PDF로 교재 만들기</h3>
-    <ol class="steps">
-      <li>오른쪽 위 <b class="k">🖨️ 인쇄 / PDF 저장</b>을 누릅니다.</li>
-      <li><b class="k">지금 파트만 인쇄</b>는 지금 보고 있는 탭만, <b class="k">전체 가이드 인쇄</b>는 표지부터 6파트까지 A4 책 모양으로 뽑습니다.</li>
-      <li>인쇄 창에서 프린터 대신 <b class="k">PDF로 저장</b>을 고르면 파일로 남습니다.</li>
-      <li>파트가 바뀌는 자리마다 새 페이지로 넘어가고, 카드·표·그림은 중간에서 잘리지 않게 묶여 있습니다.</li>
-    </ol>
-    <p class="note">모바일에서는 인쇄 창이 기기 기본 인쇄 화면으로 열립니다. ‘PDF로 저장’이 보이지 않으면 PC 브라우저에서 열어 저장하세요.</p>
-
-    <h3 class="sec">이 자료의 기준과 한계</h3>
-    <div class="changes">
-      <div class="change">
-        <b>기준일</b>
-        <p>2026년 12월 6일. OpenAI·Google Gemini·Anthropic 공식 한국어 도움말과 요금표, 서정님 제미나이 무료 계정 화면을 대조했습니다.</p>
-      </div>
-      <div class="change">
-        <b>바뀌는 날</b>
-        <p>12월 8일 클로드 Sonnet 4.6 제거 · 12월 11일 챗GPT GPTs와 고급·표준 음성 종료 · 12월 14일 claude.ai/design 종료. 이 뒤에 강의가 있으면 그날 화면으로 다시 확인하세요.</p>
-      </div>
-      <div class="change">
-        <b>확인하지 못한 것</b>
-        <p>챗GPT 로그인 상태의 ＋ 메뉴 전체, 무료 계정의 예약 실행, Canvas 슬라이드의 PPTX 내보내기 버튼은 화면마다 달라 단정하지 않았습니다. 계정에 보이면 쓰고, 없으면 안내된 대체 순서로 진행하세요.</p>
-      </div>
-    </div>
-
-    <footer class="foot">
-    복사 버튼이 안 되면 복사용 문장을 길게 눌러 선택한 뒤 복사해 주세요. · 자료 기준 2026-12-06 · OpenAI 고객센터(help.openai.com/ko-kr), Google Gemini 고객센터(support.google.com/gemini), Anthropic 고객센터(support.claude.com/ko)의 공식 문서와 서정님 제미나이 계정 화면을 대조해 만들었습니다. 계정·국가·앱 버전에 따라 메뉴와 한도가 다를 수 있습니다.
+  <footer class="foot noprint">
+    <p>복사 버튼이 안 되면 문장을 길게 눌러 선택해 복사해 주세요. · OpenAI 고객센터(help.openai.com/ko-kr) · Google Gemini 고객센터(support.google.com/gemini) · Anthropic 고객센터(support.claude.com/ko) 공식 문서 기준.</p>
   </footer>
-  </section>
-
-
 </main>
 
-<div class="sheet" id="printSheet" hidden>
-  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <h2 id="sheetTitle">🖨️ 인쇄 / PDF 저장</h2>
-    <p>책처럼 A4로 저장됩니다. 지금 보고 있는 파트만, 또는 표지부터 전체를 고르세요.</p>
-    <button class="sheet-btn" type="button" data-print="one">지금 파트만 인쇄</button>
-    <button class="sheet-btn" type="button" data-print="all">전체 가이드 인쇄 (표지 + 6파트)</button>
-    <button class="sheet-btn ghost" type="button" id="printCancel">취소</button>
+<!-- 1단계: 요약 시트 -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="false" aria-labelledby="sheetT">
+    <button class="x" id="sheetX" type="button" aria-label="요약 닫기">✕</button>
+    <p class="sheet-k" id="sheetK"><span class="dot d-gpt" id="sheetDot"></span><span id="sheetAi">챗GPT</span> · <span id="sheetNo">5번째 메뉴</span></p>
+    <h2 id="sheetT"><span id="sheetName">심층 리서치</span> <span class="bd b-free" id="sheetBd">무료 가능</span></h2>
+    <p class="sheet-path" id="sheetPath"></p>
+    <p class="sheet-line" id="sheetUse"></p>
+    <p class="sheet-pay" id="sheetPay"></p>
+    <button class="go" id="sheetGo" type="button">🔍 자세히 보기<span class="arr">→</span></button>
   </div>
 </div>
 
-<script>
-(function(){
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+<!-- 2단계: 상세 화면 -->
+<div class="detail" id="detail" hidden>
+  <div class="d-bar">
+    <button class="d-back" id="dBack" type="button">← 비교표로 돌아가기</button>
+    <span class="d-crumb" id="dCrumb"></span>
+    <button class="d-x" id="dX" type="button" aria-label="상세 닫기">✕</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</div>
 
-  function show(id, move){
-    tabs.forEach(function(t){
-      var on = t.getAttribute('data-tab') === id;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function(p){ p.classList.toggle('is-active', p.id === id); });
-    document.body.setAttribute('data-tab', id);
-    try { sessionStorage.setItem('ai-guide-tab', id); } catch(e){}
-    if (move){ window.scrollTo(0, 0); }
-  }
-
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){ show(t.getAttribute('data-tab'), true); });
-    t.addEventListener('keydown', function(e){
-      var i = tabs.indexOf(t), next = null;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (next){ e.preventDefault(); next.focus(); show(next.getAttribute('data-tab'), true); }
-    });
-  });
-
-  var saved = null;
-  try { saved = sessionStorage.getItem('ai-guide-tab'); } catch(e){}
-  if (saved && document.getElementById(saved)) { show(saved, false); }
-  else { tabs[0].tabIndex = 0; tabs.slice(1).forEach(function(t){ t.tabIndex = -1; }); }
-
-  // copy
-  function selectText(el){
-    try {
-      var r = document.createRange();
-      r.selectNodeContents(el);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(r);
-    } catch(e){}
-  }
-  function legacyCopy(txt, btn, done){
-    selectText(txt);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
-    if (ok) { done(); return; }
-    // 이 화면에서는 자동 복사가 막힐 수 있어, 문장을 선택해 두고 길게 눌러 복사하도록 안내합니다.
-    btn.textContent = '길게 눌러 복사';
-    btn.classList.add('hint');
-    clearTimeout(btn._t);
-    btn._t = setTimeout(function(){
-      btn.textContent = '📋 복사';
-      btn.classList.remove('hint');
-    }, 2400);
-  }
-  document.addEventListener('click', function(e){
-    var btn = e.target.closest ? e.target.closest('.copy') : null;
-    if (!btn) return;
-    var box = btn.closest('.prompt');
-    var txt = box ? box.querySelector('.prompt-text') : null;
-    if (!txt) return;
-    var text = txt.innerText.trim();
-    var done = function(){
-      try { var sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch(e){}
-      btn.textContent = '✓ 복사됨';
-      btn.classList.add('done');
-      clearTimeout(btn._t);
-      btn._t = setTimeout(function(){
-        btn.textContent = '📋 복사';
-        btn.classList.remove('done');
-      }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(txt, btn, done); });
-    } else {
-      legacyCopy(txt, btn, done);
-    }
-  });
-
-  // print
-  var sheet = document.getElementById('printSheet');
-  document.getElementById('printOpen').addEventListener('click', function(){ sheet.hidden = false; });
-  document.getElementById('printCancel').addEventListener('click', function(){ sheet.hidden = true; });
-  sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.hidden = true; });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function(b){
-    b.addEventListener('click', function(){
-      sheet.hidden = true;
-      document.body.classList.remove('print-one','print-all');
-      document.body.classList.add(b.getAttribute('data-print') === 'all' ? 'print-all' : 'print-one');
-      window.print();
-      setTimeout(function(){ document.body.classList.remove('print-one','print-all'); }, 1500);
-    });
-  });
-  window.addEventListener('afterprint', function(){ document.body.classList.remove('print-one','print-all'); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) sheet.hidden = true; });
-})();
-</script>
+<div id="printDoc" class="pd"></div>
 
 <div class="lab-gate" id="labGate">
   <div class="lab-gate-box" role="dialog" aria-modal="true" aria-labelledby="labGateTitle">
@@ -1831,12 +758,372 @@ body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
     if(!v)return;
     sha(v).then(function(h){
       if(h===CODE){input.value='';msg.textContent='';open();}
-      else{msg.textContent='비밀번호가 맞지 않아요.';input.select();}
+      else{msg.textContent='비밀번호가 맞지 않습니다.';input.select();}
     }).catch(function(){
-      msg.textContent='이 화면에서는 확인할 수 없어요. 최신 브라우저에서 열어 주세요.';
+      msg.textContent='이 화면에서는 확인할 수 없습니다. 최신 브라우저에서 열어 주세요.';
     });
   });
 })();
+</script>
+
+<script>window.__LAB__ = {"rows": [{"id": "r1", "icon": "🧭", "name": "첫 화면 · 사이드바", "note": "세 AI 모두 왼쪽에 대화가 쌓이고 가운데에서 말을 겁니다. 메뉴 이름만 다릅니다.", "cells": {"gpt": {"st": "free", "line": "사이드바 7칸: 새 채팅·이미지·플러그인·심층 리서치·설정", "shot": "gpt-sidebar", "path": ["왼쪽 위 ☰(사이드바) 아이콘을 누르면 메뉴가 글자로 펼쳐집니다.", "위에서부터 새 채팅 → 이미지 → 플러그인 → 플랜 및 가격 보기 → 도움말.", "아래쪽에 심층 리서치 · 설정. 가운데는 대화창, 오른쪽은 결과물 창입니다."], "out": "메뉴 지도 한 장(수업 첫 3분에 그대로 띄움)", "use": "수강생이 \"어디를 눌러야 하죠?\"라고 할 때 제일 먼저 보여 주는 화면", "apps": ["로그인하면 프로젝트·예약됨·Sites·Work가 더 보입니다.", "한국은 새 모바일 화면(홈/더 보기)이 빠져 있어 기존 화면 그대로입니다.", "대화는 삭제보다 보관을 쓰면 검색으로 다시 찾을 수 있습니다."], "prompt": "이 화면을 처음 보는 60대에게 설명하듯, 왼쪽 메뉴 7개를 한 줄씩 쉬운 말로 소개해 줘.", "warn": "로그아웃 화면에는 플러그인·프로젝트가 보이지 않습니다. 강의 전에 로그인해 두세요.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/gpt-sidebar.png", "shot_cap": "챗GPT 사이드바(로그아웃 화면). 위에서부터 새 채팅·이미지·플러그인·플랜·도움말·심층 리서치·설정. 2026-12-06 직접 캡처.", "badge": "무료 가능"}, "gem": {"st": "free", "line": "새 채팅·라이브러리·이미지·예약·학생 + 입력창 ＋", "path": ["왼쪽 위 돋보기는 내 대화 검색입니다.", "그 아래 새 채팅 → 라이브러리 → 이미지 → 예약(베타) → 학생.", "더보기에는 맞춤설정·동영상·Labs. 아래에 노트북 목록이 따로 있습니다."], "out": "메뉴 지도 한 장", "use": "제미나이는 사이드바가 길어서 '노트북' 위치를 먼저 짚어 주는 게 좋습니다", "apps": ["노트북을 고정해 두면 기관 자료 창고처럼 씁니다.", "오른쪽 아래 유령 아이콘이 임시 채팅(기록에 남지 않음)입니다.", "입력창 placeholder의 @ 안내가 연결 앱·스킬 호출 방법입니다."], "prompt": "제미나이 첫 화면의 왼쪽 메뉴를 초보자용 5단계 투어로 설명해 줘. 각 메뉴에서 뭘 하는지 한 줄씩.", "warn": "계정·국가에 따라 Labs·학생 메뉴가 다릅니다. 화면에 보이는 것만 안내하세요.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "cla": {"st": "free", "line": "새 대화·최근·프로젝트·아티팩트·예약됨·커스터마이징", "shot": "cla-input", "path": ["왼쪽 위 새 대화로 시작하고, 대화는 최근에 쌓입니다.", "사이드바: 최근 → 프로젝트 → 아티팩트 → 예약됨 → 커스터마이징.", "왼쪽 아래 이니셜을 누르면 설정·사용량·언어가 나옵니다."], "out": "메뉴 지도 한 장", "use": "클로드는 '아티팩트'라는 이름 때문에 처음에 가장 많이 막힙니다", "apps": ["새 통합 화면에서는 채팅과 Cowork 작업이 '최근'에 섞여 보입니다.", "입력창 위 Chat/Cowork 글자가 보이면 옛 화면입니다.", "사이드바는 접을 수는 있지만 완전히 끌 수는 없습니다."], "prompt": "클로드 화면의 사이드바 항목 6개를 초보자에게 한 줄씩 설명해 줘. 특히 아티팩트가 뭔지 쉽게.", "warn": "채팅+Cowork 통합 화면이 순차 배포 중이라 계정마다 모습이 다릅니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/claude-input.png", "shot_cap": "클로드 입력창(Anthropic 공식 도움말 그림). 왼쪽 ＋와 /, 오른쪽 모델 선택기·보내기 버튼의 자리입니다.", "badge": "무료 가능"}}}, {"id": "r2", "icon": "🎚️", "name": "모델 선택 · 사고 수준", "note": "같은 AI라도 어떤 모델·얼마나 생각할지를 고를 수 있습니다. 무료는 대부분 자동입니다.", "cells": {"gpt": {"st": "cond", "line": "입력창 모델 버튼 → 모델 → 사고 수준(Instant~Extra High)", "path": ["입력창 위 모델 이름을 누르면 모델 목록이 열립니다.", "모델을 고르면 사고 수준(Instant·Medium·High·Extra High)을 고릅니다.", "무료는 GPT-5.6 Luna(Instant)만 — 목록에 Sol·Pro는 없습니다."], "out": "같은 질문의 두 가지 답(빠른 답 / 깊게 생각한 답)", "use": "답이 얕게 느껴질 때 사고 수준을 올려 같은 질문을 다시 던져 비교", "apps": ["같은 질문을 Instant와 High로 두 번 던져 차이를 보여 주기", "Free 컨텍스트 27K, Plus 54K — 긴 문서는 잘라 올려야 합니다.", "지능형 UI: 답변이 표·차트로 나오는 경우가 있습니다(설정에서 끌 수 있음)."], "prompt": "이 답을 초등학생에게 설명하듯 다시 써 줘. 먼저 네가 이해한 순서를 3단계로 적고 답해 줘.", "warn": "모델 이름이 계정별로 다르게 보입니다(GPT-6.1·6.2 혼재). 화면에 보이는 이름 그대로 안내하세요.", "pay": "무료는 GPT-5.6 Luna(Instant)만. GPT-6.2와 사고 수준은 Plus부터입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "cond", "line": "입력창 '자동 모드' → 모델(무료는 자동 모드만)", "shot": "gem-model", "path": ["입력창 아래 '자동 모드'를 누르면 모델 목록이 열립니다.", "일상생활 지원(4 Hydrogen)·심층 분석(4 Neon)·코드 및 복잡한 작업(4 Carbon).", "무료 계정은 자동 모드만 선택되고 나머지는 자물쇠입니다."], "out": "모델별 답 비교", "use": "무료는 자동 모드로 충분하다는 것을 먼저 안심시키고, 어려운 작업에서만 유료를 권합니다", "apps": ["유료는 모델과 함께 사고 수준(낮음·중간·높음)을 고릅니다.", "Argon은 Pro 이상에서 쓰는 상위 모델입니다.", "자동 모드는 프롬프트를 보고 모델과 사고 수준을 알아서 고릅니다."], "prompt": "이 문제는 천천히 생각해서 단계별로 풀어 줘. 중간에 검산도 한 번 해 줘.", "warn": "공식 문서마다 Neon·Pro·Argon 표기가 섞여 있습니다. 화면 이름을 기준으로 안내하세요.", "pay": "무료는 자동 모드만. 모델 수동 선택과 사고 수준은 유료부터입니다.", "shot_src": "assets/gemini-mode-selector.png", "shot_cap": "제미나이 모델 선택기. 무료 계정은 자동 모드만 열려 있고 나머지는 잠겨 있습니다. 2026-12-06 서정님 계정.", "badge": "무료 일부"}, "cla": {"st": "cond", "line": "전송 버튼 옆 모델명 → 모델 · 노력 · 사고", "shot": "cla-input", "path": ["입력창 오른쪽 아래 모델명(예: Opus 4.5)을 누릅니다.", "같은 창에서 노력(낮음~최대)과 사고 토글을 정합니다.", "무료는 Sonnet·Haiku만 고를 수 있습니다."], "out": "모델·노력별 답 비교", "use": "같은 질문을 '노력 낮음'과 '높음'으로 두 번 던져 시간과 품질을 비교", "apps": ["노력을 높이면 철저하지만 사용 한도가 빨리 줍니다.", "Fable 5.2·Opus 5.5는 사고를 끌 수 없습니다(항상 켜짐).", "노력은 모델을 바꾸지 않고도 조절되어 강의 시연에 좋습니다."], "prompt": "결론부터 한 줄, 그다음 근거를 3개, 마지막에 반대 의견까지 적어 줘.", "warn": "12월 8일 Sonnet 4.6이 선택기에서 사라집니다. 4.6을 언급하지 마세요.", "pay": "무료는 Sonnet·Haiku만. Opus·Fable은 Pro($20)부터입니다.", "shot_src": "assets/claude-input.png", "shot_cap": "클로드 입력창(Anthropic 공식 도움말 그림). 왼쪽 ＋와 /, 오른쪽 모델 선택기·보내기 버튼의 자리입니다.", "badge": "무료 일부"}}}, {"id": "r3", "icon": "📎", "name": "＋ 버튼 — 파일 · 드라이브 · OneDrive", "note": "세 AI 모두 입력창 왼쪽 ＋에 파일 첨부가 있고, 드라이브는 연결해서 씁니다.", "cells": {"gpt": {"st": "free", "line": "＋ → 사진 추가 · 파일 추가 (한 파일 512MB)", "shot": "gpt-plus", "path": ["입력창 왼쪽 ＋를 누릅니다.", "사진 추가 / 파일 추가 / 웹 검색 / 이미지 생성 / 심층 리서치가 나옵니다.", "Drive는 설정 → 플러그인 → 앱에서 연결한 뒤 대화로 요청합니다."], "out": "요약문 · 비교표 · 전사록 · 차트", "use": "강의계획서·공고문을 한 번에 읽히고 표로 정리할 때", "apps": ["DOCX·XLSX·PPTX·CSV·PDF·오디오까지 올라갑니다(한 파일 512MB).", "오디오 전사는 6분까지, 유료만 됩니다.", "Drive 폴더 링크로 그 폴더를 기준으로 대화를 시작할 수 있습니다."], "prompt": "첨부한 공고문에서 자격요건·강사료·제출서류만 뽑아 표로 정리해 줘. 없는 항목은 '없음'이라고 써 줘.", "warn": "OneDrive는 SharePoint 연결로만 됩니다(개인 OneDrive 불가). 로그아웃 화면엔 5개만 보입니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/gpt-plus-menu.png", "shot_cap": "챗GPT ＋ 메뉴. 사진 추가·웹 검색은 바로 되고, 이미지 생성·심층 리서치·파일 추가는 로그인 뒤에 열립니다. 2026-12-06 직접 캡처.", "badge": "무료 가능"}, "gem": {"st": "free", "line": "＋ → 파일 업로드 · Drive에서 파일 추가 (한 번에 10개)", "shot": "gem-plus", "path": ["입력창 왼쪽 ＋(업로드 및 도구)를 누릅니다.", "파일 업로드 / Drive에서 파일 추가 / 업로드 더보기(Google 포토·노트북).", "한 번에 10개, 파일 100MB, 동영상 1개 2GB·5분까지."], "out": "요약·비교·표 · 스프레드시트는 차트까지", "use": "자료를 여러 개 올려 한 번에 비교표를 만들 때 가장 편합니다", "apps": ["스프레드시트를 올리면 차트 생성·수정까지 합니다.", "노트북을 소스로 붙이면 자료를 계속 기억합니다.", "업로드 더보기 → 코드 가져오기(폴더·GitHub 저장소)도 있습니다."], "prompt": "올린 파일 3개를 비교해서 같은 항목은 하나로, 다른 항목만 표로 보여 줘.", "warn": "Google 포토 연결은 미국 18세 이상만. OneDrive는 제미나이에 없습니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/gemini-plus-menu.png", "shot_cap": "제미나이 ＋(업로드 및 도구) 메뉴. 동영상 만들기에만 자물쇠가 붙어 있습니다. 2026-12-06 서정님 계정.", "badge": "무료 가능"}, "cla": {"st": "free", "line": "＋ → 파일 또는 사진 (500MB · 20개 · PDF 1,000쪽)", "shot": "cla-input", "path": ["입력창 왼쪽 아래 ＋ → 파일 또는 사진 추가.", "끌어다 놓기·붙여넣기도 됩니다.", "Drive·Gmail·Slack은 ＋ → 커넥터에서 연결합니다."], "out": "요약·분석·표·수정본", "use": "PDF가 아주 길 때(1,000쪽) 가장 든든합니다", "apps": ["PDF 100쪽까지는 그림·차트까지 읽고, 101쪽부터는 글자만 읽습니다.", "＋ → GitHub에서 추가로 저장소를 붙여 코드를 묻습니다.", "프로젝트에 넣으면 파일당 30MB·개수 제한 없이 씁니다(대신 글자만)."], "prompt": "이 PDF에서 예산 항목만 뽑아 표로 만들고, 합계가 맞는지 계산 과정도 보여 줘.", "warn": "OneDrive는 Microsoft 365 커넥터(유료)로만 됩니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/claude-input.png", "shot_cap": "클로드 입력창(Anthropic 공식 도움말 그림). 왼쪽 ＋와 /, 오른쪽 모델 선택기·보내기 버튼의 자리입니다.", "badge": "무료 가능"}}}, {"id": "r4", "icon": "🌐", "name": "웹 검색", "note": "셋 다 무료로 됩니다. 다만 켜는 방식과 '알아서 검색'이 다릅니다.", "cells": {"gpt": {"st": "free", "line": "＋ → 웹 검색 켜기, 또는 입력창에 @웹 검색", "path": ["＋ → 웹 검색을 고릅니다(켜짐 표시 확인).", "또는 입력창에 @웹 검색을 입력합니다.", "답변 아래 출처 링크가 붙었는지 확인합니다."], "out": "출처 링크가 붙은 최신 답", "use": "오늘 날씨·행사 일정·최신 공고처럼 바뀌는 정보", "apps": ["내 주변 맛집·병원처럼 지역 기반으로 검색합니다.", "이미지로 쇼핑·가상 착용은 지원 국가에서만 됩니다.", "예약·구매는 판매처에서 끝납니다(챗GPT가 결제하지 않음)."], "prompt": "2026년 12월 기준 창원시 가족센터 겨울 프로그램을 찾아 줘. 신청 기간과 링크를 함께 붙여 줘.", "warn": "출처가 안 붙으면 검색이 꺼진 것입니다. 답변 모양만 보고 판단하지 마세요.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "gem": {"st": "free", "line": "＋ → Google 검색 토글", "path": ["＋ → Google 검색을 켭니다.", "답변에 구글 검색 근거가 붙습니다.", "지도·항공편·YouTube 공개 정보는 자동으로 참조합니다."], "out": "출처 링크가 붙은 최신 답", "use": "구글 생태계 자료(지도·유튜브)와 함께 답을 받고 싶을 때", "apps": ["답변에 유튜브 영상·다이어그램이 함께 나올 수 있습니다(기록 켜짐 필요).", "쇼핑·호텔·항공 정보는 공개 정보로 자동 참조합니다.", "뉴스 요약 태스크와 함께 쓰면 아침 브리핑이 됩니다."], "prompt": "이번 주 창원 지역 축제를 찾아 표로 정리해 줘. 날짜·장소·주차 가능 여부를 함께.", "warn": "기록이 꺼져 있으면 일부 개인화 기능이 제한됩니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "cla": {"st": "free", "line": "새 화면은 자동, 옛 화면은 ＋ → Web search", "path": ["옛 화면: ＋ → Web search를 체크합니다.", "새 화면: 토글이 없고 필요할 때 알아서 검색합니다.", "답변의 인용 표시를 확인합니다."], "out": "출처 링크가 붙은 최신 답", "use": "긴 글을 쓰며 중간중간 사실 확인을 시킬 때", "apps": ["이미지 결과도 함께 보여 줍니다(Bing 제공).", "긴 URL 전문 분석은 컨텍스트를 크게 씁니다.", "과거 대화 검색(유료)과 결합하면 내 자료+웹을 함께 근거로 씁니다."], "prompt": "이 내용이 2026년 12월 기준으로 맞는지 웹에서 확인하고, 틀린 부분만 고쳐 줘. 출처도 붙여 줘.", "warn": "웹 검색 토글이 안 보이면 새 화면입니다. 정상이니 찾지 마세요.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}}}, {"id": "r5", "icon": "🔎", "name": "심층 리서치 (Deep Research)", "note": "'검색'이 아니라 '보고서 한 편'을 맡기는 기능입니다. 위치와 요금이 셋 다 다릅니다.", "cells": {"gpt": {"st": "cond", "line": "＋ → 심층 리서치, 또는 /DeepResearch", "shot": "gpt-plus", "path": ["＋ → 심층 리서치(로그인 필요).", "또는 입력창에 /DeepResearch를 입력합니다.", "리서치 계획안을 검토·수정한 뒤 시작합니다."], "out": "목차·출처·활동 기록이 있는 보고서 · Markdown / Word / PDF", "use": "한 편의 근거 있는 보고서가 필요할 때(30분~)", "apps": ["특정 사이트만 우선하도록 쉼표로 여러 개 지정할 수 있습니다.", "연결한 Drive·SharePoint 문서를 출처로 넣습니다.", "진행 중에 중단하거나 출처를 조정할 수 있습니다."], "prompt": "지역 복지관의 2027년 겨울 프로그램 5개를 조사해 표로 정리하고, 각 프로그램의 신청 방법과 출처 링크를 붙여 줘.", "warn": "무료는 한도가 제한적입니다. 초기화는 첫 사용일 기준 30일 주기.", "pay": "무료는 한도가 제한적이고, 첫 사용일 기준 30일 주기로 초기화됩니다.", "shot_src": "assets/gpt-plus-menu.png", "shot_cap": "챗GPT ＋ 메뉴. 사진 추가·웹 검색은 바로 되고, 이미지 생성·심층 리서치·파일 추가는 로그인 뒤에 열립니다. 2026-12-06 직접 캡처.", "badge": "무료 일부"}, "gem": {"st": "free", "line": "＋ → 도구 더보기 → Deep Research", "shot": "gem-tools", "path": ["＋ → 도구 더보기를 누릅니다.", "Deep Research를 고릅니다.", "질문 → 조사 계획서 수정 → 조사 시작(보통 5~10분)."], "out": "출처 붙은 보고서 · Docs 내보내기 · AI 오디오 오버뷰로 듣기", "use": "무료로 보고서까지 받고 싶을 때 — 셋 중 유일하게 무료입니다", "apps": ["소스에 Gmail·Drive·노트북을 추가합니다(Workspace 연결 필요).", "완성된 보고서를 캔버스에서 인포그래픽·웹페이지로 바꿉니다.", "Ultra는 보고서에 차트·시뮬레이터를 넣습니다."], "prompt": "지역 복지관의 2027년 겨울 프로그램 5개를 조사해 표로 정리하고, 각 프로그램의 신청 방법과 출처 링크를 붙여 줘.", "warn": "무료도 되지만 붐빌 때는 제한될 수 있습니다. 완료 알림은 채팅 목록 옆에 표시됩니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/gemini-tools-more.png", "shot_cap": "제미나이 도구 더보기. Deep Research·가이드 학습이 여기 숨어 있습니다. 2026-12-06 서정님 계정.", "badge": "무료 가능"}, "cla": {"st": "paid", "line": "＋ → 연구 (Pro부터)", "path": ["＋ → 연구(파란 표시등)를 고릅니다. /deep-research도 됩니다.", "여러 출처를 1~3분 오가며 조사합니다.", "결과가 아티팩트로 열려 문서·슬라이드로 이어집니다."], "out": "출처 붙은 심층 보고서", "use": "조사 결과를 바로 문서·슬라이드로 이어 붙일 때", "apps": ["Research는 켜 둔 커넥터(Gmail·Drive)를 자동으로 사용합니다.", "모바일에서 시작하면 웹만 검색합니다 — 웹이나 데스크톱에서 시작하세요.", "모델은 Opus 5.5를 씁니다."], "prompt": "우리 기관 3년치 사업 보고서를 근거로 다음 사업 제안서의 근거 자료를 정리해 줘.", "warn": "유료 전용입니다. 무료 계정에는 메뉴가 보여도 실행되지 않습니다.", "pay": "Pro($20)부터. 무료 계정에는 메뉴가 보여도 실행되지 않습니다.", "shot_src": "", "shot_cap": "", "badge": "유료 전용"}}}, {"id": "r6", "icon": "🎨", "name": "이미지 생성 · 화풍 · 부분편집 · GIF", "note": "그림은 챗GPT·제미나이 둘입니다. 클로드는 그림 대신 도식을 그립니다.", "cells": {"gpt": {"st": "free", "line": "사이드바 이미지 → 만들기 / ＋ → 이미지 생성", "shot": "gpt-plus", "path": ["왼쪽 사이드바 이미지 → 만들기.", "가로세로 비율을 고르고 설명을 넣습니다.", "부분 수정: 이미지를 열고 댓글 도구 → 바꿀 곳 클릭 → 보내기."], "out": "PNG · 움직이는 GIF · 부분 수정본", "use": "카드뉴스·포스터·로고 시안, 사진에서 한 곳만 고치기", "apps": ["화풍: 수채화·3D·실사·만화를 문장으로 지정합니다.", "비율: 정사각·가로·세로 선택.", "부분 수정: 댓글로 바꿀 곳만 찍어 요청합니다.", "기존 사진 변형: 사진을 올리고 배경·옷·머리를 바꿉니다.", "GIF: “반복 재생되는 GIF로 만들어 줘”.", "글자 넣기·배경 투명도 지시할 수 있습니다."], "prompt": "12월 가족센터 행사 안내 카드뉴스 1장. 정사각형, 연한 하늘색 배경, 큰 제목 '겨울 마음쉼터', 아래 '12월 20일 오후 2시 · 1층 강당'. 글자는 또렷하게, 여백은 넉넉하게.", "warn": "선택한 곳 바깥도 바뀔 수 있고, 올린 GIF는 편집되지 않습니다. 사고 기반 이미지는 Plus부터.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/gpt-plus-menu.png", "shot_cap": "챗GPT ＋ 메뉴. 사진 추가·웹 검색은 바로 되고, 이미지 생성·심층 리서치·파일 추가는 로그인 뒤에 열립니다. 2026-12-06 직접 캡처.", "badge": "무료 가능"}, "gem": {"st": "free", "line": "＋ → 이미지 만들기 / 사이드바 이미지", "shot": "gem-images", "path": ["사이드바 이미지 또는 ＋ → 이미지 만들기.", "비율 1:1·9:16·3:4·4:3·16:9 → 형식 이미지/GIF.", "템플릿 30종 이상 중 하나를 고르고 설명을 넣습니다."], "out": "이미지(무료 1K·유료 2K) · 약 3초 GIF · 합성 이미지", "use": "템플릿으로 분위기를 빨리 잡고 싶을 때", "apps": ["화풍: 템플릿(페인트·수채화·3D·점토·라벤더 등)으로 즉시 지정.", "비율 5종 + 형식 GIF(한국 포함).", "부분 수정: 라이브러리 → 이미지 → 이미지 아래 채팅으로 요청.", "여러 사진 합치기, 내 사진을 다른 장면에 넣기.", "아바타를 만들어 매번 사진을 올리지 않기(유료 계정)."], "prompt": "우리 센터 겨울 프로그램 포스터. 파스텔 민트 배경, 눈사람과 따뜻한 조명, 제목 '겨울 마음쉼터', 아래에 '12월 20일 오후 2시'. 9:16 세로.", "warn": "이미지 생성은 13세, 편집은 18세 이상. GIF는 일부 국가만 되는데 한국은 포함입니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "assets/gemini-images-page.png", "shot_cap": "제미나이 이미지 화면. 설명창 아래에 비율·형식, 그 아래에 템플릿 카드가 이어집니다. 2026-12-06 서정님 계정.", "badge": "무료 가능"}, "cla": {"st": "no", "line": "없음 — 도식·차트만 (HTML/SVG)", "path": ["대화에 “이 내용을 순서도로 그려 줘”라고 요청합니다.", "오른쪽 아티팩트 패널에 도식이 뜹니다(웹·데스크톱 베타).", "복사하거나 다운로드해 슬라이드에 붙입니다."], "out": "SVG/HTML 도식 · 차트 · 인터랙티브 시각자료", "use": "절차도·개념도·비교표를 그림처럼 정리할 때", "apps": ["브랜드 색·글꼴을 디자인 시스템으로 입힐 수 있습니다.", "도식을 독립형 HTML로 내보내 링크로 공유합니다.", "표·차트는 연결한 앱 데이터로 그립니다(자동 갱신은 안 됨)."], "prompt": "강의 신청 절차 5단계를 한 장 순서도로 그려 줘. 각 단계는 둥근 사각형, 화살표로 연결, 단계 이름은 한국어로. 색은 민트와 라벤더 파스텔로.", "warn": "“그림 그려 줘”라고 하면 도형·색 블록만 나옵니다. 사진·삽화는 챗GPT·제미나이로.", "pay": "해당 없음 — 이미지 생성 기능 자체가 없습니다. 도식은 무료로 됩니다.", "shot_src": "", "shot_cap": "", "badge": "미지원"}}}, {"id": "r7", "icon": "🎬", "name": "동영상 생성", "note": "영상은 제미나이만, 그것도 유료입니다. 챗GPT는 Sora가 끝나 GIF만, 클로드는 코드 애니메이션뿐입니다.", "cells": {"gpt": {"st": "no", "line": "없음 (Sora 2026-04-26 종료)", "path": ["챗GPT에는 영상 생성 메뉴가 없습니다.", "대신 “반복 재생되는 GIF로 만들어 줘”라고 합니다.", "GIF는 저장·공유됩니다."], "out": "움직이는 GIF(영상 파일 아님)", "use": "짧게 움직이는 그림으로 수업 자료에 생기를 줄 때", "apps": ["이미지를 3초 움직이는 GIF로 만들어 카드뉴스에 붙입니다.", "영상이 꼭 필요하면 제미나이로 넘어갑니다."], "prompt": "이 카드뉴스를 3초쯤 움직이는 GIF로 만들어 줘. 글자는 그대로 두고 눈만 내려오게.", "warn": "Sora 웹·앱은 2026-04-26 종료됐습니다. 옛 자료의 Sora 안내는 지우세요.", "pay": "해당 없음 — Sora가 종료되어 영상 생성 기능이 없습니다.", "shot_src": "", "shot_cap": "", "badge": "미지원"}, "gem": {"st": "paid", "line": "＋ → 동영상 만들기 (무료는 자물쇠)", "path": ["＋ → 동영상 만들기를 누릅니다(무료 계정은 자물쇠).", "Google AI Plus 이상에서 열립니다.", "텍스트 또는 이미지(5장)+영상(1개)으로 시작합니다."], "out": "3~10초 MP4(Ultra 15초) · 약 3초 GIF", "use": "짧은 홍보 영상·움직이는 포스터", "apps": ["이미지→영상, 영상→영상 편집(멀티턴).", "GIF 3초, 아바타로 내 모습을 등장시킵니다.", "비율 선택·템플릿, 이어 붙여 길이 연장."], "prompt": "우리 센터 겨울 프로그램 5초 홍보 영상. 눈 내리는 창가, 따뜻한 조명, 마지막에 '12월 20일 오후 2시' 글자.", "warn": "Gemini 앱의 영상은 Omni 1.2 Flash입니다. Veo는 구글 포토·Flow 쪽 표기라 앱에서 찾으면 없습니다.", "pay": "Google AI Plus(₩7,500/월)부터 열립니다.", "shot_src": "", "shot_cap": "", "badge": "유료 전용"}, "cla": {"st": "no", "line": "없음 (Motion은 Team·Enterprise 전용)", "path": ["영상 생성 메뉴가 없습니다.", "코드 애니메이션 Motion(베타)은 Team·Enterprise 전용입니다.", "실사 영상은 만들지 않습니다."], "out": "MP4(코드 애니메이션, 해당 요금제만)", "use": "숫자·차트가 움직이는 설명 영상이 필요할 때(기업 계정)", "apps": ["보고서 핵심 3개를 30초 애니메이션으로 만듭니다.", "단어·숫자만 바꿔 다시 만들 수 있습니다."], "prompt": "이 보고서 핵심 3개를 30초 애니메이션으로 만들어 줘. 숫자는 천천히 올라가게.", "warn": "개인 요금제에서는 쓸 수 없습니다. 강의에서는 '클로드는 영상 없음'으로 정리하세요.", "pay": "해당 없음 — Motion은 Team·Enterprise 계약 전용입니다.", "shot_src": "", "shot_cap": "", "badge": "미지원"}}}, {"id": "r8", "icon": "🎵", "name": "음악 생성", "note": "소리까지 나오는 것은 제미나이뿐입니다. 챗GPT는 가사, 클로드는 상담 수준입니다.", "cells": {"gpt": {"st": "cond", "line": "가사·코드만, 소리 파일은 없음", "path": ["대화에 “가사를 써 줘”라고 요청합니다.", "곡 구조·코드 진행·편곡 조언을 함께 요청합니다.", "소리는 다른 도구로 만듭니다."], "out": "가사 · 구성안 · 코드 제안(오디오 파일 없음)", "use": "행사 노래 가사를 먼저 잡을 때", "apps": ["동요·행사송 가사를 3가지 말투로 받아 비교합니다.", "코드 진행·템포·편곡 포인트를 제안받습니다.", "녹음 파일을 올리면 전사·요약은 됩니다(6분, 유료)."], "prompt": "행사 오프닝 송 가사를 써 줘. 2절과 후렴 반복, 따뜻한 말투. 코드는 C-G-Am-F로 제안해 줘.", "warn": "MP3·WAV를 만들지 못합니다. “노래 만들어 줘”라고 하면 가사만 나옵니다.", "pay": "무료로 가사·코드까지. 소리 파일은 원래 만들지 않습니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "free", "line": "＋ → 음악 만들기 (Lyria)", "path": ["＋ → 음악 만들기를 누릅니다.", "길이(짧게/전체)·보컬 유무·장르를 고릅니다.", "설명을 넣고 생성 → MP3·MP4로 다운로드."], "out": "커버 이미지가 붙은 MP3 · MP4", "use": "행사 오프닝·배경 음악을 직접 만들 때", "apps": ["보컬 있는 노래와 연주곡을 고를 수 있습니다.", "장르·분위기 지정, 가사 직접 넣기.", "이미지·영상을 첨부해 분위기를 참고시킵니다.", "완성곡을 공유 링크로 바로 보냅니다."], "prompt": "겨울 행사 오프닝에 쓸 밝은 노래. 여성 보컬, 어쿠스틱 기타와 가벼운 피아노, 1분, 한국어 가사. 주제는 '함께하는 겨울'.", "warn": "무료는 약 1분. 2~3분 전체 곡은 모델을 Pro로 바꿔야 합니다(유료). AI 생성 워터마크가 들어갑니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "cla": {"st": "no", "line": "없음 — 가사·코드 상담만", "path": ["음악 생성 기능이 없습니다(도움말 검색에도 없음).", "가사·코드 상담은 됩니다.", "소리는 제미나이로 넘깁니다."], "out": "가사 · 구성 조언만", "use": "가사를 문서로 정리하며 다듬을 때", "apps": ["가사를 문서·슬라이드로 정리합니다.", "행사 순서에 맞춰 가사 길이를 조절합니다."], "prompt": "행사 송 가사를 3절로 다듬고, 부르기 쉬운 발음으로 표시해 줘.", "warn": "소리 파일은 만들 수 없습니다. 음악은 제미나이로 안내하세요.", "pay": "해당 없음 — 음악 생성 기능이 없습니다.", "shot_src": "", "shot_cap": "", "badge": "미지원"}}}, {"id": "r9", "icon": "📖", "name": "동화책 (스토리북)", "note": "제미나이는 전용 '스토리북'이 있고, 둘은 글+그림을 직접 조립합니다.", "cells": {"gpt": {"st": "cond", "line": "전용 기능 없음 — 글 + 그림 + 페이지 조합", "path": ["이야기를 10장으로 나눠 씁니다.", "장면마다 그림 설명(프롬프트)을 만듭니다.", "이미지를 한 장씩 생성 → 글쓰기 블록에서 글 다듬기.", "스페이스 페이지로 묶어 PDF로 내보냅니다."], "out": "PDF · PPTX 그림책(직접 조립)", "use": "그림체를 내 마음대로 잡고 싶을 때", "apps": ["같은 주인공이 유지되도록 그림 설명에 외형을 고정합니다.", "페이지마다 글 길이를 맞춰 읽기 좋게 만듭니다.", "표지·본문 서식을 템플릿으로 통일합니다."], "prompt": "6세용 10쪽 그림 동화를 만들어 줘. 장면별로 ① 본문 한 줄 ② 그림 설명(영문 프롬프트)을 표로 정리해 줘.", "warn": "한 번에 책으로 나오지 않습니다. 40분 이상 잡으세요.", "pay": "무료로 됩니다(이미지 한도만 차등). 대신 조립에 40분 이상 걸립니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "free", "line": "Gem 아래 스토리북 (10~12쪽)", "path": ["왼쪽 Gem 아래 스토리북(없으면 Gem 탐색).", "이야기를 적고 제출하면 오른쪽 패널에서 열립니다.", "다시 생성·듣기·인쇄/PDF·공개 링크 공유."], "out": "표지+본문 10~12쪽 · 읽어 주는 음성 · PDF", "use": "읽어 주기까지 되는 그림책을 10분 안에", "apps": ["듣기: 목소리를 바꿔 가며 읽어 줍니다.", "전체 화면·페이지 넘김으로 수업 시연.", "공개 링크로 학부모·수강생에게 보냅니다.", "사진을 올린 뒤 '스토리북 만들기'로 시작할 수도 있습니다."], "prompt": "겨울에 길을 잃은 아기 고양이가 따뜻한 집을 찾는 10쪽 그림 동화. 6세 대상, 문장은 한 줄씩, 그림은 파스텔 수채화.", "warn": "영어로 시작하려면 프롬프트에 'storybook'을 넣어야 합니다. 만 18세 이상.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "cla": {"st": "cond", "line": "글·레이아웃만, 그림은 업로드", "path": ["문서·슬라이드 템플릿으로 페이지 레이아웃을 잡습니다.", "그림은 다른 도구로 만들어 업로드합니다.", "표지·본문 서식을 정리해 PDF·PPTX로 내보냅니다."], "out": "PDF · PPTX(그림은 직접)", "use": "이미 만든 그림을 책으로 엮을 때", "apps": ["같은 레이아웃을 페이지마다 복제합니다.", "디자인 시스템으로 글꼴·색을 통일합니다.", "페이지 번호·여백을 규칙적으로 잡아 인쇄에 맞춥니다."], "prompt": "이 10장 이야기를 그림책 페이지 레이아웃으로 잡아 줘. 왼쪽은 그림 자리, 오른쪽은 두 줄 글, 아래에 페이지 번호.", "warn": "삽화를 그려 주지 않습니다. 그림은 챗GPT·제미나이에서 만들어 올리세요.", "pay": "무료로 레이아웃까지. 그림은 직접 올려야 합니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}}}, {"id": "r10", "icon": "🖼️", "name": "캔버스 · 아티팩트 · 스페이스 (문서/웹/슬라이드)", "note": "이름이 셋 다 다르지만 '대화 옆에서 문서·슬라이드를 고치는 창'입니다.", "cells": {"gpt": {"st": "cond", "line": "글쓰기 블록·코드 블록 / Work / 스페이스", "path": ["답변에서 글쓰기 블록으로 바로 고칩니다.", "문서·슬라이드는 Work에서 “ChatGPT 슬라이드를 만들어 줘”.", "스페이스에 페이지로 저장합니다(Plus부터 순차)."], "out": "문서 · 슬라이드(PPTX·PDF·Google Slides) · 웹페이지", "use": "문서와 슬라이드를 한 번에 만들 때", "apps": ["코드 블록에서 HTML·React 미리보기, 파이썬 실행.", "@Documents·@Presentations 템플릿 갤러리.", "참조 파일로 우리 기관 양식을 그대로 따르게 합니다."], "prompt": "가족센터 겨울 프로그램 안내를 6장 슬라이드로. 1장 표지, 2~5장 프로그램, 6장 신청 방법. 사진 자리는 비워 두고 글씨는 크게.", "warn": "‘캔버스’는 2026-06-01 종료 — 초보자에게는 '글쓰기 블록'으로. 무료는 공유 슬라이드 열람이 안 됩니다.", "pay": "글쓰기 블록은 무료. 슬라이드·스페이스는 Plus부터입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "free", "line": "＋ → Canvas (문서·앱·슬라이드·코드)", "path": ["＋ → Canvas를 고르고 “슬라이드로 만들어 줘”처럼 형식까지 적습니다.", "오른쪽 패널에서 직접 고칩니다(버전·길이·어조).", "만들기 → 퀴즈·인포그래픽·웹페이지·LaTeX·오디오 오버뷰."], "out": "문서 · 슬라이드 · 웹페이지 · 퀴즈 · 인포그래픽", "use": "문서 하나로 슬라이드·퀴즈까지 파생시킬 때", "apps": ["길이 변경·어조 변경(친근함·정중함).", "선택 후 질문·수정 제안.", "AI 오디오 오버뷰로 같은 내용을 팟캐스트처럼 듣습니다."], "prompt": "가족센터 겨울 프로그램 안내를 6장 슬라이드로 만들어 줘. 사진 자리는 비워 두고 글씨는 크게.", "warn": "슬라이드→PPTX 내보내기 버튼은 화면마다 다릅니다. 없으면 Docs로 내보낸 뒤 PPT로 저장하세요.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "cla": {"st": "free", "line": "아티팩트 7종 템플릿", "path": ["입력창 위 출력에서 템플릿을 고릅니다.", "또는 대화에서 “문서로 만들어 줘”.", "아티팩트 탭에서 타일을 골라 빈 캔버스로 시작합니다."], "out": "문서·슬라이드·디자인(무료) / 데이터·시트·화이트보드(Pro) / Motion(기업)", "use": "문서·슬라이드·디자인을 대화 옆에서 바로 고칠 때", "apps": ["내보내기: Word·PDF·MD·Google Docs / PPTX·PDF·Slides.", "화면에서 직접 편집 + 인라인 댓글.", "디자인 시스템(브랜드 색·글꼴)을 입힙니다.", "아티팩트를 데스크톱 앱으로 설치(베타)."], "prompt": "이 계획을 6장 발표 자료로 만들어 줘. 각 장 제목은 12자 안, 본문은 3줄, 색은 민트·라벤더.", "warn": "Free는 링크 공유 불가. claude.ai/design 주소는 12월 14일 종료 — 아티팩트로 안내하세요.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}}}, {"id": "r11", "icon": "🗂️", "name": "프로젝트 · 지침 · 메모리", "note": "기관별 자료와 말투를 저장해 두는 곳입니다. 이름만 다르고 목적은 같습니다.", "cells": {"gpt": {"st": "cond", "line": "사이드바 프로젝트 + 설정의 지침·메모리", "path": ["사이드바 프로젝트 → ＋ → 이름·아이콘·색.", "파일·Drive 링크·Slack 링크를 소스로 추가합니다.", "프로젝트 지침을 쓰면 대화가 그 지침을 먼저 따릅니다."], "out": "기관별 작업방(자료 + 지침)", "use": "같은 기관 강의를 반복 준비할 때", "apps": ["맞춤 지침은 Free 1,500자 / 유료 5,000자.", "메모리에서 '이걸 기억해'를 확인·삭제합니다.", "메모리를 지워도 원본 대화는 남습니다 — 개인정보 교육 포인트."], "prompt": "이 프로젝트에서는 항상 존댓말로, 표는 3열 이하로, 마지막에 '확인할 점' 3개를 붙여 줘.", "warn": "GPTs(맞춤형 GPT)는 12월 11일 종료 — 기존 대화는 남고 새로 만들기는 안 됩니다.", "pay": "프로젝트는 무료도 됩니다(5파일·5명). 지침은 1,500자, 메모리는 제한적입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "cond", "line": "노트북 + 맞춤설정의 스킬 · 개인 인텔리전스", "path": ["사이드바 새 노트북 → 소스(파일·Drive·링크) 추가.", "맞춤설정 → 스킬 탭에서 나만의 지침을 저장합니다.", "채팅에서 @스킬 · @앱으로 호출합니다."], "out": "소스를 기억하는 작업방", "use": "자료를 계속 넣어 두고 묻는 창고가 필요할 때", "apps": ["소스 최대 600개(요금제별).", "노트북 '요청 사항'으로 말투를 고정합니다.", "Gem은 2026년 11월부터 스킬로 전환 중 — 'Gem=스킬의 옛 이름'."], "prompt": "이 노트북에서는 우리 기관 자료만 근거로 답하고, 모르면 모른다고 말해 줘.", "warn": "개인 인텔리전스는 Labs 토글 상태에 따라 보이거나 안 보입니다.", "pay": "노트북은 무료 포함. 소스 개수와 쓸 수 있는 모델이 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "cla": {"st": "free", "line": "프로젝트 5개 + 지침 + 메모리", "path": ["사이드바 프로젝트 → 새 프로젝트.", "파일을 올리고 프로젝트 지침을 씁니다.", "설정 → Your Claude → 지침에 계정 공통 지침을 둡니다."], "out": "프로젝트별 자료 + 지침", "use": "기관별로 자료와 말투를 고정할 때", "apps": ["대화 검색(과거 채팅 참조)은 유료입니다.", "한 대화만 메모리 끄기: ＋ → 메모리 해제.", "시크릿 채팅은 기록에 남지 않습니다."], "prompt": "이 프로젝트 답변은 항상 결론 → 근거 → 다음 할 일 순서로, 표는 3열 이하로 써 줘.", "warn": "Free는 프로젝트 5개까지, 공유는 안 됩니다. 프로젝트 새 버전은 Pro 이상 베타.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}}}, {"id": "r12", "icon": "🔌", "name": "플러그인 · 커넥터 · 앱 연동 (Canva 등)", "note": "드라이브·슬랙·노션 같은 서비스를 AI 안으로 부르는 기능입니다.", "cells": {"gpt": {"st": "cond", "line": "＋ → 플러그인 / 설정 → 플러그인 → 앱", "path": ["사이드바 플러그인 → 디렉터리를 엽니다.", "설정 → 플러그인 → 앱 → 설치 → 계정 연결·권한 승인.", "대화에서 @앱이름 또는 이름으로 호출합니다."], "out": "연결한 서비스 자료로 답·작업", "use": "드라이브·슬랙·노션 자료를 근거로 답하게 할 때", "apps": ["권한 4단계(항상 묻기 ~ 모든 작업 허용).", "Drive 폴더로 대화를 시작합니다.", "Canva·Notion·Slack·GitHub·Box·Dropbox 연결."], "prompt": "Drive에서 '2026 강의계획서' 폴더를 찾아 최신 파일 3개를 요약해 줘.", "warn": "Free는 플러그인이 제한적이고 플러그인 만들기·공유는 유료입니다. OneDrive는 SharePoint로만.", "pay": "연결 앱은 무료도 일부 됩니다. 플러그인 만들기·공유는 유료입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "cond", "line": "＋ → @ 로 호출, 맞춤설정 → 커넥터", "path": ["맞춤설정 → 커넥터 탭 → 앱을 추가합니다.", "채팅에서 @앱이름 또는 @스킬로 부릅니다.", "해제는 더보기 → 연결 해제."], "out": "Workspace·노트북·GitHub 자료로 답", "use": "Gmail·Drive·일정까지 한 번에 물을 때", "apps": ["Workspace: 메일 요약·답장 초안·일정 생성.", "한국 실사용: Workspace·Notebook·GitHub·YouTube Music.", "Canva·Spotify 등은 미국·영어 중심이라 한국에선 제한적입니다."], "prompt": "내 Gmail에서 이번 주 강의 의뢰 메일만 찾아 표로 정리해 줘. 날짜·기관·강사료를 뽑아 줘.", "warn": "기록이 꺼져 있으면 Workspace 연결이 동작하지 않습니다.", "pay": "Workspace·GitHub 연결은 무료 포함. Canva 등은 지역 제한이 있습니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "cla": {"st": "cond", "line": "＋ → 커넥터 · 스킬 (플러그인은 유료)", "path": ["＋ → 커넥터 → 커넥터 관리 → ＋.", "서비스를 고르고 권한을 승인합니다.", "＋ → 스킬, 또는 / 로 저장한 절차를 부릅니다."], "out": "연결한 앱 데이터로 답·작업", "use": "내 드라이브·메일을 근거로 문서를 쓸 때", "apps": ["Gmail·Drive·Calendar·Notion·Slack·Canva·Figma.", "원본 권한을 그대로 물려받습니다(못 보는 파일은 클로드도 못 봄).", "플러그인은 유료, 스킬·커넥터는 무료."], "prompt": "Drive에서 지난달 강의계획서를 찾아 요약하고, 빠진 항목을 알려 줘.", "warn": "무료는 커넥터 1개까지. Microsoft 365 커넥터는 유료입니다.", "pay": "스킬과 커넥터 1개는 무료. 플러그인은 유료입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}}}, {"id": "r13", "icon": "⏰", "name": "예약 작업 · 사이트(Sites) · 코드", "note": "'알아서 반복'과 '웹·코드 만들기'입니다. 셋 다 유료 문턱이 있습니다.", "cells": {"gpt": {"st": "cond", "line": "사이드바 예약됨 · Sites · Codex", "path": ["사이드바 예약됨 → 새 작업.", "“매주 월요일 9시에 …”라고 말해도 만들어 줍니다.", "Sites는 Plus부터, 코드는 Codex·코드 블록."], "out": "정해진 시각에 도는 작업 · 웹사이트 · 코드", "use": "매주 반복되는 브리핑·모니터링을 맡길 때", "apps": ["Free 3개(1일 1회) / Plus 5개(1시간 간격).", "이벤트 기반 작업(메일·슬랙·깃허브 트리거)은 유료.", "Sites로 간단한 안내 페이지를 게시합니다."], "prompt": "매주 월요일 아침 9시에 이번 주 강의 일정과 준비물을 정리해 알려 줘.", "warn": "Free는 가격표상 불가, 기능 문서는 1일 1회 — 화면에서 확인해 안내하세요.", "pay": "Free는 3개·1일 1회, Plus는 5개·1시간 간격. Sites는 Plus부터입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "gem": {"st": "cond", "line": "＋ → 태스크 / 사이드바 예약 (예약은 유료 표기)", "path": ["입력창의 채팅/태스크 토글 → 태스크.", "사이드바 예약(베타) → 예약 태스크 만들기.", "일정·계획·빈도·시간·종료를 정합니다."], "out": "PDF·문서·시트·PPT 파일 생성 · 브라우저 조작", "use": "받은편지함 정리·가격 모니터링을 맡길 때", "apps": ["결과 파일(.pdf/.docx/.xlsx/.pptx)을 바로 받습니다.", "로그인 등 민감한 단계는 사용자에게 인계합니다.", "Canvas 코드로 간단한 웹앱을 만듭니다."], "prompt": "매주 금요일 오후에 이번 주 강의 후기를 정리해 문서로 만들어 줘.", "warn": "요금표는 예약을 유료로 표시합니다. 무료 계정에 메뉴가 보여도 실행 여부는 확인되지 않았습니다.", "pay": "태스크는 무료, 예약은 요금표상 유료. 동영상·모델도 Plus부터입니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "cla": {"st": "paid", "line": "예약됨 · Claude Code (Pro부터)", "path": ["아무 대화에서 “매주 월요일 9시에 …”라고 합니다.", "Claude가 이름·주기·지시를 제안 → 예약을 누릅니다.", "사이드바 예약됨에서 관리합니다."], "out": "클라우드에서 도는 반복 작업", "use": "컴퓨터가 꺼져 있어도 돌아가는 반복 업무", "apps": ["매시간·매일·매주·평일 주기.", "Cowork: 병렬 서브에이전트·완성 파일.", "Code: 터미널·IDE에서 코드 작업."], "prompt": "매주 월요일 9시에 지난주 대화에서 결정된 일만 뽑아 3줄로 정리해 줘.", "warn": "예약·Cowork·Code 모두 유료입니다. Free에는 메뉴가 없습니다.", "pay": "예약·Cowork·Code 모두 Pro($20)부터입니다.", "shot_src": "", "shot_cap": "", "badge": "유료 전용"}}}, {"id": "r14", "icon": "🎙️", "name": "음성 · 라이브 · 모바일/카톡", "note": "말로 묻고 듣는 기능입니다. 제미나이 Live는 휴대폰 앱 전용이라는 점이 핵심입니다.", "cells": {"gpt": {"st": "free", "line": "입력창 마이크(받아쓰기) · Live · 카카오톡", "path": ["입력창 오른쪽 마이크 = 받아쓰기(말이 글로 들어옴).", "음성 모드(Live)는 앱·웹에서 대화형으로.", "한국은 카카오톡 채팅 탭의 ChatGPT 버튼으로도 씁니다."], "out": "말→글 받아쓰기 · 음성 대화 · 카톡 답변", "use": "이동 중 손이 없을 때, 어르신 대상 실습", "apps": ["한국어 목소리 햇살·한울.", "카톡에서 카카오맵·선물하기 도구 사용.", "'소리 내어 읽기'로 답변을 듣습니다."], "prompt": "지금 내가 말한 내용을 회의록 형식으로 정리해 줘. 결정된 것과 할 일을 나눠서.", "warn": "12월 11일 고급·표준 음성 종료 → GPT-Live로 통일. 영상·화면 공유는 아직 미지원.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}, "gem": {"st": "cond", "line": "모바일 앱 Live · 웹 마이크는 받아쓰기", "path": ["휴대폰 Gemini 앱 → 아래 Live 탭(또는 왼쪽으로 스와이프).", "카메라·화면을 공유하며 대화합니다.", "웹의 마이크는 받아쓰기(딕테이션)입니다."], "out": "음성 대화 · 실시간 화면 설명", "use": "현장에서 카메라로 보여 주며 물어볼 때", "apps": ["백그라운드 대화·잠금 화면 유지.", "시각 보조 가이드(작은 글씨·주변을 읽어 줌).", "Live Translate는 구글 번역 앱·Meet 쪽 기능입니다."], "prompt": "지금 보이는 안내문을 읽고, 신청 방법만 세 줄로 알려 줘.", "warn": "웹에서는 Live가 안 됩니다. 통역은 구글 번역 앱의 실시간 번역을 쓰세요.", "pay": "Live는 무료도 됩니다(휴대폰 앱). 웹에서는 받아쓰기만 됩니다.", "shot_src": "", "shot_cap": "", "badge": "무료 일부"}, "cla": {"st": "free", "line": "음파 아이콘 음성 모드 · 마이크 받아쓰기", "path": ["입력창 오른쪽 음파 아이콘 = 음성 모드.", "마이크 = 받아쓰기(한국어 포함).", "애플워치에서도 음성 대화."], "out": "음성 대화 · 말→글", "use": "이동 중 메모를 말로 남길 때", "apps": ["음성 모드에서 말로 묻고 답을 음성으로 듣습니다.", "받아쓰기 언어 26개(한국어 포함).", "시크릿 채팅으로 기록 없이 말로 상담합니다."], "prompt": "내가 말하는 대로 강의안 목차를 잡아 줘. 한 줄씩 끊어서.", "warn": "음성 모드는 전 요금제지만 사용 한도를 함께 씁니다.", "pay": "무료로 됩니다. 한도만 요금제에 따라 다릅니다.", "shot_src": "", "shot_cap": "", "badge": "무료 가능"}}}], "ai": [{"key": "gpt", "name": "챗GPT", "short": "GPT", "color": "gpt"}, {"key": "gem", "name": "제미나이", "short": "GEM", "color": "gem"}, {"key": "cla", "name": "클로드", "short": "CLA", "color": "cla"}], "badge": {"free": "무료 가능", "cond": "무료 일부", "paid": "유료 전용", "no": "미지원"}, "stamp": "2026년 12월 6일 기준"};</script>
+<script>
+
+(function(){
+  var LAB = window.__LAB__;
+  var ROWS = LAB.rows, AI = LAB.ai, BADGE = LAB.badge, STAMP = LAB.stamp;
+  var IDX = {}, ORDER = [];
+  ROWS.forEach(function(r,i){
+    IDX[r.id] = r; r.no = i+1;
+    AI.forEach(function(a){ ORDER.push([r.id, a.key]); });
+  });
+  function findCell(r,a){ return IDX[r] ? IDX[r].cells[a] : null; }
+  function aiName(k){ for (var i=0;i<AI.length;i++){ if(AI[i].key===k) return AI[i].name; } return k; }
+  function aiByKey(k){ for (var i=0;i<AI.length;i++){ if(AI[i].key===k) return AI[i]; } return AI[0]; }
+
+  var sheet = document.getElementById('sheet');
+  var detail = document.getElementById('detail');
+  var empty = document.getElementById('empty');
+  var hint = document.getElementById('hint');
+  var sel = null, lastCell = null;
+
+  /* ---------------- 1단계: 요약 시트 ---------------- */
+  function markPressed(){
+    document.querySelectorAll('.cell').forEach(function(b){
+      var on = !!sel && b.dataset.r===sel[0] && b.dataset.a===sel[1];
+      b.setAttribute('aria-pressed', on ? 'true':'false');
+    });
+  }
+  function openSheet(r,a){
+    var c = findCell(r,a); if(!c) return;
+    sel=[r,a];
+    markPressed();
+    var dot = document.getElementById('sheetDot');
+    dot.className = 'dot d-' + a;
+    document.getElementById('sheetAi').textContent = aiName(a);
+    document.getElementById('sheetNo').textContent = IDX[r].no + '번째 메뉴';
+    document.getElementById('sheetName').textContent = IDX[r].name;
+    var sbd = document.getElementById('sheetBd');
+    sbd.className = 'bd b-' + c.st;
+    sbd.textContent = c.badge;
+    document.getElementById('sheetPath').textContent = '📍 ' + c.path[0];
+    document.getElementById('sheetUse').textContent = '언제: ' + c.use;
+    document.getElementById('sheetPay').textContent = '요금: ' + c.pay;
+    sheet.hidden = false;
+    document.body.classList.add('has-sheet');
+    document.getElementById('sheetGo').focus({preventScroll:true});
+  }
+  function closeSheet(){
+    sheet.hidden = true;
+    document.body.classList.remove('has-sheet');
+    if(lastCell){ try{ lastCell.focus({preventScroll:true}); }catch(e){} }
+  }
+  document.getElementById('sheetX').addEventListener('click', closeSheet);
+  var cm = document.getElementById('coldMore');
+  if(cm) cm.addEventListener('click', function(){ document.querySelector('.cold').scrollIntoView({behavior:'smooth', block:'start'}); });
+  document.getElementById('sheetGo').addEventListener('click', function(){ if(sel) openDetail(sel[0], sel[1]); });
+
+  /* ---------------- 2단계: 상세 ---------------- */
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text!=null) n.textContent = text;
+    return n;
+  }
+  function sec(title){
+    var s = el('section','d-sec');
+    s.appendChild(el('h3', null, title));
+    return s;
+  }
+  function buildDetail(r,a){
+    var row = IDX[r], c = row.cells[a], box = document.getElementById('dBody');
+    box.textContent = '';
+    var wrap = el('div','d-in');
+
+    var top = el('header','d-top');
+    var bs = el('div','d-badges');
+    bs.appendChild(el('span','bd b-'+c.st, c.badge));
+    bs.appendChild(el('span','bd neutral', aiName(a)));
+    bs.appendChild(el('span','bd neutral', row.no + '번째 메뉴'));
+    top.appendChild(bs);
+    top.appendChild(el('h1', null, row.name));
+    top.appendChild(el('p','d-lead', row.note));
+    wrap.appendChild(top);
+
+    var s1 = sec('어디에 있나요?  ·  클릭 순서');
+    var ol = el('ol','d-steps');
+    c.path.forEach(function(p){ ol.appendChild(el('li', null, p)); });
+    s1.appendChild(ol);
+    if(c.shot_src){
+      var fig = el('figure','d-shot');
+      var img = document.createElement('img');
+      img.src = c.shot_src; img.alt = c.shot_cap; img.loading = 'lazy';
+      fig.appendChild(img);
+      fig.appendChild(el('figcaption', null, c.shot_cap));
+      s1.appendChild(fig);
+    }
+    wrap.appendChild(s1);
+
+    var s2 = sec('어떤 결과물이 나오나요?');
+    s2.appendChild(el('p','d-out', c.out));
+    s2.appendChild(el('p','d-use', '언제 쓰나: ' + c.use));
+    wrap.appendChild(s2);
+
+    var s3 = sec('응용해서 할 수 있는 다양한 기능들');
+    var ul = el('ul','d-apps');
+    c.apps.forEach(function(x){ ul.appendChild(el('li', null, x)); });
+    s3.appendChild(ul);
+    wrap.appendChild(s3);
+
+    var s4 = sec('초보자 복사용 프롬프트');
+    var pr = el('div','d-pr');
+    var ptxt = el('p','d-ptext', c.prompt);
+    pr.appendChild(ptxt);
+    var btn = el('button','d-copy','📋 복사');
+    btn.type = 'button';
+    btn.addEventListener('click', function(){ copyText(ptxt, btn); });
+    pr.appendChild(btn);
+    s4.appendChild(pr);
+    wrap.appendChild(s4);
+
+    var s5 = sec('주의할 점 · 12월 변동');
+    s5.appendChild(el('p','d-warn', c.warn));
+    wrap.appendChild(s5);
+
+    var nav = el('nav','d-nav');
+    var i = ORDER.findIndex(function(o){ return o[0]===r && o[1]===a; });
+    var prev = ORDER[i-1], next = ORDER[i+1];
+    var pb = el('button'); pb.type='button'; pb.disabled = !prev;
+    pb.innerHTML = '';
+    pb.appendChild(el('span', null, '← 이전'));
+    pb.appendChild(document.createTextNode(prev ? aiName(prev[1]) + ' · ' + IDX[prev[0]].name : '처음입니다'));
+    if(prev) pb.addEventListener('click', function(){ openDetail(prev[0], prev[1]); });
+    var nb = el('button'); nb.type='button'; nb.disabled = !next;
+    nb.appendChild(el('span', null, '다음 →'));
+    nb.appendChild(document.createTextNode(next ? aiName(next[1]) + ' · ' + IDX[next[0]].name : '마지막입니다'));
+    if(next) nb.addEventListener('click', function(){ openDetail(next[0], next[1]); });
+    nav.appendChild(pb); nav.appendChild(nb);
+    wrap.appendChild(nav);
+
+    box.appendChild(wrap);
+    document.getElementById('dCrumb').textContent = aiName(a) + ' · ' + row.no + '. ' + row.name;
+  }
+  function openDetail(r,a){
+    if(!findCell(r,a)) return;
+    buildDetail(r,a);
+    detail.hidden = false;
+    document.body.classList.add('no-scroll');
+    document.getElementById('dBody').scrollTop = 0;
+    document.getElementById('dBack').focus({preventScroll:true});
+    try { history.replaceState(null,'','#'+r+'-'+a); } catch(e){}
+  }
+  function closeDetail(){
+    detail.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if(sel) openSheet(sel[0], sel[1]);
+    try { history.replaceState(null,'',location.pathname+location.search); } catch(e){}
+  }
+  document.getElementById('dBack').addEventListener('click', closeDetail);
+  document.getElementById('dX').addEventListener('click', closeDetail);
+
+  /* ---------------- 복사 ---------------- */
+  function copyText(node, btn){
+    var text = node.textContent.trim();
+    function done(){
+      btn.textContent = '✓ 복사됨'; btn.classList.add('done');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){ btn.textContent='📋 복사'; btn.classList.remove('done'); }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      try{
+        var r = document.createRange(); r.selectNodeContents(node);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok=false; try{ ok = document.execCommand('copy'); }catch(e){}
+        if(ok) done(); else btn.textContent = '길게 눌러 복사';
+      }catch(e){ btn.textContent='길게 눌러 복사'; }
+    }
+  }
+
+  /* ---------------- 표 클릭 ---------------- */
+  document.getElementById('rows').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.cell') : null;
+    if(!b) return;
+    lastCell = b;
+    openSheet(b.dataset.r, b.dataset.a);
+  });
+
+  /* ---------------- 필터 ---------------- */
+  var FREE_OK = {free:1, cond:1};
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+      applyFilter(b.dataset.f);
+    });
+  });
+  function applyFilter(f){
+    document.querySelectorAll('.cell').forEach(function(c){
+      var st = c.className.match(/st-(\w+)/)[1];
+      var dim = false;
+      if(f==='free') dim = !FREE_OK[st];
+      else if(f==='paid') dim = (st!=='paid');
+      c.classList.toggle('dim', dim);
+    });
+    hint.textContent = f==='free' ? '무료로 쓸 수 있는 칸을 밝게 표시합니다 (무료 일부 포함)'
+      : f==='paid' ? '유료 전용 칸만 밝게 표시합니다'
+      : '14개 메뉴 · 42칸';
+  }
+
+  /* ---------------- 검색 ---------------- */
+  var q = document.getElementById('q');
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll('.mrow').forEach(function(r){
+      var hit = !v || (r.dataset.s||'').indexOf(v) !== -1;
+      r.hidden = !hit;
+      if(hit) shown++;
+    });
+    empty.hidden = shown>0;
+    if(v) hint.textContent = shown + '개 메뉴가 검색되었습니다';
+    else applyFilter(document.querySelector('.filters button[aria-pressed="true"]').dataset.f);
+  });
+
+  /* ---------------- 인쇄 ---------------- */
+  document.getElementById('printBtn').addEventListener('click', function(){
+    buildPrint();
+    setTimeout(function(){ window.print(); }, 60);
+  });
+
+  function bd(st){ return el('span','bd b-'+st, BADGE[st]); }
+
+  function buildPrint(){
+    var pd = document.getElementById('printDoc');
+    if(pd.dataset.built==='1') return;
+    pd.textContent = '';
+
+    // 표지
+    var cover = el('section','pd-cover');
+    cover.appendChild(el('p','pd-kick',"TEACHER'S LAB · 강사 연구실"));
+    cover.appendChild(el('h1', null, '챗GPT · 제미나이 · 클로드\n메뉴 완전 비교 교재'));
+    cover.appendChild(el('p','pd-sub','14개 메뉴를 세 AI로 나란히 놓고, 칸마다 어디에 있고 무엇이 나오며 어떻게 응용하는지 정리했습니다. 초보자 강의 교재로 그대로 인쇄해 쓰세요.'));
+    cover.appendChild(el('p','pd-date','자료 기준 ' + STAMP + ' · 비교표 1장 + 메뉴별 상세 14장'));
+    var toc = el('ol','pd-toc');
+    ROWS.forEach(function(r){
+      var li = el('li'); li.appendChild(el('span','n',String(r.no))); li.appendChild(document.createTextNode(r.icon + ' ' + r.name));
+      toc.appendChild(li);
+    });
+    cover.appendChild(toc);
+    pd.appendChild(cover);
+
+    // 비교표
+    var mx = el('section','pd-matrix');
+    mx.appendChild(el('h2', null, '한눈 비교표'));
+    var t = el('table','pd-mtable');
+    var thead = el('thead'), tr = el('tr');
+    tr.appendChild(el('th', null, '기능 · 메뉴'));
+    AI.forEach(function(a){ tr.appendChild(el('th', null, a.name)); });
+    thead.appendChild(tr); t.appendChild(thead);
+    var tb = el('tbody');
+    ROWS.forEach(function(r){
+      var row = el('tr');
+      row.appendChild(el('td','rlab2', r.no + '. ' + r.name));
+      AI.forEach(function(a){
+        var c = r.cells[a.key], td = el('td');
+        td.appendChild(bd(c.st));
+        var sp = el('span','cl', c.line);
+        td.appendChild(sp);
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb); mx.appendChild(t);
+    mx.appendChild(el('p','pd-legend','무료 가능 = 무료로 끝까지 · 무료 일부 = 일부만 무료 · 유료 전용 = 결제 필요 · 미지원 = 그 AI에는 없음'));
+    pd.appendChild(mx);
+
+    // 상세 14장
+    ROWS.forEach(function(r){
+      var s = el('section','pd-sec');
+      var h = el('h2'); h.appendChild(el('span','n',String(r.no))); h.appendChild(document.createTextNode(r.icon + ' ' + r.name));
+      s.appendChild(h);
+      s.appendChild(el('p','pd-note', r.note));
+      AI.forEach(function(a){
+        var c = r.cells[a.key];
+        var box = el('div','pd-ai');
+        var h3 = el('h3'); h3.appendChild(document.createTextNode(a.name + ' — ')); h3.appendChild(bd(c.st));
+        box.appendChild(h3);
+        box.appendChild(el('p','pl', c.line));
+        var row1 = el('div','pd-row');
+        row1.appendChild(el('div','k','어디에'));
+        var v1 = el('div','v'); var ol = el('ol','pd-ol');
+        c.path.forEach(function(p){ ol.appendChild(el('li', null, p)); });
+        v1.appendChild(ol); row1.appendChild(v1); box.appendChild(row1);
+        if(c.shot_src){
+          var fig = el('figure','pd-shot');
+          var im = document.createElement('img');
+          im.src = c.shot_src; im.alt = c.shot_cap;
+          fig.appendChild(im);
+          fig.appendChild(el('figcaption', null, c.shot_cap));
+          var wr0 = el('div','pd-row');
+          wr0.appendChild(el('div','k','화면'));
+          var v0 = el('div','v'); v0.appendChild(fig); wr0.appendChild(v0);
+          box.appendChild(wr0);
+        }
+        var row2 = el('div','pd-row');
+        row2.appendChild(el('div','k','결과물'));
+        row2.appendChild(el('div','v', c.out));
+        box.appendChild(row2);
+        var row2b = el('div','pd-row');
+        row2b.appendChild(el('div','k','언제'));
+        row2b.appendChild(el('div','v', c.use));
+        box.appendChild(row2b);
+        var row3 = el('div','pd-row');
+        row3.appendChild(el('div','k','응용'));
+        var v3 = el('div','v'); var ul = el('ul','pd-ul');
+        c.apps.forEach(function(x){ ul.appendChild(el('li', null, x)); });
+        v3.appendChild(ul); row3.appendChild(v3); box.appendChild(row3);
+        var row4 = el('div','pd-row');
+        row4.appendChild(el('div','k','요금'));
+        row4.appendChild(el('div','v', c.pay));
+        box.appendChild(row4);
+        var pr = el('div','pr'); pr.appendChild(el('b', null, '복사용 프롬프트')); pr.appendChild(el('span','prt', c.prompt));
+        box.appendChild(pr);
+        var wr = el('div','pd-row');
+        wr.appendChild(el('div','k','주의'));
+        wr.appendChild(el('div','v warn', c.warn));
+        box.appendChild(wr);
+        s.appendChild(box);
+      });
+      pd.appendChild(s);
+    });
+    var foot = el('p','pd-foot','자료 기준 ' + STAMP + '. OpenAI·Google Gemini·Anthropic 공식 한국어 도움말과 요금표, 실제 화면을 대조해 만들었습니다. 계정·국가·앱 버전에 따라 메뉴와 한도가 다를 수 있습니다.');
+    pd.appendChild(foot);
+    pd.dataset.built = '1';
+  }
+
+  /* ---------------- 키보드 / 해시 ---------------- */
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if(!detail.hidden){ closeDetail(); return; }
+      if(!sheet.hidden){ closeSheet(); return; }
+    }
+    if(!detail.hidden && (e.key==='ArrowRight' || e.key==='ArrowLeft')){
+      var i = ORDER.findIndex(function(o){ return o[0]===sel[0] && o[1]===sel[1]; });
+      var t = e.key==='ArrowRight' ? ORDER[i+1] : ORDER[i-1];
+      if(t){ e.preventDefault(); openDetail(t[0], t[1]); }
+    }
+  });
+  (function(){
+    var m = (location.hash||'').replace('#','').split('-');
+    if(m.length===2 && findCell(m[0], m[1])){
+      setTimeout(function(){ openSheet(m[0], m[1]); openDetail(m[0], m[1]); }, 120);
+    }
+  })();
+})();
+
 </script>
 </body>
 </html>
