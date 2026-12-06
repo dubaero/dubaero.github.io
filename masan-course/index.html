@@ -73,6 +73,25 @@ textarea{min-height:90px}
 .home-bucket{margin-top:5px;padding-top:8px}
 .native-tip{font-size:14px;color:#3d6556;margin:8px 0 0}
 @media(max-width:680px){.lesson-mast{gap:0;margin:8px 0}.date-tabs{width:100%}.date-tabs .date-tab{min-width:76px;padding:5px 8px}.utility-tabs{margin-left:0;max-width:100%}.lesson-tabs .li{width:133px;flex-basis:133px}#view>.two>.list{padding:6px}.hero{min-height:126px}.learn-top-actions{margin-top:0}}
+
+.click-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;align-items:start;margin-top:13px}
+.studio-choice,.studio-prompt{padding:13px;border:1px solid #d7e6dd;border-radius:13px;background:#fff}
+.studio-prompt{background:#f4faf5}
+.studio-group{margin:0 0 10px;padding:6px 0;border:0}
+.studio-group legend,.studio-prompt h3,.studio-extra-label{font-size:15px;font-weight:800;color:#265a49;margin:2px 0 6px}
+.studio-chips{display:flex;gap:6px;flex-wrap:wrap}
+.studio-chip{font-size:14px;font-weight:720;border:1px solid #b9d2c2;border-radius:10px;background:#fff;min-height:38px;padding:7px 10px;color:#254b3f}
+.studio-chip[aria-pressed=true]{background:#dceee2;border-color:#659880;box-shadow:0 0 0 1px #659880 inset}
+.studio-chip:hover{background:#eef6ee}
+.studio-chip:focus-visible{outline:2px solid #296c59;outline-offset:2px}
+.studio-live{white-space:pre-wrap;resize:vertical;background:#fff;border-color:#b9d1c2;line-height:1.55;color:#203932}
+.studio-extra{border-color:#c6d9ce}
+.studio-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.studio-note{font-size:14px;color:#425e53;margin:7px 0 2px}
+.studio-example{margin:7px 0 4px}.studio-example.learn-pair{max-width:620px}
+.studio-example.scene-photo{max-width:275px}
+.studio-card-example{background:linear-gradient(90deg,#1c4438ee,#1c4438d9 51%,transparent 100%),url('assets/practice-scenes.webp') left top/300% 300% no-repeat;border-radius:14px;padding:15px 18px 16px;max-width:590px;color:#fff;min-height:111px;display:flex;flex-direction:column;gap:4px}.studio-card-example span:first-child{font-size:20px;font-weight:800}.studio-card-example span:not(:first-child){font-size:14px}
+@media(max-width:740px){.click-studio{grid-template-columns:1fr;gap:9px}.studio-choice,.studio-prompt{padding:10px}.studio-chip{font-size:13px;min-height:42px}.studio-example{margin-top:6px}}
 </style></head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1207,6 +1226,99 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
    }
   }
  };
+})();
+
+
+
+(function(){
+ const themes=['동네 책 나눔','가족 안부 엽서','나의 취미 생활','여행 기념 이미지','작은 가게 홍보'];
+ const feels=['따뜻한 실사','맑고 밝은 실사','차분한 실사','잡지 화보풍 실사'];
+ const ratios=['정사각형 1:1','가로 16:9','세로 9:16','세로 4:5'];
+ const bg=['바닷가','모래사장','제주 오름','스위스 알프스','싱가포르 야경','파리 카페','가을 공원','꽃이 핀 정원'];
+ const names={cards:'카드뉴스 만들기',image:'이미지 만들기',background:'사진 배경 바꾸기',fashion:'사진·패션: 옷·가방·신발',kakao:'카카오톡에서 이미지 만들기'};
+ const by={'1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
+ const groupData={
+ cards:[['무엇을 만들까요?',['책 모임 안내','수업 모집','가게 홍보','작품 소개']],['장수',['표지 1장','3장 카드뉴스','4장 카드뉴스']],['분위기',feels],['크기',ratios]],
+ image:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios]],
+ kakao:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios]],
+ background:[['어디로 배경을 바꿀까요?',bg],['빛과 시간',['맑은 낮','노을','부드러운 아침','야경']],['구도',['원본 구도 유지','가로로 여백 추가','세로로 여백 추가']]],
+ fashion:[['무엇을 바꿔 볼까요?',['옷·가방·신발 모두','옷만','가방만','신발만','헤어스타일만']],['원하는 스타일',['단정한 출근룩','편안한 여행룩','따뜻한 산책룩','잡지 화보'],],['남길 것',['얼굴·자세·배경 유지','얼굴·배경 유지']]]
+ };
+ const state=new Map();
+ const i1=ROUNDS[0], a=i1.blocks.find(b=>b.code==='1A');
+ if(a){a.title='카드뉴스 만들기';a.feat='모임 안내를 사진이 있는 카드뉴스 시안으로 만들어요.';}
+ const order=['1M','1P','1A','1K','1N','1O'];
+ i1.blocks=i1.blocks.slice().sort((a,b)=>{
+  const index=x=>{const t=order.indexOf(x.code);return t<0?order.length+i1.blocks.indexOf(x):t;};
+  return index(a)-index(b);
+ });
+ ['1B','1D'].forEach(x=>{if(!HOME_CODES[1].includes(x))HOME_CODES[1].push(x);});
+ function e(tag,cls,t){const n=document.createElement(tag);if(cls)n.className=cls;if(t)n.textContent=t;return n;}
+ function build(kind,vals,extra){
+  const suffix=extra.trim()?'\n추가 조건: '+extra.trim():'';
+  if(kind==='background')return '첨부한 사진의 뒤쪽 배경만 '+vals[0]+'로 바꿔 줘. 빛과 시간은 '+vals[1]+', 구도는 '+vals[2]+'로 해 줘.\n앞 인물의 얼굴·머리·옷·자세는 그대로 유지해 줘. 글자, 로고, 새 인물은 넣지 말고 실사 이미지 한 장만 만들어 줘.'+suffix;
+  if(kind==='fashion')return '1번은 내 사진이고, 추가한 사진은 바꿀 부분의 참고 이미지야. 다른 부위는 건드리지 말고 '+vals[0]+' 바꿔 줘.\n스타일: '+vals[1]+' / '+vals[2]+'. 사진의 원래 인물 특징이 달라지지 않도록 실사풍 이미지 한 장만 만들어 줘.'+suffix;
+  if(kind==='cards')return vals[0]+'용 '+vals[1]+' 시안을 만들어 줘. 분위기 '+vals[2]+', 크기 '+vals[3]+'야.\n표지에는 읽기 쉬운 큰 제목과 실제 사진처럼 보이는 장면을 넣고, 여러 장이면 핵심 정보와 신청 방법을 분리해 줘. 날짜·장소·연락처를 지어내지 않고 없는 건 [확인 필요]로 두며, 글자가 틀리면 편집할 수 있게 문구도 따로 적어 줘.'+suffix;
+  return vals[0]+'에 쓸 '+vals[1]+' 이미지 한 장을 만들어 줘. 크기는 '+vals[2]+'. 자연스러운 빛, 알아보기 쉬운 구도로 배치해 줘. 별도 요청이 없으면 글자와 로고는 넣지 마.'+suffix;
+ }
+ function say(msg,t){msg.textContent=t;}
+ async function cp(txt,status){
+  try{await navigator.clipboard.writeText(txt);say(status,'복사했어요. AI 입력창에 붙여넣으세요.');}
+  catch(e){say(status,'복사 권한이 없어요. 오른쪽 글을 직접 선택해 복사하세요.');}
+ }
+ function buildDesk(kind,B){
+  const groups=groupData[kind], key=B.code;
+  if(!state.has(key))state.set(key,{i:groups.map(()=>0),x:''});
+  const s=state.get(key);
+  const grid=e('div','click-studio'), left=e('section','studio-choice'), right=e('section','studio-prompt');
+  const live=e('textarea','studio-live');live.readOnly=true;live.rows=8;live.setAttribute('aria-label','선택이 반영된 이미지 요청문');
+  const status=e('div','ex');status.setAttribute('role','status');
+  function update(){live.value=build(kind,groups.map((q,j)=>q[1][s.i[j]]),s.x);status.textContent='';}
+  groups.forEach(([label,opts],j)=>{
+   const f=e('fieldset','studio-group'), l=e('legend','',label), row=e('div','studio-chips');
+   opts.forEach((val,k)=>{
+    const b=e('button','studio-chip',val);b.type='button';b.setAttribute('aria-pressed',String(s.i[j]===k));
+    b.addEventListener('click',()=>{s.i[j]=k;row.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',String(x===k)));update();});
+    row.append(b);
+   });
+   f.append(l,row);left.append(f);
+  });
+  const id='studio-extra-'+B.code, label=e('label','studio-extra-label','더 넣고 싶은 내용 (선택)');
+  label.htmlFor=id;const inp=e('input','studio-extra');inp.id=id;inp.value=s.x;
+  inp.placeholder=kind==='cards'?'예: 책 한 권, 12월 12일, 장소는 배움방':'예: 얼굴은 그대로, 색감만 부드럽게';
+  inp.addEventListener('input',()=>{s.x=inp.value;update();});left.append(label,inp);
+  const actions=e('div','studio-actions');
+  const button=e('button','btn ghost','요청문 복사');button.type='button';button.onclick=()=>cp(live.value,status);
+  const open=e('a','btn',kind==='kakao'?'카카오톡에서 여는 방법':'복사하고 ChatGPT 이미지 열기');
+  open.target='_blank';open.rel='noopener';open.href=kind==='kakao'?kakaoHelp:'https://chatgpt.com/images/';
+  if(kind!=='kakao')open.addEventListener('click',()=>cp(live.value,status));
+  actions.append(button,open);
+  const note=kind==='background'||kind==='fashion'?'ChatGPT에서 ＋를 눌러 원본 사진을 먼저 올리세요. 그다음 요청문을 붙여넣으면 됩니다.':kind==='kakao'?'카카오톡 앱 → 채팅 탭 위쪽 ChatGPT → 복사한 요청문 붙여넣기.':'ChatGPT에 붙여넣어 생성한 뒤 완성 이미지를 저장하세요.';
+  right.append(e('h3','','선택한 조건으로 만든 요청문'),live,actions,status,e('p','studio-note',note));
+  grid.append(left,right);update();return grid;
+ }
+ function mount(B,kind){
+  const d=document.querySelector('#view .det');if(!d)return;
+  const title=e('h2','',kind==='cards'&&B.code!=='1A'?B.title:kind==='image'&&B.code!=='1N'?B.title:names[kind]);
+  const hero=d.querySelector('.learn-preview');
+  const pair=hero?.querySelector('.learn-pair');const photo=hero?.querySelector('.scene-photo');
+  const sample=pair||photo;
+  const group=buildDesk(kind,B);
+  const header=e('div','studio-heading');
+  header.append(title);
+  if(kind==='background')header.append(e('p','studio-note','원본을 올린 뒤 원하는 배경을 고르면 요청문이 바로 바뀝니다.'));
+  if(sample){
+   sample.classList.add('studio-example');sample.setAttribute('aria-label','교육용 결과 예시');
+   d.replaceChildren(header,sample,group);
+  }else{
+   const block=e('div','studio-card-example');
+   const show=kind==='cards'?['책 한 권, 이웃 한 명','12월 12일 · 배움방','책 한 권을 가져오세요.']:['실사 사진 하나','내가 고른 분위기와 비율'];
+   show.forEach(t=>block.append(e('span','',t)));
+   d.replaceChildren(header,block,group);
+  }
+ }
+ const prior=render;
+ render=function(){prior();if(view.tab==='home'&&view.r>=0){const B=ROUNDS[view.r].blocks[view.b];const k=by[B.code];if(k)mount(B,k);}};
 })();
 
 
