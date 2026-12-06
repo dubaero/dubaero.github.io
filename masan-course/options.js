@@ -34,11 +34,6 @@
     ['문구는 어떤 말투로 할까요?',['따뜻하고 담백하게','다정하게','유쾌하게','짧고 힘 있게','정중하게']],
     ['엽서 배경은 어떤 느낌인가요?',['햇살 비치는 꽃밭','잔잔한 바다','푸른 숲','따뜻한 실사','수채화 하늘','크림색 편지지']],
     ['어디에 쓸까요?',['카카오톡 이미지','인쇄용 가로 엽서','휴대폰 배경','정사각형 카드']]],fields:['꼭 전할 한 문장','받는 사람을 위한 기억이나 말'],task:'응원 문구 1개와 배경을 담은 엽서 한 장을 만들어 줘. 과하게 위로하거나 뻔한 교훈을 말하기보다 입력한 상황에 맞춰 써 줘.'},
-   {id:'budget',title:'가계부',role:'생활 지출 정리 도우미',intro:'지출 항목과 정리 기간을 고르고, 합계를 검산할 수 있는 표를 만들어 봐요.',q:[
-    ['언제 쓴 지출을 정리할까요?',['오늘','이번 주','이번 달','지난달','여행 기간']],
-    ['어떤 지출을 나눌까요?',['식비·교통비·생활비','고정비·변동비','카드·현금','필수·선택 지출','가족·개인 지출']],
-    ['무엇을 계산할까요?',['전체 합계','항목별 소계와 전체 합계','예산 대비 남은 금액','지난달과 비교','하루 평균']],
-    ['어떤 파일에 옮길까요?',['엑셀에 붙여넣을 표','Google Sheets용 표','CSV 형식','한눈에 보는 요약 표']]],fields:['지출 기록: 날짜·항목·금액','예산이 있다면 금액','정리하고 싶은 기준'],task:'날짜, 지출 내용, 분류, 금액 열을 만들어 정리해 줘. 입력한 숫자만 합산하고 항목별 소계와 전체 합계가 일치하는지 검산해 줘. 데이터가 없으면 예시임을 표시한 빈 연습표를 제안해 줘.'},
    {id:'notice',title:'동네 행사 안내',role:'처음 보는 사람도 이해하는 행사 안내 작성자',intro:'일정·장소와 참여 방법을 빠뜨리지 않도록 정리해요.',q:[
     ['어떤 행사인가요?',['책 나눔','산책 모임','수업 모집','장터','동아리 모임']],
     ['누구에게 알릴까요?',['동네 이웃','처음 오는 사람','가족·친구','수강생','행사 관계자']],
@@ -78,7 +73,7 @@
   css.textContent='html.masan-v18 #app>.view{display:grid!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:8px!important;height:auto!important;align-items:start!important} html.masan-v18 .view>.pane{min-width:0!important} html.masan-v18 .view #R .out{overflow-wrap:anywhere} html.masan-v18 .qrow{margin-bottom:6px} .m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+1){background:#fff4d8}.m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+2){background:#e9f4ef}.m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+3){background:#f8e9ed}.m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+4){background:#eaeefa}.m18-kinds .chips .chip.on{border-color:#3e7963!important;box-shadow:inset 0 0 0 1px #3e7963!important;font-weight:800}.m18-topic-help{margin:3px 0 9px;padding:7px 8px;background:#f5f7f2;border-radius:8px;font-size:13px}.m18-copy-tip{margin:0 0 4px;padding:4px 10px;color:#455f52;font-size:12px} @media(max-width:620px){html.masan-v18 #app>.view{grid-template-columns:minmax(0,47%) minmax(0,1fr)!important;gap:4px!important} html.masan-v18 .view .pane .bd,html.masan-v18 .view .pane .out,html.masan-v18 .view .bar{padding:5px!important} html.masan-v18 .view .chips button,html.masan-v18 .view .bar .btn{font-size:11px!important;min-height:31px!important;padding:3px 5px!important} html.masan-v18 .view .qb b,html.masan-v18 .view .out,html.masan-v18 .view .bar .t{font-size:12px!important} html.masan-v18 .view .qb{padding:4px!important} html.masan-v18 .view .pane textarea,html.masan-v18 .view .pane input{min-width:0;font-size:12px!important} .m18-topic-help{font-size:11px;padding:4px}}';
   D.head.append(css);D.documentElement.classList.add('masan-v18');
   const stateId='m18kind';
-  const samples={card:['토요일 책 나눔','12월 12일 · 동네 책방','책 한 권을 가져오세요','모임 채팅방에서 신청'],image:['동네 산책 중인 사람과 반려견','반려견의 털색',''],cheer:['네 속도로 가도 괜찮아.','새 일을 앞두고 연습해 온 친구'],budget:['12/7 장보기 24000원; 12/7 버스 1500원; 12/8 카페 4500원','50000원','식비와 교통비 구분'],notice:['책 교환 모임','12월 12일 · 동네 책방','책 한 권','현장 접수'],travel:['부산','창원 출발 · 1인 10만원','바다가 보이는 산책길'],social:['책 나눔 모임 후기','서로 책을 한 권씩 소개함','책과 커피 사진'],intro:['교육 과정 운영 지원','동네 독서 모임 접수와 일정 변경 안내','명단을 정리해 참석자에게 일정을 알림'],slides:['사진으로 만드는 엽서','사진 선택 · 한 줄 문구 · 저장','원본 사진과 완성 엽서'],promo:['동네 책방','책 교환 안내','12월 12일 오후 2시','책 진열대 사진'],own:['동네 모임 안내 메모','처음 보는 사람도 이해하게']};
+  const samples={card:['토요일 책 나눔','12월 12일 · 동네 책방','책 한 권을 가져오세요','모임 채팅방에서 신청'],image:['동네 산책 중인 사람과 반려견','반려견의 털색',''],cheer:['네 속도로 가도 괜찮아.','새 일을 앞두고 연습해 온 친구'],notice:['책 교환 모임','12월 12일 · 동네 책방','책 한 권','현장 접수'],travel:['부산','창원 출발 · 1인 10만원','바다가 보이는 산책길'],social:['책 나눔 모임 후기','서로 책을 한 권씩 소개함','책과 커피 사진'],intro:['교육 과정 운영 지원','동네 독서 모임 접수와 일정 변경 안내','명단을 정리해 참석자에게 일정을 알림'],slides:['사진으로 만드는 엽서','사진 선택 · 한 줄 문구 · 저장','원본 사진과 완성 엽서'],promo:['동네 책방','책 교환 안내','12월 12일 오후 2시','책 진열대 사진'],own:['동네 모임 안내 메모','처음 보는 사람도 이해하게']};
   const nativeDemo=W.v2demo;
   W.v2demo=function(id){
    if(!String(id).startsWith('m18'))return nativeDemo.apply(this,arguments);

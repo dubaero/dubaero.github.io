@@ -178,7 +178,7 @@ textarea{min-height:90px}
 
 #lesson-panel .masan-generator-host{padding:0;border:0;background:transparent;box-shadow:none}
 #lesson-panel .masan-generator-frame{margin:0;height:calc(100dvh - 12px);min-height:735px}
-</style><style>.utility-tabs.app-help-tabs{border-top:0;margin-top:0;padding-top:6px}.app-help-tabs .utility-tab{min-height:34px}</style></head>
+</style></head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
 <header class="hero"><div><div class="k">마산여성인력개발센터 · 이서정 강사</div><h1 class="t">다시 시작하는 내일이<br>빛날 수 있도록</h1><div class="muted">2026년 12월 7일~17일 · 강의 날짜를 골라 결과물 하나를 완성해 보세요.</div></div></header>
@@ -189,9 +189,6 @@ textarea{min-height:90px}
 <script>
 const TABS=[['anger','빡침 번역기'],['calm','마음 쉼터'],['guide','AI 앱 활용 설명']];
 const ORIGINAL_UTILITIES={anger:'/giheung/v2/mind/#vent',calm:'/giheung/v2/mind/#heart',guide:'/giheung/v2/app-help.html?v=4#gpt'};
-const APP_HELP=[['gpt','ChatGPT'],['gem','제미나이'],['cla','Claude'],['canva','Canva'],['desktop','데스크톱 앱']];
-const APP_HELP_BASE='/giheung/v2/app-help.html?v=4#';
-let chosenAppHelp='gpt';
 const UTIL_ICONS=[
  '<img class="util-icon" alt="" src="/img/giheung/fire.svg">',
  '<svg class="util-icon" aria-hidden="true" viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#E5395B"/></linearGradient></defs><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="url(#hg)"/><ellipse cx="8.5" cy="9.5" rx="1.6" ry="1" fill="#fff" opacity=".6" transform="rotate(-30 8.5 9.5)"/></svg>',
@@ -261,9 +258,6 @@ const ROUNDS=[
   P('4B','14:07~14:53','확정·제안·확인 필요 나누기 · 문서 4종 직접 만들기','한 전사로 문서 네 종류를 목적별로 나눠 쓰는 방법입니다. 장점: 확정과 미정이 섞이지 않습니다.','12/22(화) 10시 본사 B홀·정원 24명·준비물 미정','검수한 전사만 사용해서 직원 공지·참가 안내·업무 전달·검토 요청 메일을 서로 분리해 작성해 줘. 확정·미정·실제 발송을 섞지 마.',
     ['검수한 전사를 칸에 붙입니다','요청문을 복사해 문서 네 종을 받습니다','네 문서의 일시·장소가 같은지 확인합니다','가장 헷갈리는 문장만 직접 고칩니다'],
     '네 문서의 일시·장소 일치, 총무 12/17·교육 담당 12/18은 업무 전달에만','간식은 제안으로만 씁니다','문서 4종'),
-  P('4C','14:53~15:20','가계부에 교통비 추가와 검산','기존 표에 행을 추가하고 합계를 다시 계산하는 방법입니다. 장점: 수식을 지키면서 새 값을 반영합니다.','지난 가계부 36,000원 + 버스비 1,500원','2026-12-14 버스비 1,500원을 교통 행으로 추가하고 총합과 교통합을 다시 확인해 줘. 합계 행은 더하지 마.',
-    ['지난 가계부와 버스비를 칸에 붙입니다','요청문을 복사해 교통 행을 추가합니다','SUM 범위를 직접 점검합니다'],
-    '새 총합 37,500원, 교통 3,000원 확인','다음 달 사본은 입력만 비웁니다','교통비 반영 가계부'),
   P('4D','15:30~15:58','Gemini 스토리북·장면 고치기','같은 주인공과 옷으로 장면 3개를 만드는 방법입니다. 장점: 그림 지시 한 줄과 대사 한 줄로 장면이 이어집니다.','가상 3장면 원고 + 제공 결과 예시','책가방을 든 주인공이 비 오는 아침에 이웃을 돕는 이야기. 같은 옷과 가방으로 3장면을 만들고 각 장면은 그림 지시 1줄과 대사 1줄.',
     ['3장면 원고를 칸에 붙입니다','요청문을 복사해 스토리북 원고를 받습니다','장면을 하나씩 고치고 3컷을 PDF로 저장합니다'],
     '요청 원고 3장면, 3컷 PDF 저장','스토리북의 생성 장수는 계정 기능을 따르고, 비교는 장면 3개만 합니다','스토리북 3컷 PDF'),
@@ -347,7 +341,6 @@ const EXTRA={
 ],
 3:[
  X('3F','프롬프트 디자인실: 보고 포스터 시안 2종','같은 내용으로 두 가지 시안을 비교합니다. 장점: 더 읽기 쉬운 쪽을 고를 수 있습니다.','행사 안내 / 밝은 톤, 차분한 톤','같은 행사 안내로 포스터 시안 두 가지를 만들어 줘. 하나는 밝은 톤, 하나는 차분한 톤. 글자는 넣지 마.',['프롬프트 디자인실에서 시안 두 가지 요청문을 만듭니다','두 시안을 나란히 봅니다','더 읽기 쉬운 쪽을 고릅니다'],'시안 2개 비교 후 한 개 선택','시안 2개'),
- X('3G','제미나이 계산 웹페이지: 가계부 합계','입력할 때마다 합계가 자동으로 바뀌는 페이지를 만듭니다. 장점: 엑셀 없이 가계부를 씁니다.','장보기 30,000원 / 교통 1,500원','생활 가계부 계산 웹페이지를 만들어 줘. 날짜, 항목, 금액 입력 칸을 여러 줄 두고 전체 합계와 항목별 합계를 자동으로 보여 줘.',['제미나이 비서 탭에서 계산 웹페이지 요청문을 복사합니다','캔버스에서 만들고 금액을 넣어 봅니다','합계가 맞는지 직접 검산합니다'],'합계가 입력대로 바뀌는지 확인','계산 페이지 한 개'),
  X('3H','맞춤형 프롬프트 생성기로 회의 안내','목적·대상·사실을 고르면 회의 안내가 만들어집니다. 장점: 안내 형식이 매번 같습니다.','주간 회의 / 팀원 전체 / 12/10 목 14:00','팀원 전체에게 주간 회의 안내 3줄을 써 줘. 일시와 장소는 원문 그대로 쓰고, 안건은 [확인 필요]로 둬.',['생성기에서 목적·대상·사실을 고릅니다','요청문을 복사해 안내를 받습니다','일시와 장소가 원문과 같은지 확인합니다'],'일시·장소 원문과 일치','회의 안내 3줄'),
  X('3I','AI 앱 활용법: 앱 세 가지 비교 표','ChatGPT, 제미나이, NotebookLM이 무엇에 강한지 비교합니다. 장점: 업무에 맞는 앱을 고를 수 있습니다.','업무 메모 한 장','ChatGPT, 제미나이, NotebookLM을 업무 목적별로 비교하는 표를 만들어 줘. 열: 강한 일, 출처 확인 여부, 무료로 할 수 있는 일. 확인되지 않은 항목은 [미확인]으로 표시해 줘.',['AI 앱 활용법 탭에서 세 앱의 설명을 읽습니다','요청문을 복사해 비교 표를 받습니다','[미확인] 항목은 실제 계정에서 확인합니다'],'비교 표 1개, 미확인 항목 표시','비교 표'),
  X('3J','빡침 번역기: 민원성 항의 답장','항의 메일을 받았을 때 사실은 지키고 감정만 낮춥니다. 장점: 기관 답장이 차분해집니다.','담당자 답변이 늦다는 항의','사실과 처리 일정은 그대로 두고, 감정은 낮춰 정중하게 답장해 줘. 처리 예정일은 원문 그대로 써 줘.',['받은 항의 문장을 칸에 붙입니다','요청문을 복사해 답장을 받습니다','처리 예정일이 원문과 같은지 확인합니다'],'처리 예정일 원문과 일치','답장 초안')
@@ -432,10 +425,8 @@ function fl(f){return typeof f==='string'?{n:f,ex:''}:f;}
 function renderTabs(){
  const dates=ROUNDS.map((R,i)=>'<button type="button" class="tab date-tab'+(view.tab==='home'&&view.r===i?' on':'')+'" aria-pressed="'+(view.tab==='home'&&view.r===i)+'" onclick="goRound('+i+')"><b>'+esc(R.date.replace(/^12\//,'12월 ').replace(' (','일 ('))+'</b><small>'+R.n+'회차</small></button>').join('');
  const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+i+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+UTIL_ICONS[i]+'<span>'+esc(t)+'</span></button>').join('');
- const apps=APP_HELP.map(([id,label])=>'<button type="button" class="tab utility-tab util-2'+(view.tab==='guide'&&chosenAppHelp===id?' on':'')+'" aria-pressed="'+(view.tab==='guide'&&chosenAppHelp===id)+'" onclick="goAppHelp(&quot;'+id+'&quot;)"><span>'+esc(label)+'</span></button>').join('');
- document.getElementById('tabs').innerHTML='<nav class="date-tabs" aria-label="강의 날짜">'+dates+'</nav><nav class="utility-tabs" aria-label="공통 도구">'+tools+'</nav><nav class="utility-tabs app-help-tabs" aria-label="AI 앱별 기능">'+apps+'</nav>';
+ document.getElementById('tabs').innerHTML='<nav class="date-tabs" aria-label="강의 날짜">'+dates+'</nav><nav class="utility-tabs" aria-label="공통 도구">'+tools+'</nav>';
 }
-function goAppHelp(id){if(!APP_HELP.some(([key])=>key===id))return;chosenAppHelp=id;goTab('guide');}
 function goTab(k){view.tab=k;if(k!=='home'){view.r=-1;} render();}
 function goRound(i){view={tab:'home',r:i,b:0};render();}
 function goHome(){view={tab:'home',r:-1,b:0};render();}
@@ -1153,7 +1144,7 @@ render=function(){old();if(view.tab==='home'&&view.r>=0)addPreview(ROUNDS[view.r
 const HOME_CODES={
  1:['1C','1E','1F','1G','1H','1I','1J'],
  2:['2D','2F','2G','2H','2I','2J','2L'],
- 3:['3F','3G','3H','3I','3J','3K'],
+ 3:['3F','3H','3I','3J','3K'],
  4:['4F','4G','4H','4I','4J'],
  5:['5F','5G','5H','5I','5J','5K'],
  6:['6F','6G','6H','6I','6J']
@@ -1164,7 +1155,7 @@ const SHORT_LESSON={
  '1M':'맞춤 설정','1P':'맞춤형 프롬프트 생성','1A':'카드뉴스 만들기','1K':'사진 배경 바꾸기','1N':'이미지 만들기','1O':'카카오톡 이미지',
  '2A':'공고 읽고 정리','2K':'구직 프로젝트','2N':'프롬프트 디자인실','2C':'사진·패션 바꾸기','2B':'말의 온도','2E':'지원동기 쓰기',
  '3A':'프로젝트 만들기','3B':'문단 고치기','3L':'나만의 노래','3D':'메모로 계획서','3E':'채널별 홍보',
- '4A':'녹음과 회의 메모','4B':'회의 문서 만들기','4C':'가계부 검산','4D':'스토리북 만들기','4E':'이모티콘 만들기',
+ '4A':'녹음과 회의 메모','4B':'회의 문서 만들기','4D':'스토리북 만들기','4E':'이모티콘 만들기',
  '5A':'구글 도구 연결','5B':'Canva 홍보물','5C':'발표 만들기','5D':'작곡과 출처 확인','5E':'짧은 영상 만들기',
  '6A':'종합 실무','6B':'증명사진 만들기','6C':'입사지원서 완성','6D':'미래 직업 사진','6E':'발표와 파일 정리'
 };
@@ -1362,7 +1353,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  const names={cards:'카드뉴스 만들기',image:'이미지 만들기',background:'사진 배경 바꾸기',fashion:'사진·패션: 옷·가방·신발',kakao:'카카오톡에서 이미지 만들기'};
  const by={'1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
  const groupData={
- prompt:[['무엇을 만들까요?',['동네 행사 안내','카드뉴스','응원 엽서','가계부 표','여행 계획','SNS 글','자기소개','발표 자료','홍보 이미지']],['누가 볼까요?',['나 자신','가족·친구','동네 이웃','수강생','처음 보는 사람','직장 동료','채용 담당자']],['어떤 말투로?',['친근하고 쉽게','따뜻하게','간단하고 명확하게','정중하게','유쾌하게','차분하게']],['어떤 형식으로?',['짧은 문장','한눈에 보는 표','따라 하기 3단계','체크리스트','비교표','슬라이드 3장']]],
+ prompt:[['무엇을 만들까요?',['동네 행사 안내','카드뉴스','응원 엽서','여행 계획','SNS 글','자기소개','발표 자료','홍보 이미지']],['누가 볼까요?',['나 자신','가족·친구','동네 이웃','수강생','처음 보는 사람','직장 동료','채용 담당자']],['어떤 말투로?',['친근하고 쉽게','따뜻하게','간단하고 명확하게','정중하게','유쾌하게','차분하게']],['어떤 형식으로?',['짧은 문장','한눈에 보는 표','따라 하기 3단계','체크리스트','비교표','슬라이드 3장']]],
  cards:[['무엇을 만들까요?',['책 모임 안내','수업 모집','가게 홍보','작품 소개','동아리 모집','계절 행사','지역 축제','행사 후기','봉사 모집','온라인 모임']],['장수',['표지 1장','3장 카드뉴스','4장 카드뉴스']],['분위기',feels],['크기',ratios],['장소',place]],
  image:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios],['장소·배경',place]],
  kakao:[['어떤 이미지를 만들까요?',themes],['분위기',feels],['크기',ratios],['장소·배경',place]],
@@ -1468,7 +1459,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 (function(){
  const prior=render;
  render=function(){
-  const src=view.tab==='guide'?APP_HELP_BASE+chosenAppHelp:ORIGINAL_UTILITIES[view.tab];
+  const src=ORIGINAL_UTILITIES[view.tab];
   if(!src){prior();return;}
   renderTabs();
   const f=document.createElement('iframe');f.className='native-tool';
@@ -1582,7 +1573,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
     try{
      const doc=f.contentDocument;if(!doc?.body||!doc.defaultView.location.pathname.startsWith('/masan-course/tools/'))return;
      if(doc.getElementById('masan-options'))return;
-     const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=19';doc.body.append(sc);
+     const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=20';doc.body.append(sc);
     }catch(e){}
    });
   });
@@ -1591,4 +1582,4 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 })();
 
 render();
-</script><script src="lessons-5-6.js?v=12"></script></body></html>
+</script><script src="lessons-5-6.js?v=13"></script></body></html>
