@@ -220,7 +220,9 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     rollWide=window.innerWidth>1100;
     /* 2026.11.25: 상단 하얀 카드는 12개를 한 줄 6칸 × 2줄로 (모바일은 2줄 가로 스크롤). 나머지는 아래 출강 목록에서 */
     /* 2026.11.27: 5개씩 3줄(15개) 기관 카드 — 위쪽 굵은 선은 기관 로고 색, 바탕은 아주 연하게 */
-    LECTURES.slice(0,20).forEach(function(L,i){cards.appendChild(mkCard(L,i));});
+    var firstMasan=LECTURES.find(function(L){return L.link==='/masan-course/';});
+    var topCards=firstMasan?[firstMasan].concat(LECTURES.filter(function(L){return L!==firstMasan;})):LECTURES;
+    topCards.slice(0,20).forEach(function(L,i){cards.appendChild(mkCard(L,i));});
     /* 2026.12.02 글자를 1px 키우면서 긴 기관명이 두 줄을 넘어 잘리는 카드가 생겨, 가로뿐 아니라 세로로 넘칠 때도 조금씩 줄여 맞춤 */
     var fitOrg=function(){Array.prototype.forEach.call(cards.querySelectorAll('.rc-org'),function(e){e.style.removeProperty('font-size');var z=parseFloat(getComputedStyle(e).fontSize);var cut=function(){return e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+4;};while(cut()&&z>11){z-=.5;e.style.setProperty('font-size',z+'px','important');}});};fitOrg();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitOrg);window.addEventListener('load',fitOrg);
   }

@@ -41,7 +41,11 @@
         <button type="button" class="rc-ask" data-pw-ask>비밀번호 문의</button>
       </div>
     </div>
-    <div class="room-grid rc-grid" id="room-cards"></div>
+    <div class="room-grid rc-grid" id="room-cards">
+      <a class="rc" href="/masan-course/" aria-label="마산여성인력개발센터 강의 자료실 열기" style="text-decoration:none">
+        <span class="rc-bd"><span class="rc-top"><span class="rc-org">마산여성인력개발센터</span></span><span class="rc-edu">AI&amp;챗GPT 활용(기초) · 6회 과정</span><span class="rc-bot"><span class="rc-date">12.07~12.17</span><span class="rc-go">자료실 들어가기 →</span></span></span>
+      </a>
+    </div>
 
     <div class="lec-head" id="all-lectures"><h3>전체 출강 목록</h3><div class="ltabs" id="lec-tabs" role="tablist"><button type="button" class="on" data-f="all">전체</button><button type="button" data-f="예정">예정</button><button type="button" data-f="진행 중">진행 중</button><button type="button" data-f="완료">완료</button></div><span class="lcount" id="lec-count"></span><label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="lec-q" placeholder="기관명을 입력하세요 (예: 가족센터)" aria-label="기관명 또는 교육명으로 강의 찾기" autocomplete="off"></label></div>
     <div class="lrows" id="lec-list">
@@ -147,6 +151,6 @@ if(location.hash==='#find'){try{history.scrollRestoration='manual';}catch(e){}
 document.addEventListener('click',function(e){var f=e.target.closest('[data-find]');if(!f)return;e.preventDefault();var h=document.getElementById('all-lectures'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);});})();
 </script>
 <script src="/js/logos.js?v=3"></script>
-<script src="/js/site.js?v=45"></script>
+<script src="/js/site.js?v=46"></script>
 </body>
 </html>
