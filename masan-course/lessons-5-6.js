@@ -242,10 +242,10 @@ render();
  outputs:s=>{const t=s['프로젝트 종류'],p=proj[t]??proj['식단 관리'],args=p.topics.map(([n])=>n+': '+s[n]).join('\n');return [['① 프로젝트 지침 · 한 번 저장','당신은 ‘'+t+'’의 실습 도우미입니다. '+p.rule+'\n한국어로 쉽고 짧게, 확정한 정보와 제안을 구분하고 꼭 필요한 질문만 한 번에 하세요. 개인정보나 확인되지 않은 실적은 요구하거나 지어내지 마세요.'],['② 첫 대화 프롬프트 · 오늘 실행',t+'을(를) 시작하고 싶어요. 아래 조건과 내가 추가한 자료만 사용해 주세요.\n'+args+'\n추가 요청: '+s['추가 요청']+'\n프로젝트 지침에 맞춰 결과 초안을 보여 주세요.']];}},
  '3K':{title:'예약 작업 만들기',intro:'받고 싶은 내용·언제·얼마나 자주를 정하고, 만든 예약을 확인해요.',groups:[F('예약 주제',Object.keys(topics).join('|'))],extra:t=>[topics[t]??topics['아침 일정 브리핑'],F('받을 때','매일 아침|평일 아침|매일 저녁|다음 주 월요일 아침 한 번'),F('결과 형식','핵심 3줄|확인할 일 3개|한 줄과 쉬운 예시')],tool:'gpt',sample:s=>s['예약 주제']+' · '+s['받을 때']+' · '+s['결과 형식'],
  path:'ChatGPT에서 프롬프트를 붙여넣어 요청 → 예약이 만들어졌다는 확인 보기 → 예약 관리에서 다음 실행·반복·알림 확인. 무료는 아침·저녁 같은 시간대를 먼저 선택하세요. 실습 예약은 확인 후 일시 중지하거나 삭제해도 됩니다.',
- outputs:s=>[['예약 요청문 · ChatGPT에 붙여넣기','한국시간(Asia/Seoul) 기준 '+s['받을 때']+'에 ‘'+s['예약 주제']+'’ 예약 작업을 만들어 줘.\n내용: '+(Object.values(s)[1]||'내가 고른 내용')+'\n결과 형식: '+s['결과 형식']+'\n추가 요청: '+s['추가 요청']+'\n할 수 있는 시간대나 반복 주기를 먼저 확인하고, 반복인지 1회인지 및 다음 실행을 알려 줘. 확인할 수 없는 일정이나 정보는 지어내지 말고, 내가 허락하지 않은 메일 전송은 하지 마. 예약이 불가능하면 불가능하다고 말해 줘.']]},
+ outputs:s=>[['예약 요청문 · ChatGPT에 붙여넣기','[역할] 일정을 명료하게 정리하고 실행 여부를 구분하는 예약 비서야.\n[상황] 반복되는 일을 놓치지 않도록 만들 거야.\n[예약 조건] 한국시간(Asia/Seoul) 기준 '+s['받을 때']+'에 ‘'+s['예약 주제']+'’ 예약 작업을 만들어 줘.\n내용: '+(Object.values(s)[1]||'내가 고른 내용')+'\n결과 형식: '+s['결과 형식']+'\n추가 요청: '+s['추가 요청']+'\n할 수 있는 시간대나 반복 주기를 먼저 확인하고, 반복인지 1회인지 및 다음 실행을 알려 줘. 확인할 수 없는 일정이나 정보는 지어내지 말고, 내가 허락하지 않은 메일 전송은 하지 마. 예약이 불가능하면 불가능하다고 말해 줘.']]},
  '3B':{title:'Gemini 캔버스 만들기',intro:'문서의 한 부분만 고치거나, 눌러서 작동하는 작은 화면을 만들어요.',groups:[F('무엇을 만들까요?',Object.keys(canvas).join('|'))],extra:t=>canvas[t]?.fields??canvas['안내문·보고서 편집'].fields,tool:'gem',sample:s=>(canvas[s['무엇을 만들까요?']]??canvas['안내문·보고서 편집']).sample,
  path:'Gemini에서 입력창 도구 → Canvas(캔버스) 선택 → 요청문 붙여넣기 → 오른쪽 결과 확인. 웹앱은 미리보기에서 직접 클릭하고, 문서는 바뀐 부분과 그대로인 부분을 비교하세요.',
- outputs:s=>{const t=s['무엇을 만들까요?'],p=canvas[t]??canvas['안내문·보고서 편집'];return [['① 캔버스 제작 프롬프트',t+'을(를) Gemini 캔버스에서 만들고 싶어요. '+p.do+'\n'+p.fields.map(([n])=>n+': '+s[n]).join('\n')+'\n추가 요청: '+s['추가 요청']],['② 디자인·부분 수정 프롬프트','지금 만든 결과물에서 제목·버튼·중요 정보가 먼저 보이게 고쳐 줘. 글자 대비를 높이고, 카드 사이 여백을 주고, 전화기 화면에서도 읽히게 해 줘. 내가 선택한 기능과 이미 확정된 날짜·수치·문서 구조는 그대로 유지해. 수정한 부분만 마지막에 세 줄로 알려 줘.']];}},
+ outputs:s=>{const t=s['무엇을 만들까요?'],p=canvas[t]??canvas['안내문·보고서 편집'];return [['① 캔버스 제작 프롬프트','[역할] 초보자가 직접 눌러 확인할 수 있는 문서·웹앱 제작 코치야.\n[상황] 수강생이 '+t+'을(를) Gemini 캔버스에서 만들고 싶어요. [만들 일] '+p.do+'\n'+p.fields.map(([n])=>n+': '+s[n]).join('\n')+'\n추가 요청: '+s['추가 요청']],['② 디자인·부분 수정 프롬프트','지금 만든 결과물에서 제목·버튼·중요 정보가 먼저 보이게 고쳐 줘. 글자 대비를 높이고, 카드 사이 여백을 주고, 전화기 화면에서도 읽히게 해 줘. 내가 선택한 기능과 이미 확정된 날짜·수치·문서 구조는 그대로 유지해. 수정한 부분만 마지막에 세 줄로 알려 줘.']];}},
  '3L':{title:'Gemini 음악 만들기',intro:'가사를 먼저 만들고, 같은 소재로 가사 있는 노래와 배경음을 비교해요.',groups:[F('누구에게','가족|친구|나 자신|수강생'),F('사용 장면','여행 영상|감사 인사|수업 오프닝|작품 상영'),F('분위기·장르','따뜻한 발라드|밝은 팝|잔잔한 어쿠스틱|경쾌한 재즈'),F('악기','피아노|기타|우쿨렐레|스트링'),F('형식','가사 있는 노래|가사 없는 연주곡'),F('원하는 길이','짧게|30초 안팎|1분 안팎')],tool:'gem',sample:s=>s['사용 장면']+' · '+s['분위기·장르']+' · '+s['악기']+' · '+s['형식'],
  path:'먼저 가사를 만들고 필요한 경우 두 번째 요청문에 넣으세요. 음악 메뉴가 보이는 계정에서 생성해 듣고, 메뉴가 없으면 가사와 음악 기획안까지 완성합니다. 저장은 화면에 표시되는 형식으로 확인하세요.',
  outputs:s=>[['① 가사 요청문','‘'+s['누구에게']+'’ 전할 '+s['사용 장면']+'용 쉬운 가사를 만들어 줘. 1절 네 줄, 따라 하기 쉬운 후렴 두 줄, 핵심 메시지는 한 가지야. 추가 요청: '+s['추가 요청']],['② 음악 생성 요청문','용도: '+s['사용 장면']+'\n분위기와 장르: '+s['분위기·장르']+'\n주 악기: '+s['악기']+'\n형식: '+s['형식']+'\n길이: '+s['원하는 길이']+' (도구가 지원하는 범위)\n'+(s['형식']==='가사 없는 연주곡'?'보컬과 가사 없이 만들어 줘.':'가사가 첨부되면 그 문장을 바탕으로 짧은 노래를 만들어 줘.')+' 특정 가수나 기존 곡을 모방하지 말고, 시작과 끝이 자연스럽게 이어지게 해 줘.']]}
@@ -544,7 +544,7 @@ render();
     demoP.textContent='표지: 제목과 대상 → 본문: 핵심 정보와 실제 장면 → 마지막: '+values['마지막 행동'];dire.textContent='내 사진이 있으면 먼저 첨부하고 프롬프트를 붙여넣으세요. 사람 얼굴과 날짜를 확인한 뒤 저장하세요.';
    }else if(image){
     const x=I[kind];head.textContent='구도·표정·배경을 반영한 이미지 생성 프롬프트';
-    text.value='[목표] '+values[kindKey]+'에 쓸 독립 이미지 1장을 직접 만들어 줘. 설명만 출력하거나 여러 시안을 한 그림으로 이어 붙이지 마.\n\n[내가 고른 장면]\n'+filled+'\n\n[사진 사용]\n'+(values['내 사진 사용']==='내 사진을 함께 첨부'?'첫 번째는 내 사진, 두 번째 사진이 있으면 배경 또는 스타일 참고야. 내 얼굴의 생김새·나이대·인상을 그대로 유지하고 내가 고른 표정과 동작만 자연스럽게 바꿔. 손가락이나 머리·발이 부자연스럽게 잘리지 않게 해.':'참고 사진 없이 시작한다면 실존 인물을 닮게 만들지 마.')+'\n\n[구도와 빛]\n'+x.note+' 주 피사체와 배경의 비율을 균형 있게 두고, 사진의 그림자 방향과 색온도를 맞춰.\n\n[피할 것]\n불필요한 인물·로고·워터마크·무관한 글자는 넣지 마. 제목이나 응원 문구는 이미지 밖에 따로 제안해 줘. 실제 장소의 확정 정보는 그림으로 단정하지 마.';
+    text.value='[역할] 인물·구도·빛을 고려해 초보자의 요청을 이미지로 옮기는 촬영·디자인 전문가야.\n[상황·목표] '+values[kindKey]+'에 쓸 독립 이미지 1장을 직접 만들어 줘. 설명만 출력하거나 여러 시안을 한 그림으로 이어 붙이지 마.\n\n[내가 고른 장면]\n'+filled+'\n\n[사진 사용]\n'+(values['내 사진 사용']==='내 사진을 함께 첨부'?'첫 번째는 내 사진, 두 번째 사진이 있으면 배경 또는 스타일 참고야. 내 얼굴의 생김새·나이대·인상을 그대로 유지하고 내가 고른 표정과 동작만 자연스럽게 바꿔. 손가락이나 머리·발이 부자연스럽게 잘리지 않게 해.':'참고 사진 없이 시작한다면 실존 인물을 닮게 만들지 마.')+'\n\n[구도와 빛]\n'+x.note+' 주 피사체와 배경의 비율을 균형 있게 두고, 사진의 그림자 방향과 색온도를 맞춰.\n\n[피할 것]\n불필요한 인물·로고·워터마크·무관한 글자는 넣지 마. 제목이나 응원 문구는 이미지 밖에 따로 제안해 줘. 실제 장소의 확정 정보는 그림으로 단정하지 마.';
     demoP.textContent='결과물 1장: '+values[kindKey]+' · '+values['비율']+'.';dire.textContent='원본이 있으면 함께 열어 얼굴·동작·빛·배경이 선택대로 나왔는지 비교하세요.';
    }else{
     const x=P[kind],name=values[kindKey];head.textContent=['① 한 번 저장할 지침','② 프로젝트 안에서 보낼 첫 대화','③ 결과가 나온 뒤 보낼 검토 요청'][stage];
@@ -649,7 +649,8 @@ render();
  function surface(d,b){
   const desk=d.querySelector('.click-studio'),left=d.querySelector('.studio-choice'),right=d.querySelector('.studio-prompt');
   if(!desk||!left||!right)return;
-  const raw=right.querySelector('textarea.studio-live,pre[aria-label="현재 프롬프트"],#prompt');
+  if(desk.classList.contains('ys-desk'))return;
+  const raw=right.querySelector('textarea.studio-live,pre[aria-label="현재 프롬프트"],#prompt,pre.prompt');
   const bar=right.querySelector('.prompt-actions');
   if(!raw||!bar)return;
   desk.classList.add('ys-desk');
@@ -659,15 +660,15 @@ render();
   const initial=()=>raw.value??raw.textContent??'';
   function supply(txt){if(raw.tagName==='TEXTAREA')raw.value=txt;else raw.textContent=txt;}
   function numbering(){
-   let i=0;left.querySelectorAll('.cfg-group').forEach(group=>{
-    const label=group.querySelector(':scope > label');if(!label)return;i++;
+   let i=0;left.querySelectorAll('.cfg-group,.studio-group').forEach(group=>{
+    const label=group.querySelector(':scope > label,:scope > legend');if(!label)return;i++;
     if(label.classList.contains('ys-question'))return;
     const t=label.textContent.replace(/^\s*\d+\s*[·.]\s*/,'');
     label.replaceChildren(E('span','',String(i)),document.createTextNode(t));
     label.classList.add('ys-question');if(i%2===0)label.classList.add('ys-alt');
    });
   }
-  const header=E('div','ys-head'),name=E('b','',desktopNames[b.code]),preview=E('div','ys-paper');
+  const header=E('div','ys-head'),name=E('b','',desktopNames[b.code]||b.title+' 프롬프트'),preview=E('div','ys-paper');
   preview.setAttribute('aria-label','프롬프트 미리보기');preview.tabIndex=0;
   for(const btn of bar.querySelectorAll('button')){
    if(btn.textContent==='복사')btn.classList.add('ys-copy');
@@ -707,10 +708,11 @@ render();
   box.addEventListener('click',()=>queueMicrotask(draw));
   draw();
  }
+ window.masanYonginSkin=surface;
  render=function(){
   old();if(view.tab!=='home'||view.r<0)return;
   const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
-  if(d&&b&&desktopNames[b.code])surface(d,b);
+  if(d&&b&&!['1P','2N','2PHOTO','3L'].includes(b.code))surface(d,b);
  };
  render();
 })();
@@ -732,4 +734,77 @@ render();
   d.style.cssText='background:transparent;border:0;padding:0;box-shadow:none';d.replaceChildren(f);
  };
  render();
+})();
+(()=>{
+const F=(n,s)=>[n,s.split('|')];
+const base={
+ '2A':['채용공고 한 장 분석','채용공고 분석가','공고에서 사실과 지원 조건을 나눠 한 장으로 정리한다.',[F('희망 직무','사무행정|교육운영|고객응대|상담'),F('먼저 볼 내용','필수 자격과 우대|근무 시간과 장소|마감과 제출 서류'),F('자료 상태','가상 연습 공고|내가 첨부한 실제 공고')],'표는 필수·우대·근무 조건·마감·제출 서류 순서. 각 항목 옆에 공고에서 확인한 원문을 한 줄만 붙여. 공고에 없다면 확인 필요.','가상 예시: 필수 문서 작성 / 우대 행사 경험 / 마감 확인 필요. 지원할 수 있는 근거가 있는지 마지막 한 줄로 판단.'],
+ '2K':['구직 준비 프로젝트','구직 준비를 돕는 경력 정리 코치','한 번 저장한 지침을 사용해 공고마다 지원 준비를 이어 간다.',[F('프로젝트 목적','경험 정리|공고 분석|면접 연습'),F('희망 직무','사무·총무|직업상담|교육 운영|고객 서비스'),F('준비할 자료','개인정보 없는 경험 메모|가상 채용공고|내 강점 카드')],'프로젝트 이름을 먼저 정해. 공고와 경험을 따로 읽고, 괜찮은 근거만 연결해. 수치를 꾸미거나 개인 연락처를 요구하지 마. 지원서 완성은 5회차에서 한다.','구직 준비 프로젝트 / 경험: 교육 준비·문의 안내 / 확인된 강점: 정리력 / 추가로 찾을 실제 경험 하나.'],
+ '2C':['사진 속 옷·머리 바꾸기','인물 사진의 선택 부분만 편집하는 이미지 전문가','첨부한 내 사진에서 내가 고른 항목만 바꿔 전후를 비교한다.',[F('바꿀 부분','헤어스타일만|옷만|가방만|신발만'),F('꾸민 모습을 쓸 곳','미용실 가기 전|면접 복장 비교|친구 모임|여행 기념 사진'),F('표정','원본 표정 유지|살짝 미소|편하게 웃기'),F('원하는 구도','원본 구도|상반신을 잘 보이게|전신과 신발까지 보이게')],'1번은 내 원본 사진, 2번이 있으면 옷·헤어 등의 참고 사진. 얼굴 윤곽·나이대·체형을 유지하고 지정한 부분만 바꿔. 원본과 그림자·빛·머리/손/발 경계를 검수해. 한 이미지에 여러 시안을 붙이지 마.','예시: 원본 얼굴·배경 그대로 / 단발만 적용 / 왼쪽 원래 사진과 결과 사진을 따로 열어 비교.'],
+ '2B':['같은 뜻, 부드러운 답장','뜻을 바꾸지 않고 존중하는 메시지를 쓰는 소통 코치','원래 부탁이나 경계를 유지하면서 읽는 사람이 바로 이해할 답장 세 가지를 만든다.',[F('누구에게','직장 동료|가족|친구|수강생'),F('왜 보내나요?','일정을 다시 확인|정중하게 거절|협조를 부탁|서운한 점을 알림'),F('말투','다정하게|차분하게|단호하지만 정중하게'),F('강도','상대와 관계를 먼저 살피기|요청 사항을 분명히|두 문장으로 짧게')],'사용자가 제공한 원문을 바탕으로 다정한 버전·정중한 버전·단호한 버전을 각 두 문장으로 써. 감정 평가나 비꼼 없이 요청과 다음 행동을 적어. 실제 발송은 하지 마.','원문: “일정 또 바뀌었나요?” → “변경된 시간이 맞는지 확인 부탁드려요. 확정되는 대로 알려주시면 맞춰두겠습니다.”'],
+ '2E':['지원동기 한 문단','실제 경험을 문장으로 쓰는 자기소개서 코치','경험을 지원 직무와 연결하되 결과를 지어내지 않는다.',[F('지원 직무','일반사무|교육 운영|상담|고객 응대'),F('경험 소재','문의 응대|문서 검토|동료와 일정 조율|행사 안내'),F('쓸 길이','4문장|300자 안팎|짧은 2문장')],'관심 계기→실제 맡은 행동→배운 점→입사 후 기여 순으로. 기업과 공고에 없는 내용, 성과 수치를 새로 쓰지 마. 모자라는 정보는 핵심 질문 1개로.','예시: 교육 안내를 맡아 접수 순서를 정리했습니다. 이 경험을 바탕으로 수강생이 다음 절차를 놓치지 않게 돕겠습니다.'],
+ '3C':['생활 가계부 만들기','생활 지출을 표로 바꾸고 합계를 검산하는 엑셀 도우미','지출 메모를 붙여 넣어 누구나 검산할 수 있는 표를 만든다.',[F('기간','이번 주|이번 달|가상 예제 3일'),F('분류','장보기·교통·카페|식비·고정비·기타|생활비·저축·기타'),F('받을 형식','엑셀에 붙일 표|CSV용 표|분류별 비교표')],'날짜·항목·분류·금액 열. 금액에는 숫자만, 빠진 값은 확인 필요, 예제에 없는 거래는 만들지 마. 마지막에 기본 SUM과 분류별 SUMIF 수식, 검산 예시를 분리해.','마트 30,000원 + 버스 1,500원 + 카페 4,500원 = 총 36,000원. 분류별 합계와 전체 합계가 같은지 확인.'],
+ '3D':['메모 한 장으로 계획서','생활·교육 프로그램을 현실적으로 구성하는 기획자','짧은 메모를 읽고 필요한 항목을 채운 프로그램 계획서를 만든다.',[F('기획 대상','동네 책 교환 모임|초보자 스마트폰 교실|주말 만들기 모임'),F('서식','제목·목표·일정·준비물|목적·세부내용·일정·예산|첨부 빈 서식 그대로'),F('강조할 점','처음 오는 사람도 쉽게|준비가 적게|안전과 운영 동선')],'메모에서 확인된 값만 가져오고, 날짜·장소·인원·예산 중 진행에 꼭 필요한 누락만 한 번에 질문해. 나머지는 확인 필요. 서식이 있으면 표와 순서를 유지해.','목표: 책을 나누고 새 독자를 만난다 / 준비물: 교환할 책 / 장소: 확인 필요.'],
+ '3E':['채널별 홍보문 만들기','같은 행사 정보를 채널에 맞게 편집하는 홍보 작성자','사실은 유지하고 채널에 맞게 길이와 읽는 순서를 바꾼다.',[F('무슨 소식','책 나눔 모임|수업 모집|동네 행사 후기'),F('만들 채널','블로그·인스타·문자 비교|인스타와 홈페이지|카톡 공지와 문자'),F('우선할 점','신청 방법|모임 분위기|정보 한눈에 보기')],'블로그는 이유와 과정, 인스타는 사진 설명과 짧은 문장, 홈페이지는 일시·장소·신청, 문자는 행동 한 가지. 채널별 제목과 본문을 따로 써. 날짜·마감·연락처는 임의로 만들지 마.','한 모임 메모 → 블로그는 준비 이야기 / 인스타는 사진에 덧붙일 한 줄 / 문자는 신청 방법 한 가지.'],
+ '4A':['녹음·메모로 회의록 만들기','회의에서 결정·논의·다음 할 일을 구분하는 기록자','개인정보를 뺀 실습용 녹취나 메모에서 회의록 초안을 만든다.',[F('입력 자료','가상 녹취문|회의 메모|사진으로 찍은 메모'),F('회의 주제','수업 준비|행사 안내|다음 달 일정'),F('결과 형식','결정·미정·할 일 표|기존 회의록 항목|짧은 회의록')],'원문에 없는 발언자·날짜·담당자를 만들지 마. 결정과 논의 중을 나눠 쓰고 담당자·기한 모르면 확인 필요. 실제 녹음은 외부 업로드 동의가 있을 때만.','예시: 인쇄 수량 미정 / 안내문 준비는 확정 / 담당·기한: 확인 필요.'],
+ '4B':['회의 메모로 문서 4종','회의 결정을 읽는 사람에 맞게 바꾸는 문서 작성 전문가','회의록·내부 보고·안내문·문자에 동일한 확정 정보를 사용한다.',[F('소재','책 모임 일정 변경|교육 준비 회의|행사 역할 나누기'),F('먼저 볼 문서','회의록|내부 보고|참여자 안내문|문자'),F('검수 포인트','확정과 미정 구분|담당과 기한|대상과 행동')],'문서마다 제목, 읽는 사람, 포함할 내용 순서를 바꿔. 회의록에는 결정과 미결, 보고에는 문제와 요청, 안내에는 일시·장소, 문자에는 할 일 한 가지. 외부 전송하지 마.','회의록에는 바뀐 이유와 결정, 안내문에는 확인된 새 날짜, 문자는 일정 저장 한 가지.'],
+ '4C':['가계부 오류 검산','표에 들어 있는 숫자 오류를 찾아 수정 근거를 설명하는 검토자','AI 초안과 원본 가계부에서 한 가지 차이를 찾아 검산한다.',[F('확인 항목','전체 합계|분류별 합계|중복 항목|빈 날짜'),F('자료','가상 엑셀 표|내가 붙여 넣은 연습 표'),F('결과 형식','오류 위치·수정·이유|원본과 수정값 비교표')],'각 행의 합계와 전체 합계를 따로 확인하고, 오류가 의심되는 셀과 확인 이유만 알려 줘. 수정 전에 원본값을 보존하고 날짜는 추정하지 마.','가상 기록 24,000원·12,000원 = 36,000원. 표의 35,000원이 다르면 1,000원 차이를 표시.'],
+ '4D':['내 이야기로 동화책','초등 저학년이 이해하기 쉬운 이야기로 그림책을 만드는 작가','내가 고른 일상의 장면을 짧은 그림책으로 완성한다.',[F('주인공','길을 잃은 고양이|새 학교에 가는 아이|꿈을 다시 시작한 어른'),F('이야기 분위기','따뜻하고 다정하게|유쾌한 반전|평범한 하루의 기쁨'),F('페이지 구성','4페이지|6페이지|표지와 본문 4페이지')],'표지와 장면별 문장·그림 설명을 분리해. 시작→작은 문제→시도→마무리. 모든 그림에서 주인공 얼굴·옷 색을 유지하고, 한 페이지 제목 한 줄과 본문 두 문장 이내.','주인공이 길을 잃음 → 이웃이 방향을 알려줌 → 집에 돌아와 감사함을 배움.'],
+ '4E':['나만의 캐릭터 이모티콘','캐릭터가 매번 같은 사람처럼 보이도록 디자인하는 스티커 작가','한 캐릭터로 서로 다른 표정과 손동작의 세 장을 만든다.',[F('캐릭터','내 사진을 참고한 나|동그란 펭귄|장난꾸러기 고양이'),F('감정 세트','고마워·잘했어·화이팅|신나요·놀랐어요·좋아요|안녕·응원해·수고했어'),F('느낌','폭신한 3D|동화풍|깔끔한 외곽선')],'얼굴·머리·옷·색을 먼저 고정하고 표정과 손동작만 장별로 변경해. 1:1, 캐릭터 한 명, 가장자리 여백. 한 파일에 세 장을 합치지 말고 문구는 별도로.','같은 캐릭터: 인사 손 흔들기 / 고마워 두 손 모으기 / 응원 한 손 주먹 쥐기.']
+};
+const E=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e;};
+const board=['cfg-person','cfg-answer','cfg-unknown','cfg-source','cfg-emoji'];
+const draftChoice=['내 상황·원문',''];
+for(const r of ROUNDS)for(const b of r.blocks){
+ if(base[b.code]){b.title=base[b.code][0];SHORT_LESSON[b.code]=b.title;}
+ if(/^[56]UX\d+$/.test(b.code)&&b.prompt&&!b.prompt.startsWith('[역할]')){
+  const role=b.code.startsWith('5')?'실제 공고와 입사지원 서식을 대조하고 사실을 검토하는 취업 실무 전문가':'수강생이 이미지·움짤·영상 등 완성품을 직접 만드는 창작 실습 코치';
+  b.prompt='[역할]\n너는 '+role+'야.\n\n[상황·맥락]\n마산 AI 실습에서 ‘'+b.title+'’을(를) 처음 해보는 수강생이 한 가지 결과를 완성한다. '+b.feat+'\n\n'+b.prompt;
+ }
+}
+function make(d,b,s){
+ const [title,role,goal,groups,doit,sample]=s;
+ const visual=(b.code==='2C'?d.querySelector('.studio-example.learn-pair,.learn-pair'):null);
+ d.replaceChildren(E('h2','',title));
+ const grid=E('div','click-studio lab-desk'),left=E('section','studio-choice'),right=E('section','studio-prompt'),out=E('section','usecard'),bar=E('div','prompt-actions'),raw=E('textarea','studio-live'),status=E('p','muted',''),stageBar=E('div','lab-picks');
+ raw.readOnly=false;raw.rows=15;raw.setAttribute('aria-label','선택에 맞춘 프롬프트 또는 지침');
+ const makeButton=(label,cls,fn)=>{const el=E('button',cls,label);el.type='button';el.onclick=fn;return el;};
+ function launch(url){const t=raw.value;let p;try{p=navigator.clipboard.writeText(t);}catch{}if(url)window.open(window.masanFollow?.(url,t)||url,'_blank','noopener,noreferrer');if(p)p.then(()=>status.textContent='복사했어요.',()=>status.textContent='문장을 직접 선택해 복사하세요.');else status.textContent='문장을 직접 선택해 복사하세요.';}
+ bar.append(makeButton('복사','btn ghost',()=>launch()),makeButton('ChatGPT','btn',()=>launch('https://chatgpt.com/')),makeButton('제미나이','btn',()=>launch('https://gemini.google.com/')));
+ out.append(bar,stageBar,raw,status);right.append(out);grid.append(left,right);d.append(grid);
+ const controls=[...groups,draftChoice],values={};let stage=0;
+ let store={};try{store=JSON.parse(localStorage.getItem('masan-lesson-lab:'+b.code)||'{}');}catch{}
+ for(let i=0;i<controls.length;i++){
+  const [name,arr]=controls[i],box=E('section','cfg-group '+board[i%5]),label=E('label','',name),row=E('div','lab-picks'),input=E('input');input.value=store[name]??arr[0]??'';values[name]=input.value;input.setAttribute('aria-label',name+' 직접 입력');
+  const choices=[...arr].map(v=>{const x=makeButton(v,'studio-chip',()=>{input.value=v;changed();});row.append(x);return [x,v];});
+  if(arr.length)row.append(makeButton('기타 · 직접 입력','studio-chip',()=>{input.focus();input.select();}));else input.placeholder='내 상황, 사용할 원문 또는 필요한 자료를 적으세요';
+  function sync(){choices.forEach(([x,v])=>x.setAttribute('aria-pressed',String(input.value===v)));}
+  function changed(){values[name]=input.value;sync();update();}
+  input.oninput=changed;sync();box.append(label,row,input);left.append(box);
+ }
+ function update(){
+  const vs=Object.entries(values).filter(([,v])=>v.trim()).map(([n,v])=>'- '+n+': '+v).join('\n');
+  try{localStorage.setItem('masan-lesson-lab:'+b.code,JSON.stringify(values));}catch{}
+  if(b.code==='2K'){
+   const texts=['[역할]\n너는 '+role+'야.\n\n[상황·목표]\n'+goal+'\n\n[진행 순서]\n1. 공고와 경험을 구분해 읽어.\n2. 필요한 정보는 한 번에 짧게 물어봐.\n3. 준비에 필요한 결과를 먼저 작성하고 나중에 검토해.\n\n[기준]\n'+doit,'[첫 대화]\n프로젝트 지침부터 읽어 줘. 첨부한 자료와 오늘 요청을 분리해 정리해.\n\n[오늘 고른 조건]\n'+vs+'\n\n첫 결과는 한 장 분량으로 주세요. 없던 경력·수치·연락처를 넣지 말고, 없으면 [확인 필요]로 표시해.'];
+   raw.value=texts[stage];return;
+  }
+  raw.value='[역할]\n너는 '+role+'야.\n\n[상황·목표]\n'+goal+'\n\n[선택한 조건과 자료]\n'+vs+'\n\n[진행과 결과 형식]\n'+doit+'\n\n[완성 기준]\n학생이 최종 결과를 저장하기 전에 원본과 비교할 점을 2개로 짧게 써. 확인되지 않은 이름·날짜·수치는 [확인 필요]로 남기고, 개인정보나 실제 발송·게시를 하지 마.';
+ }
+ if(b.code==='2K')for(const [i,t] of ['① 프로젝트 지침','② 첫 대화'].entries()){
+  const x=makeButton(t,'studio-chip',()=>{stage=i;update();stageBar.querySelectorAll('button').forEach((z,j)=>z.setAttribute('aria-pressed',String(j===i)));});x.setAttribute('aria-pressed',String(i===0));stageBar.append(x);
+ }
+ const demonstration=E('section','usecard');demonstration.append(E('b','','완성 예시'),E('p','',sample));
+ if(visual)demonstration.append(visual);
+ else if(b.code==='2C'&&window.masanRealScene)demonstration.append(window.masanRealScene('hair',true));
+ right.append(demonstration);update();
+}
+const prior=render;
+render=function(){
+ prior();
+ if(view.tab!=='home'||view.r<0)return;
+ const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');if(!d||!b)return;
+ if(base[b.code]){make(d,b,base[b.code]);window.masanYonginSkin?.(d,b);}
+};
+render();
 })();
