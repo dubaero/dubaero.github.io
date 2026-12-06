@@ -64,11 +64,11 @@
     ['청중은 누구인가요?',['수강생','동료','지역 주민','초보자','기관 담당자']],
     ['몇 장으로 만들까요?',['3장','5장','7장','10장']],
     ['어떤 흐름인가요?',['질문 → 사례 → 요약','문제 → 해결 → 결과','원본 → 과정 → 완성','시작 → 활동 → 느낀 점']]],fields:['발표 제목','꼭 전달할 세 가지','사용할 사진 설명'],task:'장별 제목, 화면에 놓을 자료, 짧은 설명 멘트를 만든 뒤 표로 정리해 줘.'},
-   {id:'video',title:'짧은 영상',role:'초보자용 숏폼 영상 기획자',intro:'장면·자막과 저장 비율을 고르고, 짧은 영상의 구성을 짜요.',q:[
-    ['어떤 영상인가요?',['가족 안부','나들이 기록','내 취미','가게 홍보','작품 발표','반려동물 일상']],
-    ['몇 초로 만들까요?',['8초','15초','30초','60초']],
-    ['어디에 쓸까요?',['세로 릴스·쇼츠 9:16','가로 발표 16:9','정사각형 SNS 1:1','가족 단톡방']],
-    ['어떤 느낌을 줄까요?',['따뜻한 사진 앨범','신나는 소개 영상','부드러운 화면 전환','차분한 자막 중심']]],fields:['쓸 사진 또는 영상','꼭 넣을 자막','넣고 싶은 배경음'],task:'장면 순서, 화면 설명, 자막, 길이를 표로 만들고 음악과 전환 효과는 별도로 제안해 줘. 없는 영상이나 사진을 만들었다고 말하지 마.'}
+   {id:'promo',title:'홍보 이미지',role:'동네 가게와 소규모 행사의 홍보 콘텐츠 디자이너',intro:'우리 가게 소식이나 행사 메모로 홍보 이미지 한 가지를 만들어요.',q:[
+    ['무엇을 만들까요?',['우리 가게 홍보 이미지','인포그래픽','포스터','4컷 웹툰','이모티콘']],
+    ['누가 보게 될까요?',['동네 손님','첫 방문 손님','행사 참가자','온라인 구독자']],
+    ['어디에 쓸까요?',['인스타 피드 4:5','카카오톡 1:1','A4 인쇄','홈페이지 배너 16:9']],
+    ['어떤 느낌인가요?',['따뜻한 실사','선명한 정보 중심','깔끔한 일러스트','귀여운 캐릭터']]],fields:['가게·행사 이름','확인된 소식과 핵심 문구','일시·장소·신청 또는 문의','첨부한 사진 설명'],task:'홍보 이미지는 제목과 대표 장면, 포스터는 큰 제목과 참여 정보, 인포그래픽은 확인된 숫자나 단계, 웹툰은 장면과 대사 4컷, 이모티콘은 같은 캐릭터의 표정·동작을 중심으로 선택한 결과물만 만들어 줘. 장소·가격·날짜·연락처를 지어내지 말고, 한글이 깨지면 무문자 이미지와 삽입 문구를 따로 줘.'}
   ];
   const own={id:'own',title:'내가 정한 결과물',role:'사용자 맞춤 결과물 기획자',intro:'위 목록에 없는 결과물도 직접 정할 수 있어요.',q:[
    ['어떤 일에 쓸까요?',['일상생활','배움과 연습','취업 준비','가족·친구','업무','창작']],
@@ -78,7 +78,7 @@
   css.textContent='html.masan-v18 #app>.view{display:grid!important;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:8px!important;height:auto!important;align-items:start!important} html.masan-v18 .view>.pane{min-width:0!important} html.masan-v18 .view #R .out{overflow-wrap:anywhere} html.masan-v18 .qrow{margin-bottom:6px} .m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+1){background:#fff4d8}.m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+2){background:#e9f4ef}.m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+3){background:#f8e9ed}.m18-kinds .chips button:not(.mfx-cchip):nth-child(4n+4){background:#eaeefa}.m18-kinds .chips .chip.on{border-color:#3e7963!important;box-shadow:inset 0 0 0 1px #3e7963!important;font-weight:800}.m18-topic-help{margin:3px 0 9px;padding:7px 8px;background:#f5f7f2;border-radius:8px;font-size:13px}.m18-copy-tip{margin:0 0 4px;padding:4px 10px;color:#455f52;font-size:12px} @media(max-width:620px){html.masan-v18 #app>.view{grid-template-columns:minmax(0,47%) minmax(0,1fr)!important;gap:4px!important} html.masan-v18 .view .pane .bd,html.masan-v18 .view .pane .out,html.masan-v18 .view .bar{padding:5px!important} html.masan-v18 .view .chips button,html.masan-v18 .view .bar .btn{font-size:11px!important;min-height:31px!important;padding:3px 5px!important} html.masan-v18 .view .qb b,html.masan-v18 .view .out,html.masan-v18 .view .bar .t{font-size:12px!important} html.masan-v18 .view .qb{padding:4px!important} html.masan-v18 .view .pane textarea,html.masan-v18 .view .pane input{min-width:0;font-size:12px!important} .m18-topic-help{font-size:11px;padding:4px}}';
   D.head.append(css);D.documentElement.classList.add('masan-v18');
   const stateId='m18kind';
-  const samples={card:['토요일 책 나눔','12월 12일 · 동네 책방','책 한 권을 가져오세요','모임 채팅방에서 신청'],image:['동네 산책 중인 사람과 반려견','반려견의 털색',''],cheer:['네 속도로 가도 괜찮아.','새 일을 앞두고 연습해 온 친구'],budget:['12/7 장보기 24000원; 12/7 버스 1500원; 12/8 카페 4500원','50000원','식비와 교통비 구분'],notice:['책 교환 모임','12월 12일 · 동네 책방','책 한 권','현장 접수'],travel:['부산','창원 출발 · 1인 10만원','바다가 보이는 산책길'],social:['책 나눔 모임 후기','서로 책을 한 권씩 소개함','책과 커피 사진'],intro:['교육 과정 운영 지원','동네 독서 모임 접수와 일정 변경 안내','명단을 정리해 참석자에게 일정을 알림'],slides:['사진으로 만드는 엽서','사진 선택 · 한 줄 문구 · 저장','원본 사진과 완성 엽서'],video:['산책 사진 세 장','오늘도 한 걸음','잔잔한 기타'],own:['동네 모임 안내 메모','처음 보는 사람도 이해하게']};
+  const samples={card:['토요일 책 나눔','12월 12일 · 동네 책방','책 한 권을 가져오세요','모임 채팅방에서 신청'],image:['동네 산책 중인 사람과 반려견','반려견의 털색',''],cheer:['네 속도로 가도 괜찮아.','새 일을 앞두고 연습해 온 친구'],budget:['12/7 장보기 24000원; 12/7 버스 1500원; 12/8 카페 4500원','50000원','식비와 교통비 구분'],notice:['책 교환 모임','12월 12일 · 동네 책방','책 한 권','현장 접수'],travel:['부산','창원 출발 · 1인 10만원','바다가 보이는 산책길'],social:['책 나눔 모임 후기','서로 책을 한 권씩 소개함','책과 커피 사진'],intro:['교육 과정 운영 지원','동네 독서 모임 접수와 일정 변경 안내','명단을 정리해 참석자에게 일정을 알림'],slides:['사진으로 만드는 엽서','사진 선택 · 한 줄 문구 · 저장','원본 사진과 완성 엽서'],promo:['동네 책방','책 교환 안내','12월 12일 오후 2시','책 진열대 사진'],own:['동네 모임 안내 메모','처음 보는 사람도 이해하게']};
   const nativeDemo=W.v2demo;
   W.v2demo=function(id){
    if(!String(id).startsWith('m18'))return nativeDemo.apply(this,arguments);
