@@ -175,6 +175,9 @@ textarea{min-height:90px}
  .studio-example.learn-pair{grid-template-columns:1fr;gap:5px}.studio-group{min-inline-size:0}.studio-group legend{max-width:100%}
  .cfg-group .studio-chip{min-height:26px}.cfg-group label{font-size:12px}.cfg-group label+small{font-size:11px}
 }
+
+#lesson-panel .masan-generator-host{padding:0;border:0;background:transparent;box-shadow:none}
+#lesson-panel .masan-generator-frame{margin:0;height:calc(100dvh - 12px);min-height:735px}
 </style></head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1295,7 +1298,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
     const existing=[...d.querySelectorAll('details')].find(x=>x.querySelector('summary')?.textContent.startsWith('사진관 도구'));
     if(existing)existing.remove();
     const frame=document.createElement('iframe');frame.className='native-tool inline-lesson-tool';
-    frame.src='tools/'+widget[0];frame.title=widget[1];frame.loading='lazy';frame.setAttribute('allow','clipboard-write; microphone');
+    frame.src='tools/'+widget[0];if(B.code==='1P')frame.loading='eager';frame.title=widget[1];frame.loading=B.code==='1P'?'eager':'lazy';frame.setAttribute('allow','clipboard-write; microphone');
     d.querySelector('.learn-preview')?.after(frame);
   }
  }
@@ -1355,7 +1358,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  const bg=['바닷가','모래사장','제주 오름','스위스 알프스','싱가포르 야경','파리 카페','가을 공원','꽃이 핀 정원','한옥 마당','벚꽃길','도서관','숲속 산책로','겨울 눈밭','사진관 스튜디오'];
  const place=['장소 지정 안 함','동네 도서관','주민센터','카페','공원','집','해외 여행지'];
  const names={cards:'카드뉴스 만들기',image:'이미지 만들기',background:'사진 배경 바꾸기',fashion:'사진·패션: 옷·가방·신발',kakao:'카카오톡에서 이미지 만들기'};
- const by={'1P':'prompt','1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
+ const by={'1A':'cards','1N':'image','1K':'background','1O':'kakao','2C':'fashion','2L':'cards','4E':'image','5B':'cards','6D':'image','6J':'image'};
  const groupData={
  prompt:[['무엇을 만들까요?',['동네 행사 안내','카드뉴스','응원 엽서','가계부 표','여행 계획','SNS 글','자기소개','발표 자료','짧은 영상']],['누가 볼까요?',['나 자신','가족·친구','동네 이웃','수강생','처음 보는 사람','직장 동료','채용 담당자']],['어떤 말투로?',['친근하고 쉽게','따뜻하게','간단하고 명확하게','정중하게','유쾌하게','차분하게']],['어떤 형식으로?',['짧은 문장','한눈에 보는 표','따라 하기 3단계','체크리스트','비교표','슬라이드 3장']]],
  cards:[['무엇을 만들까요?',['책 모임 안내','수업 모집','가게 홍보','작품 소개','동아리 모집','계절 행사','지역 축제','행사 후기','봉사 모집','온라인 모임']],['장수',['표지 1장','3장 카드뉴스','4장 카드뉴스']],['분위기',feels],['크기',ratios],['장소',place]],
@@ -1534,6 +1537,10 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
  function layout(B){
   const d=document.querySelector('#lesson-panel .det');
   if(!d||d.querySelector('.click-studio'))return;
+  if(B.code==='1P'){
+   const frame=d.querySelector('iframe.inline-lesson-tool');
+   if(frame){frame.classList.add('masan-generator-frame');d.classList.add('masan-generator-host');d.replaceChildren(frame);return;}
+  }
   const prompt=d.querySelector('#prompt');if(!prompt)return;
   const heading=d.querySelector('h2');
   const left=document.createElement('section'),right=document.createElement('section'),desk=document.createElement('div');
@@ -1573,7 +1580,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
     try{
      const doc=f.contentDocument;if(!doc?.body||!doc.defaultView.location.pathname.startsWith('/masan-course/tools/'))return;
      if(doc.getElementById('masan-options'))return;
-     const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=1';doc.body.append(sc);
+     const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=18';doc.body.append(sc);
     }catch(e){}
    });
   });
