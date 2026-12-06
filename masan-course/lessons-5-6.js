@@ -361,3 +361,110 @@ render();
  view.b=0;
  render();
 })();
+(()=>{
+ const E=(tag,cls,t)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(t)x.textContent=t;return x;};
+ const A=(label,href)=>{const x=E('a','btn ghost',label);x.href=href;x.target='_blank';x.rel='noopener noreferrer';return x;};
+ const profiles={
+ '정지 이모티콘':{style:['둥글고 폭신한 3D 스티커','선이 분명한 클레이 캐릭터','따뜻한 수채화 스티커'],layout:'1:1 정사각형. 정면 가슴 위 중심 구도, 캐릭터 한 명이 화면의 약 70%를 차지하게 하고 테두리 15%를 비워 둬. 밝은 외곽선과 잘 읽히는 표정으로 작은 채팅 화면에서도 알아보기 쉽게 해 줘.'},
+ '안부 이미지 카드':{style:['자연광 실사풍','맑은 수채화','따뜻한 종이 질감'],layout:'가로 카드 한 장. 인물이나 오브제를 왼쪽 60%에 배치하고, 오른쪽은 밝고 깨끗하게 비워 둬. 나중에 인사말을 직접 넣을 자리야.'},
+ '내 사진 캐릭터':{style:['원본 특징을 살린 3D 캐릭터','부드러운 웹툰풍','자연광 실사풍'],layout:'첨부한 본인 사진을 기준으로 얼굴 생김새·인상·머리 모양과 옷을 유지해 줘. 선택한 표정과 동작만 가볍게 바꾸고 체형이나 나이, 피부색을 과도하게 바꾸지 마. 1:1 상반신 구도, 머리와 손끝이 잘리지 않게 해 줘.'}
+ };
+ const base=[
+  ['무엇을 만들까요?',Object.keys(profiles)],['보낼 사람',['친구','가족','수강생','직장 동료']],
+  ['캐릭터·소재',['눈사람','목도리 두른 펭귄','장난꾸러기 고양이','내가 첨부한 사진 속 나']],
+  ['표정',['살짝 미소','활짝 웃기','깜짝 놀란 표정','쑥스럽게 웃기']],
+  ['손동작·자세',['한 손으로 작게 인사','두 손으로 하트','선물 상자 내밀기','웃으며 가볍게 고개 인사']],
+  ['배경',['밝은 크림 단색','노을이 드는 창가','연한 하늘색과 눈송이','벚꽃잎이 흩날리는 길']],
+  ['함께 보낼 말',['오늘도 잘했어요!','고마워요!','따뜻한 연말 보내요','오늘도 응원해요!']]
+ ];
+ const colors=['cfg-person','cfg-answer','cfg-unknown','cfg-source','cfg-emoji'];
+ const appTitle='카카오톡 이미지';
+ const gpt='https://chatgpt.com/',gem='https://gemini.google.com/';
+ function clipboard(txt,msg,url){
+  let task;try{task=navigator.clipboard.writeText(txt);}catch{}
+  if(url)window.open(url,'_blank','noopener,noreferrer');
+  if(task)task.then(()=>msg.textContent=url?'복사했어요. 열린 AI 채팅창에 붙여넣으세요.':'복사했어요. 카카오톡 채팅 탭 위 ‘ChatGPT’에 붙여넣으세요.',()=>msg.textContent='복사 권한이 없어요. 아래 문장을 직접 선택해 복사하세요.');
+  else msg.textContent='아래 문장을 직접 선택해 복사하세요.';
+ }
+ function result(out){
+  const box=E('section','usecard'),bar=E('div','prompt-actions'),msg=E('p','muted','버튼을 누르면 현재 문장이 복사됩니다. 카카오톡 실습은 카카오톡 앱에 붙여넣으세요.');
+  const label=E('b','','선택이 바로 반영되는 프롬프트'),pre=E('pre','prompt');
+  pre.tabIndex=0;pre.setAttribute('aria-label','현재 프롬프트');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;margin-top:8px';
+  [['복사',null],['복사하고 ChatGPT 열기',gpt],['복사하고 Gemini 열기',gem]].forEach(([t,url],i)=>{
+   const b=E('button',i?'btn':'btn ghost',t);b.type='button';b.onclick=()=>clipboard(pre.textContent,msg,url);bar.append(b);
+  });
+  box.append(bar,label,pre,msg);out.prepend(box);return {box,label,pre};
+ }
+ function kakaoPath(){
+  const x=E('section','usecard');
+  x.append(E('b','','실제 카카오톡에서는 이렇게'),E('p','','카카오톡 앱 → 채팅 탭 상단 ‘ChatGPT’ → AI와 개인 대화 → 방금 복사한 문장 붙여넣기 → 이미지 저장 → ‘나와의 채팅’에서 확인.'));
+  x.append(E('p','muted','상단 ChatGPT·Gemini 버튼은 같은 프롬프트로 비교 실습할 때 쓰세요. 카카오톡 안에서 만들려면 일반 웹 ChatGPT 버튼이 아니라 카카오톡 앱의 ChatGPT를 여세요.'),A('카카오톡 공식 화면 안내','https://www.kakaocorp.com/page/detail/12082'));
+  return x;
+ }
+ function phoneImage(d){
+  const oldExample=d.querySelector('.studio-example')||d.querySelector('.learn-preview');
+  d.replaceChildren(E('h2','',appTitle),E('p','muted','카카오톡 채팅에 보낼 정지 이모티콘·안부 카드·내 사진 캐릭터 중 한 장을 만듭니다.'));
+  const desk=E('div','click-studio lab-desk'),left=E('section','studio-choice'),right=E('section','studio-prompt');desk.append(left,right);d.append(desk);
+  const toolbar=result(right),demo=E('section','usecard'),demoText=E('p');
+  demo.append(E('b','','예시와 완성 기준'),demoText);
+  if(oldExample)demo.append(oldExample);
+  demo.append(E('p','muted','그림 한 장이 나왔나요? 같은 사람인지, 손이 자연스러운지, 작은 채팅창에서도 표정이 보이는지 확인하세요. 글자는 이미지에 억지로 넣기보다 카카오톡 메시지로 따로 보내면 또렷해요.'));
+  right.append(kakaoPath(),demo);
+  const stateKey='masan-kakao-image-choices';let s={};try{s=JSON.parse(localStorage.getItem(stateKey)||'{}');}catch{}
+  function update(){
+   try{localStorage.setItem(stateKey,JSON.stringify(s));}catch{}
+   const p=profiles[s['무엇을 만들까요?']]||profiles['정지 이모티콘'];
+   const kind=s['무엇을 만들까요?'];
+   toolbar.pre.textContent='[수업 실습 · 카카오톡에서 쓸 '+kind+' 1장]\n'+s['보낼 사람']+'에게 보낼 그림 한 장을 직접 생성해 줘. 글로만 설명하거나 여러 장을 한 화면에 붙이지 마.\n\n[대상과 표현]\n소재: '+s['캐릭터·소재']+'\n화풍: '+s['그림체']+'\n표정: '+s['표정']+'\n동작: '+s['손동작·자세']+'\n배경: '+s['배경']+'\n\n[구도·가독성]\n'+p.layout+' 배경과 얼굴의 명암을 분리하고, 글자·테두리 장식·로고로 얼굴이나 손을 가리지 마.\n\n[인사 문구]\n그림에 글자를 굽지 말고, 채팅에 따로 붙일 문장을 한 줄만 줘: “'+s['함께 보낼 말']+'”\n\n[검수]\n캐릭터는 1명만, 작은 크기에서도 표정과 동작이 읽히게, 복잡한 배경·워터마크 없이. 내가 더 붙인 조건: '+s['추가 조건']+'.';
+   demoText.textContent=s['캐릭터·소재']+'가 '+s['표정']+'로 '+s['손동작·자세']+'하는 '+kind+' 예시. 보내는 문구는 “'+s['함께 보낼 말']+'”.';
+  }
+  function build(){
+   left.replaceChildren();
+   const type=s['무엇을 만들까요?']||base[0][1][0],p=profiles[type]||profiles['정지 이모티콘'];
+   const rows=[...base.slice(0,3),['그림체',p.style],...base.slice(3),['추가 조건',['추가 조건 없음']]];
+   for(let i=0;i<rows.length;i++){
+    const [key,choices]=rows[i];if(!s[key])s[key]=choices[0];
+    const box=E('section','cfg-group '+colors[i%colors.length]),name=E('label','',key),line=E('div','lab-picks'),inp=E('input');inp.value=s[key];inp.setAttribute('aria-label',key+' 직접 입력');
+    const draw=()=>btns.forEach(([val,b])=>b.setAttribute('aria-pressed',String(val===s[key])));
+    const btns=choices.map(val=>{const b=E('button','studio-chip',val);b.type='button';b.onclick=()=>{inp.value=val;s[key]=val;if(i===0){delete s['그림체'];build();}else{draw();update();}};line.append(b);return[val,b];});
+    const direct=E('button','studio-chip','기타 · 직접 입력');direct.type='button';direct.onclick=()=>{inp.focus();inp.select();};line.append(direct);
+    inp.oninput=()=>{s[key]=inp.value;draw();update();};box.append(name,line,inp);left.append(box);draw();
+   }
+   update();
+  }
+  build();
+ }
+ function xmas(d){
+  const oldOut=d.querySelector('.studio-prompt'),oldIn=d.querySelector('.studio-choice');if(!oldOut||!oldIn)return;
+  // Keep the original interactive GIF example and file conversion unchanged.
+  const blocks=[...oldOut.children],firstExample=blocks.find(x=>x.querySelector('img')),maker=blocks.find(x=>x.querySelector('input[type=file]'));
+  oldOut.replaceChildren();
+  const toolbar=result(oldOut),stages=E('div','lab-picks');
+  toolbar.box.insertBefore(stages,toolbar.pre);
+  let mode=0;
+  const btns=['① 기준 컷','② 움직임 컷'].map((label,i)=>{const b=E('button','studio-chip',label);b.type='button';b.onclick=()=>{mode=i;draw();};stages.append(b);return b;});
+  const fields=()=>Object.fromEntries([...oldIn.querySelectorAll('input[aria-label]')].map(x=>[x.getAttribute('aria-label').replace(' 직접 입력',''),x.value.trim()]));
+  function draw(){
+   btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+   const q=fields(),v=(k,z)=>q[k]||z;
+   const c=v('캐릭터','산타 모자를 쓴 눈사람'),w=v('움직임','오른손 살짝 흔들기'),style=v('그림체','폭신한 3D 스티커'),bg=v('배경','연한 아이보리 단색'),msg=v('인사말','메리 크리스마스!');
+   toolbar.label.textContent=mode?'② 같은 대화에서 2·3컷 더 만들기':'① 카카오톡에 붙여넣을 기준 컷 프롬프트';
+   toolbar.pre.textContent=mode
+   ?'[이전 결과를 이어 만들기]\n같은 대화에서 방금 만든 1컷의 인물을 참고해 ‘'+c+'’의 얼굴·모자·표정 특징·옷·색·배경('+bg+')·카메라와 1:1 크기를 고정해 줘. 첫 이미지와 같은 위치·여백을 유지해.\n\n[변경하는 건 한 가지]\n동작: '+w+'. 2컷은 움직임이 가장 뚜렷한 순간, 3컷은 처음 자세로 돌아가기 직전이야. 캐릭터를 확대하거나 다른 오브제를 추가하지 마.\n\n[파일]\n2컷·3컷은 각자 독립 이미지로 생성해 줘. 한 번에 한 장만 되면 2컷 먼저 만들고, 내가 “같은 조건으로 3컷”이라고 하면 이어서 만들어. 글자·합성 격자·워터마크는 넣지 마.\n\n[수강생 확인]\n세 컷의 얼굴·장식 크기와 색이 같고, 바뀐 건 동작뿐인지 확인해.'
+   :'[결과물]\n카카오톡에 보낼 크리스마스 이모티콘 3컷 중 첫 번째 기준 그림을 이미지 한 장으로 만들어 줘. 3장 콜라주나 설명만 주지 말고 지금은 기준 컷 1장만 만들어.\n\n[내가 고른 설정]\n상황: '+v('상황','친구에게 크리스마스 인사')+'\n캐릭터: '+c+'\n그림체: '+style+'\n배경: '+bg+'\n다음 컷 움직임: '+w+'\n\n[기준 컷 규격]\n정면 상반신, 1:1 화면, 캐릭터 한 명. 작은 채팅창에서 잘 보이게 얼굴을 선명하게 하고, 모자·손·소품이 잘리지 않도록 15% 여백을 남겨. 다음 컷에서 동작할 방향에 공간을 두고, 첫 컷은 움직이기 직전의 준비 자세로 그려. 배경은 단정하게 유지하고 글자·로고·워터마크를 넣지 마.\n\n[채팅에 함께 보낼 문구]\n그림에 넣지 말고 한 줄만 따로 써 줘: “'+msg+'”';
+  }
+  oldIn.addEventListener('input',()=>queueMicrotask(draw));oldIn.addEventListener('click',()=>queueMicrotask(draw));draw();
+  oldOut.append(kakaoPath());
+  if(firstExample)oldOut.append(firstExample);
+  if(maker)oldOut.append(maker);
+ }
+ const prior=render;
+ render=function(){
+  prior();
+  if(view.tab!=='home'||view.r!==0)return;
+  const code=ROUNDS[0].blocks[view.b]?.code,d=document.querySelector('#lesson-panel .det');if(!d)return;
+  if(code==='1O')phoneImage(d);
+  if(code==='1XMAS')xmas(d);
+ };
+ render();
+})();
