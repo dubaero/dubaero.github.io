@@ -526,13 +526,13 @@ render();
   function updateFields(){
    left.replaceChildren();pick(1,kindKey,Object.keys(kinds),paint);
    let a;
-   if(card)a=[F('읽는 사람','동네 주민|수강생|직장 동료|가족'),...C[kind].special,F('장수','1장|2장|3장|4장'),F('사진 배치','한 장 크게|두 장 비교|사진보다 정보 중심'),F('색·분위기','크림과 진초록|청록과 코랄|연보라와 흰색'),F('비율','정사각형 1:1|세로 4:5|가로 16:9'),F('사진 출처','직접 올린 사진|실습용 가상 장면|사진 없이 디자인')];
+   if(card)a=[F('읽는 사람','동네 주민|수강생|직장 동료|가족'),...C[kind].special,F('어느 시기에 쓰나요?','상시|봄·새 학기|여름|가을|겨울·연말|명절'),F('장수','1장|2장|3장|4장'),F('첫 장 유형','공감 한 줄|질문형 제목|후기 사진형|핵심 숫자 3가지'),F('말투','따뜻하고 다정하게|밝고 신나게|차분하고 믿음직하게|쉽고 짧게'),F('사진 배치','한 장 크게|두 장 비교|사진보다 정보 중심'),F('색·분위기','크림과 진초록|청록과 코랄|연보라와 흰색'),F('비율','정사각형 1:1|세로 4:5|가로 16:9'),F('사진 출처','직접 올린 사진|실습용 가상 장면|사진 없이 디자인')];
    if(image)a=[...I[kind].s,F('내 사진 사용','내 사진을 함께 첨부|참고 사진 없이 새로 만들기'),F('비율','세로 4:5|정사각형 1:1|가로 16:9')];
    if(project)a=P[kind].f;
    a.forEach(([k,opts],i)=>pick(i+2,k,opts,paint));let i=a.length+2;
    if(project){const q=e('section','cfg-group cfg-source');q.append(e('label','',i+++' · 실제로 넣을 자료만 체크'));
     for(const source of P[kind].src){const label=e('label',''),c=e('input');c.type='checkbox';c.style.cssText='width:auto;margin-right:7px';c.checked=chosen.has(source);c.onchange=()=>{if(c.checked)chosen.add(source);else chosen.delete(source);paint();};label.append(c,document.createTextNode(source));q.append(label);}left.append(q);}
-   pick(i++,card?'제목·일시·장소·신청 정보':image?'내가 더 원하는 장면':'오늘 메모·추가 조건',[],paint);paint();
+   if(card){for(const k of ['제목·행사명','일시·장소','대상·인원','신청 방법·마감','넣을 핵심 내용'])pick(i++,k,[],paint);}else pick(i++,image?'내가 더 원하는 장면':'오늘 메모·추가 조건',[],paint);paint();
   }
   function paint(){
    stageBox.replaceChildren();
@@ -540,7 +540,7 @@ render();
    const filled=Object.entries(values).filter(([k,v])=>k!==kindKey&&v.trim()).map(([k,v])=>'- '+k+': '+v).join('\n');
    if(card){
     const x=C[kind];head.textContent='독립 카드뉴스 이미지 제작 프롬프트';
-    text.value='[역할] 너는 '+x.role+'야.\n[목표] '+values[kindKey]+'를 읽는 사람이 필요한 내용과 다음 행동을 바로 알게 만들어 줘.\n\n[내가 고른 조건]\n'+filled+'\n\n[장별 구성]\n'+x.flow+' '+(values['장수']==='1장'?'1장 안에 제목→핵심 2가지→마지막 행동을 넣어.':'지정 장수의 독립 이미지로 만들고 한 화면에 합치지 마. 장 수가 제한되면 먼저 표지 한 장을 만들고 다음 장을 요청하라고 알려 줘.')+'\n\n[이미지와 글자]\n상단 제목, 가운데 사진 또는 정보 상자, 하단 핵심 행동. 여백을 충분히 두고 모바일에서 읽히는 큰 제목을 써. 직접 올린 사진은 얼굴·현장·옷을 바꾸지 말고, 동의 없는 사진이나 개인정보는 쓰지 마.\n\n[사실 확인]\n입력하지 않은 날짜·장소·링크·마감·연락처는 만들지 말고 [확인 필요]. 이미지에 한글이 깨지면 글자 없는 바탕과 장별 문구를 각각 따로 줘.';
+    text.value='[역할] 너는 '+x.role+'야.\n[목표] '+values[kindKey]+'를 읽는 사람이 필요한 내용과 다음 행동을 바로 알게 만들어 줘.\n\n[내가 고른 조건]\n'+filled+'\n\n[장별 구성]\n'+x.flow+' '+(values['장수']==='1장'?'1장 안에 제목→핵심 2가지→마지막 행동을 넣어.':'지정 장수의 독립 이미지로 만들고 한 화면에 합치지 마. 장 수가 제한되면 먼저 표지 한 장을 만들고 다음 장을 요청하라고 알려 줘.')+'\n\n[이미지와 글자]\n선택한 시기·첫 장 유형·말투를 장별 문구에 반영해. 상단 제목, 가운데 사진 또는 정보 상자, 하단 핵심 행동. 한 장은 제목 한 줄·본문 두 줄을 기준으로 하고, 여백을 충분히 두고 모바일에서 읽히는 큰 제목을 써. 이미지에 장 번호나 순서 배지를 넣지 마. 직접 올린 사진은 얼굴·현장·옷을 바꾸지 말고, 동의 없는 사진이나 개인정보는 쓰지 마.\n\n[사실 확인]\n입력하지 않은 날짜·장소·링크·마감·연락처는 만들지 말고 [확인 필요]. 이미지에 한글이 깨지면 글자 없는 바탕과 장별 문구를 각각 따로 줘.';
     demoP.textContent='표지: 제목과 대상 → 본문: 핵심 정보와 실제 장면 → 마지막: '+values['마지막 행동'];dire.textContent='내 사진이 있으면 먼저 첨부하고 프롬프트를 붙여넣으세요. 사람 얼굴과 날짜를 확인한 뒤 저장하세요.';
    }else if(image){
     const x=I[kind];head.textContent='구도·표정·배경을 반영한 이미지 생성 프롬프트';
@@ -588,6 +588,129 @@ render();
   prior();if(view.tab!=='home'||view.r<0)return;
   const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
   if(d&&b&&!modern.has(b.code))pin(d,b);
+ };
+ render();
+})();
+(()=>{
+ const E=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e;};
+ const style=E('style');style.textContent=`
+ #lesson-panel .ys-desk{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:10px;align-items:start}
+ #lesson-panel .ys-desk>.studio-choice,#lesson-panel .ys-desk>.studio-prompt{padding:0;background:transparent;border:0;min-width:0}
+ #lesson-panel .ys-desk .cfg-group{border:1px solid #e0e8df;border-radius:11px;background:#fff;margin:0 0 8px;padding:6px}
+ #lesson-panel .ys-question{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding:6px 8px;background:#faf3bd;color:#322b15;font-weight:800;border:1px solid #eee3a6;border-radius:8px;font-size:14px;line-height:1.25}
+ #lesson-panel .ys-question.ys-alt{background:#faebd4;border-color:#efdfc7}
+ #lesson-panel .ys-question span{display:inline-grid;place-items:center;min-width:22px;height:21px;background:#f1e09c;color:#654b24;border-radius:7px;font-size:12px;flex:none}
+ #lesson-panel .ys-question.ys-alt span{background:#ecd7b3}
+ #lesson-panel .ys-desk .studio-chip{background:#fff;color:#152624;border:1px solid #d9e1d9;font-weight:650;padding:5px 9px;min-height:32px;border-radius:8px}
+ #lesson-panel .ys-desk .studio-chip[aria-pressed=true]{background:#e7f1ea;border-color:#b6cabb;box-shadow:0 0 0 1px #c8dbcc inset}
+ #lesson-panel .ys-desk .studio-choice .cfg-group>input:not(:focus){background:#fbfdfb}
+ #lesson-panel .ys-desk .ys-output{background:white;border:1px solid #d4e1d8;border-radius:13px;box-shadow:none;padding:0;overflow:hidden;margin-top:0}
+ #lesson-panel .ys-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid #e2eae4;padding:9px 10px;margin:0}
+ #lesson-panel .ys-head>b{color:#122d27;font-weight:800}
+ #lesson-panel .ys-head>.prompt-actions{display:flex;margin:0;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+ #lesson-panel .ys-head .btn{padding:5px 8px;min-height:33px;margin:0;border-radius:7px;border:1.5px solid #72a592;background:#f2faf3;color:#244c3e;font-weight:800;font-size:13px;text-decoration:none}
+ #lesson-panel .ys-head .ys-copy{color:#fff;background:#579387;border-color:#579387}
+ #lesson-panel .ys-head .ys-gem{color:#3d4dc4;border-color:#8a97e6;background:#f4f6ff}
+ #lesson-panel .ys-head .ys-claude{color:#833e23;border-color:#d6a28b;background:#fff7ee}
+ #lesson-panel .ys-head .ys-edit{color:#315d49;border-color:#b9cebf;background:#e8f3e8}
+ #lesson-panel .ys-paper{padding:11px 12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;color:#19302b;font-size:15px;line-height:1.66;min-height:170px}
+ #lesson-panel .ys-paper mark{background:#fff1b8;color:#142922;font-weight:780;text-decoration:underline;text-decoration-color:#ab4e34;text-underline-offset:3px;padding:0 1px}
+ #lesson-panel .ys-output.ys-editing{outline:2px solid #b1d5bb;outline-offset:-2px}
+ #lesson-panel .ys-output input,#lesson-panel .ys-output textarea{width:calc(100% - 20px);margin:8px 10px}
+ #lesson-panel .ys-output>p.muted{padding:0 10px;margin:0 0 7px}
+ #lesson-panel .ys-output>.lab-picks{padding:6px 10px;margin:0}
+ #lesson-panel .ys-design{padding:10px;background:#faf3df;border:1px solid #e8d29e;border-radius:11px;margin-bottom:8px}
+ #lesson-panel .ys-design>strong{display:block;margin:0 0 7px;color:#523919}
+ #lesson-panel .ys-design-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #lesson-panel .ys-design label{min-width:0;margin:0;font-size:13px}
+ #lesson-panel .ys-design select,#lesson-panel .ys-design input{width:100%;margin:3px 0}
+ @media(max-width:680px){#lesson-panel .ys-desk{gap:5px}#lesson-panel .ys-head .btn{font-size:10px;padding:3px 4px;min-height:28px}#lesson-panel .ys-head{padding:6px;gap:3px}#lesson-panel .ys-paper{font-size:12px;padding:6px;line-height:1.55}#lesson-panel .ys-question{font-size:11px;gap:3px;padding:4px}#lesson-panel .ys-question span{height:17px;min-width:17px}#lesson-panel .ys-design-row{grid-template-columns:1fr}#lesson-panel .ys-desk .studio-chip{font-size:11px;padding:3px 5px}}
+ `;document.head.append(style);
+ const desktopNames={'1A':'카드뉴스 프롬프트','1N':'이미지 생성 프롬프트','1O':'카카오톡 이미지 프롬프트','1XMAS':'크리스마스 이모티콘 프롬프트','3A':'프로젝트 지침·첫 대화'};
+ function design(left,write){
+  const pane=E('section','ys-design'),row=E('div','ys-design-row');
+  pane.append(E('strong','','이미지 디자인 · 화풍 / 배경 / 꾸밈'),row);
+  const choices=[
+   ['화풍',['기존 선택으로','실제 사진 중심','부드러운 수채화','따뜻한 필름풍','깔끔한 매거진']],
+   ['배경·시리즈',['기존 선택으로','크림·초록 시리즈','연보라·아이보리','겨울·연말','꽃잎과 자연광']],
+   ['꾸밈',['기존 선택으로','둥근 사진틀','종이 라벨·클립','작은 별과 점선','꾸밈 없이']]
+  ];
+  const picked=[];
+  choices.forEach(([key,opts])=>{
+   const l=E('label','',key),s=E('select'),own=E('input');s.setAttribute('aria-label',key);own.setAttribute('aria-label',key+' 직접 입력');own.placeholder='직접 입력';own.hidden=true;
+   for(const val of [...opts,'직접 입력']){const o=E('option','',val);o.value=val;s.append(o);}
+   s.onchange=()=>{own.hidden=s.value!=='직접 입력';if(!own.hidden)own.focus();write();};own.oninput=write;
+   l.append(s,own);row.append(l);picked.push([key,s,own]);
+  });
+  left.children[0]?.after(pane);
+  return ()=>{if(!pane.isConnected)left.children[0]?.after(pane);return picked.map(([key,sel,inp])=>[key,sel.value==='직접 입력'?inp.value:sel.value]).filter(([,v])=>v&&v!=='기존 선택으로').map(([k,v])=>'- '+k+': '+v).join('\n');};
+ }
+ const old=render;
+ function surface(d,b){
+  const desk=d.querySelector('.click-studio'),left=d.querySelector('.studio-choice'),right=d.querySelector('.studio-prompt');
+  if(!desk||!left||!right)return;
+  const raw=right.querySelector('textarea.studio-live,pre[aria-label="현재 프롬프트"],#prompt');
+  const bar=right.querySelector('.prompt-actions');
+  if(!raw||!bar)return;
+  desk.classList.add('ys-desk');
+  const box=bar.parentElement;if(!box||!box.contains(raw))return;box.classList.add('ys-output');
+  const state={editing:false};
+  let designText=()=>'',shownRaw='',versionRead='';
+  const initial=()=>raw.value??raw.textContent??'';
+  function supply(txt){if(raw.tagName==='TEXTAREA')raw.value=txt;else raw.textContent=txt;}
+  function numbering(){
+   let i=0;left.querySelectorAll('.cfg-group').forEach(group=>{
+    const label=group.querySelector(':scope > label');if(!label)return;i++;
+    if(label.classList.contains('ys-question'))return;
+    const t=label.textContent.replace(/^\s*\d+\s*[·.]\s*/,'');
+    label.replaceChildren(E('span','',String(i)),document.createTextNode(t));
+    label.classList.add('ys-question');if(i%2===0)label.classList.add('ys-alt');
+   });
+  }
+  const header=E('div','ys-head'),name=E('b','',desktopNames[b.code]),preview=E('div','ys-paper');
+  preview.setAttribute('aria-label','프롬프트 미리보기');preview.tabIndex=0;
+  for(const btn of bar.querySelectorAll('button')){
+   if(btn.textContent==='복사')btn.classList.add('ys-copy');
+   if(btn.textContent==='제미나이')btn.classList.add('ys-gem');
+  }
+  const claude=E('button','btn ys-claude','Claude');claude.type='button';
+  claude.onclick=()=>{
+    let p;try{p=navigator.clipboard.writeText(initial());}catch{}window.open('https://claude.ai/new','_blank','noopener,noreferrer');
+    edit.setAttribute('title',p?'Claude에 붙여넣으세요.':'오른쪽 문장을 직접 복사해 Claude에 붙여넣으세요.');
+  };
+  const edit=E('button','btn ys-edit','수정');edit.type='button';edit.setAttribute('aria-pressed','false');
+  edit.onclick=()=>{
+   state.editing=!state.editing;edit.setAttribute('aria-pressed',String(state.editing));
+   edit.textContent=state.editing?'수정 완료':'수정';
+   box.classList.toggle('ys-editing',state.editing);
+   if(state.editing){preview.hidden=true;raw.style.display='block';if(raw.tagName==='TEXTAREA')raw.readOnly=false;else{raw.contentEditable='plaintext-only';raw.tabIndex=0;}raw.focus();}
+   else{if(raw.tagName!=='TEXTAREA')raw.contentEditable='false';draw();preview.focus();}
+  };
+  bar.append(claude,edit);header.append(name,bar);box.prepend(header);raw.before(preview);raw.style.display='none';
+  function draw(applyDesign=false){
+   if(!d.isConnected)return;numbering();if(state.editing)return;
+   const t=initial(),section=designText();
+   const tag='\n\n[이미지 디자인]\n';
+   const prev=applyDesign?(section?((t.includes(tag)?t.split(tag)[0]:t)+tag+section):t.includes(tag)?t.split(tag)[0]:t):t;
+   if(prev!==t)supply(prev);
+   raw.style.display='none';
+   if(prev===shownRaw&&!preview.hidden)return;shownRaw=prev;preview.hidden=false;preview.replaceChildren();
+   const keys=[...new Set(Array.from(left.querySelectorAll('input:not([type=file]),select')).map(n=>n.value?.trim()).filter(x=>x&&x.length>=2&&x.length<=45&&x!=='기존 선택으로'&&x!=='추가 조건 없음'))].sort((a,b)=>b.length-a.length).slice(0,60);
+   const escape=x=>x.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&');
+   const segments=keys.length?keys.map(escape).join('|'):'\\b\\B';
+   const re=new RegExp('\\[[^\\]\\n]{1,42}\\]|'+segments,'g');
+   let curr=0;for(const m of prev.matchAll(re)){preview.append(document.createTextNode(prev.slice(curr,m.index)),E('mark','',m[0]));curr=m.index+m[0].length;}preview.append(document.createTextNode(prev.slice(curr)));
+  }
+  if(b.code==='1A')designText=design(left,()=>queueMicrotask(()=>draw(true)));
+  left.addEventListener('click',()=>queueMicrotask(()=>draw(true)));
+  left.addEventListener('input',()=>queueMicrotask(()=>draw(true)));
+  box.addEventListener('click',()=>queueMicrotask(draw));
+  draw();
+ }
+ render=function(){
+  old();if(view.tab!=='home'||view.r<0)return;
+  const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
+  if(d&&b&&desktopNames[b.code])surface(d,b);
  };
  render();
 })();
