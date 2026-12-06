@@ -732,6 +732,7 @@ body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
   function closeDetail(){
     detail.hidden=true; detail.innerHTML=''; document.body.classList.remove('no-scroll');
   }
+  /*COPY-FN*/
   function copyText(btn){
     var box=btn.closest('.d-pr'); if(!box)return;
     var p=box.querySelector('p'); if(!p)return;
@@ -749,13 +750,16 @@ body.lab-locked .wrap,body.lab-locked .labtop{visibility:hidden}
       navigator.clipboard.writeText(text).then(done).catch(fallback);
     }else fallback();
   }
+  /*/COPY-FN*/
   document.addEventListener('click',function(e){
     var t=e.target;
     var link=t.closest?t.closest('[data-d]'):null;
     if(link){e.preventDefault();openDetail(link.getAttribute('data-d'));return;}
     if(t.closest&&(t.closest('.d-back')||t.closest('.d-x'))){closeDetail();return;}
+    /*COPY-CLICK*/
     var cp=t.closest?t.closest('.d-copy'):null;
     if(cp){copyText(cp);}
+    /*/COPY-CLICK*/
   });
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&!detail.hidden)closeDetail();
