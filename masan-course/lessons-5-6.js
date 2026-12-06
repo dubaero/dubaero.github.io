@@ -468,3 +468,88 @@ render();
  };
  render();
 })();
+(()=>{
+ const e=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s)n.textContent=s;return n;};
+ const F=(n,s)=>[n,s.split('|')];
+ const C={
+  '모집 카드뉴스':{role:'수강 신청을 돕는 모집 홍보 디자이너',special:[F('필수 안내','대상·일시·장소·신청 방법|대상·준비물·문의처|프로그램·참여 방법·마감일'),F('마지막 행동','신청 방법 안내|자세한 내용 확인|문의 방법 안내')],flow:'첫 장은 누구를 위한 모집인지 한눈에 보여 줘. 중간 장은 어떤 활동을 하는지 실제 예시 하나와 일정·장소를 보여 줘. 마지막 장은 신청 방법 한 가지를 크게 보여 줘.'},
+  '활동 후기':{role:'활동을 사실에 근거해 기록하는 카드뉴스 편집자',special:[F('강조할 내용','활동 전후 변화|가장 기억나는 한 장면|참여자 소감'),F('마지막 행동','다음 활동 예고|감사 인사|안내 페이지 확인')],flow:'표지는 무엇을 했는지와 실제 기록 사진을 보여 줘. 중간 장은 활동 흐름과 확인된 인용만 적고, 마지막 장은 감사나 확인된 다음 일정으로 끝내 줘.'},
+  '행사 안내':{role:'행사 정보를 쉽게 정리하는 시각 안내 디자이너',special:[F('강조할 정보','일시와 장소|찾아가는 길|관람·참여 방법'),F('마지막 행동','일정 저장|장소 확인|참여 방법 확인')],flow:'첫 장은 행사 이름과 핵심 정보, 중간 장은 참여하면 하는 일, 마지막 장은 접근 방법과 준비 사항을 보여 줘.'},
+  '감사 카드':{role:'따뜻한 감사 메시지를 만드는 카드 디자이너',special:[F('감사 대상','함께한 수강생|자원봉사자|도와준 동료'),F('마지막 행동','감사 한 문장|다음에 다시 만나요|함께한 사진 보기')],flow:'첫 장에서 고마운 대상을 밝히고, 중간에 실제로 도움받은 일을 한 가지, 마지막에 짧은 인사를 보여 줘.'}
+ };
+ const I={
+  '여행 화보':{s:[F('배경','교토 벚꽃길|파리 노을|산토리니 바다|제주 들꽃길'),F('표정','살짝 미소|환하게 웃기|편안한 표정'),F('동작','카메라 쪽으로 걸어오기|뒤돌아 가볍게 손 흔들기|창가에서 바깥 보기'),F('빛과 장식','흩날리는 꽃잎과 자연광|따뜻한 노을|잔잔한 눈송이')],note:'여행지 풍경은 알아볼 수 있게 두고 인물과 배경의 빛 방향을 맞춰. 걸어오는 동작이면 앞쪽 바닥을 남기고 발이 잘리지 않게 해.'},
+  '미래 직업 포스터':{s:[F('하고 싶은 일','강의하기|작은 가게 운영|상담하기|사진작가'),F('장면','일하는 순간|청중에게 설명하는 순간|완성 작품 소개'),F('포스터 스타일','잡지 화보|영화 포스터|따뜻한 실사'),F('표정','차분한 자신감|살짝 미소|환한 웃음')],note:'직무가 행동과 소품에서 읽히게 하고 실제 기관에 재직한 것처럼 회사명·증명 도장·인증 로고를 만들지 마.'},
+  '응원엽서':{s:[F('누구에게','나 자신|첫 면접을 앞둔 친구|가족|수강생'),F('배경','빛 드는 창가|꽃길|바닷가|차분한 실내'),F('연출','오른쪽에 넓은 글자 여백|위쪽 제목 자리|아래 한 줄 여백'),F('분위기','따뜻한 실사|잔잔한 수채화|밝은 필름풍')],note:'인물이 필요하지 않으면 풍경과 소품으로 감정을 전달해. 문구는 이미지 안에 그려 넣지 말고, 선택한 쪽에 읽기 쉬운 여백을 남겨.'}
+ };
+ const P={
+ '식단 관리':{role:'집에 있는 재료와 시간을 기준으로 식사 계획을 돕는 생활 식단 코치',f:[F('재료','두부·달걀·양파|닭고기·당근·양배추'),F('인원·끼니','1인 저녁|2인 아침|3인 저녁'),F('우선 조건','20분 안에 조리|있는 재료 우선|장보기 최소화')],src:['집에 있는 재료 메모','피할 재료 목록','일주일 식단표 예시'],rule:'한 끼 메뉴→재료와 분량→조리 순서→재료 대체 순서로 써. 알레르기가 확인되지 않으면 필요한 경우에만 짧게 묻고, 치료나 감량을 보장하지 마.'},
+ '생활 운동':{role:'초보자의 걷기와 가벼운 활동 계획을 돕는 생활 운동 코치',f:[F('운동','걷기|의자 스트레칭|가벼운 실내 운동'),F('시간','10분|20분|30분'),F('장소','집|동네 공원|실내 체육관')],src:['가능한 시간 메모','선호 운동 목록','주간 활동 기록표'],rule:'준비→본운동→정리와 호흡 팁 한 가지를 제시해. 통증이나 불편이 있으면 무리하지 않도록 범위를 좁혀.'},
+ '힐링 여행':{role:'이동 부담이 적은 일정을 짜는 여행 기획자',f:[F('지역','경주|제주|부산|창원 근교'),F('동행','친구|부모님|혼자'),F('중요 조건','걷는 거리 줄이기|동네 카페|대중교통으로 이동')],src:['가고 싶은 장소 목록','이동 수단 메모','내 일정·예산표'],rule:'이동→일정→휴식→대안 순서로 써. 영업시간·요금은 확인된 자료만 쓰고 불분명하면 표시해.'},
+ '반복 업무보고서':{role:'반복 업무를 서식에 맞게 정리하는 보고서 작성 전문가',f:[F('종류','주간 업무보고|교육 진행 보고|행사 운영 보고'),F('현재 상황','신청 접수|자료 준비|후속 연락'),F('형식','첨부 서식 그대로|업무·진행·다음 할 일|표와 요약 3줄')],src:['회사 빈 서식','개인정보를 뺀 이전 보고서','이번 업무 메모'],rule:'첨부 서식의 항목·순서·표를 그대로 유지해. 확인·진행·미정을 나누고 누락 수치와 날짜는 만들지 마.'}
+ };
+ const clr=['cfg-person','cfg-answer','cfg-unknown','cfg-source','cfg-emoji'];const gpt='https://chatgpt.com/',gem='https://gemini.google.com/';
+ function button(text,css,fn){let x=e('button',css,text);x.type='button';x.onclick=fn;return x;}
+ function openCopy(text,status,url){let p;try{p=navigator.clipboard.writeText(text);}catch{}if(url)window.open(url,'_blank','noopener,noreferrer');if(p)p.then(()=>status.textContent='복사했어요. AI 입력창에서 붙여넣으세요.',()=>status.textContent='복사 권한이 없어 아래 문장을 직접 복사해 주세요.');else status.textContent='아래 문장을 직접 복사해 주세요.';}
+ function build(d,code){
+  const card=code==='1A',project=code==='3A',image=!card&&!project,title=card?'카드뉴스 만들기':project?'프로젝트 만들기':'이미지 만들기';
+  const kinds=card?C:project?P:I, kindKey='무엇을 만들까요?'; const demo=d.querySelector('.studio-example,.learn-preview');
+  if(image)d.querySelectorAll('details').forEach(x=>{if(x.firstElementChild?.textContent?.includes('내 사진이라면'))x.remove();});
+  d.replaceChildren(e('h2','',title));
+  const columns=e('div','click-studio lab-desk'),left=e('div','studio-choice'),right=e('div','studio-prompt');columns.append(left,right);d.append(columns);
+  const text=e('textarea','studio-live');text.rows=15;text.setAttribute('aria-label','선택에 맞춘 프롬프트 또는 지침');
+  const top=e('section','usecard'),bar=e('div','prompt-actions'),st=e('p','muted',''),head=e('b','','오른쪽 결과 · 선택 즉시 반영'),stageBox=e('div','lab-picks'),demoBox=e('section','usecard'),demoP=e('p'),dire=e('p','muted','');
+  bar.append(button('복사','btn ghost',()=>openCopy(text.value,st)),button('복사하고 ChatGPT 열기','btn',()=>openCopy(text.value,st,gpt)),button('복사하고 Gemini 열기','btn',()=>openCopy(text.value,st,gem)));
+  top.append(bar,stageBox,head,text,st);right.append(top);
+  demoBox.append(e('b','','따라 하기와 완성 기준'),demoP,dire);if(demo)demoBox.append(demo);right.append(demoBox);
+  let stage=0,kind=Object.keys(kinds)[0],values={},chosen=new Set();
+  function pick(n,key,arr,rerender){
+   const x=e('section','cfg-group '+clr[n%5]),label=e('label','',n+' · '+key),row=e('div','lab-picks'),inp=e('input');inp.value=values[key]??arr[0]??'';values[key]=inp.value;inp.setAttribute('aria-label',key+' 직접 입력');
+   const choices=arr.map(v=>{const b=button(v,'studio-chip',()=>{if(key===kindKey){kind=v;values={[kindKey]:v};chosen.clear();stage=0;updateFields();}else{inp.value=v;changed();}});row.append(b);return [v,b];});
+   row.append(button('기타 · 직접 입력','studio-chip',()=>{inp.focus();inp.select();}));x.append(label,row,inp);left.append(x);
+   function changed(){values[key]=inp.value;paint();rerender();}
+   function paint(){choices.forEach(([v,b])=>b.setAttribute('aria-pressed',String(inp.value===v)));}
+   inp.oninput=changed;paint();
+  }
+  function updateFields(){
+   left.replaceChildren();pick(1,kindKey,Object.keys(kinds),paint);
+   let a;
+   if(card)a=[F('읽는 사람','동네 주민|수강생|직장 동료|가족'),...C[kind].special,F('장수','1장|2장|3장|4장'),F('사진 배치','한 장 크게|두 장 비교|사진보다 정보 중심'),F('색·분위기','크림과 진초록|청록과 코랄|연보라와 흰색'),F('비율','정사각형 1:1|세로 4:5|가로 16:9'),F('사진 출처','직접 올린 사진|실습용 가상 장면|사진 없이 디자인')];
+   if(image)a=[...I[kind].s,F('내 사진 사용','내 사진을 함께 첨부|참고 사진 없이 새로 만들기'),F('비율','세로 4:5|정사각형 1:1|가로 16:9')];
+   if(project)a=P[kind].f;
+   a.forEach(([k,opts],i)=>pick(i+2,k,opts,paint));let i=a.length+2;
+   if(project){const q=e('section','cfg-group cfg-source');q.append(e('label','',i+++' · 실제로 넣을 자료만 체크'));
+    for(const source of P[kind].src){const label=e('label',''),c=e('input');c.type='checkbox';c.style.cssText='width:auto;margin-right:7px';c.checked=chosen.has(source);c.onchange=()=>{if(c.checked)chosen.add(source);else chosen.delete(source);paint();};label.append(c,document.createTextNode(source));q.append(label);}left.append(q);}
+   pick(i++,card?'제목·일시·장소·신청 정보':image?'내가 더 원하는 장면':'오늘 메모·추가 조건',[],paint);paint();
+  }
+  function paint(){
+   stageBox.replaceChildren();
+   if(project)['① 프로젝트 지침','② 첫 대화','③ 검토 요청'].forEach((n,i)=>{const b=button(n,'studio-chip',()=>{stage=i;paint();});b.setAttribute('aria-pressed',String(stage===i));stageBox.append(b);});
+   const filled=Object.entries(values).filter(([k,v])=>k!==kindKey&&v.trim()).map(([k,v])=>'- '+k+': '+v).join('\n');
+   if(card){
+    const x=C[kind];head.textContent='독립 카드뉴스 이미지 제작 프롬프트';
+    text.value='[역할] 너는 '+x.role+'야.\n[목표] '+values[kindKey]+'를 읽는 사람이 필요한 내용과 다음 행동을 바로 알게 만들어 줘.\n\n[내가 고른 조건]\n'+filled+'\n\n[장별 구성]\n'+x.flow+' '+(values['장수']==='1장'?'1장 안에 제목→핵심 2가지→마지막 행동을 넣어.':'지정 장수의 독립 이미지로 만들고 한 화면에 합치지 마. 장 수가 제한되면 먼저 표지 한 장을 만들고 다음 장을 요청하라고 알려 줘.')+'\n\n[이미지와 글자]\n상단 제목, 가운데 사진 또는 정보 상자, 하단 핵심 행동. 여백을 충분히 두고 모바일에서 읽히는 큰 제목을 써. 직접 올린 사진은 얼굴·현장·옷을 바꾸지 말고, 동의 없는 사진이나 개인정보는 쓰지 마.\n\n[사실 확인]\n입력하지 않은 날짜·장소·링크·마감·연락처는 만들지 말고 [확인 필요]. 이미지에 한글이 깨지면 글자 없는 바탕과 장별 문구를 각각 따로 줘.';
+    demoP.textContent='표지: 제목과 대상 → 본문: 핵심 정보와 실제 장면 → 마지막: '+values['마지막 행동'];dire.textContent='내 사진이 있으면 먼저 첨부하고 프롬프트를 붙여넣으세요. 사람 얼굴과 날짜를 확인한 뒤 저장하세요.';
+   }else if(image){
+    const x=I[kind];head.textContent='구도·표정·배경을 반영한 이미지 생성 프롬프트';
+    text.value='[목표] '+values[kindKey]+'에 쓸 독립 이미지 1장을 직접 만들어 줘. 설명만 출력하거나 여러 시안을 한 그림으로 이어 붙이지 마.\n\n[내가 고른 장면]\n'+filled+'\n\n[사진 사용]\n'+(values['내 사진 사용']==='내 사진을 함께 첨부'?'첫 번째는 내 사진, 두 번째 사진이 있으면 배경 또는 스타일 참고야. 내 얼굴의 생김새·나이대·인상을 그대로 유지하고 내가 고른 표정과 동작만 자연스럽게 바꿔. 손가락이나 머리·발이 부자연스럽게 잘리지 않게 해.':'참고 사진 없이 시작한다면 실존 인물을 닮게 만들지 마.')+'\n\n[구도와 빛]\n'+x.note+' 주 피사체와 배경의 비율을 균형 있게 두고, 사진의 그림자 방향과 색온도를 맞춰.\n\n[피할 것]\n불필요한 인물·로고·워터마크·무관한 글자는 넣지 마. 제목이나 응원 문구는 이미지 밖에 따로 제안해 줘. 실제 장소의 확정 정보는 그림으로 단정하지 마.';
+    demoP.textContent='결과물 1장: '+values[kindKey]+' · '+values['비율']+'.';dire.textContent='원본이 있으면 함께 열어 얼굴·동작·빛·배경이 선택대로 나왔는지 비교하세요.';
+   }else{
+    const x=P[kind],name=values[kindKey];head.textContent=['① 한 번 저장할 지침','② 프로젝트 안에서 보낼 첫 대화','③ 결과가 나온 뒤 보낼 검토 요청'][stage];
+    const material=chosen.size?[...chosen].join(', '):'선택한 첨부 자료 없음';
+    text.value=stage===0?'[역할] 너는 '+x.role+'야. 이 프로젝트는 ‘'+name+'’만 다뤄.\n\n[작업 순서]\n1. 내가 실제로 준 자료와 오늘의 조건을 구분해.\n2. 결과에 꼭 필요한데 누락된 정보만 한 번에 물어봐.\n3. '+x.rule+'\n4. 확인된 사실·제안·확인 필요를 나눠 표시해.\n5. 완성 초안 다음에는 다시 읽고 고칠 점과 대체 문구를 제시해.\n\n[금지]\n없는 수치나 자료를 지어내지 말고 민감정보를 요구하거나 실제 전송·게시하지 마. 쉬운 한국어로 답해.'
+     :stage===1?'이 프로젝트 지침을 먼저 읽어 줘. 오늘은 ‘'+name+'’ 결과물 하나를 만들 거야.\n\n[오늘 조건]\n'+filled+'\n\n[첨부한 자료]\n'+material+'\n\n우선 반영할 범위를 두 줄로 확인하고, 필수 누락 정보만 짧게 물어봐. 더 필요한 게 없으면 지정 형식으로 초안을 만들어 보여 줘.'
+     :'방금 만든 ‘'+name+'’ 결과를 검토해 줘. 지침과 오늘 조건, 실제 첨부 자료에 맞는지 확인하고, 과장·빠짐·확인 필요를 구분해 줘. 고칠 점은 최대 3개, 각 항목에 바꿀 문장 또는 다음 조치를 한 줄씩 써 줘. 자료: '+material+'.';
+    demoP.textContent='새 프로젝트 만들기 → ① 지침 붙여넣기 → 실제 자료 첨부 → ② 새 채팅에 첫 대화 입력 → ③ 결과 검토.';dire.textContent='왼쪽에서 프로젝트를 바꾸면 질문과 자료 체크 항목도 바뀝니다. 브라우저에서 AI를 열어도 자동 제출은 하지 않아요.';
+   }
+  }
+  updateFields();
+ }
+ const prior=render;
+ render=function(){
+  prior();if(view.tab!=='home'||view.r<0)return;
+  const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
+  if(d&&((view.r===0&&['1A','1N'].includes(b?.code))||(view.r===2&&b?.code==='3A')))build(d,b.code);
+ };
+ render();
+})();
