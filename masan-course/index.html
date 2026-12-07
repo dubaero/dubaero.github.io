@@ -497,59 +497,7 @@ function saveResult(show){
 function dl(type){
   const R=ROUNDS[view.r];const B=R.blocks[view.b];
   const txt=document.getElementById('result').value;
-  const blob=new Blob(['﻿<html><meta charset="utf-8"><body><pre>'+esc(txt)+'</pre>
-<script>
-(()=>{
- const day=ROUNDS[0], lab=day.blocks.find(b=>b.code==='1O'); if(!lab)return;
- const title='카카오톡 자기소개 이모티콘'; lab.title=title; SHORT_LESSON['1O']=title;
- const previous=render;
- const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;};
- render=function(){
-   previous();
-   if(view.tab!=='home'||view.r!==0||day.blocks[view.b]?.code!=='1O')return;
-   const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
-   pane.replaceChildren(make('h2','',title),make('p','muted','이름이나 별명과 배우고 싶은 것을 골라 첫 수업 인사 스티커를 만듭니다.'));
-   const desk=make('div','click-studio lab-desk'),left=make('section','studio-choice'),right=make('section','studio-prompt');desk.append(left,right);pane.append(desk);
-   const instructions=make('p','muted','카카오톡 채팅 탭 상단 ChatGPT에 붙여넣어 만드세요. 채팅방에 ChatGPT 챗봇을 추가했다면 @ChatGPT로 요청할 수도 있어요. 단체방에는 완성본만 공유해도 됩니다.');
-   const actions=make('div','prompt-actions'),copy=make('button','btn','프롬프트 복사'),open=make('a','btn','ChatGPT 열기'),notice=make('span','muted');
-   copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';notice.setAttribute('aria-live','polite');actions.append(copy,open,notice);
-   const p=make('pre','prompt-body');p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';p.tabIndex=0;
-   const example=make('section','usecard'),sample=make('div'),image=make('div'),caption=make('p','');
-   sample.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:12px';image.style.cssText='width:88px;height:88px;flex:none';
-   image.innerHTML='<svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="한 손을 흔드는 자기소개 스티커 시안"><rect width="100" height="100" rx="23" fill="#fff1d9"/><path d="M20 88q2-22 27-23t28 23" fill="#33796d"/><circle cx="45" cy="48" r="20" fill="#f3ba91"/><path d="M25 48q-5-24 16-24q19-4 25 17q-13 3-22-6q-5 10-19 13" fill="#47362e"/><circle cx="39" cy="49" r="2" fill="#382a25"/><circle cx="52" cy="49" r="2" fill="#382a25"/><path d="M41 56q5 5 10 0M72 60l9-14m-5-1l4 2m2-4l3 1" stroke="#b25444" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="74" cy="28" r="3" fill="#d87b59"/></svg>';
-   sample.append(image,caption);example.append(make('b','','완성 예시 · 그림 한 장 + 채팅 인사'),sample);
-   right.append(instructions,actions,make('b','','복사용 프롬프트'),p,example);
-   const rows=[
-    ['이름 또는 별명','예: 서정',[]],
-    ['상황','첫 수업에서 처음 만난 분들께 인사',['첫 수업에서 처음 만난 분들께 인사','새로운 모임에서 첫인사','수강생들에게 반갑게 인사']],
-    ['인사말','반가워요!',['반가워요!','안녕하세요!','함께 배워서 기뻐요!']],
-    ['배우고 싶은 것','AI로 사진 꾸미기',['AI로 사진 꾸미기','카드뉴스 만들기','AI로 노래 만들기','챗GPT 활용하기']],
-    ['표정과 동작','환하게 웃으며 한 손 흔들기',['환하게 웃으며 한 손 흔들기','살짝 웃으며 손하트','미소 지으며 가볍게 고개 숙이기','눈을 반짝이며 두 손 모으기']]
-   ];
-   const inputs=[];
-   function update(){
-     const [name,sit,hi,goal,action]=inputs.map(x=>x.value.trim());
-     const intro=(hi||'반가워요!')+' '+(name?name+'입니다.':'[이름 또는 별명]입니다.');
-     const learn='배우고 싶은 것: '+(goal||'[배우고 싶은 것]');
-     p.textContent=['[역할] 카카오톡 채팅용 스티커 디자이너.','[상황] '+(sit||rows[1][1]),'[할 일] '+(action||rows[4][1])+' 동작이 잘 보이는 밝고 따뜻한 3D 캐릭터 이미지 한 장을 직접 만들어 줘.','[구도] 정사각형 1:1, 얼굴과 손이 잘 보이게 캐릭터 한 명만 크게, 단순한 크림색 배경, 가장자리 15% 여백.','[인사 문구] 이미지 아래에 “'+intro+'”만 큼직하게 넣어 줘. 글자가 정확하지 않으면 그림만 만들어 줘. 채팅에 따로 보낼 문장은 “'+intro+' '+learn+'”로 써 줘.','[금지] 이름 철자를 바꾸거나 개인정보를 덧붙이지 마. 로고, 워터마크, 콜라주 없이 독립 이미지 한 장만 만들어 줘.'].join('\n\n');
-     caption.textContent=(name?intro:'반가워요! 서정입니다.')+' '+learn;
-   }
-   rows.forEach(([key,initial,opts],i)=>{
-     const g=make('section','cfg-group '+['cfg-a','cfg-b','cfg-c'][i%3]), l=make('label','',key), inp=make('input'),line=make('div','lab-picks');
-     inp.id='intro-field-'+i;l.htmlFor=inp.id;inp.maxLength=90;inp.placeholder=initial; if(i)inp.value=initial;inputs.push(inp);
-     const buttons=[];const selected=()=>buttons.forEach(([b,opt])=>b.setAttribute('aria-pressed',String(inp.value===opt)));
-     opts.forEach(opt=>{const b=make('button','studio-chip',opt);b.type='button';b.onclick=()=>{inp.value=opt;selected();update();};buttons.push([b,opt]);line.append(b);});
-     if(opts.length){const b=make('button','studio-chip','기타 · 직접 입력');b.type='button';b.onclick=()=>{inp.focus();inp.select();};line.append(b);}
-     inp.oninput=()=>{selected();update();};g.append(l,line,inp);left.append(g);selected();
-   });
-   copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);notice.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(range);notice.textContent='선택된 글을 Ctrl+C로 복사하세요';}};
-   open.onclick=()=>{navigator.clipboard?.writeText(p.textContent).catch(()=>{});};
-   update();
- };
- render();
-})();
-</script>
-</body></html>'],{type:'application/msword'});
+  const blob=new Blob(['﻿<html><meta charset="utf-8"><body><pre>'+esc(txt)+'</pre></body></html>'],{type:'application/msword'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${R.n}회차_실습${view.b+1}.doc`;a.click();
 }
 
@@ -1644,4 +1592,56 @@ render();
   first.splice(after + 1, 0, studio);
   render();
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const day=ROUNDS[0], lab=day.blocks.find(b=>b.code==='1O'); if(!lab)return;
+ const title='카카오톡 자기소개 이모티콘'; lab.title=title; SHORT_LESSON['1O']=title;
+ const previous=render;
+ const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;};
+ render=function(){
+   previous();
+   if(view.tab!=='home'||view.r!==0||day.blocks[view.b]?.code!=='1O')return;
+   const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
+   pane.replaceChildren(make('h2','',title),make('p','muted','이름이나 별명과 배우고 싶은 것을 골라 첫 수업 인사 스티커를 만듭니다.'));
+   const desk=make('div','click-studio lab-desk'),left=make('section','studio-choice'),right=make('section','studio-prompt');desk.append(left,right);pane.append(desk);
+   const instructions=make('p','muted','카카오톡 채팅 탭 상단 ChatGPT에 붙여넣어 만드세요. 채팅방에 ChatGPT 챗봇을 추가했다면 @ChatGPT로 요청할 수도 있어요. 단체방에는 완성본만 공유해도 됩니다.');
+   const actions=make('div','prompt-actions'),copy=make('button','btn','프롬프트 복사'),open=make('a','btn','ChatGPT 열기'),notice=make('span','muted');
+   copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';notice.setAttribute('aria-live','polite');actions.append(copy,open,notice);
+   const p=make('pre','prompt-body');p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';p.tabIndex=0;
+   const example=make('section','usecard'),sample=make('div'),image=make('div'),caption=make('p','');
+   sample.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:12px';image.style.cssText='width:88px;height:88px;flex:none';
+   image.innerHTML='<svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="한 손을 흔드는 자기소개 스티커 시안"><rect width="100" height="100" rx="23" fill="#fff1d9"/><path d="M20 88q2-22 27-23t28 23" fill="#33796d"/><circle cx="45" cy="48" r="20" fill="#f3ba91"/><path d="M25 48q-5-24 16-24q19-4 25 17q-13 3-22-6q-5 10-19 13" fill="#47362e"/><circle cx="39" cy="49" r="2" fill="#382a25"/><circle cx="52" cy="49" r="2" fill="#382a25"/><path d="M41 56q5 5 10 0M72 60l9-14m-5-1l4 2m2-4l3 1" stroke="#b25444" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="74" cy="28" r="3" fill="#d87b59"/></svg>';
+   sample.append(image,caption);example.append(make('b','','완성 예시 · 그림 한 장 + 채팅 인사'),sample);
+   right.append(instructions,actions,make('b','','복사용 프롬프트'),p,example);
+   const rows=[
+    ['이름 또는 별명','예: 서정',[]],
+    ['상황','첫 수업에서 처음 만난 분들께 인사',['첫 수업에서 처음 만난 분들께 인사','새로운 모임에서 첫인사','수강생들에게 반갑게 인사']],
+    ['인사말','반가워요!',['반가워요!','안녕하세요!','함께 배워서 기뻐요!']],
+    ['배우고 싶은 것','AI로 사진 꾸미기',['AI로 사진 꾸미기','카드뉴스 만들기','AI로 노래 만들기','챗GPT 활용하기']],
+    ['표정과 동작','환하게 웃으며 한 손 흔들기',['환하게 웃으며 한 손 흔들기','살짝 웃으며 손하트','미소 지으며 가볍게 고개 숙이기','눈을 반짝이며 두 손 모으기']]
+   ];
+   const inputs=[];
+   function update(){
+     const [name,sit,hi,goal,action]=inputs.map(x=>x.value.trim());
+     const intro=(hi||'반가워요!')+' '+(name?name+'입니다.':'[이름 또는 별명]입니다.');
+     const learn='배우고 싶은 것: '+(goal||'[배우고 싶은 것]');
+     p.textContent=['[역할] 카카오톡 채팅용 스티커 디자이너.','[상황] '+(sit||rows[1][1]),'[할 일] '+(action||rows[4][1])+' 동작이 잘 보이는 밝고 따뜻한 3D 캐릭터 이미지 한 장을 직접 만들어 줘.','[구도] 정사각형 1:1, 얼굴과 손이 잘 보이게 캐릭터 한 명만 크게, 단순한 크림색 배경, 가장자리 15% 여백.','[인사 문구] 이미지 아래에 “'+intro+'”만 큼직하게 넣어 줘. 글자가 정확하지 않으면 그림만 만들어 줘. 채팅에 따로 보낼 문장은 “'+intro+' '+learn+'”로 써 줘.','[금지] 이름 철자를 바꾸거나 개인정보를 덧붙이지 마. 로고, 워터마크, 콜라주 없이 독립 이미지 한 장만 만들어 줘.'].join('\n\n');
+     caption.textContent=(name?intro:'반가워요! 서정입니다.')+' '+learn;
+   }
+   rows.forEach(([key,initial,opts],i)=>{
+     const g=make('section','cfg-group '+['cfg-a','cfg-b','cfg-c'][i%3]), l=make('label','',key), inp=make('input'),line=make('div','lab-picks');
+     inp.id='intro-field-'+i;l.htmlFor=inp.id;inp.maxLength=90;inp.placeholder=initial; if(i)inp.value=initial;inputs.push(inp);
+     const buttons=[];const selected=()=>buttons.forEach(([b,opt])=>b.setAttribute('aria-pressed',String(inp.value===opt)));
+     opts.forEach(opt=>{const b=make('button','studio-chip',opt);b.type='button';b.onclick=()=>{inp.value=opt;selected();update();};buttons.push([b,opt]);line.append(b);});
+     if(opts.length){const b=make('button','studio-chip','기타 · 직접 입력');b.type='button';b.onclick=()=>{inp.focus();inp.select();};line.append(b);}
+     inp.oninput=()=>{selected();update();};g.append(l,line,inp);left.append(g);selected();
+   });
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);notice.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(range);notice.textContent='선택된 글을 Ctrl+C로 복사하세요';}};
+   open.onclick=()=>{navigator.clipboard?.writeText(p.textContent).catch(()=>{});};
+   update();
+ };
+ render();
+})();
+</script>
+</body></html>
