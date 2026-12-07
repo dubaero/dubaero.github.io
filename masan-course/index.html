@@ -2184,6 +2184,16 @@ window.masanOpenDraft=(link,value)=>{
  const classPassDigest="8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275";
  // Rooms released by the instructor (0-based). To release the second class, add 1.
  const opened=new Set([0]);
+ const instructorPassDigests=new Set(["f3a5d86222eef5c5fb1378be55098057fbd6c7c399e43e1311773b4545ad2269","d2ff28beb6a7e88b09f21b6bb19d403182f66179a16187233c027c682c7d2f6f"]);
+ const instructorSession='masan-course:instructor-mode';
+ function isInstructor(){
+  try {
+   const mode=sessionStorage.getItem(instructorSession);
+   return mode==='on'||(mode!=='off'&&localStorage.getItem('dubaero_owner')==='1');
+  } catch {return false;}
+ }
+ let instructor=isInstructor();
+ const mayEnter=i=>instructor||opened.has(i);
  let stage=null, origin=null, epoch=0;
  const dialog=document.createElement('dialog');
  dialog.id='masan-course-lock';
@@ -2197,22 +2207,38 @@ window.masanOpenDraft=(link,value)=>{
  dialog.querySelector('[type=button]').onclick=close;
  function ask(which,source){
    stage=which;origin=source||document.activeElement;pass.value='';msg.textContent='';submit.disabled=false;
-   heading.textContent=ROUNDS[which].n+'회차 · 실습 열기';
+   const teacher=which===-1;
+   heading.textContent=teacher?'강사 모드 열기':ROUNDS[which].n+'회차 · 실습 열기';
+   form.querySelector('label').textContent=teacher?'기존 강사 비밀번호':'비밀번호';
    if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
    pass.focus();
  }
  function paintTabs(){
   document.querySelectorAll('#tabs .date-tabs .date-tab').forEach((button,i)=>{
-   if(opened.has(i))return;
+   if(mayEnter(i))return;
    button.classList.add('masan-locked');
    const note=document.createElement('span');note.className='masan-lock-note';note.textContent='잠김';button.append(note);
   });
  }
- const oldTabs=renderTabs;renderTabs=function(){oldTabs();paintTabs();};
+ const oldTabs=renderTabs;renderTabs=function(){
+  oldTabs();paintTabs();
+  const row=document.querySelector('#tabs .utility-tabs');
+  if(!row)return;
+  const mode=document.createElement('button');
+  mode.type='button';mode.className='tab utility-tab';mode.textContent=instructor?'강사 모드 종료':'강사 모드';
+  mode.addEventListener('click',()=>{
+   if(!instructor){ask(-1,mode);return;}
+   instructor=false;
+   try{sessionStorage.setItem(instructorSession,'off');}catch{}
+   if(view.tab==='home'&&view.r>=0&&!mayEnter(view.r))oldRound(0);
+   else render();
+  });
+  row.append(mode);
+ };
  const oldRound=goRound;
  goRound=function(i){
   if(!Number.isInteger(i)||i<0||i>=ROUNDS.length)return;
-  if(!opened.has(i)){
+  if(!mayEnter(i)){
    if(i===1){
     const button=document.querySelectorAll('#tabs .date-tab')[i],tabs=document.getElementById('tabs');
     let notice=tabs.querySelector('.masan-before-class');
@@ -2236,15 +2262,21 @@ window.masanOpenDraft=(link,value)=>{
    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
    if(attempt!==epoch||!dialog.open)return;
    const hex=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');
-   if(hex!==classPassDigest){msg.textContent='비밀번호가 맞지 않아요.';pass.select();return;}
+   if(key===-1?!instructorPassDigests.has(hex):hex!==classPassDigest){msg.textContent='비밀번호가 맞지 않아요.';pass.select();return;}
    close();
+   if(key===-1){
+    instructor=true;
+    try{sessionStorage.setItem(instructorSession,'on');}catch{}
+    render();
+    return;
+   }
    opened.add(key);oldRound(key);document.querySelector('#tabs .date-tab.on')?.focus({preventScroll:true});
   }catch{if(attempt===epoch)msg.textContent='비밀번호를 확인하지 못했어요. 보안 연결에서 새로고침해 주세요.';}
   finally{if(attempt===epoch)submit.disabled=false;}
  });
  const remember='masan-course:last-visible-lesson';
  function rememberPosition(){
-  if(view.tab!=='home'||!opened.has(view.r))return;
+  if(view.tab!=='home'||!mayEnter(view.r))return;
   const block=ROUNDS[view.r]?.blocks[view.b]?.code;
   if(block)try{sessionStorage.setItem(remember,JSON.stringify([view.r,block]));}catch{}
  }
@@ -2263,7 +2295,7 @@ window.masanOpenDraft=(link,value)=>{
  const reload=performance.getEntriesByType?.('navigation')?.[0]?.type;
  if(reload==='reload'||reload==='back_forward')try{
   const [r,code]=JSON.parse(sessionStorage.getItem(remember)||'[]');
-  if(opened.has(r)){const b=ROUNDS[r].blocks.findIndex(x=>x.code===code);if(b>=0)view={tab:'home',r,b};}
+  if(Number.isInteger(r)&&ROUNDS[r]&&mayEnter(r)){const b=ROUNDS[r].blocks.findIndex(x=>x.code===code);if(b>=0)view={tab:'home',r,b};}
  }catch{}
  render();
 })();
