@@ -2330,4 +2330,133 @@ window.masanOpenDraft=(link,value)=>{
  render();
 })();
 </script>
+<style id="masan-dictation-style">
+.masan-dictation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;width:100%;min-width:0}
+.masan-dictation:has(>[hidden]){display:none!important}
+.masan-dictation>input,.masan-dictation>textarea{min-width:0;width:100%}
+.masan-dictation>.masan-dictate{display:inline-flex;align-items:center;justify-content:center;gap:4px;align-self:center;min-height:42px;min-width:44px;padding:5px 8px;border:1px solid #a1c1af;border-radius:8px;background:#eef7f0;color:#225844;line-height:1.2;font-family:inherit;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:none;transform:none}
+.masan-dictation>.masan-dictate:hover{background:#e3f2e8}
+.masan-dictation>.masan-dictate:focus-visible{outline:2px solid #225844;outline-offset:2px}
+.masan-dictation>.masan-dictate[aria-pressed="true"]{border-color:#a73932;background:#fff0ed;color:#912f27}
+.masan-dictation>.masan-dictate svg{width:15px;height:15px;flex:none}
+.masan-dictation>.masan-dictate-note{grid-column:1/-1;margin:0;color:#42594e;font-family:inherit;font-size:12px;line-height:1.4}
+.masan-dictate-note:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<script id="masan-dictation">
+(() => {
+  const css=document.getElementById('masan-dictation-style').textContent;
+  const textFields='input:not([type]),input[type="text"],input[type="search"],textarea';
+  const framePath='/masan-course/tools/';
+  const watched=new WeakSet(), frames=new WeakSet(), added=new WeakMap();
+  let active=null;
+  const keyboardHelp='입력칸을 누르고 휴대폰 키보드의 마이크로 말해 주세요.';
+  function cancel(){
+    const job=active;if(!job)return;
+    active=null;job.reset();try{job.recognition.abort();}catch{}
+  }
+  function usable(field){
+    return field.isConnected&&!field.disabled&&!field.readOnly&&!field.closest('[hidden],[inert]')&&field.getClientRects().length>0;
+  }
+  function put(field,words){
+    const start=0,end=field.value.length;
+    let insert=words;
+    if(field.maxLength>=0){let cut='';for(const char of insert){if(cut.length+char.length>field.maxLength)break;cut+=char;}insert=cut;}
+    if(!insert.trim())return false;
+    field.setRangeText(insert,start,end,'end');
+    const w=field.ownerDocument.defaultView;
+    field.dispatchEvent(new w.Event('input',{bubbles:true,composed:true}));
+    if(field.isConnected)field.dispatchEvent(new w.Event('change',{bubbles:true}));
+    return true;
+  }
+  function decorate(field){
+    if(field.readOnly||field.disabled||field.closest('.masan-dictation')||field.matches('#result,[data-no-dictation]'))return;
+    const doc=field.ownerDocument;
+    if(!field.parentElement)return;
+    if(field.id&&[...doc.querySelectorAll('button[data-mic],button[data-for]')].some(b=>b.dataset.mic===field.id||b.dataset.for===field.id))return;
+    if(field.id==='ibox')return; // Existing structured multi-line form has its own dictation.
+    const location=doc.defaultView.location;
+    if(location.pathname.endsWith('/design.html')&&location.hash==='#prompt'&&field.matches('[data-px]')&&field.closest('.jx-chips')&&!field.closest('.jx-chips').dataset.masanExtras)return;
+    const previous=added.get(field);
+    if(previous?.isConnected)previous.remove();
+    const outer=doc.createElement('div');outer.className='masan-dictation';
+    if(field.dataset.masanField)outer.dataset.masanField=field.dataset.masanField;
+    const button=doc.createElement('button');button.type='button';button.className='masan-dictate';
+    const group=field.closest('fieldset');
+    const label=(field.getAttribute('aria-label')||field.labels?.[0]?.textContent||group?.querySelector('legend')?.textContent||field.placeholder||'').trim();
+    button.setAttribute('aria-label',label?label+' 음성 입력':'음성 입력');
+    button.setAttribute('aria-pressed','false');
+    button.title='한국어로 말해 이 칸을 채워요 (브라우저의 음성 인식 사용)';
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>';
+    const caption=doc.createElement('span');caption.textContent='음성 입력';button.append(caption);
+    const note=doc.createElement('div');note.className='masan-dictate-note';note.setAttribute('role','status');
+    field.before(outer);outer.append(field,button,note);added.set(field,outer);
+    button.addEventListener('click',()=>{
+      if(!usable(field))return;
+      if(active?.field===field){
+        note.textContent='음성을 글로 바꾸는 중…';
+        try{active.recognition.stop();}catch{cancel();}
+        return;
+      }
+      cancel();
+      const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!Recognition){
+        field.focus();note.textContent=keyboardHelp;return;
+      }
+      let recognition;
+      try{recognition=new Recognition();}
+      catch{field.focus();note.textContent=keyboardHelp;return;}
+      recognition.lang='ko-KR';recognition.continuous=false;recognition.interimResults=false;
+      const reset=()=>{button.setAttribute('aria-pressed','false');caption.textContent='음성 입력';};
+      const job={field,recognition,reset};active=job;
+      let gotText=false;
+      recognition.onstart=()=>{if(active===job){note.textContent='듣고 있어요. 한국어로 말해 주세요.';}};
+      recognition.onresult=(e)=>{
+        if(active!==job||!usable(field))return;
+        const words=Array.from(e.results).slice(e.resultIndex).filter(x=>x.isFinal).map(x=>x[0]?.transcript?.trim()).filter(Boolean).join(' ');
+        if(!words)return;
+        gotText=put(field,words);
+        note.textContent=gotText?'입력했어요. 글자를 바로 고칠 수 있어요.':'입력칸의 글자 수가 꽉 찼어요.';
+      };
+      recognition.onerror=(e)=>{
+        if(active!==job)return;
+        const blocked=['not-allowed','service-not-allowed','audio-capture'].includes(e.error);
+        note.textContent=blocked?'마이크를 사용할 수 없어요. '+keyboardHelp:e.error==='no-speech'?'목소리를 못 들었어요. 다시 눌러 말해 주세요.':'음성을 인식하지 못했어요. '+keyboardHelp;
+        reset();active=null;
+      };
+      recognition.onend=()=>{
+        if(active!==job)return;
+        reset();active=null;
+        if(!gotText&&/중…$|말해 주세요\.$/.test(note.textContent))note.textContent='다시 눌러 말해 주세요. '+keyboardHelp;
+      };
+      button.setAttribute('aria-pressed','true');caption.textContent='멈춤';
+      note.textContent='마이크 연결 중…';
+      try{recognition.start();}catch{reset();active=null;field.focus();note.textContent=keyboardHelp;}
+    });
+  }
+  function watchFrame(frame){
+    if(frames.has(frame))return;frames.add(frame);
+    function open(){
+      try{
+        const d=frame.contentDocument;
+        if(d?.body&&d.defaultView.location.pathname.startsWith(framePath))watch(d,d.body);
+      }catch{}
+    }
+    frame.addEventListener('load',open);open();
+  }
+  function watch(doc,scope){
+    if(watched.has(doc))return;watched.add(doc);
+    if(doc!==document){const style=doc.createElement('style');style.textContent=css;doc.head.append(style);}
+    function scan(){
+      if(active&&!usable(active.field))cancel();
+      scope.querySelectorAll('iframe').forEach(watchFrame);
+      scope.querySelectorAll(textFields).forEach(decorate);
+    }
+    new MutationObserver(scan).observe(scope,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','readonly','disabled']});scan();
+  }
+  const view=document.getElementById('view');
+  if(view)watch(document,view);
+  window.addEventListener('pagehide',cancel);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
+})();
+</script>
 </body></html>
