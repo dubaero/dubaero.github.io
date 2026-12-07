@@ -2241,15 +2241,12 @@ window.masanOpenDraft=(link,value)=>{
  goRound=function(i){
   if(!Number.isInteger(i)||i<0||i>=ROUNDS.length)return;
   if(!mayEnter(i)){
-   if(i===1){
-    const button=document.querySelectorAll('#tabs .date-tab')[i],tabs=document.getElementById('tabs');
-    let notice=tabs.querySelector('.masan-before-class');
-    if(!notice){notice=document.createElement('p');notice.className='masan-before-class';notice.setAttribute('role','status');tabs.append(notice);}
-    notice.textContent='2회차는 강사 안내 후 열립니다. 지금은 1회차를 볼 수 있어요.';
-    button?.focus({preventScroll:true});
-    return;
-   }
-   ask(i,document.querySelectorAll('#tabs .date-tab')[i]);return;
+   const button=document.querySelectorAll('#tabs .date-tab')[i],tabs=document.getElementById('tabs');
+   let notice=tabs.querySelector('.masan-before-class');
+   if(!notice){notice=document.createElement('p');notice.className='masan-before-class';notice.setAttribute('role','status');tabs.append(notice);}
+   notice.textContent=ROUNDS[i].n+'회차는 강사 안내 후 열립니다. 지금은 '+[...opened].map(k=>ROUNDS[k].n+'회차').join('·')+'를 볼 수 있어요.';
+   button?.focus({preventScroll:true});
+   return;
   }
   oldRound(i);
  };
