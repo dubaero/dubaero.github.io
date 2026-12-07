@@ -2175,7 +2175,7 @@ window.masanOpenDraft=(link,value)=>{
 <script id="masan-day2-remove-career-practice">
 (()=>{
  const day=ROUNDS[1];
- const remove=new Set(['2A','2K','2B','2E','2FALL5']);
+ const remove=new Set(['2A','2K','2B','2E']);
  day.blocks=day.blocks.filter(b=>!remove.has(b.code));
  day.topic='프롬프트 설계와 생활 AI 실습';
 })();
