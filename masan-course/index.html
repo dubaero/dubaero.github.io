@@ -1955,7 +1955,9 @@ window.masanOpenDraft=(link,value)=>{
  by['1XMAS'].title=SHORT_LESSON['1XMAS'];
  by['1A'].title='카드뉴스 만들기';SHORT_LESSON['1A']=by['1A'].title;
  by['1K'].title='사진 배경 바꾸기';SHORT_LESSON['1K']=by['1K'].title;
- second.unshift(by['1A'],by['1K']);
+ second.unshift(by['1K']);
+ const third=ROUNDS[2].blocks;
+ if(!third.some(b=>b.code==='1A')){const project=third.findIndex(b=>b.code==='3A');third.splice(project+1,0,by['1A']);}
  first.splice(0,first.length,photo[0],...[by['1O']].filter(Boolean),...photo.slice(1),...['1XMAS','1P','1M'].map(c=>by[c]).filter(Boolean));
  const previous=render;
  render=function(){
