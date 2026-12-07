@@ -1609,25 +1609,48 @@ render();
    const actions=make('div','prompt-actions'),copy=make('button','btn','프롬프트 복사'),open=make('a','btn','ChatGPT 열기'),notice=make('span','muted');
    copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';notice.setAttribute('aria-live','polite');actions.append(copy,open,notice);
    const p=make('pre','prompt-body');p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';p.tabIndex=0;
-   const example=make('section','usecard'),sample=make('div'),image=make('div'),caption=make('p','');
-   sample.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:12px';image.style.cssText='width:88px;height:88px;flex:none';
-   image.innerHTML='<svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-label="한 손을 흔드는 자기소개 스티커 시안"><rect width="100" height="100" rx="23" fill="#fff1d9"/><path d="M20 88q2-22 27-23t28 23" fill="#33796d"/><circle cx="45" cy="48" r="20" fill="#f3ba91"/><path d="M25 48q-5-24 16-24q19-4 25 17q-13 3-22-6q-5 10-19 13" fill="#47362e"/><circle cx="39" cy="49" r="2" fill="#382a25"/><circle cx="52" cy="49" r="2" fill="#382a25"/><path d="M41 56q5 5 10 0M72 60l9-14m-5-1l4 2m2-4l3 1" stroke="#b25444" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="74" cy="28" r="3" fill="#d87b59"/></svg>';
-   sample.append(image,caption);example.append(make('b','','완성 예시 · 그림 한 장 + 채팅 인사'),sample);
-   right.append(instructions,actions,make('b','','복사용 프롬프트'),p,example);
+   const example=make('section','usecard'),list=make('ol',''),caption=make('b','','상황에 맞춘 인사말 8개');
+   list.style.cssText='margin:8px 0 0;padding-left:1.65em;line-height:1.65';
+   example.append(caption,list);
+   right.append(instructions,actions,example,make('b','','복사용 프롬프트'),p);
    const rows=[
     ['이름 또는 별명','예: 서정',[]],
-    ['상황','첫 수업에서 처음 만난 분들께 인사',['첫 수업에서 처음 만난 분들께 인사','새로운 모임에서 첫인사','수강생들에게 반갑게 인사']],
-    ['인사말','반가워요!',['반가워요!','안녕하세요!','함께 배워서 기뻐요!']],
-    ['배우고 싶은 것','AI로 사진 꾸미기',['AI로 사진 꾸미기','카드뉴스 만들기','AI로 노래 만들기','챗GPT 활용하기']],
-    ['표정과 동작','환하게 웃으며 한 손 흔들기',['환하게 웃으며 한 손 흔들기','살짝 웃으며 손하트','미소 지으며 가볍게 고개 숙이기','눈을 반짝이며 두 손 모으기']]
+    ['수업 상황','첫 수업에서 처음 만나 인사',['첫 수업에서 처음 만나 인사','처음 짝 실습을 함께 시작','수업에서 도움을 요청하거나 감사','수업에서 완성한 작품 소개']],
+    ['배우고 싶은 것','AI로 사진 꾸미기',['AI로 사진 꾸미기','카드뉴스 만들기','AI로 노래 만들기','챗GPT 활용하기','사진으로 영상 만들기']],
+    ['대표 표정과 동작','환하게 웃으며 한 손 흔들기',['환하게 웃으며 한 손 흔들기','살짝 웃으며 손하트','미소 지으며 가볍게 고개 숙이기','눈을 반짝이며 두 손 모으기']]
    ];
-   const inputs=[];
+   const options=make('section','cfg-group cfg-b'),chooser=make('div','lab-picks');options.append(make('b','','몇 장 만들까요?'),chooser);left.append(options);
+   const inputs=[];let count=8;
+   const sizes=[8,16].map(n=>{const b=make('button','studio-chip',n+'장');b.type='button';b.onclick=()=>{count=n;update();};chooser.append(b);return [n,b];});
+   const situations=[
+    ['반가워요! {이름}입니다.','오늘은 {목표}, 꼭 해보고 싶어요!','처음이라 조금 떨려요.','한 걸음씩 같이 배워요!','천천히 해봐도 괜찮죠?','앗, 궁금한 게 생겼어요!','보여드릴 게 생겼어요!','다음 수업에도 만나요!'],
+    ['짝이 되어 반가워요! {이름}입니다.','저는 {목표}에 도전해 보고 싶어요.','어떤 것부터 해볼까요?','제가 먼저 해볼게요!','이번엔 같이 눌러봐요.','와, 그 방법 좋네요!','우리 드디어 완성!','함께해 줘서 고마워요!'],
+    ['안녕하세요, {이름}입니다.','{목표}, 오늘 꼭 배우고 싶어요.','잠깐만 도와주실래요?','여기까지 했는데 맞나요?','한 번만 다시 보여주세요.','아, 이제 이해했어요!','덕분에 완성했어요!','다음엔 제가 도와드릴게요.'],
+    ['제 작품을 소개할게요. {이름}입니다.','{목표}, 오늘 첫 도전이에요!','이 부분을 가장 신경 썼어요.','여기 제 마음에 쏙 들어요!','어떤 느낌이 드세요?','다른 방법도 해보고 싶어요.','여러분 작품도 보고 싶어요!','봐주셔서 고마워요!']
+   ];
+   const extras=['지금 아이디어가 떠올랐어요!','잠깐, 사진부터 챙길게요.','이 색감, 마음에 들어요!','한 가지씩 바꿔볼까요?','실수해도 다시 해보면 되죠!','작은 성공이라도 기뻐요!','오늘도 새로운 걸 해냈어요.','우리 모두 수고했어요!'];
+   const extraThemes=[
+    extras,
+    ['우리 역할을 나눠볼까요?','좋은 아이디어예요!','제가 결과를 저장할게요.','이번엔 서로 바꿔 해봐요.','막힌 곳부터 같이 볼까요?','한 번 더 도전해 봐요!','딱 맞는 짝이었어요.','다음에도 같이 해요!'],
+    ['이 버튼이 맞나요?','어디부터 다시 보면 될까요?','잠깐 메모해도 될까요?','설명이 쏙 들어와요!','이번엔 혼자 해볼게요.','천천히 기다려줘서 고마워요.','이 팁 꼭 기억할게요!','우리 서로 도와가며 배워요.'],
+    ['제 작품 제목은 비밀이에요!','조금 더 자세히 볼까요?','색을 고르는 게 가장 재밌었어요.','제 첫 작품이라 더 좋아요!','다른 버전도 만들고 싶어요.','그 의견 꼭 반영해 볼게요.','같이 만든 결과를 남겨요!','다음 작품도 기대해 주세요.']
+   ];
+   const moves=['','기대하는 미소와 두 손 모으기','눈을 크게 뜨고 귀 옆에 손','손바닥 펴고 옆을 가리키기','고개를 기울이고 생각하기','조심스럽게 손 들기','엄지 들고 활짝 웃기','작게 손 흔들기','손가락으로 전구 가리키기','양손으로 카메라 모양','손하트','색연필을 든 자세','가볍게 양 주먹 쥐기','양팔을 작게 올리기','두 손에 작은 별 들기','가볍게 고개 숙이기'];
    function update(){
-     const [name,sit,hi,goal,action]=inputs.map(x=>x.value.trim());
-     const intro=(hi||'반가워요!')+' '+(name?name+'입니다.':'[이름 또는 별명]입니다.');
-     const learn='배우고 싶은 것: '+(goal||'[배우고 싶은 것]');
-     p.textContent=['[역할] 카카오톡 채팅용 스티커 디자이너.','[상황] '+(sit||rows[1][1]),'[할 일] '+(action||rows[4][1])+' 동작이 잘 보이는 밝고 따뜻한 3D 캐릭터 이미지 한 장을 직접 만들어 줘.','[구도] 정사각형 1:1, 얼굴과 손이 잘 보이게 캐릭터 한 명만 크게, 단순한 크림색 배경, 가장자리 15% 여백.','[인사 문구] 이미지 아래에 “'+intro+'”만 큼직하게 넣어 줘. 글자가 정확하지 않으면 그림만 만들어 줘. 채팅에 따로 보낼 문장은 “'+intro+' '+learn+'”로 써 줘.','[금지] 이름 철자를 바꾸거나 개인정보를 덧붙이지 마. 로고, 워터마크, 콜라주 없이 독립 이미지 한 장만 만들어 줘.'].join('\n\n');
-     caption.textContent=(name?intro:'반가워요! 서정입니다.')+' '+learn;
+     const [name,sit,goal,action]=inputs.map(x=>x.value.trim());
+     const scene=sit||rows[1][1], learning=goal||rows[2][1], gesture=action||rows[3][1];
+     let index=rows[1][2].indexOf(scene);
+     if(index<0){index=/작품|공유|발표/.test(scene)?3:/도움|감사|질문/.test(scene)?2:/짝|팀|함께/.test(scene)?1:0;}
+     const known=rows[1][2].includes(scene);
+     const altStart=known||index!==0?'반가워요! {이름}입니다.':scene+' · {이름}입니다.';
+     const greetings=(known||index!==0?situations[index]:[altStart,...situations[index].slice(1)]).concat(extraThemes[index]).slice(0,count).map(t=>t.replaceAll('{이름}',name||'[이름 또는 별명]').replaceAll('{목표}',learning.replace(/[.!?]+$/,'')));
+     const lines=greetings.map((t,i)=>String(i+1).padStart(2,'0')+'. '+t+' / '+(i===0?gesture:moves[i]));
+     sizes.forEach(([n,button])=>button.setAttribute('aria-pressed',String(n===count)));caption.textContent='자동 인사말 '+count+'개';
+     list.replaceChildren(...greetings.map(t=>make('li','',t)));
+     p.textContent=['[목표] 카카오톡 자기소개 정지 이모티콘 '+count+'종. 상황: '+scene+'. 같은 얼굴·머리·옷·화풍을 유지해.',
+      '[구도] 따뜻한 3D 스티커, 캐릭터 한 명, 1:1, 단순한 크림색 배경. 아래 번호마다 다른 문구와 표정·동작을 넣고 한글은 큼직하고 정확하게.',
+      '[컷별 문구 / 동작]\n'+lines.join('\n'),
+      '[파일] 번호별 독립 이미지 '+count+'장. 콜라주·움짤·워터마크 금지. 여러 장을 동시에 만들 수 없으면 설명만 하지 말고 01번 이미지를 만들고, 내가 “다음”이라고 하면 다음 번호를 한 장씩 만들어. 문구 글자가 틀리면 오타를 피하도록 그 문구를 따로 적어 줘.'].join('\n\n');
    }
    rows.forEach(([key,initial,opts],i)=>{
      const g=make('section','cfg-group '+['cfg-a','cfg-b','cfg-c'][i%3]), l=make('label','',key), inp=make('input'),line=make('div','lab-picks');
@@ -1639,6 +1662,7 @@ render();
    });
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);notice.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(range);notice.textContent='선택된 글을 Ctrl+C로 복사하세요';}};
    open.onclick=()=>window.masanOpenDraft(open,p.textContent);
+   left.append(options);
    update();
  };
  render();
@@ -1654,7 +1678,7 @@ render();
  const likeness='첨부한 내 사진이 없으면 임의의 캐릭터를 만들지 말고 “먼저 본인 사진 한 장을 첨부해 주세요.”라고만 답해 줘. 사진이 있으면 사진 속 나를 주인공으로, 얼굴형·눈매·눈썹·미소·머리 모양의 특징이 알아볼 만큼 남는 밝은 캐릭터로 그려 줘. 다른 사람·눈사람·동물로 바꾸거나 피부색·나이대를 바꾸지 마.';
  function intro(pane){
    const p=pane.querySelector('.prompt-body'),left=pane.querySelector('.studio-choice');if(!p||!left)return;
-   pane.querySelector('h2').nextElementSibling.textContent='내 사진을 닮은 인사 캐릭터를 만들고, 이름과 배우고 싶은 것을 함께 소개해요.';
+   pane.querySelector('h2').nextElementSibling.textContent='내 사진을 닮은 캐릭터로, 수업 상황에 맞는 서로 다른 인사말을 자동으로 만들어요.';
    pane.querySelector('.studio-prompt > p').textContent='① ChatGPT 열기 → ② ＋로 내 사진 첨부 → ③ 복사한 프롬프트 붙여넣기 → ④ 완성 스티커를 저장해 수업 카톡방에 공유';
    const rewrite=()=>{if(!p.textContent.startsWith('[내 사진 필수]'))p.textContent='[내 사진 필수]\n'+likeness+'\n\n'+p.textContent.replace('따뜻한 3D 캐릭터 이미지','따뜻한 3D 자기소개 캐릭터 이미지');};
    pane.addEventListener('input',rewrite);pane.addEventListener('click',rewrite);rewrite();
