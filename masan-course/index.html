@@ -1610,7 +1610,11 @@ render();
    copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';notice.setAttribute('aria-live','polite');actions.append(copy,open,notice);
    const p=make('pre','prompt-body');p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';p.tabIndex=0;
    const example=make('section','usecard'),caption=make('p','');example.append(make('b','','자동으로 들어갈 자기소개'),caption);
-   right.append(instructions,actions,example,make('b','','복사용 프롬프트'),p);
+   const share=make('section','usecard'),shareName=make('p',''),shareStatus=make('p','muted'),shareCopy=make('button','btn','제출 인사 복사');
+   shareCopy.type='button';shareStatus.setAttribute('aria-live','polite');
+   share.append(make('b','','오늘 과제 · 수업 카톡방에 한 장 올리기'),make('p','muted','완성한 자기소개 이모티콘을 내려받고, 수업 카톡방에 사진과 아래 인사를 함께 올려 주세요. 서로의 작품은 카톡방에서 볼 수 있어요.'),shareName,shareCopy,shareStatus);
+   shareCopy.onclick=async()=>{try{await navigator.clipboard.writeText(shareName.textContent);shareStatus.textContent='인사를 복사했어요. 수업 카톡방에 사진을 첨부하고 인사를 붙여넣으세요.';}catch{const range=document.createRange();range.selectNodeContents(shareName);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);shareStatus.textContent='선택된 인사를 Ctrl+C로 복사하세요.';}};
+   right.append(instructions,actions,example,make('b','','복사용 프롬프트'),p,share);
    const rows=[
     ['이름 또는 별명','예: 서정',[]],
     ['수업 상황','첫 수업에서 처음 만나 인사',['첫 수업에서 처음 만나 인사','짝 실습을 함께 시작','수강생에게 작품을 처음 소개']],
@@ -1624,6 +1628,7 @@ render();
      const greeting=(/짝/.test(scene)?'짝이 되어 반가워요!':/작품/.test(scene)?'제 작품을 소개할게요!':'처음 뵙겠습니다!')+' '+(name||'[이름 또는 별명]')+'입니다.';
      const second='배우고 싶은 것: '+learning;
      caption.textContent=greeting+' '+second;
+     shareName.textContent='[1회차 자기소개] '+greeting+' '+second;
      p.textContent=['[상황] '+scene+'. 첨부한 본인 사진을 닮은 카카오톡 자기소개 정지 이모티콘을 한 장만 직접 만들어 줘.',
       '[표정·동작] '+gesture+'. 밝고 따뜻한 3D 캐릭터, 정사각형 1:1, 단정한 크림색 배경. 얼굴과 손은 자르지 마.',
       '[문구] “'+greeting+'”와 “'+second+'” 두 줄만 작지 않게 써 줘. 이름 철자는 그대로 유지하고, 글자가 흐리거나 틀리면 그림을 저장하고 붙일 수 있도록 문구를 따로 적어 줘.',
