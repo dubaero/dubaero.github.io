@@ -1582,7 +1582,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 })();
 
 render();
-</script><script src="lessons-5-6.js?v=13"></script><script src="book-practice.js?v=1"></script><script>
+</script><script src="lessons-5-6.js?v=14"></script><script src="book-practice.js?v=1"></script><script>
 (() => {
   const first = ROUNDS[0].blocks, second = ROUNDS[1].blocks;
   const source = second.findIndex(block => block.code === '2PHOTO');
@@ -1648,7 +1648,7 @@ render();
 <script>
 (()=>{
  const day=ROUNDS[0].blocks, xmas=day.find(x=>x.code==='1XMAS');
- if(xmas){xmas.title='크리스마스 산타·인생네컷';SHORT_LESSON['1XMAS']=xmas.title;}
+ if(xmas){xmas.title='크리스마스 인생네컷';SHORT_LESSON['1XMAS']=xmas.title;}
  const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x;};
  function photoPicker(){
    const card=el('section','usecard'),label=el('label','','내 사진 미리 보기'),file=el('input'),pic=el('img'),state=el('p','muted');
@@ -1669,12 +1669,12 @@ render();
    pane.addEventListener('input',rewrite);pane.addEventListener('click',rewrite);rewrite();
  }
  function christmas(pane){
-   const title='크리스마스 산타·인생네컷';
-   pane.replaceChildren(el('h2','',title),el('p','muted','내 증명사진을 활용해 산타 캐릭터 한 장 또는 네 컷이 담긴 포토부스 사진 한 장을 만들어요.'));
+   const title='크리스마스 인생네컷';
+   pane.replaceChildren(el('h2','',title),el('p','muted','내 증명사진과 두 번째 본인 사진으로 크리스마스 포토부스 사진 한 장을 만들어요.'));
    const desk=el('div','click-studio lab-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);
-   let mode=0;
+   let mode=1;
    const modeBox=el('section','usecard'),modeRow=el('div','lab-picks');
-   modeBox.append(el('b','','무엇을 만들까요?'),modeRow);left.append(modeBox);
+   modeBox.append(el('b','','무엇을 만들까요?'),modeRow);modeBox.style.display='none';left.append(modeBox);
    const modes=['산타 이모티콘 한 장','크리스마스 인생네컷'];
    const modeButtons=modes.map((t,i)=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{mode=i;update();};modeRow.append(b);return b;});
    const image1=photoPicker(),image2=photoPicker();
@@ -1836,5 +1836,39 @@ window.masanOpenDraft=(link,value)=>{
  link.href=window.masanFollow?.(base,text)||base;
  if(text)try{navigator.clipboard?.writeText(text).catch(()=>{});}catch{}
 };
+</script>
+
+<script>
+(()=>{
+ const first=ROUNDS[0].blocks,second=ROUNDS[1].blocks;
+ const base=first.find(b=>b.code==='2PHOTO'), by=Object.fromEntries(first.map(b=>[b.code,b]));
+ if(!base||!by['1A']||!by['1K'])return;
+ const names=['증명사진','가장 나다운 지금의 나','나의 미래 사원증','응원 엽서'];
+ const codes=['1SAEIL0','1SAEIL1','1SAEIL2','1SAEIL3'];
+ const photo=codes.map((code,i)=>{SHORT_LESSON[code]=names[i];return {...base,code,title:names[i]};});
+ SHORT_LESSON['1XMAS']='크리스마스 인생네컷';
+ by['1XMAS'].title=SHORT_LESSON['1XMAS'];
+ by['1A'].title='카드뉴스 만들기';SHORT_LESSON['1A']=by['1A'].title;
+ by['1K'].title='사진 배경 바꾸기';SHORT_LESSON['1K']=by['1K'].title;
+ second.unshift(by['1A'],by['1K']);
+ first.splice(0,first.length,...photo,...['1O','1XMAS','1P','1M'].map(c=>by[c]).filter(Boolean));
+ const previous=render;
+ render=function(){
+   previous();
+   if(view.tab!=='home'||view.r!==0)return;const index=codes.indexOf(first[view.b]?.code);if(index<0)return;
+   const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
+   pane.style.cssText='';
+   const label=document.createElement('h2');label.textContent=names[index];
+   const frame=document.createElement('iframe');frame.title=names[index]+' · 마산새일 원본';frame.src='tools/saeil-studio.html?v=1';frame.allow='clipboard-write';frame.style.cssText='width:100%;min-height:710px;height:82vh;border:0;display:block;background:transparent';
+   frame.addEventListener('load',()=>{
+     let doc;try{doc=frame.contentDocument;}catch{return;}
+     const button=doc?.querySelector('[data-sts="'+index+'"]');if(!button)return;
+     const style=doc.createElement('style');style.textContent='#saeil-tool .st-steps,#saeil-tool .st > .sec-h{display:none!important}';
+     doc.head.append(style);button.click();
+   });
+   pane.replaceChildren(label,frame);
+ };
+ render();
+})();
 </script>
 </body></html>
