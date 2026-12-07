@@ -2097,7 +2097,6 @@ window.masanOpenDraft=(link,value)=>{
  ['하루 한 가지 내려놓기','오늘 굳이 다 하지 않아도 괜찮은 일 한 가지를 생각해 보는 질문'],
  ['나에게 주는 선물','비용 없이도 나를 돌볼 수 있는 3분짜리 방법 한 가지'],
  ['아침 두뇌 깨우기','가벼운 퀴즈 한 문제와 맨 아래 정답'],
- ['오늘의 감성 음악','아침에 들을 수 있는 음악 한 곡의 정확한 제목·가수와 추천 이유 한 줄. 확인 못 한 정보는 추측하지 않기'],
  ['하루 한 줄 감사','그날의 소소한 고마움을 떠올리는 질문 한 가지. 답을 강요하지 않기'],
  ['오늘의 작은 도전','처음 가는 산책길처럼 일상에서 해 볼 만한 작은 도전 한 가지'],
  ['하루 한 가지 생활 지혜','바로 써 볼 수 있는 살림 또는 생활 팁 한 가지. 근거가 불확실한 건강·안전 조언은 제외'],
@@ -2132,7 +2131,7 @@ window.masanOpenDraft=(link,value)=>{
    name.id='morning-task-title';name.maxLength=60;name.placeholder='다른 제목을 입력해도 돼요';
    time.id='morning-task-time';time.type='time';time.value='07:00';
    other.id='morning-task-custom';other.maxLength=180;other.placeholder='예: 기분 전환할 산책 질문 한 가지';other.hidden=true;other.setAttribute('aria-label','받을 알림 주제 직접 입력');
-   let ti=16,ri=0,si=0;
+   let ti=topics.length-1,ri=0,si=0;
    const repeats=['매일','평일마다(월~금)','주말마다(토·일)'];
    const voices=['오래된 친구처럼 다정하고 가볍게','차분하고 담백하게','유쾌하고 재치 있게'];
    function field(label,control){const g=make('section','cfg-group masan-field'),l=make('label','',label);l.htmlFor=control.id;g.append(l,control);left.append(g);return g;}
