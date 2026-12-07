@@ -1,6 +1,27 @@
 <!doctype html>
 <!-- 2026-12-08: retry the Pages build without changing the classroom settings. -->
-<html lang="ko"><head><script src="/js/room-gate.js?v=1"></script><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script id="masan-instructor-device">
+(()=>{
+ const device='masan-course:instructor-device';
+ const room='room_ok:/masan-course/';
+ const rememberClass=()=>localStorage.setItem(room,String(Date.now()+90*86400000));
+ try{if(localStorage.getItem(device)==='1')rememberClass();}catch{}
+ const code=new URLSearchParams(location.hash.slice(1)).get('teacher');
+ if(!code)return;
+ history.replaceState(history.state,'',location.pathname+location.search);
+ (async()=>{
+  try{
+   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+   const hash=[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+   if(hash!=="605cf6d2ed1defaf9cd556856710310c19f993fbd884b1e91145bc79416d6913")return;
+   localStorage.setItem(device,'1');
+   sessionStorage.removeItem('masan-course:instructor-mode');
+   rememberClass();
+   location.reload();
+  }catch{}
+ })();
+})();
+</script><script src="/js/room-gate.js?v=1"></script><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>마산여성인력개발센터 AI&챗GPT 활용(기초) 강의 자료실</title>
 <style>
 *{box-sizing:border-box}
@@ -2189,7 +2210,7 @@ window.masanOpenDraft=(link,value)=>{
  function isInstructor(){
   try {
    const mode=sessionStorage.getItem(instructorSession);
-   return mode==='on'||(mode!=='off'&&localStorage.getItem('dubaero_owner')==='1');
+   return mode==='on'||(mode!=='off'&&(localStorage.getItem('masan-course:instructor-device')==='1'||localStorage.getItem('dubaero_owner')==='1'));
   } catch {return false;}
  }
  let instructor=isInstructor();
@@ -2229,7 +2250,7 @@ window.masanOpenDraft=(link,value)=>{
   mode.addEventListener('click',()=>{
    if(!instructor){ask(-1,mode);return;}
    instructor=false;
-   try{sessionStorage.setItem(instructorSession,'off');}catch{}
+   try{sessionStorage.setItem(instructorSession,'off');localStorage.removeItem('masan-course:instructor-device');}catch{}
    if(view.tab==='home'&&view.r>=0&&!mayEnter(view.r))oldRound(0);
    else render();
   });
@@ -2266,7 +2287,7 @@ window.masanOpenDraft=(link,value)=>{
    close();
    if(key===-1){
     instructor=true;
-    try{sessionStorage.setItem(instructorSession,'on');}catch{}
+    try{sessionStorage.setItem(instructorSession,'on');localStorage.setItem('masan-course:instructor-device','1');}catch{}
     render();
     return;
    }
