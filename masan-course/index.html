@@ -1196,7 +1196,7 @@ function roundTitle(R,B){const flag=isHomeBlock(R.n,B.code), i=R.blocks.filter(b
    links.slice(1).forEach(a=>{if(a===more){a.rel='noopener';const prompt=d.querySelector('.prompt-actions');if(prompt)prompt.append(a);else a.remove();}else a.remove();});
 
   }
-  if(['1K','2C','6D'].includes(B.code)){
+  if(['2C','6D'].includes(B.code)){
    const p=d.querySelector('.learn-preview');
    if(p){
     const section=document.createElement('details');section.className='usecard';
