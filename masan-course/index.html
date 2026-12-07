@@ -440,7 +440,7 @@ function renderTabs(){
  const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+(k==='assignments'?3:k==='anger'?0:k==='calm'?1:2)+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+(k==='assignments'?'':UTIL_ICONS[k==='anger'?0:k==='calm'?1:2])+'<span>'+esc(t)+'</span></button>').join('');
  document.getElementById('tabs').innerHTML='<nav class="date-tabs" aria-label="강의 날짜">'+dates+'</nav><nav class="utility-tabs" aria-label="공통 도구">'+tools+'</nav>';
 }
-function goTab(k){view.tab=k;if(k!=='home'){view.r=-1;} render();}
+function goTab(k){if(k==='assignments'){location.assign('https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments');return;}view.tab=k;if(k!=='home'){view.r=-1;} render();}
 function goRound(i){view={tab:'home',r:i,b:0};render();}
 function goHome(){view={tab:'home',r:-1,b:0};render();}
 function goBlock(i){
