@@ -2169,6 +2169,14 @@ window.masanOpenDraft=(link,value)=>{
  };
 })();
 </script>
+<script id="masan-day2-remove-career-practice">
+(()=>{
+ const day=ROUNDS[1];
+ const career=new Set(['2A','2E','2F','2G','2H','2I','2J','2K']);
+ day.blocks=day.blocks.filter(b=>!career.has(b.code));
+ day.topic='프롬프트 설계와 생활 AI 실습';
+})();
+</script>
 <script id="masan-course-staged-access">
 (()=>{
  const proof=[null,{"salt":"7fbc9991737b5ee1ac8eb6a008407d7e","digest":"c19457a5c0c62dc09d9ef99e5a0898ce5aa65f981447d51e95b09e49fe243ebe"},{"salt":"483d519403d45e01dd9ad2c9924e5401","digest":"6e261d765bed1ab00a3f82d896147722348a63ef6153f2d44df29944703e6edc"},{"salt":"d65472c63090c9ec97397b67d3de648d","digest":"eb26944ad197fed43190c1c72c90342891df756ff48b602fd2f9773654e44b20"},{"salt":"5ec7029756eb2d6153625b5b9130d634","digest":"13399e06ee1f70cfe22dfaa4c288e514dce7d01072733c77f661baaef1aec532"},{"salt":"88e15a084d4f367cc9885870eef1b5d1","digest":"13a0d2c7bf977c7a73820c4c3c7acd4abe2dfe9760dee7884a10d9e4b6a4ed1b"}];
