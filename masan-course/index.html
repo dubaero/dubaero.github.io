@@ -222,6 +222,39 @@ textarea{min-height:90px}
 #lesson-panel .det .intro-desk .studio-chip[aria-pressed=true]:before{content:'✓';display:inline-block;margin-right:.35em}
 @media(max-width:680px){#lesson-panel .det .emoji-desk{grid-template-columns:1fr;row-gap:8px}}
 </style>
+<style id="masan-room-theme">.ms-0{--b:#eef7f0;--l:#bfd8c7;--t:#285743;--c:#f9fffb;--o:#d1ead9}
+.ms-1{--b:#fff4ed;--l:#e7c6b4;--t:#6e4635;--c:#fffaf6;--o:#f5dbcb}
+.ms-2{--b:#eef5fc;--l:#c2d8eb;--t:#2e506b;--c:#f9fcff;--o:#d9e9f8}
+.ms-3{--b:#f5effb;--l:#d8c8e6;--t:#563d6a;--c:#fdfaff;--o:#eadcf5}
+.ms-4{--b:#fff8e5;--l:#e5d4a2;--t:#5f4f24;--c:#fffdf5;--o:#f0e2b6}
+body.masan-focus>.wrap{width:100%;max-width:none;padding:5px clamp(6px,1vw,16px) 20px}
+body.masan-focus>.wrap>:is(.hero,.logo){display:none}
+#lesson-panel .det .ys-paper[hidden]{display:none!important}
+#lesson-panel .det .studio-prompt .ys-paper mark{font-size:12px!important;background:#fff1b8}
+#lesson-panel .det .studio-choice .masan-field .ys-question{background:transparent;border:0;padding:0;color:var(--t)}
+#lesson-panel .det .studio-prompt .lab-picks>.studio-chip{font-size:11px!important;font-weight:550;background:#fffdf5;border-color:#e5d4a2;color:#5f4f24}
+#lesson-panel .det .studio-prompt .lab-picks>.studio-chip[aria-pressed=true]{background:#f0e2b6;border-color:#9c8134}
+body.masan-focus #tabs.lesson-mast{margin:2px 0 8px}
+body.masan-focus #tabs .date-tab{min-height:47px}
+#lesson-panel .det{background:#fff;border-color:#d7e6dd}
+#lesson-panel .det .click-studio{gap:12px;margin-top:8px;align-items:start}
+#lesson-panel .det .studio-choice{background:#fff}
+#lesson-panel .det .studio-prompt{background:#f4faf5;position:static}
+#lesson-panel .det .studio-prompt .emoji-output{background:none;border:0;padding:0;margin:0}
+#lesson-panel .det :is(.studio-actions,.prompt-actions){display:flex;gap:6px;flex-wrap:wrap;margin:0 0 7px}
+#lesson-panel .det :is(.studio-actions,.prompt-actions) .btn{margin:0;padding:6px 9px;font-weight:550}
+#lesson-panel .det .studio-prompt :is(pre,textarea:not(#result),#prompt,.ys-paper){display:block;width:100%;font:400 12px/1.55 system-ui,sans-serif!important;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px!important;overflow:auto!important;background:#fff!important;border:1px solid #b9d1c2!important;border-radius:9px;padding:9px;color:#203932;margin:6px 0 0}
+#lesson-panel .det .studio-prompt textarea:not(#result){height:300px;min-height:130px;resize:vertical}
+#lesson-panel .det .masan-field{min-width:0;padding:7px 9px;margin:0 0 7px;border:1px solid var(--l);border-left-width:3px;background:var(--b);border-radius:10px}
+#lesson-panel .det .masan-field :is(label,legend,b){color:var(--t);margin:0 0 4px}
+#lesson-panel .det .masan-field label{display:block}
+#lesson-panel .det .masan-field :is(.lab-picks,.studio-chips){gap:5px;margin:3px 0 4px}
+#lesson-panel .det .masan-field .studio-chip{background:var(--c)!important;border:1px solid var(--l)!important;color:var(--t)!important;font:550 11px/1.35 system-ui,sans-serif!important;border-radius:9px!important;min-height:31px;padding:5px 8px}
+#lesson-panel .det .masan-field .studio-chip[aria-pressed=true]{background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}
+#lesson-panel .det .studio-choice .studio-chip[aria-pressed=true]::before{content:'✓';display:inline-block;margin-right:.35em}
+#lesson-panel .det .studio-choice .xmas-modes{background:#fceff3;border-color:#e6becb}
+@media(max-width:680px){#lesson-panel .det .click-studio{gap:7px}body.masan-focus>.wrap{padding-inline:4px}}
+</style>
 </head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1913,6 +1946,61 @@ window.masanOpenDraft=(link,value)=>{
    });
    pane.replaceChildren(label,frame);
  };
+ render();
+})();
+</script>
+<script>
+(()=>{
+ const fc=".ms-0{--b:#eef7f0;--l:#bfd8c7;--t:#285743;--c:#f9fffb;--o:#d1ead9}\n.ms-1{--b:#fff4ed;--l:#e7c6b4;--t:#6e4635;--c:#fffaf6;--o:#f5dbcb}\n.ms-2{--b:#eef5fc;--l:#c2d8eb;--t:#2e506b;--c:#f9fcff;--o:#d9e9f8}\n.ms-3{--b:#f5effb;--l:#d8c8e6;--t:#563d6a;--c:#fdfaff;--o:#eadcf5}\n.ms-4{--b:#fff8e5;--l:#e5d4a2;--t:#5f4f24;--c:#fffdf5;--o:#f0e2b6}\nhtml body :is(#st-pv,#R .out pre,.out pre,.out textarea,.jx pre,.st-pv,[id$=\"-prompt\"]:is(pre,textarea)){display:block;width:100%;font:400 12px/1.55 system-ui,sans-serif!important;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px!important;overflow:auto!important;background:#fff!important;border:1px solid #b9d1c2!important;border-radius:9px;padding:9px;color:#203932}\nhtml body :is(#st-pv *,#R .out pre *, .jx pre *){font-size:12px!important;line-height:1.55!important}\nhtml body :is(.st-acts,.jx-acts,.out .acts) button{font-size:12px!important;font-weight:550!important}\nhtml body .masan-frame-group{min-width:0;padding:7px 9px;margin:0 0 7px;border:1px solid var(--l);border-left-width:3px;background:var(--b);border-radius:10px}\nhtml body :is(.st-chips,.jx-chips,.chips) button.masan-frame-chip{background:var(--c)!important;border:1px solid var(--l)!important;color:var(--t)!important;font:550 11px/1.35 system-ui,sans-serif!important;border-radius:9px!important;min-height:31px;padding:5px 8px}\nhtml body :is(.st-chips,.jx-chips,.chips) button.masan-frame-chip:is(.on,[aria-pressed=true],[aria-selected=true]){background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}\nhtml body button.masan-frame-chip:is(.on,[aria-pressed=true],[aria-selected=true])::before{content:'✓';margin-right:.35em}\nhtml body :is(.st-q,.st-q small,.jx-l,.qrow .qbar,.qrow .qbar *){font-size:12px!important;font-weight:550!important}\nhtml body .st-grid>.st-box{padding:9px!important}\nhtml body .st-grid>.st-box:nth-child(2){background:#f4faf5!important}\n@media(min-width:681px){html body .st-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important}}\nhtml body :is(#R #app-current-result,.jxpv,.sw-lyrics-board,.sw-lyrics-board *,#jx-p-g .out,.st-box input,.st-box textarea,.m18-l input,.m18-l textarea){font-size:12px!important;font-family:system-ui,sans-serif!important;line-height:1.55!important;letter-spacing:0!important}\nhtml body :is(#R #app-current-result,.jxpv,.sw-lyrics-board){max-height:300px!important;overflow:auto!important;border:1px solid #b9d1c2!important;background:#fff!important;border-radius:9px!important;padding:9px!important}\nhtml body :is(#R,.jx) .out{font-size:12px!important;letter-spacing:0}\nhtml body .sw-grid .masan-frame-chip{background:var(--c)!important;color:var(--t)!important;border:1px solid var(--l)!important;border-radius:9px!important;font:550 11px/1.35 system-ui,sans-serif!important;padding:5px 8px!important;min-height:31px}\nhtml body .sw-grid .masan-frame-chip :is(b,small){font-size:11px!important}\nhtml body .sw-grid .masan-frame-chip.on{background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}\n#lesson-panel .det .xmas-modes .xmas-mode-0[aria-pressed=true]::before,#lesson-panel .det .xmas-modes .xmas-mode-1[aria-pressed=true]::before{content:'✓'}\n";
+ const tone=(el,i)=>{const key='ms-'+i%5;for(const c of [...el.classList])if(/^ms-[0-4]$/.test(c)&&c!==key)el.classList.remove(c);el.classList.add(key);};
+ const decoratedFrames=new WeakSet();
+ function setup(frame){
+  if(decoratedFrames.has(frame))return;decoratedFrames.add(frame);
+  const install=()=>{try{
+   const doc=frame.contentDocument;
+   if(!doc?.body||!doc.defaultView.location.pathname.startsWith('/masan-course/tools/')||doc.getElementById('masan-room-theme'))return;
+   const css=doc.createElement('style');css.id='masan-room-theme';css.textContent=fc;doc.head.append(css);
+   function decorate(){
+    doc.querySelectorAll('iframe').forEach(setup);
+    const count=new Map();
+    doc.querySelectorAll('.st-chips,.jx-chips,.chips,.sw-grid').forEach(row=>{
+     if(!row.querySelector('button'))return;
+     const parent=row.closest('#st-left,.jx,.pane,.st-box')||doc.body,i=count.get(parent)||0;count.set(parent,i+1);
+     const field=row.closest('.qrow')||row;tone(field,i);field.classList.add('masan-frame-group');
+     row.querySelectorAll('button').forEach(b=>{tone(b,i);b.classList.add('masan-frame-chip');});
+    });
+    const bar=doc.querySelector('.st-acts.sttop'),out=doc.getElementById('st-pv');
+    if(bar&&out&&bar.parentNode===out.parentNode&&bar.parentNode.firstElementChild!==bar)bar.parentNode.prepend(bar);
+   }
+   new MutationObserver(decorate).observe(doc.body,{subtree:true,childList:true});decorate();
+  }catch{}};
+  frame.addEventListener('load',install);install();
+ }
+ function stylePractice(){
+  const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
+  for(const left of pane.querySelectorAll('.studio-choice')){
+   for(const row of [...left.querySelectorAll('.lab-picks')]){
+    if(row.closest('.cfg-group,.usecard,.studio-group,.masan-field'))continue;
+    const label=row.previousElementSibling;if(label?.tagName!=='LABEL')continue;
+    const group=document.createElement('section'),input=row.nextElementSibling,example=input?.nextElementSibling;
+    group.className='masan-field';label.before(group);group.append(label,row);
+    if(input?.matches('input,textarea,select'))group.append(input);
+    if(example?.matches('.ex'))group.append(example);
+   }
+   [...left.querySelectorAll('.cfg-group,.studio-group,.masan-field')].forEach((field,i)=>{
+    const original=['cfg-person','cfg-answer','cfg-source','cfg-emoji','cfg-unknown'].findIndex(c=>field.classList.contains(c));
+    field.classList.add('masan-field');tone(field,original<0?i:original);
+   });
+  }
+  for(const right of pane.querySelectorAll('.studio-prompt')){
+   const bar=right.querySelector('.prompt-actions,.studio-actions');
+   if(bar&&bar.parentElement.firstElementChild!==bar)bar.parentElement.prepend(bar);
+  }
+  pane.querySelectorAll('iframe').forEach(setup);
+ }
+ let focus=false;
+ const priorRound=goRound;goRound=function(i){focus=i===0;priorRound(i);if(focus){window.scrollTo(0,0);document.querySelector('#tabs .date-tab.on')?.focus({preventScroll:true});}};
+ const prior=render;render=function(){prior();const show=view.tab==='home'&&view.r>=0;document.body.classList.toggle('masan-focus',show&&view.r===0&&focus);if(show)stylePractice();};
  render();
 })();
 </script>
