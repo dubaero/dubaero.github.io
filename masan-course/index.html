@@ -1964,7 +1964,7 @@ window.masanOpenDraft=(link,value)=>{
    const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
    pane.style.cssText='';
    const label=document.createElement('h2');label.textContent=names[index];
-   const frame=document.createElement('iframe');frame.title=names[index]+' · 마산새일 원본';frame.src='tools/saeil-studio.html?v=1';frame.allow='clipboard-write';frame.style.cssText='width:100%;min-height:710px;height:82vh;border:0;display:block;background:transparent';
+   const frame=document.createElement('iframe');frame.title=names[index]+' · 마산새일 원본';frame.src='tools/saeil-studio.html?v='+(index===1?'20261207-portrait-surprise-c219da6':'1');frame.allow='clipboard-write';frame.style.cssText='width:100%;min-height:710px;height:82vh;border:0;display:block;background:transparent';
    frame.addEventListener('load',()=>{
      let doc;try{doc=frame.contentDocument;}catch{return;}
      const button=doc?.querySelector('[data-sts="'+index+'"]');if(!button)return;
