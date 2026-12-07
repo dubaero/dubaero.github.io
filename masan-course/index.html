@@ -1805,7 +1805,7 @@ render();
  const list=ROUNDS[0].blocks, at=list.findIndex(b=>b.code==='2PHOTO');
  if(at<0)return;
  const [studio]=list.splice(at,1);
- studio.title='증명사진 만들기';SHORT_LESSON[studio.code]=studio.title;list.unshift(studio);
+ studio.title='나만의 사진관';SHORT_LESSON[studio.code]=studio.title;list.unshift(studio);
  const old=render;
  render=function(){
    old();
@@ -1813,20 +1813,10 @@ render();
    const lesson=list[view.b],target=document.querySelector('#lesson-panel .det');
    if(!target||!lesson)return;
    if(lesson.code==='2PHOTO'){
-     const mk=(t,c,s)=>{const x=document.createElement(t);if(c)x.className=c;if(s)x.textContent=s;return x;};
-     target.replaceChildren(mk('h2','','증명사진 만들기'));
-     target.style.cssText='';
-     const deck=mk('div','click-studio lab-desk'),left=mk('section','studio-choice usecard'),right=mk('section','studio-prompt usecard');
-     deck.append(left,right);target.append(deck);
-     left.append(mk('b','','본인 사진 한 장'),mk('p','','ChatGPT에서 ＋를 눌러 얼굴이 잘 보이는 본인 사진 한 장을 첨부하세요.'),mk('p','muted','완성한 증명사진을 저장해 다음 실습에서 다시 써요.'));
-     const toolbar=mk('div','prompt-actions'), copy=mk('button','btn','프롬프트 복사'),open=mk('a','btn','ChatGPT 열기'),status=mk('span','muted');
-     copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';status.setAttribute('aria-live','polite');toolbar.append(copy,open,status);
-     const out=mk('pre','prompt');
-     out.tabIndex=0;out.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';
-     out.textContent='본인 사진이 첨부되지 않았다면 “본인 사진을 하나 첨부해 주세요.”라고만 말해 줘. 사진이 이미 첨부되어 있다면 추가 질문 없이 아래 조건대로 만들어 줘.\n\n첨부한 내 사진으로 입사지원서에 쓸 실사 증명사진을 만들어 줘.\n- 얼굴 생김새·피부 톤·나이는 실물 그대로, 보정은 자연스럽게 살짝만.\n- 옷: 흰 셔츠 + 검정 정장 재킷, 단정하게.\n- 배경: 흰색 단색, 그림자 없이 고르고 밝은 조명.\n- 표정과 구도: 입을 다문 채 입꼬리만 아주 살짝 올린 옅은 미소(이는 보이지 않게, 자연스럽고 차분한 인상). 정면, 어깨까지 보이는 상반신, 머리는 단정하게 정리.\n- 크기: 세로 3×4 증명사진 비율.';
-     right.append(toolbar,out);
-     copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(out);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='선택된 문장을 Ctrl+C로 복사하세요';}};
-     open.onclick=()=>window.masanOpenDraft(open,out.textContent);
+     const guide=document.createElement('p');guide.className='usecard';guide.textContent='증명사진을 만들 때는 ChatGPT의 ＋에서 내 사진 한 장을 먼저 첨부하세요. 저장한 증명사진은 자기소개 이모티콘과 크리스마스 실습에 다시 씁니다.';
+     const frame=document.createElement('iframe');frame.title='마산새일 나만의 사진관';frame.src='tools/saeil-studio.html?v=1';frame.allow='clipboard-write';
+     frame.style.cssText='width:100%;min-height:780px;height:87vh;border:0;display:block;background:transparent';
+     target.style.cssText='';target.replaceChildren(guide,frame);
    }
    if(['1O','1XMAS'].includes(lesson.code)){
      const locate=target.querySelector('.studio-choice .usecard label');
