@@ -1741,7 +1741,7 @@ render();
    if(!m)return s;
    if(m==='own'){
     s=s.replace(/사진 없이 연습하려면 가상 인물로 진행해\.\s*/g,'').replace(/본인 사진 없이 가상 인물로[^.\n]*[.]?/g,'');
-    if(code==='4E')s=s.replace(/(^|\n)([- ]*캐릭터:\s*)[^\n]*/g,'$1$2첨부한 본인 모습을 닮은 캐릭터');
+    if(code==='4E')s=s.replace(/(^|\n)([- ]*캐릭터:\s*)([^\n]*)/g,(_,a,b,c)=>a+b+'첨부한 본인 모습을 닮은 캐릭터'+(/사진을 참고한 나|반려견|고양이|펭귄|부엉이|토끼|곰|로봇|식물/.test(c)?'':' · '+c));
    }
    let a=m==='own'?requireOwn+' '+face
       :m==='continuation'?'앞 단계에서 만든 내 캐릭터 이미지나 시트가 같은 대화에 있으면 그대로 사용해. 없으면 그 이미지나 시트를 먼저 요청하고 멈춰. 아직 만든 것이 없다면 “‘'+phrase+'’”라고 한 번만 답하고 멈춰. 다른 외모로 새로 만들지 마.'
@@ -1770,6 +1770,15 @@ render();
    for(const frame of pane.querySelectorAll('iframe[src*="#studio"]'))native(frame);
    for(const group of pane.querySelectorAll('details'))group.addEventListener('toggle',()=>{group.querySelectorAll('iframe[src*="#studio"]').forEach(native);});
    if(!mode(b.code,title,'')&&!/^5BOOK/.test(b.code))return;
+   if(b.code==='4E'){
+     const group=[...pane.querySelectorAll('.studio-choice .cfg-group')].find(n=>n.querySelector('label')?.textContent.trim()==='캐릭터');
+     const input=group?.querySelector('input'), row=group?.querySelector('.lab-picks');
+     if(input&&row){row.replaceChildren();for(const v of ['내 사진을 참고한 나','내 모습을 닮은 깔끔한 웹툰 캐릭터','내 모습을 닮은 말랑한 3D 캐릭터','내 모습을 닮은 따뜻한 클레이 캐릭터','내 모습을 닮은 실사풍 스티커','기타 · 직접 입력']){
+       const button=document.createElement('button');button.type='button';button.className='studio-chip';button.textContent=v;
+       button.onclick=()=>{if(v.startsWith('기타')){input.focus();input.select();return;}input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}));[...row.children].forEach(n=>n.setAttribute('aria-pressed',String(n===button)));};
+       row.append(button);
+     }input.value='내 사진을 참고한 나';input.dispatchEvent(new Event('input',{bubbles:true}));row.firstChild.setAttribute('aria-pressed','true');}
+   }
    const find=()=>pane.querySelector('.studio-prompt textarea.ys-paper,.studio-prompt textarea.studio-live,.studio-prompt pre[aria-label="현재 프롬프트"],.studio-prompt #prompt,.studio-prompt pre.prompt,#prompt');
    const fix=()=>{const g=find();if(!g)return;const s=g.value??g.textContent,m=mode(b.code,title,s),v=guard(s,m,b.code);if(v!==s){if(g.tagName==='TEXTAREA'||g.tagName==='INPUT')g.value=v;else g.textContent=v;}
      let note=pane.querySelector('.masan-photo-attach');if(!m){note?.remove();return;}if(note)return;
