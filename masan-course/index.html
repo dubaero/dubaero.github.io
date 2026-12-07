@@ -1648,7 +1648,7 @@ render();
 <script>
 (()=>{
  const day=ROUNDS[0].blocks, xmas=day.find(x=>x.code==='1XMAS');
- if(xmas){xmas.title='내 사진으로 크리스마스 움짤';SHORT_LESSON['1XMAS']=xmas.title;}
+ if(xmas){xmas.title='크리스마스 산타·인생네컷';SHORT_LESSON['1XMAS']=xmas.title;}
  const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x;};
  function photoPicker(){
    const card=el('section','usecard'),label=el('label','','내 사진 미리 보기'),file=el('input'),pic=el('img'),state=el('p','muted');
@@ -1669,40 +1669,46 @@ render();
    pane.addEventListener('input',rewrite);pane.addEventListener('click',rewrite);rewrite();
  }
  function christmas(pane){
-   const maker=[...pane.querySelectorAll('.usecard')].find(x=>x.querySelectorAll('input[type=file]').length===3);
-   if(!maker)return;
-   const title='내 사진으로 크리스마스 움짤';
-   pane.replaceChildren(el('h2','',title),el('p','muted','내 얼굴을 닮은 성탄 캐릭터 1장을 만들고, 같은 캐릭터를 움직이는 GIF로 완성해요.'));
-   const desk=el('div','click-studio lab-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);left.append(photoPicker());
-   const choices=[
-    ['크리스마스 옷',['산타 모자와 빨간 망토','초록 니트와 루돌프 머리띠','빨간 목도리와 흰 털모자','반짝이 재킷과 별 머리핀','겨울 코트와 방울 모자']],
-    ['그림체',['폭신한 3D 스티커','깔끔한 웹툰','부드러운 클레이','따뜻한 수채화']],
-    ['표정',['환하게 웃기','살짝 미소 짓기','장난스럽게 윙크','놀란 뒤 웃기']],
-    ['움직임',['한 손으로 천천히 인사','선물상자를 앞으로 내밀기','손하트 만들기','눈송이 날리기','고개를 살짝 기울이며 윙크']],
-    ['배경',['크림색 단색과 작은 눈송이','연한 하늘색','작은 트리 불빛','단정한 연분홍']],
-    ['함께 보낼 말',['메리 크리스마스!','올해도 수고했어요!','따뜻한 연말 보내세요!','함께 배워서 즐거웠어요!']]
-   ], values=choices.map(c=>c[1][0]);
-   let step=0;
-   const controls=el('div','prompt-actions'), copy=el('button','btn','프롬프트 복사'), open=el('a','btn','ChatGPT 열기'), status=el('span','muted');
-   copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';status.setAttribute('aria-live','polite');controls.append(copy,open,status);
-   const box=el('section','usecard'),tabs=el('div','lab-picks'),p=el('pre','prompt');p.tabIndex=0;p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';
-   const steps=['① 내 사진 → 기준 이모티콘','② 같은 캐릭터 → 두 번째 컷','③ 같은 캐릭터 → 세 번째 컷'];
-   const stageButtons=steps.map((t,i)=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{step=i;update();};tabs.append(b);return b;});
-   const preview=el('p','muted');const guide=el('p','muted','① ChatGPT에 원본 사진을 첨부하고 첫 프롬프트로 정지 이모티콘 만들기 → ② 같은 대화에서 2컷·3컷 생성 → ③ 아래에 생성 이미지 3장 넣고 GIF 만들기 → ④ 카카오톡에서 공유');
-   box.append(controls,guide,tabs,p,preview);right.append(box,maker);
+   const title='크리스마스 산타·인생네컷';
+   pane.replaceChildren(el('h2','',title),el('p','muted','내 증명사진을 활용해 산타 캐릭터 한 장 또는 네 컷이 담긴 포토부스 사진 한 장을 만들어요.'));
+   const desk=el('div','click-studio lab-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);
+   let mode=0;
+   const modeBox=el('section','usecard'),modeRow=el('div','lab-picks');
+   modeBox.append(el('b','','무엇을 만들까요?'),modeRow);left.append(modeBox);
+   const modes=['산타 이모티콘 한 장','크리스마스 인생네컷'];
+   const modeButtons=modes.map((t,i)=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{mode=i;update();};modeRow.append(b);return b;});
+   const image1=photoPicker(),image2=photoPicker();
+   image1.querySelector('label').firstChild.textContent='1번 · 실습 1에서 저장한 증명사진';
+   image2.querySelector('label').firstChild.textContent='2번 · 내가 고른 본인 사진 한 장';
+   left.append(image1,image2);
+   const options=[
+     ['의상',['빨간 산타 모자와 산타 코트','빨간 목도리와 산타 모자','크림 니트와 루돌프 머리띠','초록 니트와 빨간 리본']],
+     ['표정·동작',['손 흔들기와 활짝 웃기','손하트와 살짝 윙크','선물상자 들고 환하게 웃기','볼 하트와 장난스러운 표정']],
+     ['배경·테두리',['크림 눈꽃과 빨간 테두리','포근한 트리 조명과 금색 별','파란 겨울밤과 흰 눈송이','연분홍 바탕과 초록 리본']]
+   ];
+   const values=options.map(o=>o[1][0]);
+   const bar=el('div','prompt-actions'),copy=el('button','btn','프롬프트 복사'),open=el('a','btn','ChatGPT 열기'),status=el('span','muted');
+   copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';status.setAttribute('aria-live','polite');bar.append(copy,open,status);
+   const guide=el('p','muted'),p=el('pre','prompt');p.tabIndex=0;p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';
+   const result=el('section','usecard'),example=el('div');example.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:260px;margin-top:8px';result.append(el('b','','완성 구성'),example);
+   const out=el('section','usecard');out.append(bar,guide,p);right.append(out,result);
    function update(){
-     const [outfit,style,mood,move,bg,greet]=values.map((s,i)=>s.trim()||choices[i][1][0]);
-     stageButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
-     p.textContent=step===0
-      ?'[내 사진으로 크리스마스 이모티콘 만들기]\n'+likeness+'\n\n[크리스마스 분장] '+outfit+'. 모자나 앞머리가 눈과 눈썹을 가리지 않게 해 줘.\n[내가 고른 표현] 그림체: '+style+' / 표정: '+mood+' / 배경: '+bg+'.\n[첫 컷] '+move+' 동작을 하기 직전의 자연스러운 준비 자세. 얼굴과 손, 의상이 잘 보이는 상반신 정면 구도. 1:1 정사각형, 사방 15% 여백.\n[결과] 설명이나 콜라주가 아닌 독립 이미지 1장. 로고나 글자는 넣지 말고 “'+greet+'”는 카톡 메시지용 문구로 따로 써 줘.'
-      :'[같은 캐릭터 유지]\n이 대화에서 만든 첫 번째 크리스마스 이모티콘을 기준으로 사용해 줘. 없으면 첫 이미지를 먼저 요청해 줘. 첨부 사진을 닮은 얼굴형·눈매·머리·피부색, '+outfit+', '+bg+', 조명과 1:1 구도, 위치와 크기를 유지해 줘.\n\n['+(step===1?'두 번째 컷':'세 번째 컷')+'] '+move+' 동작이 '+(step===1?'가장 뚜렷한 순간':'끝나고 첫 자세로 돌아오기 직전')+'에 해당하는 모습만 바꿔 줘. 배경, 옷, 인물은 바꾸지 마.\n[결과] GIF나 콜라주가 아닌 독립 이미지 한 장. 글자와 워터마크는 넣지 마.';
-     preview.textContent='예시: 내 얼굴 + '+outfit+' → '+move+' → 처음 자세. 세 컷을 아래에서 이어야 실제 GIF가 완성돼요.';
+    const [outfit,gesture,frame]=values.map((v,i)=>v.trim()||options[i][1][0]);
+    image2.hidden=mode===0;modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+    guide.textContent=mode?'ChatGPT에서 ＋로 증명사진과 두 번째 본인 사진을 모두 첨부하세요. 그다음 복사한 프롬프트를 붙여넣어요. 결과는 네 컷이 들어간 이미지 한 장이에요.':'ChatGPT에서 ＋로 실습 1의 증명사진 한 장을 첨부한 뒤 프롬프트를 붙여넣어요. 결과는 카카오톡에 보낼 정지 이미지 한 장이에요.';
+    p.textContent=mode
+     ?'[첨부 사진 먼저 확인]\n1번은 실습 1에서 만든 내 증명사진, 2번은 내가 고른 두 번째 본인 사진이야. 둘 중 하나가 없으면 빠진 사진만 한 번 요청하고 멈춰. 두 사진에서 동일한 사람의 얼굴형·눈매·코·입·머리 윤곽과 피부색을 유지해. 다른 사람이나 동물·눈사람을 만들지 마.\n\n[크리스마스 포토부스 인생네컷]\n두 원본을 각각 두 컷씩 참고해 네 컷이 모두 들어가는 세로 2×2 포토부스 합성 이미지 한 장을 실제로 만들어 줘. 네 개 파일이나 프롬프트만 주지 마. 1번 참고 사진 → 왼쪽 위(가볍게 인사)와 오른쪽 위('+gesture+'), 2번 참고 사진 → 왼쪽 아래(작은 선물상자를 든 자연스러운 미소)와 오른쪽 아래(정면을 보고 밝게 웃기). 실사 사진처럼, 얼굴은 같은 사람, 의상은 '+outfit+'으로 통일하고 배경·테두리는 '+frame+'로 맞춰. 컷 간격을 같게 하고 손과 머리가 잘리지 않게 해. 글자, 가짜 방송 로고, 워터마크는 넣지 마.'
+     :'[내 사진으로 크리스마스 산타 이모티콘]\n'+likeness+'\n\n[의상·동작] '+outfit+' / '+gesture+' / '+frame+'. 모자에 얼굴이 가리지 않게 해 줘. 본인이 알아볼 수 있는 인상과 작은 화면에서 읽히는 표정으로 표현해. 1:1 정사각형, 상반신 한 명, 사방 15% 여백, 카카오톡에 보내기 좋은 정지 이미지 한 장만 실제로 만들어 줘. 여러 장 합치기·움짤·워터마크는 제외해. “메리 크리스마스!”는 카톡 메시지로 따로 제공해.';
+    example.replaceChildren();
+    (mode?['1번 사진 · 첫인사','1번 사진 · '+gesture,'2번 사진 · 선물상자','2번 사진 · 밝은 미소']:['내 사진 → 산타 캐릭터 한 장']).forEach(t=>{const c=el('div','',t);c.style.cssText='background:#fff2dd;color:#384331;border:1px solid #f2d3ad;border-radius:8px;padding:10px;font-size:.85rem';if(!mode)c.style.gridColumn='span 2';example.append(c);});
    }
-   choices.forEach(([label,opts],i)=>{
-     const g=el('section','cfg-group'),name=el('label','',label),inp=el('input'),row=el('div','lab-picks');inp.id='xmas-personal-'+i;name.htmlFor=inp.id;inp.value=values[i];inp.maxLength=90;
-     const pairs=opts.map(opt=>{const b=el('button','studio-chip',opt);b.type='button';b.onclick=()=>{inp.value=opt;sync();};row.append(b);return [b,opt];});
-     const custom=el('button','studio-chip','기타 · 직접 입력');custom.type='button';custom.onclick=()=>{inp.focus();inp.select();};row.append(custom);
-     function sync(){values[i]=inp.value;pairs.forEach(([b,t])=>b.setAttribute('aria-pressed',String(t===inp.value)));update();} inp.oninput=sync;g.append(name,row,inp);left.append(g);sync();
+   options.forEach(([key,opts],i)=>{
+     const g=el('section','cfg-group'),label=el('label','',key),inp=el('input'),row=el('div','lab-picks');
+     inp.id='santa-strip-'+i;label.htmlFor=inp.id;inp.value=values[i];inp.maxLength=90;
+     const pairs=opts.map(t=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{inp.value=t;sync();};row.append(b);return[b,t];});
+     const more=el('button','studio-chip','기타 · 직접 입력');more.type='button';more.onclick=()=>{inp.focus();inp.select();};row.append(more);
+     function sync(){values[i]=inp.value;pairs.forEach(([b,t])=>b.setAttribute('aria-pressed',String(inp.value===t)));update();}
+     inp.oninput=sync;g.append(label,row,inp);left.append(g);sync();
    });
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);status.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(p);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='선택된 글을 Ctrl+C로 복사하세요';}};
    open.onclick=()=>{navigator.clipboard?.writeText(p.textContent).catch(()=>{});};update();
@@ -1810,7 +1816,7 @@ render();
      const guide=document.createElement('section');guide.className='usecard';
      const title=document.createElement('h2');title.textContent='증명사진 만들기';
      const steps=document.createElement('p');steps.textContent='① 얼굴이 잘 보이는 내 정면 사진 1장을 ChatGPT에 첨부해요. ② 아래 사진관에서 배경과 옷차림을 골라 증명사진을 만들어요. ③ 만든 사진을 ‘내_증명사진’으로 저장해요.';
-     const hint=document.createElement('p');hint.className='muted';hint.textContent='저장한 사진을 다음 실습인 자기소개 이모티콘과 크리스마스 움짤에 다시 첨부하세요. 수업 연습용이며 실제 제출 여부는 제출처의 사진 기준을 확인하세요.';
+     const hint=document.createElement('p');hint.className='muted';hint.textContent='저장한 사진을 다음 실습인 자기소개 이모티콘과 크리스마스 산타·인생네컷에 다시 첨부하세요. 수업 연습용이며 실제 제출 여부는 제출처의 사진 기준을 확인하세요.';
      guide.append(title,steps,hint);target.prepend(guide);
    }
    if(['1O','1XMAS'].includes(lesson.code)){
