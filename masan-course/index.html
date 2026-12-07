@@ -255,6 +255,21 @@ body.masan-focus #tabs .date-tab{min-height:47px}
 #lesson-panel .det .studio-choice .xmas-modes{background:#fceff3;border-color:#e6becb}
 @media(max-width:680px){#lesson-panel .det .click-studio{gap:7px}body.masan-focus>.wrap{padding-inline:4px}}
 </style>
+<style id="masan-prompt-keypoints">
+#lesson-panel .det :is(.masan-field,.xmas-modes){background:#fff;border-color:var(--l,#e7c1cf);border-left:3px solid var(--l,#e7c1cf);padding:6px 8px}
+#lesson-panel .det .studio-choice :is(.masan-field-title,.xmas-modes>b){
+ display:flex!important;align-items:center;gap:6px;max-width:100%;padding:5px 7px!important;margin:0 0 5px!important;background:#fbf5c5!important;color:#493719!important;border:1px solid #eee1a2;border-radius:7px;font:650 12px/1.3 system-ui,sans-serif!important}
+#lesson-panel .det .studio-choice .masan-field-title.masan-alt{background:#f9ebd3!important;border-color:#efd9b5}
+#lesson-panel .det .studio-choice .masan-field-title>span:first-child{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:5px;background:#f2e19b;color:#5f421c}
+#lesson-panel .det .studio-choice .masan-alt>span:first-child{background:#efd3a8}
+#lesson-panel .det .studio-choice .masan-field .studio-chip[aria-pressed=true]{box-shadow:0 0 0 1px currentColor inset!important}
+#lesson-panel .det .studio-prompt :is(.ys-output,.emoji-output){background:#fff;border:1px solid #d7e6dd;border-radius:10px;padding:7px!important}
+#lesson-panel .det .studio-prompt :is(.ys-head,.prompt-actions,.studio-actions){justify-content:flex-start}
+#lesson-panel .det .studio-prompt :is(.ys-paper,.masan-prompt-preview,pre,#prompt){font:400 12px/1.55 system-ui,sans-serif!important}
+#lesson-panel .det .studio-prompt :is(.ys-paper,.masan-prompt-preview,pre,#prompt) mark{background:#fff4ac;color:inherit;font:650 12px/1.55 system-ui,sans-serif!important;text-decoration:underline 1px #aa3c32;text-underline-offset:3px;border-radius:2px;padding:0 1px}
+#lesson-panel .det .studio-prompt .masan-prompt-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:white;border:1px solid #b9d1c2;border-radius:9px;padding:9px;margin:6px 0 0;color:#203932}
+#lesson-panel .det .studio-prompt textarea.masan-read-source{position:absolute!important;left:-9999px!important;width:1px!important;min-height:0!important;height:1px!important}
+</style>
 </head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1951,7 +1966,7 @@ window.masanOpenDraft=(link,value)=>{
 </script>
 <script>
 (()=>{
- const fc=".ms-0{--b:#eef7f0;--l:#bfd8c7;--t:#285743;--c:#f9fffb;--o:#d1ead9}\n.ms-1{--b:#fff4ed;--l:#e7c6b4;--t:#6e4635;--c:#fffaf6;--o:#f5dbcb}\n.ms-2{--b:#eef5fc;--l:#c2d8eb;--t:#2e506b;--c:#f9fcff;--o:#d9e9f8}\n.ms-3{--b:#f5effb;--l:#d8c8e6;--t:#563d6a;--c:#fdfaff;--o:#eadcf5}\n.ms-4{--b:#fff8e5;--l:#e5d4a2;--t:#5f4f24;--c:#fffdf5;--o:#f0e2b6}\nhtml body :is(#st-pv,#R .out pre,.out pre,.out textarea,.jx pre,.st-pv,[id$=\"-prompt\"]:is(pre,textarea)){display:block;width:100%;font:400 12px/1.55 system-ui,sans-serif!important;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px!important;overflow:auto!important;background:#fff!important;border:1px solid #b9d1c2!important;border-radius:9px;padding:9px;color:#203932}\nhtml body :is(#st-pv *,#R .out pre *, .jx pre *){font-size:12px!important;line-height:1.55!important}\nhtml body :is(.st-acts,.jx-acts,.out .acts) button{font-size:12px!important;font-weight:550!important}\nhtml body .masan-frame-group{min-width:0;padding:7px 9px;margin:0 0 7px;border:1px solid var(--l);border-left-width:3px;background:var(--b);border-radius:10px}\nhtml body :is(.st-chips,.jx-chips,.chips) button.masan-frame-chip{background:var(--c)!important;border:1px solid var(--l)!important;color:var(--t)!important;font:550 11px/1.35 system-ui,sans-serif!important;border-radius:9px!important;min-height:31px;padding:5px 8px}\nhtml body :is(.st-chips,.jx-chips,.chips) button.masan-frame-chip:is(.on,[aria-pressed=true],[aria-selected=true]){background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}\nhtml body button.masan-frame-chip:is(.on,[aria-pressed=true],[aria-selected=true])::before{content:'✓';margin-right:.35em}\nhtml body :is(.st-q,.st-q small,.jx-l,.qrow .qbar,.qrow .qbar *){font-size:12px!important;font-weight:550!important}\nhtml body .st-grid>.st-box{padding:9px!important}\nhtml body .st-grid>.st-box:nth-child(2){background:#f4faf5!important}\n@media(min-width:681px){html body .st-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important}}\nhtml body :is(#R #app-current-result,.jxpv,.sw-lyrics-board,.sw-lyrics-board *,#jx-p-g .out,.st-box input,.st-box textarea,.m18-l input,.m18-l textarea){font-size:12px!important;font-family:system-ui,sans-serif!important;line-height:1.55!important;letter-spacing:0!important}\nhtml body :is(#R #app-current-result,.jxpv,.sw-lyrics-board){max-height:300px!important;overflow:auto!important;border:1px solid #b9d1c2!important;background:#fff!important;border-radius:9px!important;padding:9px!important}\nhtml body :is(#R,.jx) .out{font-size:12px!important;letter-spacing:0}\nhtml body .sw-grid .masan-frame-chip{background:var(--c)!important;color:var(--t)!important;border:1px solid var(--l)!important;border-radius:9px!important;font:550 11px/1.35 system-ui,sans-serif!important;padding:5px 8px!important;min-height:31px}\nhtml body .sw-grid .masan-frame-chip :is(b,small){font-size:11px!important}\nhtml body .sw-grid .masan-frame-chip.on{background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}\n#lesson-panel .det .xmas-modes .xmas-mode-0[aria-pressed=true]::before,#lesson-panel .det .xmas-modes .xmas-mode-1[aria-pressed=true]::before{content:'✓'}\n";
+ const fc=".ms-0{--b:#eef7f0;--l:#bfd8c7;--t:#285743;--c:#f9fffb;--o:#d1ead9}\n.ms-1{--b:#fff4ed;--l:#e7c6b4;--t:#6e4635;--c:#fffaf6;--o:#f5dbcb}\n.ms-2{--b:#eef5fc;--l:#c2d8eb;--t:#2e506b;--c:#f9fcff;--o:#d9e9f8}\n.ms-3{--b:#f5effb;--l:#d8c8e6;--t:#563d6a;--c:#fdfaff;--o:#eadcf5}\n.ms-4{--b:#fff8e5;--l:#e5d4a2;--t:#5f4f24;--c:#fffdf5;--o:#f0e2b6}\nhtml body :is(#st-pv,#R .out pre,.out pre,.out textarea,.jx pre,.st-pv,[id$=\"-prompt\"]:is(pre,textarea)){display:block;width:100%;font:400 12px/1.55 system-ui,sans-serif!important;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px!important;overflow:auto!important;background:#fff!important;border:1px solid #b9d1c2!important;border-radius:9px;padding:9px;color:#203932}\nhtml body :is(#st-pv *,#R .out pre *, .jx pre *){font-size:12px!important;line-height:1.55!important}\nhtml body :is(.st-acts,.jx-acts,.out .acts) button{font-size:12px!important;font-weight:550!important}\nhtml body .masan-frame-group{min-width:0;padding:7px 9px;margin:0 0 7px;border:1px solid var(--l);border-left-width:3px;background:var(--b);border-radius:10px}\nhtml body :is(.st-chips,.jx-chips,.chips) button.masan-frame-chip{background:var(--c)!important;border:1px solid var(--l)!important;color:var(--t)!important;font:550 11px/1.35 system-ui,sans-serif!important;border-radius:9px!important;min-height:31px;padding:5px 8px}\nhtml body :is(.st-chips,.jx-chips,.chips) button.masan-frame-chip:is(.on,[aria-pressed=true],[aria-selected=true]){background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}\nhtml body button.masan-frame-chip:is(.on,[aria-pressed=true],[aria-selected=true])::before{content:'✓';margin-right:.35em}\nhtml body :is(.st-q,.st-q small,.jx-l,.qrow .qbar,.qrow .qbar *){font-size:12px!important;font-weight:550!important}\nhtml body .st-grid>.st-box{padding:9px!important}\nhtml body .st-grid>.st-box:nth-child(2){background:#f4faf5!important}\n@media(min-width:681px){html body .st-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important}}\nhtml body :is(#R #app-current-result,.jxpv,.sw-lyrics-board,.sw-lyrics-board *,#jx-p-g .out,.st-box input,.st-box textarea,.m18-l input,.m18-l textarea){font-size:12px!important;font-family:system-ui,sans-serif!important;line-height:1.55!important;letter-spacing:0!important}\nhtml body :is(#R #app-current-result,.jxpv,.sw-lyrics-board){max-height:300px!important;overflow:auto!important;border:1px solid #b9d1c2!important;background:#fff!important;border-radius:9px!important;padding:9px!important}\nhtml body :is(#R,.jx) .out{font-size:12px!important;letter-spacing:0}\nhtml body .sw-grid .masan-frame-chip{background:var(--c)!important;color:var(--t)!important;border:1px solid var(--l)!important;border-radius:9px!important;font:550 11px/1.35 system-ui,sans-serif!important;padding:5px 8px!important;min-height:31px}\nhtml body .sw-grid .masan-frame-chip :is(b,small){font-size:11px!important}\nhtml body .sw-grid .masan-frame-chip.on{background:var(--o)!important;border-color:currentColor!important;box-shadow:0 0 0 1px currentColor inset}\n#lesson-panel .det .xmas-modes .xmas-mode-0[aria-pressed=true]::before,#lesson-panel .det .xmas-modes .xmas-mode-1[aria-pressed=true]::before{content:'✓'}\n\nhtml body :is(.qrow .qbar,.st-q,.jx-l){background:#fbf5c5!important;border:1px solid #eee1a2;border-radius:7px;padding:5px 7px!important;color:#493719!important}\nhtml body :is(#st-pv .u,#st-pv .b,#R #app-current-result mark,#R #app-current-result .u,#R #app-current-result .m,.jxpv mark,.jxpv .u,.masan-frame-mark){background:#fff4ac!important;color:inherit!important;font:650 12px/1.55 system-ui,sans-serif!important;text-decoration:underline 1px #aa3c32!important;text-underline-offset:3px;border-radius:2px;padding:0 1px}\n";
  const tone=(el,i)=>{const key='ms-'+i%5;for(const c of [...el.classList])if(/^ms-[0-4]$/.test(c)&&c!==key)el.classList.remove(c);el.classList.add(key);};
  const decoratedFrames=new WeakSet();
  function setup(frame){
@@ -2002,6 +2017,59 @@ window.masanOpenDraft=(link,value)=>{
  const priorRound=goRound;goRound=function(i){focus=i===0;priorRound(i);if(focus){window.scrollTo(0,0);document.querySelector('#tabs .date-tab.on')?.focus({preventScroll:true});}};
  const prior=render;render=function(){prior();const show=view.tab==='home'&&view.r>=0;document.body.classList.toggle('masan-focus',show&&view.r===0&&focus);if(show)stylePractice();};
  render();
+})();
+</script>
+
+<script>
+(()=>{
+ const selector='.studio-prompt :is(.ys-paper,pre[aria-label],pre.prompt,#prompt)';
+ const facts=['지어내지 말고 [확인 필요]로 표시','개인정보는 노출하지 마','본인 사진을 하나 첨부해 주세요','본인 사진 한 장','사진 한 장','얼굴 생김새·피부 톤·나이는 실물 그대로','정지 이모티콘','새로 만들지 마','지정한 부분만 수정'];
+ const titles='첨부 사진 먼저 확인|역할(?:·[^\\]\\n]+)?|상황(?:·[^\\]\\n]+)?|목표|할 일|자료|내가 고른 조건|내가 아는 정보|선택한 조건과 자료|오늘 고른 조건(?:과 자료)?|진행(?:과 결과 형식| 순서)?|작업 방법|형식|금지|확인|확인 필요|검수 기준|완성 기준|결과물|첫 대화(?:[^\\]\\n]{0,22})?|결과 형식';
+ const escaped=x=>x.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
+ function matcher(values){return new RegExp('^너는 [^\\n.]{4,120}(?:\\.|$)|\\[(?:'+titles+')\\]|'+[...new Set([...facts,...values])].sort((a,b)=>b.length-a.length).map(escaped).join('|'),'gmu');}
+ function highlight(el,values){
+  if(!el||el.hidden||el.isContentEditable||el.closest('[contenteditable="true"],[contenteditable="plaintext-only"]'))return;
+  const re=matcher(values);
+  const walk=el.ownerDocument.createTreeWalker(el,4,{acceptNode(n){return n.parentElement.closest('mark,button,a,script,style')?2:1;}});
+  const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+  for(const n of nodes){
+   const t=n.data, matches=[...t.matchAll(re)];if(!matches.length)continue;
+   let last=0, frag=el.ownerDocument.createDocumentFragment();
+   for(const h of matches){
+    frag.append(t.slice(last,h.index));let mark=el.ownerDocument.createElement('mark');mark.className='masan-frame-mark';mark.textContent=h[0];frag.append(mark);last=h.index+h[0].length;
+   }
+   frag.append(t.slice(last));n.replaceWith(frag);
+  }
+ }
+ const watch=new WeakSet();
+ function enhance(){
+  if(view.tab!=='home'||view.r<0)return;
+  const pane=document.querySelector('#lesson-panel .det');if(!pane||watch.has(pane))return;watch.add(pane);
+  function paint(){
+   const left=pane.querySelector('.studio-choice');let j=0;
+   if(left)for(const g of left.querySelectorAll('.masan-field,.xmas-modes')){
+    j++;const label=g.querySelector(':scope > label,:scope > legend,:scope > b');
+    if(!label||label.classList.contains('masan-field-title'))continue;
+    label.classList.add('masan-field-title');if(j%2===0)label.classList.add('masan-alt');
+    if(!label.querySelector('span')&&!label.querySelector('input')){const num=document.createElement('span');num.textContent=String(j);label.prepend(num);}
+   }
+   const values=[...pane.querySelectorAll('.studio-choice .studio-chip[aria-pressed="true"],.studio-choice input:not([type=file]),.studio-choice select')].map(n=>(n.value||n.textContent||'').trim()).filter(v=>v.length>=2&&v.length<=65);
+   pane.querySelectorAll(selector).forEach(el=>highlight(el,values));
+   pane.querySelectorAll('.studio-prompt textarea[readonly]').forEach(raw=>{
+    if(raw.style.display==='none'||raw.parentElement.querySelector('.ys-paper'))return;
+    let prev=raw.previousElementSibling;
+    if(!prev?.classList.contains('masan-prompt-preview')){
+     prev=document.createElement('div');prev.className='masan-prompt-preview';prev.tabIndex=0;prev.setAttribute('aria-label','프롬프트 미리보기');raw.before(prev);raw.classList.add('masan-read-source');
+    }
+    if(prev.textContent!==raw.value){prev.textContent=raw.value;highlight(prev,values);}
+   });
+  }
+  let pending=false;function request(){if(pending)return;pending=true;queueMicrotask(()=>{pending=false;paint();});}
+  new MutationObserver(request).observe(pane,{childList:true,subtree:true});
+  pane.addEventListener('click',request);pane.addEventListener('input',request);pane.addEventListener('change',request);
+  paint();
+ }
+ const prior=render;render=function(){prior();enhance();};render();
 })();
 </script>
 </body></html>
