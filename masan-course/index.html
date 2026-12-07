@@ -1771,7 +1771,7 @@ render();
    for(const group of pane.querySelectorAll('details'))group.addEventListener('toggle',()=>{group.querySelectorAll('iframe[src*="#studio"]').forEach(native);});
    if(!mode(b.code,title,'')&&!/^5BOOK/.test(b.code))return;
    if(b.code==='4E'){
-     const group=[...pane.querySelectorAll('.studio-choice .cfg-group')].find(n=>n.querySelector('label')?.textContent.trim()==='캐릭터');
+     const group=[...pane.querySelectorAll('.studio-choice .cfg-group')].find(n=>n.querySelector('input[aria-label="캐릭터 직접 입력"]'));
      const input=group?.querySelector('input'), row=group?.querySelector('.lab-picks');
      if(input&&row){row.replaceChildren();for(const v of ['내 사진을 참고한 나','내 모습을 닮은 깔끔한 웹툰 캐릭터','내 모습을 닮은 말랑한 3D 캐릭터','내 모습을 닮은 따뜻한 클레이 캐릭터','내 모습을 닮은 실사풍 스티커','기타 · 직접 입력']){
        const button=document.createElement('button');button.type='button';button.className='studio-chip';button.textContent=v;
