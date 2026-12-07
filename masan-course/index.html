@@ -1603,9 +1603,9 @@ render();
    previous();
    if(view.tab!=='home'||view.r!==0||day.blocks[view.b]?.code!=='1O')return;
    const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
-   pane.replaceChildren(make('h2','',title),make('p','muted','이름이나 별명과 배우고 싶은 것을 골라 첫 수업 인사 스티커를 만듭니다.'));
+   pane.replaceChildren(make('h2','',title),make('p','muted','실습 1에서 저장한 증명사진으로 첫 수업 인사 스티커를 한 장 만듭니다.'));
    const desk=make('div','click-studio lab-desk'),left=make('section','studio-choice'),right=make('section','studio-prompt');desk.append(left,right);pane.append(desk);
-   const instructions=make('p','muted','카카오톡 채팅 탭 상단 ChatGPT에 붙여넣어 만드세요. 채팅방에 ChatGPT 챗봇을 추가했다면 @ChatGPT로 요청할 수도 있어요. 단체방에는 완성본만 공유해도 됩니다.');
+   const instructions=make('p','muted','프롬프트를 복사한 뒤, ChatGPT 대화창의 ＋에서 실습 1 증명사진을 첨부하세요. 카카오톡 안의 ChatGPT에서 할 때도 대화창에 직접 첨부하세요. 사진은 자동으로 따라가지 않아요.');
    const actions=make('div','prompt-actions'),copy=make('button','btn','프롬프트 복사'),open=make('a','btn','ChatGPT 열기'),notice=make('span','muted');
    copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';notice.setAttribute('aria-live','polite');actions.append(copy,open,notice);
    const p=make('pre','prompt-body');p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';p.tabIndex=0;
@@ -1629,7 +1629,7 @@ render();
      const second='배우고 싶은 것: '+learning;
      caption.textContent=greeting+' '+second;
      shareName.textContent='[1회차 자기소개] '+greeting+' '+second;
-     p.textContent=['[상황] '+scene+'. 첨부한 본인 사진을 닮은 카카오톡 자기소개 정지 이모티콘을 한 장만 직접 만들어 줘.',
+     p.textContent=['[상황] '+scene+'. 실습 1에서 만든 내 증명사진을 첨부했으면 그 사진을 참고해 카카오톡 자기소개 이모티콘을 한 장만 만들어 줘. 사진이 없으면 “실습 1에서 만든 증명사진 한 장을 첨부해 주세요.”라고만 말해 줘.',
       '[표정·동작] '+gesture+'. 밝고 따뜻한 3D 캐릭터, 정사각형 1:1, 단정한 크림색 배경. 얼굴과 손은 자르지 마.',
       '[문구] “'+greeting+'”와 “'+second+'” 두 줄만 작지 않게 써 줘. 이름 철자는 그대로 유지하고, 글자가 흐리거나 틀리면 그림을 저장하고 붙일 수 있도록 문구를 따로 적어 줘.',
       '[결과] 카카오톡이나 수업 과제에 올릴 독립 이미지 1장. 콜라주·움짤·로고·워터마크는 넣지 마.'].join('\n\n');
@@ -1849,7 +1849,7 @@ window.masanOpenDraft=(link,value)=>{
  by['1A'].title='카드뉴스 만들기';SHORT_LESSON['1A']=by['1A'].title;
  by['1K'].title='사진 배경 바꾸기';SHORT_LESSON['1K']=by['1K'].title;
  second.unshift(by['1A'],by['1K']);
- first.splice(0,first.length,...photo,...['1O','1XMAS','1P','1M'].map(c=>by[c]).filter(Boolean));
+ first.splice(0,first.length,photo[0],...[by['1O']].filter(Boolean),...photo.slice(1),...['1XMAS','1P','1M'].map(c=>by[c]).filter(Boolean));
  const previous=render;
  render=function(){
    previous();
