@@ -62,7 +62,7 @@ textarea{min-height:90px}
 .date-tab:nth-child(1){--softc:#e6f4e9;--linec:#83b19a}.date-tab:nth-child(2){--softc:#eaf1fc;--linec:#9eb4d9}.date-tab:nth-child(3){--softc:#fff1db;--linec:#dfab65}.date-tab:nth-child(4){--softc:#f2eefd;--linec:#b6a5dc}.date-tab:nth-child(5){--softc:#e6f4f4;--linec:#98c5c9}.date-tab:nth-child(6){--softc:#fff0ef;--linec:#deacaa}
 .date-tabs .date-tab.on{box-shadow:0 0 0 2px var(--linec) inset;transform:translateY(-1px);background:var(--softc)}
 .date-tabs .date-tab.on:before{display:none}
-.utility-tabs .utility-tab{white-space:nowrap}.utility-tabs .tab.utility-tab.util-3{background:#ece6ff;border-color:#8b6ac0;color:#3b235e;font-weight:800}.utility-tabs .tab.utility-tab.util-3.on{background:#563782;border-color:#563782;color:#fff}.utility-tab.util-0{background:#ffeae3;border-color:#e5a590}.utility-tab.util-1{background:#fcebf3;border-color:#d79ab7}.utility-tab.util-2{background:#edf1ff;border-color:#9daedc}.utility-tab.util-3{background:#edf7ef;border-color:#a6c7ad}
+.utility-tabs .utility-tab{white-space:nowrap}.utility-tabs a.utility-tab{text-decoration:none}.utility-tabs .tab.utility-tab.util-3{background:#ece6ff;border-color:#8b6ac0;color:#3b235e;font-weight:800}.utility-tabs .tab.utility-tab.util-3.on{background:#563782;border-color:#563782;color:#fff}.utility-tab.util-0{background:#ffeae3;border-color:#e5a590}.utility-tab.util-1{background:#fcebf3;border-color:#d79ab7}.utility-tab.util-2{background:#edf1ff;border-color:#9daedc}.utility-tab.util-3{background:#edf7ef;border-color:#a6c7ad}
 #view>.two{display:block}
 #view>.two>.list{display:block;padding:10px;margin:0 0 13px}
 .lesson-tabs{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:4px 3px 8px;scroll-snap-type:x proximity}
@@ -195,7 +195,7 @@ textarea{min-height:90px}
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
 <header class="hero"><div><div class="k">마산여성인력개발센터 · 이서정 강사</div><h1 class="t">다시 시작하는 내일이<br>빛날 수 있도록</h1><div class="muted">2026년 12월 7일~17일 · 강의 날짜를 골라 결과물 하나를 완성해 보세요.</div></div></header>
-<div class="tabs lesson-mast" id="tabs"></div>
+<div class="tabs lesson-mast" id="tabs"><nav class="utility-tabs" aria-label="공통 도구"><a class="tab utility-tab util-3" href="https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments">과제물 저장소</a></nav></div>
 <div id="view"></div>
 <div class="ft">이서정 AI 강사 · 이음에듀온 · 마산여성인력개발센터 NCS 내일배움카드 과정</div>
 </div>
@@ -437,7 +437,7 @@ function key(r,b){return 'masan-'+r+'-'+b;}
 function fl(f){return typeof f==='string'?{n:f,ex:''}:f;}
 function renderTabs(){
  const dates=ROUNDS.map((R,i)=>'<button type="button" class="tab date-tab'+(view.tab==='home'&&view.r===i?' on':'')+'" aria-pressed="'+(view.tab==='home'&&view.r===i)+'" onclick="goRound('+i+')"><b>'+esc(R.date.replace(/^12\//,'12월 ').replace(' (','일 ('))+'</b><small>'+R.n+'회차</small></button>').join('');
- const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+(k==='assignments'?3:k==='anger'?0:k==='calm'?1:2)+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+(k==='assignments'?'':UTIL_ICONS[k==='anger'?0:k==='calm'?1:2])+'<span>'+esc(t)+'</span></button>').join('');
+ const tools=TABS.map(([k,t],i)=>k==='assignments'?'<a class="tab utility-tab util-3" href="https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments"><span>과제물 저장소</span></a>':'<button type="button" class="tab utility-tab util-'+(k==='assignments'?3:k==='anger'?0:k==='calm'?1:2)+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+(k==='assignments'?'':UTIL_ICONS[k==='anger'?0:k==='calm'?1:2])+'<span>'+esc(t)+'</span></button>').join('');
  document.getElementById('tabs').innerHTML='<nav class="date-tabs" aria-label="강의 날짜">'+dates+'</nav><nav class="utility-tabs" aria-label="공통 도구">'+tools+'</nav>';
 }
 function goTab(k){if(k==='assignments'){location.assign('https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments');return;}view.tab=k;if(k!=='home'){view.r=-1;} render();}
