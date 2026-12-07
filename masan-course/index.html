@@ -2109,7 +2109,7 @@ window.masanOpenDraft=(link,value)=>{
  ];
  const day=ROUNDS[1];
  if(day.blocks.some(b=>b.code===id))return;
- day.blocks.splice(1,0,{code:id,title,feat:'내가 고른 아침 알림을 정한 시간에 반복해서 받아 봅니다.',fields:[],prompt:'',steps:[],check:'',tip:'',out:'아침 예약 요청문'});
+ day.blocks.splice(0,0,{code:id,title,feat:'내가 고른 아침 알림을 정한 시간에 반복해서 받아 봅니다.',fields:[],prompt:'',steps:[],check:'',tip:'',out:'아침 예약 요청문'});
  SHORT_LESSON[id]='일정 예약 · 아침 편지';
  const previous=render;
  const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value)e.textContent=value;return e;};
@@ -2172,8 +2172,8 @@ window.masanOpenDraft=(link,value)=>{
 <script id="masan-day2-remove-career-practice">
 (()=>{
  const day=ROUNDS[1];
- const career=new Set(['2A','2E','2F','2G','2H','2I','2J','2K']);
- day.blocks=day.blocks.filter(b=>!career.has(b.code));
+ const remove=new Set(['2A','2K','2B','2E']);
+ day.blocks=day.blocks.filter(b=>!remove.has(b.code));
  day.topic='프롬프트 설계와 생활 AI 실습';
 })();
 </script>
