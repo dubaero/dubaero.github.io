@@ -194,8 +194,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   window.dubaeroShortDate=shortDate;
   function mkCard(L,i){
     var a=el('button','rc');a.type='button';a.setAttribute('aria-label',L.org+' 강의 자료실 열기');
-    /* 2026.12.02 오늘 강의(용인시기흥장애인복지관) 카드만 진한 색으로 강조 — 비밀번호(code)·링크는 그대로 */
-    if(L.org==='용인시기흥장애인복지관'&&String(L.date||'').indexOf('2026.12.02')===0)a.classList.add('rc-today');
+    if(L.link==='/masan-course/')a.classList.add('rc-masan');
     a.addEventListener('click',function(){openGate(L);});
     var bd=el('span','rc-bd');
     /* 1행(상단): 기관명(굵게, 왼쪽) + 기관 로고(오른쪽) */
