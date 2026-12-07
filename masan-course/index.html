@@ -1650,19 +1650,10 @@ render();
  const day=ROUNDS[0].blocks, xmas=day.find(x=>x.code==='1XMAS');
  if(xmas){xmas.title='크리스마스 인생네컷';SHORT_LESSON['1XMAS']=xmas.title;}
  const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x;};
- function photoPicker(){
-   const card=el('section','usecard'),label=el('label','','내 사진 미리 보기'),file=el('input'),pic=el('img'),state=el('p','muted');
-   file.type='file';file.accept='image/jpeg,image/png,image/webp';file.style.maxWidth='100%';
-   pic.hidden=true;pic.alt='이 기기에서만 보는 원본 사진';pic.width=120;pic.height=120;pic.style.cssText='object-fit:cover;border-radius:12px;margin-top:8px';
-   state.textContent='여기서 고른 사진은 내 화면에만 보여요. ChatGPT를 열면 같은 사진을 ＋로 직접 첨부하세요.';
-   label.append(file);card.append(label,pic,state);let url;
-   file.onchange=()=>{if(url)URL.revokeObjectURL(url);pic.hidden=true;pic.removeAttribute('src');url=undefined;const f=file.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)){state.textContent='JPG, PNG, WebP 사진을 골라 주세요.';return;}url=URL.createObjectURL(f);pic.src=url;pic.hidden=false;state.textContent='미리 보기에만 표시했어요. ChatGPT에도 이 원본 사진을 직접 첨부하세요.';};
-   return card;
- }
+
  const likeness='첨부한 내 사진이 없으면 임의의 캐릭터를 만들지 말고 “먼저 본인 사진 한 장을 첨부해 주세요.”라고만 답해 줘. 사진이 있으면 사진 속 나를 주인공으로, 얼굴형·눈매·눈썹·미소·머리 모양의 특징이 알아볼 만큼 남는 밝은 캐릭터로 그려 줘. 다른 사람·눈사람·동물로 바꾸거나 피부색·나이대를 바꾸지 마.';
  function intro(pane){
    const p=pane.querySelector('.prompt-body'),left=pane.querySelector('.studio-choice');if(!p||!left)return;
-   left.prepend(photoPicker());
    pane.querySelector('h2').nextElementSibling.textContent='내 사진을 닮은 인사 캐릭터를 만들고, 이름과 배우고 싶은 것을 함께 소개해요.';
    pane.querySelector('.studio-prompt > p').textContent='① ChatGPT 열기 → ② ＋로 내 사진 첨부 → ③ 복사한 프롬프트 붙여넣기 → ④ 완성 스티커를 저장해 수업 카톡방에 공유';
    const rewrite=()=>{if(!p.textContent.startsWith('[내 사진 필수]'))p.textContent='[내 사진 필수]\n'+likeness+'\n\n'+p.textContent.replace('따뜻한 3D 캐릭터 이미지','따뜻한 3D 자기소개 캐릭터 이미지');};
@@ -1677,10 +1668,7 @@ render();
    modeBox.append(el('b','','무엇을 만들까요?'),modeRow);modeBox.style.display='none';left.append(modeBox);
    const modes=['산타 이모티콘 한 장','크리스마스 인생네컷'];
    const modeButtons=modes.map((t,i)=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{mode=i;update();};modeRow.append(b);return b;});
-   const image1=photoPicker(),image2=photoPicker();
-   image1.querySelector('label').firstChild.textContent='1번 · 실습 1에서 저장한 증명사진';
-   image2.querySelector('label').firstChild.textContent='2번 · 내가 고른 본인 사진 한 장';
-   left.append(image1,image2);
+
    const options=[
      ['의상',['빨간 산타 모자와 산타 코트','빨간 목도리와 산타 모자','크림 니트와 루돌프 머리띠','초록 니트와 빨간 리본']],
      ['표정·동작',['손 흔들기와 활짝 웃기','손하트와 살짝 윙크','선물상자 들고 환하게 웃기','볼 하트와 장난스러운 표정']],
@@ -1694,7 +1682,7 @@ render();
    const out=el('section','usecard');out.append(bar,guide,p);right.append(out,result);
    function update(){
     const [outfit,gesture,frame]=values.map((v,i)=>v.trim()||options[i][1][0]);
-    image2.hidden=mode===0;modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+    modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
     guide.textContent=mode?'ChatGPT에서 ＋로 증명사진과 두 번째 본인 사진을 모두 첨부하세요. 그다음 복사한 프롬프트를 붙여넣어요. 결과는 네 컷이 들어간 이미지 한 장이에요.':'ChatGPT에서 ＋로 실습 1의 증명사진 한 장을 첨부한 뒤 프롬프트를 붙여넣어요. 결과는 카카오톡에 보낼 정지 이미지 한 장이에요.';
     p.textContent=mode
      ?'[첨부 사진 먼저 확인]\n1번은 실습 1에서 만든 내 증명사진, 2번은 내가 고른 두 번째 본인 사진이야. 둘 중 하나가 없으면 빠진 사진만 한 번 요청하고 멈춰. 두 사진에서 동일한 사람의 얼굴형·눈매·코·입·머리 윤곽과 피부색을 유지해. 다른 사람이나 동물·눈사람을 만들지 마.\n\n[크리스마스 포토부스 인생네컷]\n두 원본을 각각 두 컷씩 참고해 네 컷이 모두 들어가는 세로 2×2 포토부스 합성 이미지 한 장을 실제로 만들어 줘. 네 개 파일이나 프롬프트만 주지 마. 1번 참고 사진 → 왼쪽 위(가볍게 인사)와 오른쪽 위('+gesture+'), 2번 참고 사진 → 왼쪽 아래(작은 선물상자를 든 자연스러운 미소)와 오른쪽 아래(정면을 보고 밝게 웃기). 실사 사진처럼, 얼굴은 같은 사람, 의상은 '+outfit+'으로 통일하고 배경·테두리는 '+frame+'로 맞춰. 컷 간격을 같게 하고 손과 머리가 잘리지 않게 해. 글자, 가짜 방송 로고, 워터마크는 넣지 마.'
@@ -1819,9 +1807,7 @@ render();
      target.style.cssText='';target.replaceChildren(guide,frame);
    }
    if(['1O','1XMAS'].includes(lesson.code)){
-     const locate=target.querySelector('.studio-choice .usecard label');
-     if(locate&&locate.firstChild?.nodeType===Node.TEXT_NODE)locate.firstChild.textContent='실습 1에서 저장한 증명사진 미리 보기';
-     const msg=document.createElement('p');msg.className='usecard';msg.textContent='실습 1에서 저장한 ‘내_증명사진’을 ChatGPT의 ＋에서 다시 첨부하고 프롬프트를 붙여넣으세요.';
+     const msg=document.createElement('p');msg.className='usecard';msg.textContent=lesson.code==='1O'?'ChatGPT 채팅창의 ＋에서 실습 1의 증명사진 한 장을 첨부하세요.':'ChatGPT 채팅창의 ＋에서 증명사진과 두 번째 본인 사진, 총 두 장을 첨부하세요.';
      target.querySelector('h2')?.after(msg);
    }
  };
