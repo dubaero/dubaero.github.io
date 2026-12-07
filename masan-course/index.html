@@ -1793,4 +1793,34 @@ render();
  render();
 })();
 </script>
+
+<script>
+(()=>{
+ const list=ROUNDS[0].blocks, at=list.findIndex(b=>b.code==='2PHOTO');
+ if(at<0)return;
+ const [studio]=list.splice(at,1);
+ studio.title='증명사진 만들기';SHORT_LESSON[studio.code]=studio.title;list.unshift(studio);
+ const old=render;
+ render=function(){
+   old();
+   if(view.tab!=='home'||view.r!==0)return;
+   const lesson=list[view.b],target=document.querySelector('#lesson-panel .det');
+   if(!target||!lesson)return;
+   if(lesson.code==='2PHOTO'){
+     const guide=document.createElement('section');guide.className='usecard';
+     const title=document.createElement('h2');title.textContent='증명사진 만들기';
+     const steps=document.createElement('p');steps.textContent='① 얼굴이 잘 보이는 내 정면 사진 1장을 ChatGPT에 첨부해요. ② 아래 사진관에서 배경과 옷차림을 골라 증명사진을 만들어요. ③ 만든 사진을 ‘내_증명사진’으로 저장해요.';
+     const hint=document.createElement('p');hint.className='muted';hint.textContent='저장한 사진을 다음 실습인 자기소개 이모티콘과 크리스마스 움짤에 다시 첨부하세요. 수업 연습용이며 실제 제출 여부는 제출처의 사진 기준을 확인하세요.';
+     guide.append(title,steps,hint);target.prepend(guide);
+   }
+   if(['1O','1XMAS'].includes(lesson.code)){
+     const locate=target.querySelector('.studio-choice .usecard label');
+     if(locate&&locate.firstChild?.nodeType===Node.TEXT_NODE)locate.firstChild.textContent='실습 1에서 저장한 증명사진 미리 보기';
+     const msg=document.createElement('p');msg.className='usecard';msg.textContent='실습 1에서 저장한 ‘내_증명사진’을 ChatGPT의 ＋에서 다시 첨부하고 프롬프트를 붙여넣으세요.';
+     target.querySelector('h2')?.after(msg);
+   }
+ };
+ render();
+})();
+</script>
 </body></html>
