@@ -196,10 +196,16 @@ textarea{min-height:90px}
 #tabs .date-tabs .date-tab,#tabs .date-tabs .date-tab b{font-size:14px!important;font-weight:500!important}
 #tabs .date-tabs .date-tab small{font-size:11px!important;font-weight:500!important}
 #tabs .utility-tabs .tab.utility-tab,#tabs .utility-tabs .tab.utility-tab span{font-size:11px!important;font-weight:500!important}
-#lesson-panel .det{--masan-pane-text:calc(12px - 2pt);--masan-pane-choice:calc(11px - 2pt);--masan-pane-heading:calc(15px - 2pt);font-size:var(--masan-pane-text)!important}
+#lesson-panel .det{--masan-pane-text:12px;--masan-pane-choice:11px;--masan-pane-heading:15px;font-size:var(--masan-pane-text)!important}
 #lesson-panel .det :is(p,span,li,ol,ul,label,figcaption,strong,small,b,td,th,output,legend,input,select,textarea,pre,.studio-prompt,.studio-live,.studio-choice,.usecard,.result-strip,.mini-result,.output,.result,.example,.studio-example,#prompt,#result,[contenteditable="true"],.btn){font-size:var(--masan-pane-text)!important}
 #lesson-panel .det :is(.studio-chip,.studio-option,.lab-picks button,.cfg-group .studio-chip){font-size:var(--masan-pane-choice)!important}
 #lesson-panel .det :is(h2,h3,h4){font-size:var(--masan-pane-heading)!important}
+#lesson-panel .det .click-studio{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:12px}
+#lesson-panel .det .click-studio :is(.studio-choice,.studio-prompt){padding:9px}
+#lesson-panel .det :is(.studio-chip,.studio-option,.lab-picks button){min-height:31px;padding:5px 8px;font-weight:550;white-space:normal}
+#lesson-panel .det :is(.cfg-group label,.studio-group legend,.studio-choice input,.prompt-actions .btn,.studio-actions .btn){font-size:var(--masan-pane-text)!important}
+#lesson-panel .det :is(.studio-prompt,.output,.result) :is(pre,#prompt,.prompt-body){max-height:300px;overflow:auto;line-height:1.55}
+@media(max-width:680px){#lesson-panel .det .click-studio{grid-template-columns:1fr;row-gap:8px}}
 </style>
 <style id="masan-emoji-workbench">
 #lesson-panel .det .emoji-desk{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:12px}
@@ -1611,7 +1617,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
    f.addEventListener('load',()=>{
     try{
      const doc=f.contentDocument;if(!doc?.body||!doc.defaultView.location.pathname.startsWith('/masan-course/tools/'))return;
-     if(f.closest('#lesson-panel')&&!doc.getElementById('masan-compact-embed')){const compact=doc.createElement('style');compact.id='masan-compact-embed';compact.textContent='body :is(p,span,li,label,legend,strong,small,b,td,th,input,textarea,select,pre,.prompt,#st-pv,.studio-prompt,.output,.result,[id$="-prompt"]){font-size:calc(12px - 2pt)!important}body :is(.studio-chip,.chip,.opt-chip,.lab-picks button){font-size:calc(11px - 2pt)!important}body :is(h2,h3,h4){font-size:calc(15px - 2pt)!important}';doc.head.append(compact);}
+     if(f.closest('#lesson-panel')&&!doc.getElementById('masan-compact-embed')){const compact=doc.createElement('style');compact.id='masan-compact-embed';compact.textContent='body :is(p,span,li,label,legend,strong,small,b,td,th,input,textarea,select,pre,.prompt,#st-pv,.studio-prompt,.output,.result,[id$="-prompt"]){font-size:12px!important}body :is(.studio-chip,.chip,.opt-chip,.lab-picks button){font-size:11px!important}body :is(h2,h3,h4){font-size:15px!important}';doc.head.append(compact);}
     if(doc.getElementById('masan-options'))return;
      const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=20';doc.body.append(sc);
     }catch(e){}
