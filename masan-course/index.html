@@ -2084,10 +2084,94 @@ window.masanOpenDraft=(link,value)=>{
  const prior=render;render=function(){prior();enhance();};render();
 })();
 </script>
+<script id="masan-day2-morning-task">
+(()=>{
+ const id='2MORNING', title='일정 예약 · 나에게 보내는 아침 편지';
+ const topics=[
+ ['마음 비타민','따뜻한 응원 한 문장과 부담 없는 작은 실천 한 가지'],
+ ['아침 3분 건강 습관','편안한 범위의 가벼운 움직임이나 쉬어 가는 습관 한 가지. 건강 진단이나 치료 조언은 제외'],
+ ['나를 사랑하는 시간','나 자신에게 건네는 다정한 말 한 줄과 1분 실천 한 가지'],
+ ['오늘의 행복 미션','하늘 사진 찍기처럼 돈을 쓰지 않고 해 볼 수 있는 행복 미션 한 가지'],
+ ['마음 정원 가꾸기','지금 내 기분을 돌아보는 부담 없는 질문 한 가지'],
+ ['오늘의 건강 밥상','흔한 재료로 차릴 수 있는 간단한 한 끼 아이디어 한 가지. 개인 맞춤 건강 처방은 제외'],
+ ['하루 한 가지 내려놓기','오늘 굳이 다 하지 않아도 괜찮은 일 한 가지를 생각해 보는 질문'],
+ ['나에게 주는 선물','비용 없이도 나를 돌볼 수 있는 3분짜리 방법 한 가지'],
+ ['아침 두뇌 깨우기','가벼운 퀴즈 한 문제와 맨 아래 정답'],
+ ['오늘의 감성 음악','아침에 들을 수 있는 음악 한 곡의 정확한 제목·가수와 추천 이유 한 줄. 확인 못 한 정보는 추측하지 않기'],
+ ['하루 한 줄 감사','그날의 소소한 고마움을 떠올리는 질문 한 가지. 답을 강요하지 않기'],
+ ['오늘의 작은 도전','처음 가는 산책길처럼 일상에서 해 볼 만한 작은 도전 한 가지'],
+ ['하루 한 가지 생활 지혜','바로 써 볼 수 있는 살림 또는 생활 팁 한 가지. 근거가 불확실한 건강·안전 조언은 제외'],
+ ['나를 위한 10분','산책, 독서, 차 마시기, 휴식 중 10분 이내로 해 볼 만한 제안 한 가지'],
+ ['웃음으로 시작하는 아침','누구를 놀리지 않는 가벼운 생활 유머 한 문장'],
+ ['요일별 힐링','월: 마음 응원 / 화: 몸 돌보기 / 수: 가벼운 유머 / 목: 생활 지혜 / 금: 작은 즐거움 / 토: 나를 위한 휴식 / 일: 감사와 돌아보기. 해당 요일 주제로 한 줄과 작은 실천 한 가지'],
+ ['아침 힐링 편지','따뜻한 인사, 응원 한 줄, 부담 없는 건강 습관 하나, 작은 행복 미션 하나, 유쾌한 한마디']
+ ];
+ const day=ROUNDS[1];
+ if(day.blocks.some(b=>b.code===id))return;
+ day.blocks.splice(1,0,{code:id,title,feat:'내가 고른 아침 알림을 정한 시간에 반복해서 받아 봅니다.',fields:[],prompt:'',steps:[],check:'',tip:'',out:'아침 예약 요청문'});
+ SHORT_LESSON[id]='일정 예약 · 아침 편지';
+ const previous=render;
+ const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value)e.textContent=value;return e;};
+ render=function(){
+   previous();
+   if(view.tab!=='home'||view.r!==1||day.blocks[view.b]?.code!==id)return;
+   const pane=document.querySelector('#lesson-panel .det');
+   if(!pane)return;
+   const desk=make('div','click-studio lab-desk'),left=make('section','studio-choice'),right=make('section','studio-prompt');
+   pane.replaceChildren(make('h2','',title),make('p','muted','받고 싶은 내용과 시간을 골라, 나만의 아침 알림을 만들어 보세요.'),desk);
+   desk.append(left,right);
+   const out=make('pre','prompt-body');out.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';out.tabIndex=0;out.setAttribute('aria-label','복사용 예약 프롬프트');
+   const actions=make('div','prompt-actions'),copy=make('button','btn ghost','프롬프트 복사'),open=make('a','btn','복사하고 ChatGPT 열기'),status=make('p','muted');
+   copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';status.setAttribute('aria-live','polite');
+   actions.append(open,copy);right.append(actions,make('h3','','예약 프롬프트'),out,status);
+   const guide=make('ol');
+   ['ChatGPT 입력창에 요청문을 넣고 필요하면 전송하세요.','예약 확인 카드에서 반복 주기, 한국 시간, 첫 실행 시각을 확인하세요.','카드가 안 뜨거나 예약 기능이 없으면 요청문만 저장해 두고 강사 시연을 따라 보세요. 1분 뒤 알림으로 시험할 경우 본 실습이 끝나면 시험 알림만 삭제하세요.'].forEach(v=>guide.append(make('li','',v)));
+   const help=make('a','official','ChatGPT 예약 공식 도움말');help.href='https://help.openai.com/ko-kr/articles/10291617';help.target='_blank';help.rel='noopener noreferrer';
+   right.append(guide,help);
+   const name=make('input'),time=make('input'),other=make('input');
+   name.id='morning-task-title';name.maxLength=60;name.placeholder='다른 제목을 입력해도 돼요';
+   time.id='morning-task-time';time.type='time';time.value='07:00';
+   other.id='morning-task-custom';other.maxLength=180;other.placeholder='예: 기분 전환할 산책 질문 한 가지';other.hidden=true;other.setAttribute('aria-label','받을 알림 주제 직접 입력');
+   let ti=16,ri=0,si=0;
+   const repeats=['매일','평일마다(월~금)','주말마다(토·일)'];
+   const voices=['오래된 친구처럼 다정하고 가볍게','차분하고 담백하게','유쾌하고 재치 있게'];
+   function field(label,control){const g=make('section','cfg-group masan-field'),l=make('label','',label);l.htmlFor=control.id;g.append(l,control);left.append(g);return g;}
+   function picker(label,items,initial,change,tail){
+     const g=make('fieldset','cfg-group studio-group'),l=make('legend','',label),row=make('div','lab-picks');
+     g.append(l,row);left.append(g);if(tail)g.append(tail);
+     const buttons=items.map((v,i)=>{const b=make('button','studio-chip',v);b.type='button';b.setAttribute('aria-pressed',String(i===initial));b.onclick=()=>{buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));change(i);update();};row.append(b);return b;});
+   }
+   picker('어떤 알림을 받을까요?',topics.map(t=>t[0]).concat('기타 · 직접 입력'),ti,i=>{ti=i;other.hidden=i<topics.length;if(!other.hidden)other.focus();},other);
+   const nameGroup=field('알림 이름',name);
+   const names=['매일 아침, 나에게 보내는 행복 편지','아침 1분, 행복 충전소','오늘도 나답게'];
+   name.value=names[0];
+   const nameChoices=make('div','lab-picks');
+   const nameButtons=names.map(v=>{const b=make('button','studio-chip',v);b.type='button';b.onclick=()=>{name.value=v;update();};nameChoices.append(b);return b;});nameGroup.insertBefore(nameChoices,name);
+   picker('얼마나 자주 받을까요?',repeats,ri,i=>{ri=i;});
+   field('몇 시에 받을까요? (한국 시간)',time);
+   picker('어떤 말투가 좋을까요?',voices,si,i=>{si=i;});
+   function update(){
+     const chosen=topics[ti],kw=other.value.trim();
+     const heading=name.value.trim()||(chosen?.[0]||'나를 위한 아침 알림');
+     const cadence=repeats[ri];
+     const content=chosen?.[1]||(kw||'[받고 싶은 내용을 직접 입력]');
+     nameButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(name.value===names[i])));
+     out.textContent=['[예약] 한국 시간(Asia/Seoul) 기준 '+cadence+' '+(time.value||'07:00')+'에 ‘'+heading+'’ 알림을 받도록 예약해 줘.', '',
+      '[받을 내용] '+content+'.', '',
+      '[형식] '+voices[si]+'. 1분 안에 읽을 수 있게 쓰고, 같은 예시나 문구는 반복하지 마. 무리한 실천이나 확인할 수 없는 정보는 빼 줘.', '',
+      '[확인] 실제로 예약이 만들어졌을 때만 예약됐다고 말하고, 첫 실행 날짜·시간과 반복 조건을 보여 줘. 예약 기능이 없으면 그 사실과 오늘 읽을 예시 한 편만 알려 줘. 알림은 나에게만 보내고 다른 사람에게 메시지를 보내지 마.'].join('\n');
+   }
+   other.oninput=name.oninput=time.oninput=update;
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='복사했어요. ChatGPT에서 붙여넣으세요.';}catch{const s=getSelection(),r=document.createRange();r.selectNodeContents(out);s.removeAllRanges();s.addRange(r);status.textContent='선택된 문장을 길게 눌러 복사하세요.';}};
+   open.onclick=()=>{window.masanOpenDraft(open,out.textContent);status.textContent='실습실은 그대로 두고 ChatGPT를 열어요. 입력창이 비어 있으면 붙여넣으세요.';};
+   update();
+ };
+})();
+</script>
 <script id="masan-course-staged-access">
 (()=>{
  const proof=[null,{"salt":"7fbc9991737b5ee1ac8eb6a008407d7e","digest":"c19457a5c0c62dc09d9ef99e5a0898ce5aa65f981447d51e95b09e49fe243ebe"},{"salt":"483d519403d45e01dd9ad2c9924e5401","digest":"6e261d765bed1ab00a3f82d896147722348a63ef6153f2d44df29944703e6edc"},{"salt":"d65472c63090c9ec97397b67d3de648d","digest":"eb26944ad197fed43190c1c72c90342891df756ff48b602fd2f9773654e44b20"},{"salt":"5ec7029756eb2d6153625b5b9130d634","digest":"13399e06ee1f70cfe22dfaa4c288e514dce7d01072733c77f661baaef1aec532"},{"salt":"88e15a084d4f367cc9885870eef1b5d1","digest":"13a0d2c7bf977c7a73820c4c3c7acd4abe2dfe9760dee7884a10d9e4b6a4ed1b"}];
- const opened=new Set([0]);
+ const opened=new Set([0,1]);
  let stage=null, origin=null, epoch=0;
  const dialog=document.createElement('dialog');
  dialog.id='masan-course-lock';
@@ -2136,6 +2220,29 @@ window.masanOpenDraft=(link,value)=>{
   }catch{if(attempt===epoch)msg.textContent='비밀번호를 확인하지 못했어요. 보안 연결에서 새로고침해 주세요.';}
   finally{if(attempt===epoch)submit.disabled=false;}
  });
+ const remember='masan-course:last-visible-lesson';
+ function rememberPosition(){
+  if(view.tab!=='home'||!opened.has(view.r))return;
+  const block=ROUNDS[view.r]?.blocks[view.b]?.code;
+  if(block)try{sessionStorage.setItem(remember,JSON.stringify([view.r,block]));}catch{}
+ }
+ document.addEventListener('click',e=>{
+  if(!(e.target instanceof Element))return;
+  const a=e.target.closest('#lesson-panel a[href]');
+  if(a&&/^https:\/\/(?:www\.)?(?:chatgpt\.com|gemini\.google\.com|claude\.ai)(?:\/|$)/i.test(a.href)){
+   a.target='_blank';a.rel='noopener noreferrer';
+  }
+  if(e.target.closest('#lesson-panel,#tabs .date-tabs,#view>.two>.list'))rememberPosition();
+ });
+ window.addEventListener('pagehide',rememberPosition);
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const ymd=Object.fromEntries(today.map(({type,value})=>[type,value]));
+ if(ymd.year==='2026'&&ymd.month==='12'&&ymd.day==='08'){view={tab:'home',r:1,b:0};}
+ const reload=performance.getEntriesByType?.('navigation')?.[0]?.type;
+ if(reload==='reload'||reload==='back_forward')try{
+  const [r,code]=JSON.parse(sessionStorage.getItem(remember)||'[]');
+  if(opened.has(r)){const b=ROUNDS[r].blocks.findIndex(x=>x.code===code);if(b>=0)view={tab:'home',r,b};}
+ }catch{}
  render();
 })();
 </script>
