@@ -21,10 +21,17 @@
 <link rel="stylesheet" href="/css/v4-header.css?v=40">
 <link rel="stylesheet" href="/css/v4.css?v=71">
 <link rel="stylesheet" href="/css/v5.css?v=20261202a">
+<style id="materials-room-accent">
+.hd .hd-nav a[href="/lectures/"]{background:#fff1e4;border-color:#c47748;color:#88431e}
+.hd .hd-nav a[href="/lectures/"]:hover,.hd .hd-nav a[href="/lectures/"]:focus-visible{background:#ffe6d2;border-color:#a6532c}
+#room-cards .rc.rc-masan{background:#fff1e4;border-color:#c47748;border-left-color:#b65d32}
+#room-cards .rc.rc-masan .rc-go{color:#944321!important}
+#room-cards .rc.rc-masan:focus-visible{outline:2px solid #944321;outline-offset:2px}
+</style>
 </head>
 <body class="lec"><script src="/js/fs.js?v=1"></script>
 
-<header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="이서정 AI 강사 홈"><img src="/img/logo-ieumeduon.png?v=4" alt="이음에듀온" width="550" height="140" decoding="async"><span class="hd-brand">오늘두AI · 이서정</span></a><nav class="hd-nav" aria-label="주 메뉴"><a href="/program/">강의 분야</a><a href="/about/">강사 소개</a><a href="/lectures/" class="on" aria-current="page">출강기관</a><a href="/guide/">AI 가이드</a><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그<span class="ext" aria-hidden="true">↗</span></a><a href="/contact/" class="ask">강의 문의</a></nav></div></header>
+<header class="hd"><div class="hd-in"><a class="hd-logo" href="/" aria-label="이서정 AI 강사 홈"><img src="/img/logo-ieumeduon.png?v=4" alt="이음에듀온" width="550" height="140" decoding="async"><span class="hd-brand">오늘두AI · 이서정</span></a><nav class="hd-nav" aria-label="주 메뉴"><a href="/program/">강의 분야</a><a href="/about/">강사 소개</a><a href="/lectures/" class="on" aria-current="page">강의 자료실</a><a href="/guide/">AI 가이드</a><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그<span class="ext" aria-hidden="true">↗</span></a><a href="/contact/" class="ask">강의 문의</a></nav></div></header>
 
 
 <main>
@@ -42,7 +49,7 @@
       </div>
     </div>
     <div class="room-grid rc-grid" id="room-cards">
-      <a class="rc" href="/masan-course/" aria-label="마산여성인력개발센터 강의 자료실 열기" style="text-decoration:none">
+      <a class="rc rc-masan" href="/masan-course/" aria-label="마산여성인력개발센터 강의 자료실 열기" style="text-decoration:none">
         <span class="rc-bd"><span class="rc-top"><span class="rc-org">마산여성인력개발센터</span></span><span class="rc-edu">AI&amp;챗GPT 활용(기초) · 6회 과정</span><span class="rc-bot"><span class="rc-date">12.07~12.17</span><span class="rc-go">자료실 들어가기 →</span></span></span>
       </a>
     </div>
@@ -186,6 +193,6 @@ document.addEventListener('click',function(e){var f=e.target.closest('[data-find
   reconcile();
 })();
 </script>
-<script src="/js/site.js?v=masan-20261206-stable"></script>
+<script src="/js/site.js?v=20261208-materials"></script>
 </body>
 </html>
