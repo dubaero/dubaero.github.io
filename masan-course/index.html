@@ -1638,7 +1638,7 @@ render();
      inp.oninput=()=>{selected();update();};g.append(l,line,inp);left.append(g);selected();
    });
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);notice.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(range);notice.textContent='선택된 글을 Ctrl+C로 복사하세요';}};
-   open.onclick=()=>{navigator.clipboard?.writeText(p.textContent).catch(()=>{});};
+   open.onclick=()=>window.masanOpenDraft(open,p.textContent);
    update();
  };
  render();
@@ -1711,7 +1711,7 @@ render();
      inp.oninput=sync;g.append(label,row,inp);left.append(g);sync();
    });
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);status.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(p);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='선택된 글을 Ctrl+C로 복사하세요';}};
-   open.onclick=()=>{navigator.clipboard?.writeText(p.textContent).catch(()=>{});};update();
+   open.onclick=()=>window.masanOpenDraft(open,p.textContent);update();
  }
  const old=render;
  render=function(){old();if(view.tab!=='home'||view.r!==0)return;const b=day[view.b],pane=document.querySelector('#lesson-panel .det');if(!b||!pane)return;if(b.code==='1O')intro(pane);if(b.code==='1XMAS')christmas(pane);};
@@ -1826,7 +1826,7 @@ render();
      out.textContent='본인 사진이 첨부되지 않았다면 “본인 사진을 하나 첨부해 주세요.”라고만 말해 줘. 사진이 이미 첨부되어 있다면 추가 질문 없이 아래 조건대로 만들어 줘.\n\n첨부한 내 사진으로 입사지원서에 쓸 실사 증명사진을 만들어 줘.\n- 얼굴 생김새·피부 톤·나이는 실물 그대로, 보정은 자연스럽게 살짝만.\n- 옷: 흰 셔츠 + 검정 정장 재킷, 단정하게.\n- 배경: 흰색 단색, 그림자 없이 고르고 밝은 조명.\n- 표정과 구도: 입을 다문 채 입꼬리만 아주 살짝 올린 옅은 미소(이는 보이지 않게, 자연스럽고 차분한 인상). 정면, 어깨까지 보이는 상반신, 머리는 단정하게 정리.\n- 크기: 세로 3×4 증명사진 비율.';
      right.append(toolbar,out);
      copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='복사했어요';}catch{const range=document.createRange();range.selectNodeContents(out);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='선택된 문장을 Ctrl+C로 복사하세요';}};
-     open.onclick=()=>{navigator.clipboard?.writeText(out.textContent).catch(()=>{});};
+     open.onclick=()=>window.masanOpenDraft(open,out.textContent);
    }
    if(['1O','1XMAS'].includes(lesson.code)){
      const locate=target.querySelector('.studio-choice .usecard label');
@@ -1837,5 +1837,14 @@ render();
  };
  render();
 })();
+</script>
+
+<script>
+window.masanOpenDraft=(link,value)=>{
+ const text=String(value||'').trim();
+ const base='https://chatgpt.com/';
+ link.href=window.masanFollow?.(base,text)||base;
+ if(text)try{navigator.clipboard?.writeText(text).catch(()=>{});}catch{}
+};
 </script>
 </body></html>
