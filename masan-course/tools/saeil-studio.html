@@ -84,12 +84,7 @@
 .gb-warn{margin:0;font-size:13.5px;color:#b3261e;font-weight:700}
 .gb-card.em{border-color:#f2b8b5}
 @media(max-width:860px){.gb-how{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gb-how>div{flex-direction:column;text-align:center;padding:8px 4px;gap:4px}.gb-how svg{width:40px}.gb-how b{font-size:14px}.gb-how span{display:none}.gb-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gb-card{flex:0 0 82%;scroll-snap-align:start}}
-</style><style>body{margin:0;padding:6px}#saeil-status{margin:4px 8px 0}#saeil-status:empty{display:none}</style><style>
-.st-cheer-card{border:1px solid #e5d4a2;background:#fffdf4;border-radius:9px;padding:8px;margin:7px 0;font:400 12px/1.5 system-ui,sans-serif;color:#263c34}
-.st-cheer-card>strong{font-weight:650}
-#st-cheer-lines>div{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:5px;margin-top:5px}
-#st-cheer-lines b{font-weight:550;color:#625327}#st-cheer-lines span{word-break:keep-all;overflow-wrap:anywhere}
-</style></head><body><p id="saeil-status" role="status"></p><div id="saeil-tool"></div><script>
+</style><style>body{margin:0;padding:6px}#saeil-status{margin:4px 8px 0}#saeil-status:empty{display:none}</style></head><body><p id="saeil-status" role="status"></p><div id="saeil-tool"></div><script>
 (function(){
 var ST={step:0,o:{cloth:0,bg:0,face:0,season:2,scene:'',job:'',co:'',title:0,titleIn:'',name:'',dream:{},dreamIn:'',pastCheer:0,nowCheer:0,futureCheer:0,pastCheerOwn:'',nowCheerOwn:'',futureCheerOwn:''}};
 try{var sv=JSON.parse(localStorage.getItem('st-v1')||'null');if(sv&&sv.o)ST.o=Object.assign(ST.o,sv.o)}catch(e){}
@@ -105,12 +100,13 @@ var SEASON=[
  {n:'겨울',ex:'핀란드 오로라 설원 / 오스트리아 할슈타트 설경 / 뉴욕 크리스마스 거리 / 삿포로 눈 축제 / 평창 설원 / 서울 덕수궁 돌담길 눈 / 부산 해운대 겨울 바다 야경',avoid:'너무 얇은 여름옷',fit:'따뜻하고 세련된 겨울 코트·니트 패션'}];
 var TITLE=['3년 차 선임','팀장','실장','원장','사장님(대표)','프리랜서 전문가'];
 var DREAM=['배운 기술로 단골손님이 생긴 일터를 지키고 있어요','후배를 가르치는 든든한 선임이 되었어요','다시 시작한 일로 가족에게 자랑스러운 사람이 되었어요','내 이름을 건 가게를 열었어요','AI를 잘 다루는 일잘러로 인정받고 있어요','자격증을 따서 원하던 일을 하고 있어요'];
-var CHEER=[["pastCheer","지나온 나 · 내가 가장 잘한 일",[["하루하루를 살아온 것","지금까지 걸어온 나에게, 오늘은 고맙다고 말할게."],["힘든 때를 견딘 일","힘든 날에도 나를 놓지 않아서 고마워."],["다시 시작한 일","쉬었다가 다시 시작해 준 나, 참 잘했어."],["가족을 돌본 일","곁을 살뜰히 챙겨 온 나에게도 이제 다정해질게."],["도움을 청한 일","혼자 버티지 않고 손을 내민 나, 정말 잘했어."],["그만둘 것을 내려놓은 일","나를 지키려고 내려놓았던 그날의 나를 안아줄게."],["일과 배움을 이어온 일","바쁜 틈에도 배움을 이어온 나, 고마워."],["약속을 지키고 꾸준히 해 온 일","아무도 보지 않을 때 지켜 온 작은 약속들, 내가 알아줄게."]]],["nowCheer","지금의 나 · 내가 가장 뿌듯한 순간",[["오늘 내 모습을 사진으로 남길 때","오늘의 나는 이 모습 그대로 충분히 빛나."],["처음 배운 것을 내 손으로 해냈을 때","낯설던 걸 내 손으로 해낸 오늘, 마음껏 뿌듯해해도 좋아."],["내 마음을 솔직하게 말했을 때","내 마음을 솔직하게 말한 나, 참 용기 있었어."],["나를 위해 시간을 냈을 때","나를 위해 시간을 내 준 오늘의 나, 고마워."],["미뤘던 일을 작게라도 시작했을 때","미뤄 둔 일을 시작한 오늘의 한 걸음, 작지 않아."],["내 경험으로 누군가를 도왔을 때","내 경험이 누군가에게 도움이 된 오늘, 나를 칭찬해 주고 싶어."],["내 선택을 내가 했을 때","내 마음을 따라 선택한 오늘의 나를 믿어."],["어제보다 조금 편하게 웃었을 때","오늘 조금 더 편하게 웃은 나, 그 미소를 오래 기억할게."]]],["futureCheer","미래의 나 · 내가 응원하고 싶은 방향",[["내 속도로 나아가기","서두르지 말고 내가 고른 길을 내 속도로 꾸준히 걸어가자."],["새로운 일에 도전하기","서툴러도 괜찮아, 마음이 가는 쪽으로 한 걸음 가 보자."],["다시 일하는 나 만나기","다시 일하는 날엔, 내가 쌓아 온 경험부터 믿어 볼게."],["나를 더 잘 돌보기","더 많이 해내기보다, 내 마음부터 다정히 살펴볼게."],["좋아하는 일을 배워 보기","잘할 때까지 기다리지 말고, 좋아하는 것부터 배워 보자."],["꿈을 작게라도 실행하기","큰 계획보다 오늘 할 수 있는 작은 일 하나부터 해 보자."],["좋은 사람들과 함께하기","앞으로는 서로 힘이 되는 사람들과 함께 걸어가고 싶어."],["내 삶에서 더 자주 웃기","바쁜 날에도 내가 좋아하는 웃음 하나는 잊지 않을게."]]]];
-function cheerLines(){return CHEER.map(function(g){var own=String(ST.o[g[0]+'Own']||'').trim().replace(/\s+/g,' ');return own||(g[2][ST.o[g[0]]]||g[2][0])[1];});}
-function cheerPreview(){return cheerLines().map(function(t,i){return '<div><b>'+['지나온 나','지금의 나','미래의 나'][i]+'</b><span>'+esc(t)+'</span></div>';}).join('');}
+var CHEER=[["pastCheer","지나온 나 · 내가 가장 잘한 일",["하루하루를 살아온 것","힘든 때를 견딘 일","다시 시작한 일","가족을 돌본 일","도움을 청한 일","그만둘 것을 내려놓은 일","일과 배움을 이어온 일","약속을 지키고 꾸준히 해 온 일"]],["nowCheer","지금의 나 · 내가 가장 뿌듯한 순간",["오늘 내 모습을 사진으로 남길 때","처음 배운 것을 내 손으로 해냈을 때","내 마음을 솔직하게 말했을 때","나를 위해 시간을 냈을 때","미뤘던 일을 작게라도 시작했을 때","내 경험으로 누군가를 도왔을 때","내 선택을 내가 했을 때","어제보다 조금 편하게 웃었을 때"]],["futureCheer","미래의 나 · 내가 응원하고 싶은 방향",["내 속도로 나아가기","새로운 일에 도전하기","다시 일하는 나 만나기","나를 더 잘 돌보기","좋아하는 일을 배워 보기","꿈을 작게라도 실행하기","좋은 사람들과 함께하기","내 삶에서 더 자주 웃기"]]];
+var cheerMood=['지나온 나에게 고마움을 전하는 마음','지금의 나를 알아주고 인정하는 마음','앞으로의 나를 다정하게 응원하는 마음','스스로에게 조용히 힘을 건네는 마음'];
+var cheerStyle=cheerMood[Math.floor(Math.random()*cheerMood.length)],cheerCount=2+Math.floor(Math.random()*4);
+function cheerInputs(){return CHEER.map(function(g){var own=String(ST.o[g[0]+'Own']||'').trim().replace(/\s+/g,' ');return own||g[2][ST.o[g[0]]]||g[2][0];});}
 function cheerChoices(){return CHEER.map(function(g,i){
- return '<div class="st-q"><em>'+(i+3)+'</em><label for="st-cheer-'+i+'">'+esc(g[1])+'</label></div>'+chips(g[2].map(function(p){return p[0]}),g[0])+
- '<input class="st-in" id="st-cheer-'+i+'" data-sti="'+g[0]+'Own" maxlength="78" value="'+esc(ST.o[g[0]+'Own']||'')+'" placeholder="직접 쓰기: 사진에 넣을 한 문장">';
+ return '<div class="st-q"><em>'+(i+3)+'</em><label for="st-cheer-'+i+'">'+esc(g[1])+'</label></div>'+chips(g[2],g[0])+
+ '<input class="st-in" id="st-cheer-'+i+'" data-sti="'+g[0]+'Own" maxlength="78" value="'+esc(ST.o[g[0]+'Own']||'')+'" placeholder="직접 쓰기: 나의 경험이나 바람">';
 }).join('');}
 var STEPS=['증명사진','가장 나다운 지금의 나','나의 미래 사원증','응원 엽서'];
 function today(){var d=new Date();return d.getFullYear()+'. '+String(d.getMonth()+1).padStart(2,'0')+'. '+String(d.getDate()).padStart(2,'0')}
@@ -133,10 +129,12 @@ function prompt(html){var o=ST.o,s=ST.step,L=[];
   se.avoid+'과 증명사진처럼 정면에 선 자세는 피해 줘.',
   '세로(2:3) 실사 화보로, 질문 없이 바로 만들어 줘.',
   '',
-  '[사진에 넣을 나를 응원하는 세 문장]',
-  ...cheerLines().map(function(t,i){return '- '+['지나온 나에게','지금의 나에게','미래의 나에게'][i]+': '+w(t);}),
-  '위 문장 세 개를 줄마다 한 문장씩, 내가 고른 문구 그대로 이미지 하단에 넣어 줘. 앞의 구분 이름은 인쇄하지 말고 문장만 넣어. 얼굴을 가리지 않게 하단에 밝고 차분한 여백을 두고, 한글이 잘 읽히는 글꼴로 써 줘.',
-  '날짜 '+today()+'는 문장 아래에 작게 넣어 줘. 지정한 세 문장과 날짜 외에는 글자를 추가하지 마.',
+  '[응원 글을 쓸 때 참고할 나의 이야기]',
+  ...cheerInputs().map(function(t,i){return '- '+['내가 잘한 일','지금 뿌듯한 순간','미래에 바라는 방향'][i]+': '+w(t);}),
+  '위 세 가지는 소재야. 선택 문구를 그대로 옮기거나, 내가 말하지 않은 경험을 지어내지 말고, 마치 내가 나에게 이야기하듯 새로운 한국어 응원 문구를 써 줘.',
+  '여러 문구를 내부에서 떠올리고, 이번에는 '+cheerStyle+'을 중심으로 서로 자연스럽게 이어지는 짧은 '+cheerCount+'줄을 골라 줘. 보고서 말투 대신 일상에서 혼잣말하듯 어미와 문장 길이를 자연스럽게 섞어서, 지나온 나에게 고마움을, 지금의 나에게 인정을, 앞으로의 나에게 힘을 전해 줘. 상투적인 격려나 훈계처럼 쓰지 마.',
+  '응원 문구는 대화창에 먼저 쓰거나 후보로 나열하지 말고, 완성 사진 하단에서만 처음 보이게 해 줘. 제목·번호·따옴표 없이 한 줄에 짧은 한마디씩, 얼굴을 가리지 않는 하단 여백에 글자를 선명하게 넣어 줘.',
+  '날짜 '+today()+'는 응원 문구 아래에 작게 넣어 줘. 답변은 완성 이미지 한 장으로만 줘.',
   '',
   (html?'<span class="b">지금의 나를 가장 빛나게 할 '+esc(se.n)+' 풍경은?:</span> ':'지금의 나를 가장 빛나게 할 '+se.n+' 풍경은?: ')+(o.scene.trim()?w(o.scene.trim()):(html?'<span class="ph">(비워 두면 AI가 골라요) 예) '+esc(se.ex.split(' / ').slice(0,3).join(' / '))+'</span>':''))]}
  if(s===2){var job=o.job||jobsPick()[0]||'',ti=o.titleIn.trim()||TITLE[o.title]||'',dr=DREAM.filter(function(x,i){return o.dream[i]});if(o.dreamIn.trim())dr.push(o.dreamIn.trim());var yr=new Date().getFullYear()+3;
@@ -172,11 +170,11 @@ function body(){var s=ST.step;
  var I=INFO[s];
  return head+'<div class="st-info"><span><b>사진 첨부</b>'+esc(I[0])+'</span><span><b>채울 빈칸</b>'+esc(I[1])+'</span><span><b>도움말</b>'+esc(I[2])+'</span></div>'+
  '<div class="st-grid"><div class="st-box" id="st-left">'+left()+'</div><div class="st-box"><p class="st-flow">① 사진 넣기 → ② 프롬프트 붙여넣기 → ③ 파란 글씨 확인 → ④ 보내기</p>'+
- '<div class="st-acts sttop"><button type="button" class="p" data-sto="gpt">ChatGPT 열기</button><button type="button" class="s" data-sto="gem">제미나이 열기 (복사)</button><button type="button" class="s" data-sto="cp">복사만</button>'+(s===0?'<button type="button" class="h" data-stgo="home">만든 증명사진 앱에 올리기 →</button>':'')+'</div>'+(s===1?'<section class="st-cheer-card"><strong>사진에 들어갈 나의 응원 문구</strong><div id="st-cheer-lines" aria-live="polite">'+cheerPreview()+'</div></section>':'')+'<div class="st-pv" id="st-pv">'+prompt(true)+'</div>'+
+ '<div class="st-acts sttop"><button type="button" class="p" data-sto="gpt">ChatGPT 열기</button><button type="button" class="s" data-sto="gem">제미나이 열기 (복사)</button><button type="button" class="s" data-sto="cp">복사만</button>'+(s===0?'<button type="button" class="h" data-stgo="home">만든 증명사진 앱에 올리기 →</button>':'')+'</div><div class="st-pv" id="st-pv">'+prompt(true)+'</div>'+
  '<ul class="st-help"><li>ChatGPT는 프롬프트가 자동으로 들어가요. 사진만 올리면 돼요. 제미나이는 사진을 넣고 붙여넣기(길게 누르기 → 붙여넣기) 해요.</li><li>얼굴 사진이 걱정되면 "AI 설정 가이드"의 임시 채팅·학습 끄기를 먼저 확인해요.</li><li>무료 계정은 하루 그림 수가 적어요. 안 나오면 다른 앱이나 내일 다시 해요.</li></ul></div></div>'}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}}
 function toast(m){if(typeof showToast==='function')showToast(m)}
-function refresh(full){var r=document.getElementById('st-root');if(!r)return;if(full){r.innerHTML=body();return}var pv=document.getElementById('st-pv');if(pv)pv.innerHTML=prompt(true);var msg=document.getElementById('st-cheer-lines');if(msg)msg.innerHTML=cheerPreview()}
+function refresh(full){var r=document.getElementById('st-root');if(!r)return;if(full){r.innerHTML=body();return}var pv=document.getElementById('st-pv');if(pv)pv.innerHTML=prompt(true);}
 function bind(){var r=document.getElementById('st-root');if(!r||r._b)return;r._b=1;
  r.addEventListener('click',function(e){var b=e.target.closest('[data-sts]');if(b){ST.step=+b.dataset.sts;refresh(1);return}
   b=e.target.closest('[data-stc]');if(b){var k=b.dataset.stc,i=+b.dataset.i;if(k==='dream'){if(ST.o.dream[i])delete ST.o.dream[i];else ST.o.dream[i]=1}else{ST.o[k]=i;if(k==='title')ST.o.titleIn='';if(/Cheer$/.test(k))ST.o[k+'Own']=''}save();refresh(1);return}
