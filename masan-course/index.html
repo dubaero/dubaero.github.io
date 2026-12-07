@@ -1691,7 +1691,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 })();
 
 render();
-</script><script src="lessons-5-6.js?v=14"></script><script src="book-practice.js?v=1"></script><script>
+</script><script src="lessons-5-6.js?v=14"></script><script src="book-practice.js?v=2"></script><script>
 (() => {
   const first = ROUNDS[0].blocks, second = ROUNDS[1].blocks;
   const source = second.findIndex(block => block.code === '2PHOTO');
@@ -1859,7 +1859,7 @@ render();
     s=s.replace(/사진 없이 연습하려면 가상 인물로 진행해\.\s*/g,'').replace(/본인 사진 없이 가상 인물로[^.\n]*[.]?/g,'');
     if(code==='4E')s=s.replace(/(^|\n)([- ]*캐릭터:\s*)([^\n]*)/g,(_,a,b,c)=>a+b+'첨부한 본인 모습을 닮은 캐릭터'+(/사진을 참고한 나|반려견|고양이|펭귄|부엉이|토끼|곰|로봇|식물/.test(c)?'':' · '+c));
    }
-   let a=m==='own'?requireOwn+' '+face
+   let a=m==='own'?(code==='2FALL5'?'본인 사진 한 장만 사용해. 같은 대화에 이미 있다면 다시 묻지 말고 바로 만들어. 사진이 아예 없을 때만 “'+phrase+'”라고 한 번 답해. 그 외에는 과거·현재·미래 참고 사진을 추가로 요청하지 마.':requireOwn+' '+face)
       :m==='continuation'?'앞 단계에서 만든 내 캐릭터 이미지나 시트가 같은 대화에 있으면 그대로 사용해. 없으면 그 이미지나 시트를 먼저 요청하고 멈춰. 아직 만든 것이 없다면 “‘'+phrase+'’”라고 한 번만 답하고 멈춰. 다른 외모로 새로 만들지 마.'
       :m==='source'?'편집할 원본 이미지가 없다면 먼저 한 장만 요청하고 멈춰. 본인이 등장하는 편집이면 “‘'+phrase+'’”라고 요청해. 이미 받은 원본은 다시 묻지 말고 지정한 부분만 바꿔.'
       :'이번 결과에 내가 인물로 등장할 경우: '+requireOwn+' '+face+' 풍경·물건처럼 내가 등장하지 않는 이미지는 얼굴 사진을 요청하거나 임의로 사람을 추가하지 마.';
