@@ -187,7 +187,7 @@ textarea{min-height:90px}
 <div class="ft">이서정 AI 강사 · 이음에듀온 · 마산여성인력개발센터 NCS 내일배움카드 과정</div>
 </div>
 <script>
-const TABS=[['anger','빡침 번역기'],['calm','마음 쉼터'],['guide','AI 앱 활용 설명']];
+const TABS=[['anger','빡침 번역기'],['assignments','과제물 저장소'],['calm','마음 쉼터'],['guide','AI 앱 활용 설명']];
 const ORIGINAL_UTILITIES={anger:'/giheung/v2/mind/#vent',calm:'/giheung/v2/mind/#heart',guide:'/giheung/v2/app-help.html?v=4#gpt'};
 const UTIL_ICONS=[
  '<img class="util-icon" alt="" src="/img/giheung/fire.svg">',
@@ -424,7 +424,7 @@ function key(r,b){return 'masan-'+r+'-'+b;}
 function fl(f){return typeof f==='string'?{n:f,ex:''}:f;}
 function renderTabs(){
  const dates=ROUNDS.map((R,i)=>'<button type="button" class="tab date-tab'+(view.tab==='home'&&view.r===i?' on':'')+'" aria-pressed="'+(view.tab==='home'&&view.r===i)+'" onclick="goRound('+i+')"><b>'+esc(R.date.replace(/^12\//,'12월 ').replace(' (','일 ('))+'</b><small>'+R.n+'회차</small></button>').join('');
- const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+i+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+UTIL_ICONS[i]+'<span>'+esc(t)+'</span></button>').join('');
+ const tools=TABS.map(([k,t],i)=>'<button type="button" class="tab utility-tab util-'+i+(view.tab===k?' on':'')+'" aria-pressed="'+(view.tab===k)+'" onclick="goTab(&quot;'+k+'&quot;)">'+(k==='assignments'?'':UTIL_ICONS[k==='anger'?0:k==='calm'?1:2])+'<span>'+esc(t)+'</span></button>').join('');
  document.getElementById('tabs').innerHTML='<nav class="date-tabs" aria-label="강의 날짜">'+dates+'</nav><nav class="utility-tabs" aria-label="공통 도구">'+tools+'</nav>';
 }
 function goTab(k){view.tab=k;if(k!=='home'){view.r=-1;} render();}
@@ -440,6 +440,7 @@ function render(){
   renderTabs();
   const v=document.getElementById('view');
   if(['gen','design','studio','song','anger','calm','gemini'].includes(view.tab)){ v.replaceChildren(); return; }
+  if(view.tab==='assignments'){ v.innerHTML='<div class="sec">과제물 저장소</div><div class="card"><p>수강생 명단에서 내 이름을 선택하고 과제를 올리세요. 한 사람당 최대 10개까지 올릴 수 있어요.</p><a class="btn" href="https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments">과제물 저장소 열기</a><p class="muted">수업 전용입니다. 등록한 ChatGPT 계정으로 로그인하세요.</p></div>'; return; }
   if(view.tab==='guide'){ v.innerHTML=appsHTML(); return; }
   if(TOOLS[view.tab]){ v.innerHTML=toolHTML(view.tab); toolSync(view.tab); return; }
   if(view.tab!=='home'){
@@ -1612,8 +1613,9 @@ render();
    const example=make('section','usecard'),caption=make('p','');example.append(make('b','','자동으로 들어갈 자기소개'),caption);
    const share=make('section','usecard'),shareName=make('p',''),shareStatus=make('p','muted'),shareCopy=make('button','btn','제출 인사 복사');
    shareCopy.type='button';shareStatus.setAttribute('aria-live','polite');
-   share.append(make('b','','오늘 과제 · 수업 카톡방에 한 장 올리기'),make('p','muted','완성한 자기소개 이모티콘을 내려받고, 수업 카톡방에 사진과 아래 인사를 함께 올려 주세요. 서로의 작품은 카톡방에서 볼 수 있어요.'),shareName,shareCopy,shareStatus);
+   share.append(make('b','','오늘 과제 · 자기소개 이모티콘 한 장'),make('p','muted','완성한 자기소개 이미지를 내려받아 저장소에서 내 이름 옆에 올리세요. 저장소에 아직 등록되지 않았다면 강사님 안내에 따라 수업 카톡방을 이용하세요.'),shareName,shareCopy,shareStatus);
    shareCopy.onclick=async()=>{try{await navigator.clipboard.writeText(shareName.textContent);shareStatus.textContent='인사를 복사했어요. 수업 카톡방에 사진을 첨부하고 인사를 붙여넣으세요.';}catch{const range=document.createRange();range.selectNodeContents(shareName);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);shareStatus.textContent='선택된 인사를 Ctrl+C로 복사하세요.';}};
+   const submit=make('a','btn','과제물 저장소 열기');submit.href='https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments';share.prepend(submit);
    right.append(instructions,actions,example,make('b','','복사용 프롬프트'),p,share);
    const rows=[
     ['이름 또는 별명','예: 서정',[]],
@@ -1659,8 +1661,8 @@ render();
  const likeness='첨부한 내 사진이 없으면 임의의 캐릭터를 만들지 말고 “먼저 본인 사진 한 장을 첨부해 주세요.”라고만 답해 줘. 사진이 있으면 사진 속 나를 주인공으로, 얼굴형·눈매·눈썹·미소·머리 모양의 특징이 알아볼 만큼 남는 밝은 캐릭터로 그려 줘. 다른 사람·눈사람·동물로 바꾸거나 피부색·나이대를 바꾸지 마.';
  function intro(pane){
    const p=pane.querySelector('.prompt-body'),left=pane.querySelector('.studio-choice');if(!p||!left)return;
-   pane.querySelector('h2').nextElementSibling.textContent='내 사진을 닮은 캐릭터로, 이름과 배우고 싶은 것을 담은 자기소개 이미지 한 장을 만들어요.';
-   pane.querySelector('.studio-prompt > p').textContent='① ChatGPT 열기 → ② ＋로 내 사진 첨부 → ③ 복사한 프롬프트 붙여넣기 → ④ 완성 스티커를 저장해 수업 카톡방에 공유';
+   pane.querySelector('h2').nextElementSibling.textContent='실습 1에서 만든 증명사진으로, 이름과 배우고 싶은 것을 담은 자기소개 이미지 한 장을 만들어요.';
+   pane.querySelector('.studio-prompt > p').textContent='① ChatGPT 열기 → ② ＋로 실습 1에서 만든 증명사진 직접 첨부 → ③ 프롬프트 붙여넣기 → ④ 완성 이미지 저장. 카카오톡 안의 ChatGPT에서도 사진은 그 대화창에 직접 첨부하세요.';
    const rewrite=()=>{if(!p.textContent.startsWith('[내 사진 필수]'))p.textContent='[내 사진 필수]\n'+likeness+'\n\n'+p.textContent.replace('따뜻한 3D 캐릭터 이미지','따뜻한 3D 자기소개 캐릭터 이미지');};
    pane.addEventListener('input',rewrite);pane.addEventListener('click',rewrite);rewrite();
  }
