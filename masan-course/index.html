@@ -191,6 +191,12 @@ textarea{min-height:90px}
 .xmas-desk .xmas-group{border-left:4px solid var(--xmas-accent)}
 .xmas-desk .cfg-group[hidden]{display:none!important}
 </style>
+<style id="masan-compact-practice">
+#lesson-panel .det :is(pre.prompt,pre.prompt-body,#prompt,.studio-live,textarea.prompt){font-size:12px!important}
+#lesson-panel :is(.studio-chip,.studio-option,.lab-picks button,.cfg-group .studio-chip){font-size:11px!important}
+#lesson-panel .det :is(.studio-choice label,.studio-group legend,.cfg-group label,.studio-choice input){font-size:12px!important}
+@media(max-width:740px){#lesson-panel .det :is(pre.prompt,pre.prompt-body,#prompt,.studio-live,textarea.prompt){font-size:11px!important}#lesson-panel :is(.studio-chip,.studio-option,.lab-picks button,.cfg-group .studio-chip){font-size:10px!important}#lesson-panel .det :is(.studio-choice label,.studio-group legend,.cfg-group label,.studio-choice input){font-size:11px!important}}
+</style>
 </head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1586,7 +1592,8 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
    f.addEventListener('load',()=>{
     try{
      const doc=f.contentDocument;if(!doc?.body||!doc.defaultView.location.pathname.startsWith('/masan-course/tools/'))return;
-     if(doc.getElementById('masan-options'))return;
+     if(!doc.getElementById('masan-compact-embed')){const f=doc.createElement('style');f.id='masan-compact-embed';f.textContent=':is(.studio-chip,.chip,.opt-chip,.lab-picks button){font-size:11px!important}:is(pre,.prompt,#st-pv,[id$="-prompt"]){font-size:12px!important}';doc.head.append(f);}
+    if(doc.getElementById('masan-options'))return;
      const sc=doc.createElement('script');sc.id='masan-options';sc.src='/masan-course/options.js?v=20';doc.body.append(sc);
     }catch(e){}
    });
