@@ -1873,7 +1873,7 @@ render();
      let doc;try{doc=frame.contentDocument;}catch{ return; }const host=doc?.getElementById('st-root');if(!host||host.dataset.photoGuard)return;host.dataset.photoGuard='1';
      const fix=()=>{const out=host.querySelector('#st-pv');if(!out||out.querySelector('.masan-photo-rule'))return;const msg=doc.createElement('div');msg.className='masan-photo-rule';msg.style.cssText='white-space:pre-wrap;margin:0 0 12px;background:#fff6cf;padding:10px;border-radius:8px';msg.textContent=header+'\n'+requireOwn+' '+face;out.prepend(msg);};
      const observer=new MutationObserver(fix);observer.observe(host,{childList:true,subtree:true});fix();
-     host.addEventListener('click',e=>{const button=e.target.closest('[data-sto]'), out=host.querySelector('#st-pv');if(!button||!out)return;e.preventDefault();e.stopImmediatePropagation();const raw=out.innerText||out.textContent,prompt=guard(raw,'own','2PHOTO');const target=button.dataset.sto;try{frame.contentWindow.navigator.clipboard.writeText(prompt).catch(()=>{});}catch{}if(target==='gpt'||target==='gem')window.open(target==='gpt'?'https://chatgpt.com/':'https://gemini.google.com/app','_blank','noopener,noreferrer');},true);
+     host.addEventListener('click',e=>{const button=e.target.closest('[data-sto]'), out=host.querySelector('#st-pv');if(!button||!out)return;e.preventDefault();e.stopImmediatePropagation();const raw=out.innerText||out.textContent,prompt=guard(raw,'own','2PHOTO');const target=button.dataset.sto;try{frame.contentWindow.navigator.clipboard.writeText(prompt).catch(()=>{});}catch{}if(target==='gpt'||target==='gem')window.open(target==='gpt'?(view.r===1?window.masanFollow?.('https://chatgpt.com/',prompt)||'https://chatgpt.com/':'https://chatgpt.com/'):'https://gemini.google.com/app','_blank','noopener,noreferrer');},true);
    };
    frame.addEventListener('load',init);init();
  }
@@ -2178,6 +2178,37 @@ window.masanOpenDraft=(link,value)=>{
  const remove=new Set(['2A','2K','2B','2E','2FALL5']);
  day.blocks=day.blocks.filter(b=>!remove.has(b.code));
  day.topic='프롬프트 설계와 생활 AI 실습';
+})();
+</script>
+<script id="masan-day2-prompt-handoff">
+(()=>{
+ // Use the visible prompt, not a default example or a different session's draft.
+ document.addEventListener('click',e=>{
+  if(view.tab!=='home'||view.r!==1||e.defaultPrevented||!(e.target instanceof Element))return;
+  const control=e.target.closest('button,a');
+  const pane=control?.closest('#lesson-panel .det');
+  if(!pane||!control.closest('.prompt-actions,.studio-actions,.learn-top-actions'))return;
+  const label=control.textContent.trim();
+  let isChat=false;
+  if(control.tagName==='A')try{isChat=new URL(control.href).hostname==='chatgpt.com';}catch{}
+  if(control.tagName==='BUTTON')isChat=/^(?:(?:복사하고 |프롬프트 복사하고 )?ChatGPT(?:로)?(?: 이미지)?(?: 열기)?)$/i.test(label);
+  if(!isChat)return;
+  const p=pane.querySelector('.studio-prompt textarea.ys-paper,.studio-prompt textarea.studio-live')||
+   pane.querySelector('.studio-prompt pre[aria-label="현재 프롬프트"],.studio-prompt #prompt,.studio-prompt pre.prompt-body,.studio-prompt pre.prompt,#prompt');
+  const draft=String(p?.value??p?.textContent??'').trim();
+  if(!draft)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  let status=control.closest('.prompt-actions,.studio-actions,.learn-top-actions').querySelector('.masan-launch-status');
+  if(!status){status=document.createElement('span');status.className='masan-launch-status muted';status.setAttribute('role','status');control.parentElement.append(status);}
+  let copying;try{copying=navigator.clipboard?.writeText(draft);}catch{}
+  const base='https://chatgpt.com/';
+  const link=window.masanFollow?.(base,draft)||base;
+  window.open(link,'_blank','noopener,noreferrer');
+  if(copying)copying.then(()=>{
+   status.textContent=link===base?'복사했어요. ChatGPT 입력창에 붙여넣으세요.':'프롬프트를 넘기고 복사했어요. 앱에서 빈 칸만 뜨면 입력창을 길게 눌러 붙여넣으세요.';
+  },()=>{status.textContent=link===base?'프롬프트를 직접 선택해 복사해 주세요.':'입력창이 비어 있으면 실습 화면에서 프롬프트를 직접 복사해 주세요.';});
+  else status.textContent=link===base?'프롬프트를 직접 선택해 복사해 주세요.':'입력창이 비어 있으면 실습 화면의 프롬프트를 직접 복사해 주세요.';
+ },true);
 })();
 </script>
 <script id="masan-course-staged-access">
