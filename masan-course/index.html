@@ -2211,7 +2211,17 @@ window.masanOpenDraft=(link,value)=>{
  const oldRound=goRound;
  goRound=function(i){
   if(!Number.isInteger(i)||i<0||i>=ROUNDS.length)return;
-  if(!opened.has(i)){ask(i,document.querySelectorAll('#tabs .date-tab')[i]);return;}
+  if(!opened.has(i)){
+   if(i===1){
+    const button=document.querySelectorAll('#tabs .date-tab')[i],tabs=document.getElementById('tabs');
+    let notice=tabs.querySelector('.masan-before-class');
+    if(!notice){notice=document.createElement('p');notice.className='masan-before-class';notice.setAttribute('role','status');tabs.append(notice);}
+    notice.textContent='2회차는 강사 안내 후 열립니다. 지금은 1회차를 볼 수 있어요.';
+    button?.focus({preventScroll:true});
+    return;
+   }
+   ask(i,document.querySelectorAll('#tabs .date-tab')[i]);return;
+  }
   oldRound(i);
  };
  form.addEventListener('submit',async e=>{
