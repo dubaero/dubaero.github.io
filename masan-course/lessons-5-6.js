@@ -551,7 +551,7 @@ render();
  render=function(){
   prior();if(view.tab!=='home'||view.r<0)return;
   const b=ROUNDS[view.r]?.blocks[view.b],d=document.querySelector('#lesson-panel .det');
-  if(d&&((view.r===0&&['1A','1N'].includes(b?.code))||(view.r===2&&b?.code==='3A')))build(d,b.code);
+  if(d&&((b?.code==='1A'||(view.r===0&&b?.code==='1N'))||(view.r===2&&b?.code==='3A')))build(d,b.code);
  };
  render();
 })();
