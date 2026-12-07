@@ -201,6 +201,21 @@ textarea{min-height:90px}
 #lesson-panel .det :is(.studio-chip,.studio-option,.lab-picks button,.cfg-group .studio-chip){font-size:var(--masan-pane-choice)!important}
 #lesson-panel .det :is(h2,h3,h4){font-size:var(--masan-pane-heading)!important}
 </style>
+<style id="masan-emoji-workbench">
+#lesson-panel .det .emoji-desk{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:12px}
+#lesson-panel .det .emoji-desk :is(.studio-choice,.studio-prompt){padding:9px}
+#lesson-panel .det .emoji-desk .cfg-group{padding:7px 9px;margin-bottom:7px;border:1px solid var(--cfg-line,#c8d9d1);border-left-width:3px;background:var(--cfg-bg,#f5f8f7)}
+#lesson-panel .det .emoji-desk .cfg-group .studio-chip{background:var(--chip-bg,#fff);border-color:var(--cfg-line,#c8d9d1);color:var(--cfg-text,#314e43)}
+#lesson-panel .det .emoji-desk .cfg-group .studio-chip[aria-pressed=true]{background:var(--chip-on,#dceee2);color:var(--cfg-text,#314e43);border-color:currentColor;box-shadow:0 0 0 1px currentColor inset}
+#lesson-panel .det .emoji-desk .lab-picks{gap:5px}
+#lesson-panel .det .emoji-desk .lab-picks .studio-chip{min-height:31px;padding:5px 8px;font-size:11px!important;font-weight:550;white-space:normal}
+#lesson-panel .det .emoji-desk :is(.cfg-group label,.cfg-group input,.emoji-output p.muted,.emoji-output strong,.emoji-output b,.emoji-output pre,.emoji-output .btn){font-size:12px!important}
+#lesson-panel .det .emoji-desk .emoji-output .prompt-actions{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+#lesson-panel .det .emoji-desk .emoji-output{margin-top:0}
+#lesson-panel .det .emoji-desk .emoji-output pre{max-height:300px;overflow:auto;margin:6px 0 0;line-height:1.55}
+#lesson-panel .det .intro-desk .studio-chip[aria-pressed=true]:before{content:'✓';display:inline-block;margin-right:.35em}
+@media(max-width:680px){#lesson-panel .det .emoji-desk{grid-template-columns:1fr;row-gap:8px}}
+</style>
 </head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
@@ -1629,7 +1644,7 @@ render();
    if(view.tab!=='home'||view.r!==0||day.blocks[view.b]?.code!=='1O')return;
    const pane=document.querySelector('#lesson-panel .det');if(!pane)return;
    pane.replaceChildren(make('h2','',title),make('p','muted','실습 1에서 저장한 증명사진으로 첫 수업 인사 스티커를 한 장 만듭니다.'));
-   const desk=make('div','click-studio lab-desk'),left=make('section','studio-choice'),right=make('section','studio-prompt');desk.append(left,right);pane.append(desk);
+   const desk=make('div','click-studio lab-desk emoji-desk intro-desk'),left=make('section','studio-choice'),right=make('section','studio-prompt');desk.append(left,right);pane.append(desk);
    const instructions=make('p','muted','프롬프트를 복사한 뒤, ChatGPT 대화창의 ＋에서 실습 1 증명사진을 첨부하세요. 카카오톡 안의 ChatGPT에서 할 때도 대화창에 직접 첨부하세요. 사진은 자동으로 따라가지 않아요.');
    const actions=make('div','prompt-actions'),copy=make('button','btn','프롬프트 복사'),open=make('a','btn','ChatGPT 열기'),notice=make('span','muted');
    copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';notice.setAttribute('aria-live','polite');actions.append(copy,open,notice);
@@ -1640,7 +1655,7 @@ render();
    share.append(make('b','','오늘 과제 · 자기소개 이모티콘 한 장'),make('p','muted','완성한 자기소개 이미지를 내려받아 저장소에서 내 이름 옆에 올리세요. 저장소에 아직 등록되지 않았다면 강사님 안내에 따라 수업 카톡방을 이용하세요.'),shareName,shareCopy,shareStatus);
    shareCopy.onclick=async()=>{try{await navigator.clipboard.writeText(shareName.textContent);shareStatus.textContent='인사를 복사했어요. 수업 카톡방에 사진을 첨부하고 인사를 붙여넣으세요.';}catch{const range=document.createRange();range.selectNodeContents(shareName);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);shareStatus.textContent='선택된 인사를 Ctrl+C로 복사하세요.';}};
    const submit=make('a','btn','과제물 저장소 열기');submit.href='https://masan-ncs-ai-practice.dltjwjd59.chatgpt.site/assignments';share.prepend(submit);
-   right.append(instructions,actions,example,make('b','','복사용 프롬프트'),p,share);
+   const out=make('section','usecard emoji-output');out.append(actions,instructions,make('b','','복사용 프롬프트'),p);right.append(out,example,share);
    const rows=[
     ['이름 또는 별명','예: 서정',[]],
     ['수업 상황','첫 수업에서 처음 만나 인사',['첫 수업에서 처음 만나 인사','짝 실습을 함께 시작','수강생에게 작품을 처음 소개']],
@@ -1661,7 +1676,7 @@ render();
       '[결과] 카카오톡이나 수업 과제에 올릴 독립 이미지 1장. 콜라주·움짤·로고·워터마크는 넣지 마.'].join('\n\n');
    }
    rows.forEach(([key,initial,opts],i)=>{
-     const g=make('section','cfg-group '+['cfg-a','cfg-b','cfg-c'][i%3]), l=make('label','',key), inp=make('input'),line=make('div','lab-picks');
+     const g=make('section','cfg-group '+['cfg-person','cfg-answer','cfg-source','cfg-emoji'][i]), l=make('label','',key), inp=make('input'),line=make('div','lab-picks');
      inp.id='intro-field-'+i;l.htmlFor=inp.id;inp.maxLength=90;inp.placeholder=initial; if(i)inp.value=initial;inputs.push(inp);
      const buttons=[];const selected=()=>buttons.forEach(([b,opt])=>b.setAttribute('aria-pressed',String(inp.value===opt)));
      opts.forEach(opt=>{const b=make('button','studio-chip',opt);b.type='button';b.onclick=()=>{inp.value=opt;selected();update();};buttons.push([b,opt]);line.append(b);});
@@ -1686,20 +1701,20 @@ render();
  function intro(pane){
    const p=pane.querySelector('.prompt-body'),left=pane.querySelector('.studio-choice');if(!p||!left)return;
    pane.querySelector('h2').nextElementSibling.textContent='실습 1에서 만든 증명사진으로, 이름과 배우고 싶은 것을 담은 자기소개 이미지 한 장을 만들어요.';
-   pane.querySelector('.studio-prompt > p').textContent='① ChatGPT 열기 → ② ＋로 실습 1에서 만든 증명사진 직접 첨부 → ③ 프롬프트 붙여넣기 → ④ 완성 이미지 저장. 카카오톡 안의 ChatGPT에서도 사진은 그 대화창에 직접 첨부하세요.';
+   pane.querySelector('.emoji-output > p.muted').textContent='① ChatGPT 열기 → ② ＋로 실습 1에서 만든 증명사진 직접 첨부 → ③ 프롬프트 붙여넣기 → ④ 완성 이미지 저장. 카카오톡 안의 ChatGPT에서도 사진은 그 대화창에 직접 첨부하세요.';
    const rewrite=()=>{if(!p.textContent.startsWith('[내 사진 필수]'))p.textContent='[내 사진 필수]\n'+likeness+'\n\n'+p.textContent.replace('따뜻한 3D 캐릭터 이미지','따뜻한 3D 자기소개 캐릭터 이미지');};
    pane.addEventListener('input',rewrite);pane.addEventListener('click',rewrite);rewrite();
  }
  function christmas(pane){
    const title='크리스마스 이모티콘·인생네컷';
    pane.replaceChildren(el('h2','',title),el('p','muted','내 곁에 재미있는 산타 할아버지를 넣어 정지 이모티콘 또는 포토부스 사진을 만들어요.'));
-   const desk=el('div','click-studio lab-desk xmas-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);
+   const desk=el('div','click-studio lab-desk emoji-desk xmas-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);
    let mode=0,count=8;
    const modeBox=el('section','usecard xmas-modes'),modeRow=el('div','lab-picks');
    modeBox.append(el('b','','무엇을 만들까요?'),modeRow);left.append(modeBox);
    const modes=['크리스마스 이모티콘','크리스마스 인생네컷 · 8컷'];
    const buttons=modes.map((t,i)=>{const b=el('button','studio-chip xmas-mode-'+i,t);b.type='button';b.onclick=()=>{mode=i;update();};modeRow.append(b);return b;});
-   const size=el('section','cfg-group'),sr=el('div','lab-picks');size.append(el('b','','이모티콘 수'),sr);left.append(size);
+   const size=el('section','cfg-group cfg-unknown'),sr=el('div','lab-picks');size.append(el('b','','이모티콘 수'),sr);left.append(size);
    const lengths=[8,16].map(n=>{const b=el('button','studio-chip',n+'종');b.type='button';b.onclick=()=>{count=n;update();};sr.append(b);return [n,b];});
    const options=[
     ['내가 있는 상황',['산타에게 깜짝 선물을 받는 나','트리 앞에서 산타와 연말 인사하는 나','선물을 포장해 산타를 돕는 나','산타와 크리스마스 파티에 온 나','산타와 처음 만난 수업 친구들을 환영하는 나']],
@@ -1713,7 +1728,7 @@ render();
    copy.type='button';open.href='https://chatgpt.com/';open.target='_blank';open.rel='noopener noreferrer';status.setAttribute('aria-live','polite');bar.append(copy,open,status);
    const guide=el('p','muted'),p=el('pre','prompt');p.tabIndex=0;p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65';
    const result=el('section','usecard'),example=el('ol','');example.style.cssText='padding-left:1.65em;line-height:1.65';result.append(el('b','','자동으로 구성되는 장면'),example);
-   const out=el('section','usecard');out.append(bar,guide,p);right.append(out,result);
+   const out=el('section','usecard emoji-output');out.append(bar,guide,el('b','','복사용 프롬프트'),p);right.append(out,result);
    const captions=['메리 크리스마스!','선물 왔어요!','우와, 고마워요!','행복을 드려요!','최고의 하루!','따뜻한 연말 보내요!','우리 같이 웃어요!','다음에 또 만나요!','소원 하나 빌어요!','산타가 보고 있대요!','사랑 가득!','오늘은 내가 산타!','깜짝 선물이에요!','올해도 수고했어요!','좋은 일만 가득!','모두 행복하세요!'];
    const moves=['선택한 대표 동작','선물 보따리 열기','선물을 받고 깜짝 놀라기','둘이 손하트','산타 엄지척','산타 윙크','둘이 호호 웃기','둘이 작별 손 흔들기','별 바라보기','산타가 안경 너머로 빼꼼','산타가 사랑의 하트 날리기','선물을 대신 전달하기','선물 상자 뒤에서 등장','따뜻한 박수','선물 리본 흔들기','둘이 활짝 웃기'];
    function update(){
@@ -1729,7 +1744,7 @@ render();
     example.replaceChildren(...rows.map(t=>el('li','',t)));
    }
    options.forEach(([key,opts],i)=>{
-      const g=el('section','cfg-group xmas-group xmas-group-'+i),label=el('label','',key),inp=el('input'),row=el('div','lab-picks');
+      const g=el('section','cfg-group xmas-group '+['cfg-person','cfg-answer','cfg-source','cfg-emoji','cfg-unknown'][i]),label=el('label','',key),inp=el('input'),row=el('div','lab-picks');
       inp.id='santa-strip-'+i;label.htmlFor=inp.id;inp.value=values[i];inp.maxLength=90;
       const pairs=opts.map(t=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{inp.value=t;sync();};row.append(b);return[b,t];});
       const more=el('button','studio-chip','기타 · 직접 입력');more.type='button';more.onclick=()=>{inp.focus();inp.select();};row.append(more);
