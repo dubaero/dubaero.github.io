@@ -1712,4 +1712,76 @@ render();
  render();
 })();
 </script>
+
+<script>
+(()=>{
+ const header='[첨부 사진 먼저 확인]';
+ const phrase='본인 사진을 하나 첨부해 주세요.';
+ const face='첨부한 1번 사진을 본인 원본으로 사용해. 사진 속 얼굴형·눈매·코·입·머리 모양·피부색·나이대가 알아볼 만큼 유지되게 해. 인물은 다른 사람, 동물, 눈사람으로 바꾸거나 무단 보정하지 마.';
+ const requireOwn='본인 사진이 지금 첨부되어 있거나 같은 대화에서 이미 확인됐으면 다시 묻지 말고 사용해. 없다면 “‘'+phrase+'’”라고 한 번만 답하고 멈춰. 예시 인물을 대신 만들지 마.';
+ const locked=new Set(['1K','2C','4E','6B','6D']);
+ const mixed=new Set(['1N','6J','4D']);
+ function mode(code,title,t){
+  if(locked.has(code))return 'own';
+  if(/^2FALL[0-3]$/.test(code))return 'own';
+  if(/^2FALL5$/.test(code))return 'own';
+  if(/^5BOOK/.test(code)){
+   const section=t.match(/\[상황·목표\]\s*([^\n]+)/)?.[1]||'';
+   if(/^[⑤⑥⑦⑧⑮]/.test(section))return 'own';
+   if(/^[⑯⑰⑱⑲]/.test(section))return 'continuation';
+   if(/^[⑫⑬]/.test(section))return 'source';
+  }
+  if(/내 사진|나만의 사진관|증명사진|미래 직업 사진|미래의 나|직업 포스터/.test(title))return 'own';
+  if(mixed.has(code)||/이모티콘|움짤|인생 네 컷|인생 네컷|사진으로.*영상/.test(title))return 'mixed';
+  return '';
+ }
+ function guard(s,m,code){
+   if(!s.trim())return s;
+   s=s.replace(/^\[첨부 사진 먼저 확인\][\s\S]*?\n\n/,'');
+   if(!m)return s;
+   if(m==='own'){
+    s=s.replace(/사진 없이 연습하려면 가상 인물로 진행해\.\s*/g,'').replace(/본인 사진 없이 가상 인물로[^.\n]*[.]?/g,'');
+    if(code==='4E')s=s.replace(/(^|\n)([- ]*캐릭터:\s*)[^\n]*/g,'$1$2첨부한 본인 모습을 닮은 캐릭터');
+   }
+   let a=m==='own'?requireOwn+' '+face
+      :m==='continuation'?'앞 단계에서 만든 내 캐릭터 이미지나 시트가 같은 대화에 있으면 그대로 사용해. 없으면 그 이미지나 시트를 먼저 요청하고 멈춰. 아직 만든 것이 없다면 “‘'+phrase+'’”라고 한 번만 답하고 멈춰. 다른 외모로 새로 만들지 마.'
+      :m==='source'?'편집할 원본 이미지가 없다면 먼저 한 장만 요청하고 멈춰. 본인이 등장하는 편집이면 “‘'+phrase+'’”라고 요청해. 이미 받은 원본은 다시 묻지 말고 지정한 부분만 바꿔.'
+      :'이번 결과에 내가 인물로 등장할 경우: '+requireOwn+' '+face+' 풍경·물건처럼 내가 등장하지 않는 이미지는 얼굴 사진을 요청하거나 임의로 사람을 추가하지 마.';
+   if(code==='1K')a+=' 배경만 교체하고 얼굴·옷·자세·손과 원본 구도는 그대로 두며, 배경 참고 사진은 있으면 2번으로 사용해.';
+   if(code==='2C')a+=' 내가 고른 옷·가방·신발·머리 등 지정한 부분만 편집해. 참고 이미지는 있으면 2번 이후로 사용하고 얼굴·자세·배경은 그대로 남겨.';
+   if(code==='6B')a+=' 실제 제출 규격과 보정 허용 여부는 확인되지 않으면 안내만 하고 제출 가능을 보장하지 마.';
+   return header+'\n'+a+'\n\n'+s;
+ }
+ function native(frame){
+   const init=()=>{
+     let doc;try{doc=frame.contentDocument;}catch{ return; }const host=doc?.getElementById('st-root');if(!host||host.dataset.photoGuard)return;host.dataset.photoGuard='1';
+     const fix=()=>{const out=host.querySelector('#st-pv');if(!out||out.querySelector('.masan-photo-rule'))return;const msg=doc.createElement('div');msg.className='masan-photo-rule';msg.style.cssText='white-space:pre-wrap;margin:0 0 12px;background:#fff6cf;padding:10px;border-radius:8px';msg.textContent=header+'\n'+requireOwn+' '+face;out.prepend(msg);};
+     const observer=new MutationObserver(fix);observer.observe(host,{childList:true,subtree:true});fix();
+     host.addEventListener('click',e=>{const button=e.target.closest('[data-sto]'), out=host.querySelector('#st-pv');if(!button||!out)return;e.preventDefault();e.stopImmediatePropagation();const raw=out.innerText||out.textContent,prompt=guard(raw,'own','2PHOTO');const target=button.dataset.sto;try{frame.contentWindow.navigator.clipboard.writeText(prompt).catch(()=>{});}catch{}if(target==='gpt'||target==='gem')window.open(target==='gpt'?'https://chatgpt.com/':'https://gemini.google.com/app','_blank','noopener,noreferrer');},true);
+   };
+   frame.addEventListener('load',init);init();
+ }
+ const old=render;
+ render=function(){
+   old();if(view.tab!=='home'||view.r<0)return;
+   const b=ROUNDS[view.r]?.blocks[view.b], pane=document.querySelector('#lesson-panel .det');
+   if(!pane||!b||['1O','1XMAS'].includes(b.code))return;
+   const title=String(b.title||'');
+   for(const frame of pane.querySelectorAll('iframe[src*="#studio"]'))native(frame);
+   for(const group of pane.querySelectorAll('details'))group.addEventListener('toggle',()=>{group.querySelectorAll('iframe[src*="#studio"]').forEach(native);});
+   if(!mode(b.code,title,'')&&!/^5BOOK/.test(b.code))return;
+   const find=()=>pane.querySelector('.studio-prompt textarea.ys-paper,.studio-prompt textarea.studio-live,.studio-prompt pre[aria-label="현재 프롬프트"],.studio-prompt #prompt,.studio-prompt pre.prompt,#prompt');
+   const fix=()=>{const g=find();if(!g)return;const s=g.value??g.textContent,m=mode(b.code,title,s),v=guard(s,m,b.code);if(v!==s){if(g.tagName==='TEXTAREA'||g.tagName==='INPUT')g.value=v;else g.textContent=v;}
+     let note=pane.querySelector('.masan-photo-attach');if(!m){note?.remove();return;}if(note)return;
+     note=document.createElement('p');note.className='usecard masan-photo-attach';note.textContent=(m==='own'?'ChatGPT 입력창에서 ＋를 눌러 본인 사진 한 장을 먼저 첨부하세요. ':m==='continuation'?'앞에서 만든 내 캐릭터나 캐릭터 시트를 먼저 첨부하세요. ':'내가 등장하는 작업이라면 ChatGPT에서 ＋로 본인 사진 한 장을 먼저 첨부하세요. ')+'그다음 오른쪽 프롬프트를 붙여넣으세요.';
+     const l=pane.querySelector('.studio-choice');if(l)l.prepend(note);else g.before(note);
+   };
+   pane.addEventListener('input',()=>queueMicrotask(fix));
+   pane.addEventListener('click',()=>queueMicrotask(fix));
+   pane.addEventListener('click',e=>{const target=e.target.closest('button,a');if(target?.closest('.prompt-actions'))fix();},true);
+   fix();
+ };
+ render();
+})();
+</script>
 </body></html>
