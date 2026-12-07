@@ -2184,7 +2184,7 @@ window.masanOpenDraft=(link,value)=>{
  const classPassDigest="8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275";
  // Rooms released by the instructor (0-based). To release the second class, add 1.
  const opened=new Set([0]);
- const instructorPassDigests=new Set(["f3a5d86222eef5c5fb1378be55098057fbd6c7c399e43e1311773b4545ad2269","d2ff28beb6a7e88b09f21b6bb19d403182f66179a16187233c027c682c7d2f6f"]);
+ const instructorPassDigests=new Set(["605cf6d2ed1defaf9cd556856710310c19f993fbd884b1e91145bc79416d6913"]);
  const instructorSession='masan-course:instructor-mode';
  function isInstructor(){
   try {
@@ -2209,7 +2209,7 @@ window.masanOpenDraft=(link,value)=>{
    stage=which;origin=source||document.activeElement;pass.value='';msg.textContent='';submit.disabled=false;
    const teacher=which===-1;
    heading.textContent=teacher?'강사 모드 열기':ROUNDS[which].n+'회차 · 실습 열기';
-   form.querySelector('label').textContent=teacher?'기존 강사 비밀번호':'비밀번호';
+   form.querySelector('label').textContent=teacher?'마산 강사용 비밀번호':'비밀번호';
    if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
    pass.focus();
  }
