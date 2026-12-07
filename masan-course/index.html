@@ -2179,8 +2179,10 @@ window.masanOpenDraft=(link,value)=>{
 </script>
 <script id="masan-course-staged-access">
 (()=>{
- const proof=[null,{"salt":"7fbc9991737b5ee1ac8eb6a008407d7e","digest":"c19457a5c0c62dc09d9ef99e5a0898ce5aa65f981447d51e95b09e49fe243ebe"},{"salt":"483d519403d45e01dd9ad2c9924e5401","digest":"6e261d765bed1ab00a3f82d896147722348a63ef6153f2d44df29944703e6edc"},{"salt":"d65472c63090c9ec97397b67d3de648d","digest":"eb26944ad197fed43190c1c72c90342891df756ff48b602fd2f9773654e44b20"},{"salt":"5ec7029756eb2d6153625b5b9130d634","digest":"13399e06ee1f70cfe22dfaa4c288e514dce7d01072733c77f661baaef1aec532"},{"salt":"88e15a084d4f367cc9885870eef1b5d1","digest":"13a0d2c7bf977c7a73820c4c3c7acd4abe2dfe9760dee7884a10d9e4b6a4ed1b"}];
- const opened=new Set([0,1]);
+ // Keep this digest aligned with /masan-course/ in the existing room gate.
+ const classPassDigest="8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275";
+ // Rooms released by the instructor (0-based). To release the second class, add 1.
+ const opened=new Set([0]);
  let stage=null, origin=null, epoch=0;
  const dialog=document.createElement('dialog');
  dialog.id='masan-course-lock';
@@ -2216,14 +2218,14 @@ window.masanOpenDraft=(link,value)=>{
   e.preventDefault();const key=stage;
   if(key===null||submit.disabled)return;
   const attempt=++epoch;
-  const raw=pass.value.trim().toUpperCase();
+  const raw=pass.value.trim();
   if(!raw){msg.textContent='비밀번호를 입력해 주세요.';return;}
   submit.disabled=true;msg.textContent='';
   try{
-   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(proof[key].salt+':'+raw));
+   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
    if(attempt!==epoch||!dialog.open)return;
    const hex=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');
-   if(hex!==proof[key].digest){msg.textContent='비밀번호가 맞지 않아요.';pass.select();return;}
+   if(hex!==classPassDigest){msg.textContent='비밀번호가 맞지 않아요.';pass.select();return;}
    close();
    opened.add(key);oldRound(key);document.querySelector('#tabs .date-tab.on')?.focus({preventScroll:true});
   }catch{if(attempt===epoch)msg.textContent='비밀번호를 확인하지 못했어요. 보안 연결에서 새로고침해 주세요.';}
@@ -2246,7 +2248,7 @@ window.masanOpenDraft=(link,value)=>{
  window.addEventListener('pagehide',rememberPosition);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const ymd=Object.fromEntries(today.map(({type,value})=>[type,value]));
- if(ymd.year==='2026'&&ymd.month==='12'&&ymd.day==='08'){view={tab:'home',r:1,b:0};}
+ if(opened.has(1)&&ymd.year==='2026'&&ymd.month==='12'&&ymd.day==='08'){view={tab:'home',r:1,b:0};}
  const reload=performance.getEntriesByType?.('navigation')?.[0]?.type;
  if(reload==='reload'||reload==='back_forward')try{
   const [r,code]=JSON.parse(sessionStorage.getItem(remember)||'[]');
