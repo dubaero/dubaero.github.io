@@ -2022,9 +2022,9 @@ window.masanOpenDraft=(link,value)=>{
 
 <script>
 (()=>{
- const selector='.studio-prompt :is(.ys-paper,pre[aria-label],pre.prompt,#prompt)';
+ const selector='.studio-prompt :is(.ys-paper,pre[aria-label],pre.prompt,pre.prompt-body,#prompt)';
  const facts=['지어내지 말고 [확인 필요]로 표시','개인정보는 노출하지 마','본인 사진을 하나 첨부해 주세요','본인 사진 한 장','사진 한 장','얼굴 생김새·피부 톤·나이는 실물 그대로','정지 이모티콘','새로 만들지 마','지정한 부분만 수정'];
- const titles='첨부 사진 먼저 확인|역할(?:·[^\\]\\n]+)?|상황(?:·[^\\]\\n]+)?|목표|할 일|자료|내가 고른 조건|내가 아는 정보|선택한 조건과 자료|오늘 고른 조건(?:과 자료)?|진행(?:과 결과 형식| 순서)?|작업 방법|형식|금지|확인|확인 필요|검수 기준|완성 기준|결과물|첫 대화(?:[^\\]\\n]{0,22})?|결과 형식';
+ const titles='첨부 사진 먼저 확인|내 사진 필수|표정·동작|출력|역할(?:·[^\\]\\n]+)?|상황(?:·[^\\]\\n]+)?|목표|할 일|자료|내가 고른 조건|내가 아는 정보|선택한 조건과 자료|오늘 고른 조건(?:과 자료)?|진행(?:과 결과 형식| 순서)?|작업 방법|형식|금지|확인|확인 필요|검수 기준|완성 기준|결과물|첫 대화(?:[^\\]\\n]{0,22})?|결과 형식';
  const escaped=x=>x.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
  function matcher(values){return new RegExp('^너는 [^\\n.]{4,120}(?:\\.|$)|\\[(?:'+titles+')\\]|'+[...new Set([...facts,...values])].sort((a,b)=>b.length-a.length).map(escaped).join('|'),'gmu');}
  function highlight(el,values){
