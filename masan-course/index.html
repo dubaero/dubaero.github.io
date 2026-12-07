@@ -62,7 +62,7 @@ textarea{min-height:90px}
 .date-tab:nth-child(1){--softc:#e6f4e9;--linec:#83b19a}.date-tab:nth-child(2){--softc:#eaf1fc;--linec:#9eb4d9}.date-tab:nth-child(3){--softc:#fff1db;--linec:#dfab65}.date-tab:nth-child(4){--softc:#f2eefd;--linec:#b6a5dc}.date-tab:nth-child(5){--softc:#e6f4f4;--linec:#98c5c9}.date-tab:nth-child(6){--softc:#fff0ef;--linec:#deacaa}
 .date-tabs .date-tab.on{box-shadow:0 0 0 2px var(--linec) inset;transform:translateY(-1px);background:var(--softc)}
 .date-tabs .date-tab.on:before{display:none}
-.utility-tabs .utility-tab{white-space:nowrap}.utility-tab.util-0{background:#ffeae3;border-color:#e5a590}.utility-tab.util-1{background:#fcebf3;border-color:#d79ab7}.utility-tab.util-2{background:#edf1ff;border-color:#9daedc}.utility-tab.util-3{background:#edf7ef;border-color:#a6c7ad}
+.utility-tabs .utility-tab{white-space:nowrap}.utility-tabs .tab.utility-tab.util-3{background:#ece6ff;border-color:#8b6ac0;color:#3b235e;font-weight:800}.utility-tabs .tab.utility-tab.util-3.on{background:#563782;border-color:#563782;color:#fff}.utility-tab.util-0{background:#ffeae3;border-color:#e5a590}.utility-tab.util-1{background:#fcebf3;border-color:#d79ab7}.utility-tab.util-2{background:#edf1ff;border-color:#9daedc}.utility-tab.util-3{background:#edf7ef;border-color:#a6c7ad}
 #view>.two{display:block}
 #view>.two>.list{display:block;padding:10px;margin:0 0 13px}
 .lesson-tabs{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:4px 3px 8px;scroll-snap-type:x proximity}
@@ -178,7 +178,20 @@ textarea{min-height:90px}
 
 #lesson-panel .masan-generator-host{padding:0;border:0;background:transparent;box-shadow:none}
 #lesson-panel .masan-generator-frame{margin:0;height:calc(100dvh - 12px);min-height:735px}
-</style></head>
+</style><style>
+.xmas-desk{--xmas-accent:#8a2f4b;--xmas-soft:#fff0f4}
+.xmas-desk[data-xmas-mode=photo]{--xmas-accent:#245d86;--xmas-soft:#edf7ff}
+.xmas-desk .xmas-modes{background:var(--xmas-soft);border-color:var(--xmas-accent)}
+.xmas-desk .studio-chip.xmas-mode-0{background:#fce7ee;color:#78253d;border:2px solid #ba7186}
+.xmas-desk .studio-chip.xmas-mode-1{background:#e7f3fc;color:#16476c;border:2px solid #699bbb}
+.xmas-desk .studio-chip.xmas-mode-0[aria-pressed=true]{background:#8a2f4b;color:#fff;border-color:#8a2f4b}
+.xmas-desk .studio-chip.xmas-mode-1[aria-pressed=true]{background:#245d86;color:#fff;border-color:#245d86}
+.xmas-desk .studio-chip[aria-pressed=true]:before{content:'✓';display:inline-block;margin-right:.35em}
+.xmas-desk .cfg-group .studio-chip[aria-pressed=true]{background:var(--xmas-accent);color:#fff;border-color:var(--xmas-accent);box-shadow:none}
+.xmas-desk .xmas-group{border-left:4px solid var(--xmas-accent)}
+.xmas-desk .cfg-group[hidden]{display:none!important}
+</style>
+</head>
 <body><div class="wrap">
 <div class="logo"><img src="assets/logo-ieumeduon.png" alt="이음에듀온"></div>
 <header class="hero"><div><div class="k">마산여성인력개발센터 · 이서정 강사</div><h1 class="t">다시 시작하는 내일이<br>빛날 수 있도록</h1><div class="muted">2026년 12월 7일~17일 · 강의 날짜를 골라 결과물 하나를 완성해 보세요.</div></div></header>
@@ -187,7 +200,7 @@ textarea{min-height:90px}
 <div class="ft">이서정 AI 강사 · 이음에듀온 · 마산여성인력개발센터 NCS 내일배움카드 과정</div>
 </div>
 <script>
-const TABS=[['anger','빡침 번역기'],['assignments','과제물 저장소'],['calm','마음 쉼터'],['guide','AI 앱 활용 설명']];
+const TABS=[['assignments','과제물 저장소'],['anger','빡침 번역기'],['calm','마음 쉼터'],['guide','AI 앱 활용 설명']];
 const ORIGINAL_UTILITIES={anger:'/giheung/v2/mind/#vent',calm:'/giheung/v2/mind/#heart',guide:'/giheung/v2/app-help.html?v=4#gpt'};
 const UTIL_ICONS=[
  '<img class="util-icon" alt="" src="/img/giheung/fire.svg">',
@@ -1669,12 +1682,12 @@ render();
  function christmas(pane){
    const title='크리스마스 이모티콘·인생네컷';
    pane.replaceChildren(el('h2','',title),el('p','muted','내 곁에 재미있는 산타 할아버지를 넣어 정지 이모티콘 또는 포토부스 사진을 만들어요.'));
-   const desk=el('div','click-studio lab-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);
+   const desk=el('div','click-studio lab-desk xmas-desk'),left=el('section','studio-choice'),right=el('section','studio-prompt');desk.append(left,right);pane.append(desk);
    let mode=0,count=8;
-   const modeBox=el('section','usecard'),modeRow=el('div','lab-picks');
+   const modeBox=el('section','usecard xmas-modes'),modeRow=el('div','lab-picks');
    modeBox.append(el('b','','무엇을 만들까요?'),modeRow);left.append(modeBox);
    const modes=['크리스마스 이모티콘','크리스마스 인생네컷 · 8컷'];
-   const buttons=modes.map((t,i)=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{mode=i;update();};modeRow.append(b);return b;});
+   const buttons=modes.map((t,i)=>{const b=el('button','studio-chip xmas-mode-'+i,t);b.type='button';b.onclick=()=>{mode=i;update();};modeRow.append(b);return b;});
    const size=el('section','cfg-group'),sr=el('div','lab-picks');size.append(el('b','','이모티콘 수'),sr);left.append(size);
    const lengths=[8,16].map(n=>{const b=el('button','studio-chip',n+'종');b.type='button';b.onclick=()=>{count=n;update();};sr.append(b);return [n,b];});
    const options=[
@@ -1694,7 +1707,7 @@ render();
    const moves=['선택한 대표 동작','선물 보따리 열기','선물을 받고 깜짝 놀라기','둘이 손하트','산타 엄지척','산타 윙크','둘이 호호 웃기','둘이 작별 손 흔들기','별 바라보기','산타가 안경 너머로 빼꼼','산타가 사랑의 하트 날리기','선물을 대신 전달하기','선물 상자 뒤에서 등장','따뜻한 박수','선물 리본 흔들기','둘이 활짝 웃기'];
    function update(){
     const [scene,me,santa,act,bg]=values.map((v,i)=>v.trim()||options[i][1][0]);
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));size.style.display=mode?'none':'';lengths.forEach(([n,b])=>b.setAttribute('aria-pressed',String(n===count)));
+    desk.dataset.xmasMode=mode?'photo':'sticker';buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));size.hidden=!!mode;lengths.forEach(([n,b])=>b.setAttribute('aria-pressed',String(n===count)));
     guide.textContent=mode?'ChatGPT 채팅창 ＋에서 증명사진과 두 번째 본인 사진 두 장을 첨부하세요. 결과는 네 컷씩 담은 포토부스 사진 2장, 총 8컷이에요.':'ChatGPT 채팅창 ＋에서 내 사진 한 장을 첨부하세요. 산타와 내가 함께 나오는 정지 이모티콘 '+count+'종을 만들어요.';
     const setup='[장면·두 인물]\n내 상황: '+scene+'. 내 대표 동작: '+me+'. 내 옆에 별도의 산타 할아버지 한 명. 산타 생김새: '+santa+'. 산타 대표 동작: '+act+'. 배경: '+bg+'. 큰 선물 상자나 보따리를 활용해. 내 얼굴을 산타 얼굴로 바꾸거나 산타를 빼지 마. 산타도 재미있는 표정이 보이게 해.';
     const rows=(mode?moves.slice(0,8):captions.slice(0,count).map((x,i)=>x+' / '+moves[i]));
@@ -1705,7 +1718,7 @@ render();
     example.replaceChildren(...rows.map(t=>el('li','',t)));
    }
    options.forEach(([key,opts],i)=>{
-      const g=el('section','cfg-group'),label=el('label','',key),inp=el('input'),row=el('div','lab-picks');
+      const g=el('section','cfg-group xmas-group xmas-group-'+i),label=el('label','',key),inp=el('input'),row=el('div','lab-picks');
       inp.id='santa-strip-'+i;label.htmlFor=inp.id;inp.value=values[i];inp.maxLength=90;
       const pairs=opts.map(t=>{const b=el('button','studio-chip',t);b.type='button';b.onclick=()=>{inp.value=t;sync();};row.append(b);return[b,t];});
       const more=el('button','studio-chip','기타 · 직접 입력');more.type='button';more.onclick=()=>{inp.focus();inp.select();};row.append(more);
