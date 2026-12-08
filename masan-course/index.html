@@ -2474,6 +2474,15 @@ window.masanOpenDraft=(link,value)=>{
  day.topic='프로젝트 만들기·카드뉴스·게임';
  if(card){card.title='카드뉴스 만들기';SHORT_LESSON[card.code]=card.title;HOME_CODES[3]=HOME_CODES[3].filter(c=>c!==card.code);day2.blocks=day2.blocks.filter(b=>b.code!=='2L'&&b.code!=='1A');}
  day.blocks=[one,two,...(card?[card]:[]),game,...day.blocks.filter(b=>!['3A','3B','3K','3REVIEW','3GAME','1A','2L'].includes(b.code))];
+ // Session 4 keeps the original composition tool rather than rebuilding it.
+ const songIndex=day.blocks.findIndex(b=>b.code==='3L');
+ if(songIndex>=0){
+  const [song]=day.blocks.splice(songIndex,1), fourth=ROUNDS[3];
+  song.title='AI 작곡실';SHORT_LESSON[song.code]=song.title;addedLessonTools[song.code]=['life.html#song',song.title];
+  fourth.blocks=fourth.blocks.filter(b=>b.code!==song.code);
+  const story=fourth.blocks.findIndex(b=>b.code==='4D');
+  if(story>=0)fourth.blocks.splice(story+1,0,song);else fourth.blocks.push(song);
+ }
  Object.assign(SHORT_LESSON,{'3A':one.title,'3REVIEW':two.title,'3GAME':'캔버스 게임 만들기'});
  const gameGroups=[
   ['대상',['성인 초보자','가족과 함께','수업에서 짝과 함께','혼자서 가볍게']],
