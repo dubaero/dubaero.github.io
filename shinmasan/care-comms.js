@@ -152,10 +152,36 @@ function render(host,section){
     if(extra)extra(field);
   }
   function voiceFor(p,e){if(typeof dict!=='function')return;const v=add(p,'button','mic','음성');v.type='button';v.setAttribute('aria-label','음성으로 입력');v.onclick=()=>dict(v,e);}
-  function lineInput(p,k){
-    const label=add(p,'label','cc-label');add(label,'span','',fields[k][0]);
-    const e=add(label,k==='optional'||k==='notice'?'textarea':'input','cc-input');e.placeholder=fields[k][1];if(e.tagName==='TEXTAREA')e.rows=2;
-    e.value=get(anime,k);e.addEventListener('input',()=>{anime.fields[k]=e.value;refresh();});if(k==='optional'||k==='notice')voiceFor(p,e);
+  function lineSheet(p,keys){
+    const box=add(p,'fieldset','cc-options cc-line-sheet');
+    const title=add(box,'legend','','안내 정보');
+    const id='cc-line-enter-'+section;
+    const tip=add(box,'p','cc-line-tip','한 줄씩 입력한 뒤 Enter를 누르면 다음 줄로 이동합니다.');
+    tip.id=id;
+    box.setAttribute('aria-describedby',id);
+    const grid=add(box,'div','cc-line-grid');
+    const edits=[];
+    for(const [i,k] of keys.entries()){
+      const row=add(grid,'div','cc-line-row');
+      const label=add(row,'label','cc-line-label',fields[k][0]);
+      const e=add(row,'input','cc-line-input');
+      e.id='cc-line-'+section+'-'+k;
+      label.htmlFor=e.id;
+      e.type='text';
+      e.autocomplete='off';
+      e.setAttribute('enterkeyhint',i<keys.length-1?'next':'done');
+      e.placeholder=fields[k][1];
+      e.value=get(anime,k);
+      e.addEventListener('input',()=>{anime.fields[k]=e.value;refresh();});
+      e.addEventListener('keydown',ev=>{
+        if(ev.key!=='Enter'||ev.isComposing||ev.keyCode===229)return;
+        ev.preventDefault();
+        if(edits[i+1])edits[i+1].focus();
+        else e.blur();
+      });
+      edits.push(e);
+      if(k==='optional'||k==='notice')voiceFor(row,e);
+    }
   }
   function renderControls(){
     left.replaceChildren();
@@ -176,7 +202,7 @@ function render(host,section){
       });
     }
     options(left,'말투',voices,anime.voice,(v)=>{anime.voice=v;});
-    for(const k of fieldsets[section](anime.mode,anime))lineInput(left,k);
+    lineSheet(left,fieldsets[section](anime.mode,anime));
   }
   renderControls();refresh();
 }
