@@ -1,0 +1,130 @@
+.hp{height:100%;display:flex;flex-direction:column;gap:12px;padding:12px 0 8px;min-height:0}
+.hhero{flex:none;background:linear-gradient(90deg,#fdeee2 0%,#fdf6ee 60%,#fbf3ea 100%);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) 34%;overflow:hidden;color:var(--ink);min-height:150px}
+.hhero .tx{padding:18px 24px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.hhero .bdg{font-size:14px;font-weight:800;color:var(--g2);display:flex;align-items:center;gap:6px}
+.hhero .kick{font-size:14px;font-weight:700;color:#b0601a}
+.hhero h1{font-size:clamp(20px,2vw,28px);letter-spacing:-1px;line-height:1.3;font-weight:800}
+.hhero h1 em{font-style:normal;color:var(--g)}
+.hhero p.sub{font-size:14.5px;color:var(--sub)}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 12px;max-width:520px;margin-top:6px;color:#8a9692}
+.srch input{border:0;outline:0;flex:1;padding:10px 0;font:inherit;font-size:15px;min-width:0;color:var(--ink)}
+.hhero .ph{background:url(/img/giheung/hero-sprout.webp) center 45%/cover no-repeat}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.col{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.col h3{font-size:17px;font-weight:800;letter-spacing:-.5px;padding-bottom:7px;border-bottom:2px solid var(--w);display:flex;justify-content:space-between;align-items:center}
+.col h3 small{font-size:13px;color:var(--sub);font-weight:700}
+.ol{list-style:none;overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column}
+.ol li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:700;letter-spacing:-.4px}
+.ol li .no{width:20px;color:var(--sub);font-weight:600;font-size:14px;text-align:center}
+.ol li .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ol li .nm:hover{color:var(--g2);text-decoration:underline}
+.ol li .tg{font-size:13.5px;font-weight:800;color:var(--ink);background:var(--wl);border:1px solid var(--wm);border-radius:6px;padding:2px 7px}
+.ob{border:0;background:var(--g);color:#fff;border-radius:6px;padding:4px 10px;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:3px}
+.qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.q{border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 4px;min-height:92px;color:var(--ink)}
+.q svg{width:24px;height:24px;color:var(--g)}.q:nth-child(even) svg{color:var(--w)}
+.q b{font-size:15px;font-weight:800;letter-spacing:-.5px}
+.q span{font-size:12.5px;color:var(--sub);letter-spacing:-.4px;white-space:nowrap}
+.q:hover,.q.on{border-color:var(--g);background:var(--gl)}
+.ghelp{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;color:var(--sub);letter-spacing:-.3px}
+.ghelp b{color:var(--w2)}
+/* Home only: balanced side gutters and compact typography. */
+#app .hp{width:100%;max-width:1240px;margin-inline:auto;padding:10px clamp(10px,2vw,28px) 18px;gap:10px;font-size:14.5px;line-height:1.4}
+#app .hp .hhero{min-height:0}
+#app .hp .hhero .tx{padding:14px 20px;gap:4px}
+#app .hp .hhero .bdg,#app .hp .hhero .kick{font-size:13.5px!important}
+#app .hp .hhero h1{font-size:clamp(21px,1.95vw,27px)!important;line-height:1.22}
+#app .hp .hhero p.sub{font-size:14px!important}
+#app .hp .srch{margin-top:4px}
+#app .hp .srch input{font-size:14px!important;padding-block:8px}
+#app .hp .srch span{font-size:13px!important}
+#app .hp .cols{gap:10px}
+#app .hp .col{padding:10px 12px;gap:7px}
+#app .hp .col h3{font-size:16px!important;padding-bottom:6px}
+#app .hp .col h3 small{font-size:12.5px!important}
+#app .hp .ol li{font-size:14.5px!important;padding:5px 0;gap:6px}
+#app .hp .ol li .no,#app .hp .ol li .tg,#app .hp .ol li .ob{font-size:12.5px!important}
+#app .hp .ol li .nm{white-space:normal;overflow-wrap:anywhere}
+#app .hp #hq.qg{flex:0 0 auto!important;grid-auto-rows:minmax(42px,auto)!important;align-content:start!important}
+#app .hp #hq .q{padding:7px 8px!important;gap:6px!important;min-width:0}
+#app .hp #hq .q b{font-size:14px!important;white-space:normal!important;overflow-wrap:anywhere}
+#app .hp .hai button{padding:4px 8px}
+#app .hp .hai b{font-size:15px!important;line-height:1.3}
+#app .hp .hai .d,#app .hp .ghelp{font-size:13px!important;line-height:1.35}
+#app .hp .ghelp{padding:7px 9px}
+@media(max-width:900px){#app .hp{padding-inline:8px}#app .hp .hhero .tx{padding:12px 14px}}
+@media(max-width:390px){#app .hp #hq.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#app .hp .hai button[data-k="AI 맞춤 설정 가이드"]>:is(.d,.go),#app .hp .hai button[data-k="AI 설정 따라 하기"]>:is(.d,.go){display:none}
+#app .hp .hai button[data-k="AI 맞춤 설정 가이드"]:hover,#app .hp .hai button[data-k="AI 설정 따라 하기"]:hover{border-color:#9e3529!important}
+
+#app .hp .hai{gap:4px}
+#app .hp .hai button[data-k]{display:flex;align-items:center;justify-content:flex-start;min-width:0;min-height:34px;gap:6px;padding:4px 7px;border:1px solid #c6dcd0!important;border-radius:7px;background:#fff!important;color:#214338!important;box-shadow:none!important;text-align:left;line-height:1.25}
+#app .hp .hai button[data-k]:hover,#app .hp .hai button[data-k].on{border-color:#155d49!important;text-decoration:underline}
+#app .hp .hai button[data-k]:focus-visible{outline:3px solid #a85029;outline-offset:1px}
+#app .hp .hai button[data-k]>b{flex:none;font-size:16px!important;font-weight:750;color:inherit!important;line-height:1.25}
+#app .hp .hai button[data-k]>.d{min-width:0;flex:1;font-size:14px!important;font-weight:500;color:inherit!important;line-height:1.25;overflow-wrap:anywhere}
+#app .hp .hai button[data-k]>.go{margin-left:auto;color:inherit;font-size:17px;line-height:1}
+#app .hp .hai button[data-k]>.lg{display:inline-flex!important;align-items:center;justify-content:center;width:22px;height:22px;flex:none;padding:0;background:transparent!important;border-radius:0}
+#app .hp .hai button[data-k]>.lg img,#app .hp .hai button[data-k]>.lg svg{width:22px!important;height:22px!important;object-fit:contain}
+#app .hp .hai button[data-k="AI 맞춤 설정 가이드"],#app .hp .hai button[data-k="AI 설정 따라 하기"]{background:#fff2ee!important;border-color:#daa29c!important;color:#9e3529!important}
+/* 2026.12.02 표지(첫 화면)만: ① 세 칸을 푸터 위까지 채움 ② 표지 글자 1px 확대·자간 여유 ③ 배너 사진 가운데 정렬·왼쪽 페이드 */
+@media (min-width:901px){
+  /* 화면 높이에서 푸터(60px)를 뺀 만큼 표지를 채움 */
+  #app .hp{min-height:calc(100vh - 60px)!important}
+  #app .hp .cols{flex:1 1 auto!important;min-height:0!important;align-items:stretch!important}
+  #app .hp .col{min-height:0}
+  /* 1열 업무 서식·프로젝트: 9줄이 카드 아래까지 고르게 */
+  #app .hp .ol{flex:1 1 auto!important;display:flex;flex-direction:column;justify-content:flex-start;overflow:auto}
+  #app .hp .ol li{flex:1 1 0;min-height:44px;padding:6px 0;align-items:center}
+  /* 2열 업무 바로가기: 12개 버튼이 4줄로 세로로 넉넉하게 */
+  #app .hp #hq.qg{flex:1 1 auto!important;grid-template-rows:repeat(4,minmax(56px,1fr))!important;align-content:stretch!important;gap:10px!important}
+  #app .hp #hq .q{padding:12px 10px!important;gap:8px}
+  #app .hp #hq .q svg{width:24px;height:24px}
+  /* 3열 AI 앱 활용법: 버튼이 아래 '꼭 지켜요' 박스까지 채움 */
+  #app .hp .hai{display:flex!important;flex-direction:column!important;gap:8px!important;flex:1 1 auto!important;overflow:visible!important;align-content:stretch!important}
+  #app .hp .hai button[data-k]{flex:1 1 auto;min-height:44px;padding:8px 12px}
+}
+/* 표지 글자 1px 확대 (자간은 답답하지 않게 조금 풀어 줌) */
+#app .hp{font-size:16.5px}
+#app .hp .hhero .bdg,#app .hp .hhero .kick{font-size:15.5px!important}
+#app .hp .hhero h1{font-size:clamp(23px,2.15vw,29px)!important;letter-spacing:-.5px;word-break:keep-all;text-wrap:balance}
+#app .hp .hhero p.sub{font-size:16px!important;letter-spacing:0}
+#app .hp .srch input{font-size:16px!important}
+#app .hp .srch span{font-size:15px!important}
+#app .hp .col h3{font-size:18px!important;letter-spacing:-.3px}
+#app .hp .col h3 small{font-size:14.5px!important}
+#app .hp .ol li{font-size:16.5px!important;letter-spacing:0}
+#app .hp .ol li .no,#app .hp .ol li .tg,#app .hp .ol li .ob{font-size:14.5px!important}
+#app .hp #hq .q b{font-size:16px!important;letter-spacing:-.2px;word-break:keep-all;text-wrap:balance}
+#app .hp .hai b,#app .hp .hai button[data-k]>b{font-size:17px!important;letter-spacing:-.2px}
+#app .hp .hai .d,#app .hp .hai button[data-k]>.d,#app .hp .ghelp{font-size:15px!important;letter-spacing:-.1px}
+#app .hp .hai button[data-k]>.go{font-size:18px!important}
+/* 상단 배너 사진: 인물·새싹 화분이 가운데로 오게 하고, 왼쪽 경계는 초록 바탕에 서서히 어우러지게 */
+#app .hp .hhero .ph{background-position:center 30%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 96%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 96%,transparent 100%)}
+.hhero{background:linear-gradient(90deg,#DDEFE3 0%,#EAF5EE 55%,#F4FAF6 100%)!important;border-color:#CFE3D6!important}
+.hhero h1 em{color:#E07A2E!important}
+.hhero .ph{background-position:center 4%!important}
+#hq.qg{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto!important;gap:6px;flex:none!important;align-content:start}
+#hq .q{flex-direction:row!important;justify-content:flex-start!important;align-items:center;min-height:0!important;height:auto!important;padding:11px 10px!important;gap:8px;text-align:left}
+#hq .q svg{width:19px;height:19px;flex:none;color:#E07A2E}#hq .q svg.hrt{width:22px!important;height:22px!important}#hq .q b{font-size:15px;line-height:1.3;white-space:nowrap}#hq .q>span{display:none!important}
+.hai button[data-k="AI 맞춤 설정 가이드"],.hai button[data-k="AI 설정 따라 하기"]{order:-1;background:#FFF3F5!important;border:1.5px solid #F3AFB8!important;border-left:5px solid #E4778B!important;box-shadow:0 1px 5px rgba(214,90,112,.14)!important}
+.hai button[data-k="AI 맞춤 설정 가이드"]:hover,.hai button[data-k="AI 설정 따라 하기"]:hover{background:#FCE6EA!important;border-color:#E4778B!important;border-left-color:#D1566C!important}
+.hai button[data-k="AI 맞춤 설정 가이드"] .lg,.hai button[data-k="AI 설정 따라 하기"] .lg{background:#E4778B!important}
+.hai button[data-k="AI 맞춤 설정 가이드"] b,.hai button[data-k="AI 설정 따라 하기"] b{color:#A8324A!important}
+body.care-cover{background:#EEF6F0}
+body.care-cover>.wrap{max-width:1440px;padding:0 16px}
+body.care-cover>.wrap>header,body.care-cover>.wrap>#nav{display:none}
+#app .hp{--w:#e2865a;--w2:#b45a2c;--wl:#fdf1ea;--wm:#f5d6c3;--g:#2a9d8f;--g2:#1f7268;--gl:#fdf0e6;--ink:#263331;--sub:#66746f;--line:#D5E5DA;color:var(--ink)}
+#app .hp :is(h1,h3,p,ul){margin:0}
+#app .hp #hq.qg{grid-template-rows:none!important;grid-auto-rows:minmax(55px,1fr)!important}
+#app .hp #hq .q{white-space:normal}
+#app .hp .ph{min-width:0}
+#app .hp .care-home-links{display:flex;flex-wrap:wrap;gap:8px}
+#app .hp .care-home-links .ob{background:#fff;color:#1f7268;border:1px solid var(--line);padding:6px 10px}
+#app .hp .care-home-links .ob:hover{border-color:var(--g)}
+#app .hp .nm{border:0;background:none;color:inherit;text-align:left;padding:0;font:inherit}
+@media(max-width:900px){#app .hp .hhero,#app .hp .cols{grid-template-columns:1fr}#app .hp .hhero .ph{display:none}#app .hp{min-height:0!important}}
+@media(max-width:520px){body.care-cover>.wrap{padding-inline:8px}#app .hp #hq.qg{grid-template-columns:repeat(2,minmax(0,1fr))}#app .hp .srch span{display:none}#app .hp .col h3 small{font-size:12px!important}}
+
+#app .hp .hhero .ph{background-image:url(/img/giheung/hero-sprout.webp)!important;background-size:cover!important;background-repeat:no-repeat!important}
+@media(min-width:901px){#app .hp .cols{grid-template-columns:repeat(3,minmax(0,1fr))}#app .hp .hhero .ph{display:block}}
