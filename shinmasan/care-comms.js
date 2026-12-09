@@ -44,7 +44,7 @@ const line=(s,k)=>get(s,k)?fields[k][0]+': '+get(s,k):'';
 const needed=(s,k)=>fields[k][0]+': '+(get(s,k)||'['+fields[k][0]+' 입력]');
 const header=(s,title)=>'['+org+'] '+title;
 const greet=(s)=>s.voice===voices[1]?'':s.voice===voices[3]?'안녕하세요. 요양보호사를 준비하는 여러분을 응원합니다!':'안녕하세요. '+org+'입니다.';
-function actualCat(s){return s.category===categories.at(-1)&&s.categoryCustom.trim()?s.categoryCustom.trim():s.category;}
+function actualCat(s){if(s.sourceCourse)return s.sourceCourse;return s.category===categories.at(-1)&&s.categoryCustom.trim()?s.categoryCustom.trim():s.category;}
 function output(section,s){
   const mode=groups[section].modes[s.mode];
   const contact=line(s,'contact'), extra=get(s,'optional');
@@ -85,6 +85,9 @@ function output(section,s){
   }
   return lines.filter(Boolean).join('\n');
 }
+function recruitRequest(s,draft){
+  return ['[역할] 요양보호사교육원 수강생 모집 안내를 편집합니다.','[결과물] '+groups.recruit.modes[s.mode],'[과정] '+actualCat(s),'[대상] '+(s.audienceCustom||'요양보호사 자격 취득 희망자'),'[말투] '+s.voice,'[확인된 정보와 안내문 초안]',draft,'[검수] 날짜·비용·장소·문의처의 미확인 값은 채워 넣지 말고 [확인 필요]로 남기세요. 지원이나 환급, 자격 취득을 보장하지 마세요. 결과 문구는 복사해서 쓸 수 있게 본문만 적으세요.'].join('\n');
+}
 function needs(section,s){
   if(section==='visual')return [];
   return (section==='recruit'?essentials.recruit:essentials[section][s.mode]).filter(k=>!get(s,k)).map(k=>fields[k][0]);
@@ -94,9 +97,25 @@ function copyText(t, scope){
   return navigator.clipboard?.writeText ? navigator.clipboard.writeText(t).then(()=>true).catch(fallback) : Promise.resolve(fallback());
 }
 function promptLink(p,v){return p+'?q='+encodeURIComponent(v);}
-function render(host,section){
+function render(host,section,config={}){
   const def=groups[section];if(!host||!def)return;
-  const anime={mode:0,category:categories[0],categoryCustom:'',topic:topics[0],topicCustom:'',audience:visualTargets[0],audienceCustom:'',voice:voices[0],fields:Object.create(null)};
+  const anime={mode:0,category:categories[0],categoryCustom:'',sourceCourse:'',topic:topics[0],topicCustom:'',audience:visualTargets[0],audienceCustom:'',voice:voices[0],fields:Object.create(null)};
+  let lastNews=null;
+  function fillNews(s,resetMode=true){
+    if(!s)return;
+    // Drop untouched values from the preceding source, but keep manual changes.
+    if(lastNews)for(const [k,v] of Object.entries(lastNews.found))if(anime.fields[k]===v)delete anime.fields[k];
+    lastNews=s;
+    for(const [k,v] of Object.entries(s.found))if(fields[k])anime.fields[k]=v;
+    if(s.kind==='exam'&&!anime.fields.center&&s.found.place)anime.fields.center=s.found.place;
+    anime.sourceCourse=s.found.course||'';
+    if(s.found.course){const v=s.found.course;const index=/내일배움|국민내일/u.test(v)?1:/사회복지사/u.test(v)?2:/간호조무사/u.test(v)?3:/간호사/u.test(v)?4:/일반|신규/u.test(v)?0:5;anime.category=categories[index];anime.categoryCustom=index===5?v:'';}
+    if(s.found.aud){anime.audience=visualTargets.at(-1);anime.audienceCustom=s.found.aud;}
+    if(section==='visual'){anime.topic=s.kind==='exam'?topics[1]:s.kind==='alumni'?(s.mode===5?topics[4]:topics[3]):s.kind==='recruit'?topics[0]:topics.at(-1);if(anime.topic===topics.at(-1)&&s.found.notice)anime.topicCustom=s.found.notice;if(s.kind!=='recruit'&&anime.mode===0&&config.mode===undefined)anime.mode=1;}
+    else if(resetMode&&s.kind===section&&config.mode===undefined)anime.mode=s.mode;
+  }
+  if(config.mode!==undefined)anime.mode=config.mode;
+  fillNews(window.CareNews?.get());
   const wrapper=create('div','cc-wrap');
   host.replaceChildren(wrapper);
   add(wrapper,'h2','cc-title',def.title);
@@ -126,6 +145,14 @@ function render(host,section){
     if(section==='alumni'){sRule=add(source,'a','','환급 요건: 운영규정 제46조의3');sRule.href=ruleUrl;sRule.target='_blank';sRule.rel='noopener noreferrer';}
   }
   const stat=add(right,'small','cc-status');stat.setAttribute('role','status');
+  let recruitPrompt=null;
+  if(section==='recruit'){
+    const details=add(right,'details','cc-recruit-prompt');const summary=add(details,'summary','','완성 프롬프트');details.open=true;
+    const bar=add(details,'div','cc-actions');const cp=add(bar,'button','cc-chip','프롬프트 복사');cp.type='button';
+    recruitPrompt=add(details,'textarea','cc-result cc-recruit-brief');recruitPrompt.setAttribute('aria-label','모집 안내 완성 프롬프트');recruitPrompt.readOnly=true;recruitPrompt.rows=5;
+    cp.onclick=async()=>{stat.textContent=await copyText(recruitPrompt.value,wrapper)?'모집 프롬프트를 복사했어요.':'프롬프트를 직접 선택해 복사해 주세요.';};
+    area.addEventListener('input',()=>{recruitPrompt.value=recruitRequest(anime,area.value);});
+  }
   let editable=false;
   if(section!=='visual'){
     const edit=add(actions,'button','cc-chip','문구 수정');edit.type='button';
@@ -134,6 +161,7 @@ function render(host,section){
   copy.addEventListener('click',async()=>{ try{stat.textContent=await copyText(area.value,wrapper)?'복사했어요.':'복사되지 않았어요. 문구를 길게 눌러 직접 복사하세요.';}catch{stat.textContent='복사되지 않았어요. 문구를 길게 눌러 직접 복사하세요.';}});
   function refresh(){
     area.value=output(section,anime);stat.textContent='';
+    if(section==='recruit')recruitPrompt.value=recruitRequest(anime,area.value);
     const missing=needs(section,anime);
     warning.textContent=missing.length?'복사 전에 확인할 항목: '+missing.join(' · '):'';
     warning.hidden=!missing.length;
@@ -190,7 +218,7 @@ function render(host,section){
       options(left,'안내 내용',topics,anime.topic,(v)=>{anime.topic=v;},(f)=>{if(anime.topic!==topics.at(-1))return;const e=add(f,'input','cc-input');e.placeholder='안내 내용 직접 입력';e.setAttribute('aria-label','안내 내용 직접 입력');e.value=anime.topicCustom;e.addEventListener('input',()=>{anime.topicCustom=e.value;refresh();});voiceFor(f,e);});
     }
     if(section==='recruit'||(section==='visual'&&(anime.mode===0||anime.topic===topics[0]))){
-      options(left,'과정 선택',categories,anime.category,(v)=>{anime.category=v;},(f)=>{
+      options(left,'과정 선택',categories,anime.category,(v)=>{anime.category=v;anime.sourceCourse='';},(f)=>{
         if(anime.category!==categories.at(-1))return;
         const e=add(f,'input','cc-input');e.placeholder='해당 자격 또는 경력 직접 입력';e.setAttribute('aria-label','기타 자격·경력 직접 입력');e.value=anime.categoryCustom;e.addEventListener('input',()=>{anime.categoryCustom=e.value;refresh();});voiceFor(f,e);
       });
@@ -204,6 +232,8 @@ function render(host,section){
     options(left,'말투',voices,anime.voice,(v)=>{anime.voice=v;});
     lineSheet(left,fieldsets[section](anime.mode,anime));
   }
+  const srcDetails=add(wrapper,'details','cc-news-inline');add(srcDetails,'summary','','소식 붙여넣기·첨부');layout.before(srcDetails);
+  window.CareNews?.mount(srcDetails,s=>{fillNews(s);renderControls();refresh();});
   renderControls();refresh();
 }
 window.CareComms={render};

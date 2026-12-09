@@ -6,14 +6,15 @@ const btn=(p,t,fn,c='btn')=>{const b=add(p,'button',c,t);b.type='button';b.oncli
 const url=(p,label,href,cl='ref')=>{const a=add(p,'a',cl,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
 const sourceBase='/shinmasan/reference/';
 const sourcePages={vent:'mind/#vent',mind:'mind/#heart',apps:'app-help.html#guide'};
-const commModes={msg:'alumni',promo:'recruit',exam:'exam',alumni:'alumni',generator:'visual',studio:'visual',artwork:'visual',photo:'visual'};
+const quickModes={recruitSms:['recruit',1],examSite:['exam',3],followup:['alumni',4],jobs:['alumni',2],image:['visual',1],cardnews:['visual',2],poster:['visual',3],newsletter:['visual',6],handout:['visual',7],reference:['visual',8]};
+const commModes={msg:'alumni',promo:'recruit',exam:'exam',alumni:'alumni',generator:'visual',studio:'visual',artwork:'visual',photo:'visual',...Object.fromEntries(Object.entries(quickModes).map(([k,x])=>[k,x[0]]))};
 const sourceApps=['guide','gpt','gem','cla','canva','desktop'];
 const go=(v)=>{if(sourcePages[v]){location.assign(sourceBase+sourcePages[v]);return;}if(location.hash==='#'+v)render();else location.hash=v;};
 const active=()=>location.hash.slice(1)||'home';
 let st={},book=[],openLog=-1;
 try{book=JSON.parse(localStorage.getItem('edu-fictitious-counsel-v1')||'[]');if(!Array.isArray(book))book=[];}catch{book=[];}
 const known=['home','log','counsel','ledger','fieldwork','plan','report','business','results','evaluation','audit','apps','forms','original',...Object.keys(commModes),...Object.keys(EXTRA)];
-const main=[['home','홈'],['promo','홍보·안내'],['log','교육·상담 서식'],['business','업무 프로젝트'],['audit','평가 대비'],['apps','AI 앱 활용법']];
+const main=[['home','홈'],['promo','홍보·안내'],['log','교육·상담 서식'],['audit','평가 대비'],['apps','AI 앱 활용법']];
 const modes1=[['log','교육 운영일지'],['counsel','상담일지'],['ledger','상담대장'],['fieldwork','현장실습일지'],['learner','훈련생 관리'],['fieldprogram','실습 프로그램 기록'],['teacher','강사 관리카드'],['plan','기수별 교육계획서'],['report','교육 결과보고서']];
 const modes2=[['business','사업계획서'],['results','교육 결과보고서'],['evaluation','평가보고서·평가 자료']];
 const short=[['promo','수강생 모집 안내','반별 모집 안내지·홍보 문자','▤'],['exam','자격시험 안내','접수 방법·시험일·시험장 문자','▦'],['alumni','문자 소통·취업 안내','구인 정보·수료 후 안부·환급 요건','✉'],['generator','맞춤형 프롬프트 생성기','홍보 이미지·카드뉴스·레퍼런스','✦'],['original','공식 원본 서식','공개된 서식과 출처','▤'],['vent','빡침 번역기','상담 답변을 정중하게','fire'],['mind','마음챙김','나를 위한 쉬어 가기','heart']];
@@ -102,7 +103,7 @@ function downloads(p,doc,status){
 const saveBook=()=>{try{localStorage.setItem('edu-fictitious-counsel-v1',JSON.stringify(book));return true;}catch{return false;}};
 function form(v,p){
  const d=DATA[v];intro(p,d.title,'프로젝트를 만들지 않아도 작성할 수 있습니다. 왼쪽 선택과 입력을 오른쪽에서 확인하세요.');
- tabs(p,modes1,v);if(v==='counsel'||v==='log'||v==='fieldwork')notice(p,'선택한 항목을 문장으로 정리합니다. 실제 진행·안내와 다른 표현은 수정하고, 미확인 날짜·인원·서명은 추가하지 마세요. 현장실습 평가점수와 서명은 실제 실습지도자가 원본에 직접 기입합니다.');if(v==='report')btn(p,'지침과 자료로 결과보고서 검토하기',()=>go('results'),'tab');
+ tabs(p,modes1,v);if(v==='counsel'||v==='log'||v==='fieldwork')notice(p,'선택한 항목을 문장으로 정리합니다. 실제 진행·안내와 다른 표현은 수정하고, 미확인 날짜·인원·서명은 추가하지 마세요. 현장실습 평가점수와 서명은 실제 실습지도자가 원본에 직접 기입합니다.');
  const {lh,rh,lb,rb,status}=panes(p,'항목 선택·직접 입력','미리보기');
  const redraw=()=>{rb.replaceChildren();const c=add(rb,'div','paper');add(c,'h3','',d.title);add(c,'p','tag','교육원 실무용 초안 · 기관 원본 서식 및 사실과 대조하세요');table(c,['항목','내용'],rows(),true,editMode?(i,value)=>{const k=rows()[i][0];if(k!=='결재란')patch(v,'override',{...read(v,'override',{}),[k]:value});}:null);};
  const rows=()=>{
@@ -196,7 +197,7 @@ const evidenceStep={
 };
 function audit(p){
  intro(p,'평가·지도점검 대비','기관 자체점검과 관할 지자체 지도·점검, 직업훈련기관 평가는 적용 근거가 다릅니다.');
- btn(p,'지침으로 평가보고서 프로젝트 열기',()=>go('evaluation'),'tab');
+
  const {rh,lb,rb,status}=panes(p,'점검 범위 선택','증빙 체크리스트');
  const defs=[F('구분','교육기관 지도·점검','직업훈련기관 평가','기관 자체점검'),T('기수·기간','예: 가상 A기'),F('점검 항목',...Object.keys(checks))];const header=['증빙 후보','증빙 위치','상태','다음 조치'];
  const box=read('audit','checks',{});
@@ -238,26 +239,34 @@ function forms(p){
  intro(p,'서식·다운로드','아래 파일은 실습용 예시입니다. 실제 기관 원본은 별도로 등록·대조가 필요합니다.');
  const {rh,lb,rb,status}=panes(p,'서식과 출처','예시 내려받기');
  let curr='log';
- const choices=[...modes1,...modes2];
+ const choices=[...modes1];
  function view(){rb.replaceChildren();add(rb,'h3','',(DATA[curr]?.title||'상담대장')+' · 교육용 표');table(rb,['항목','내용'],model().r,true);}
  function model(){const x=DATA[curr];if(curr==='ledger')return {title:'상담대장 교육용 빈 서식',h:['항목','내용'],r:['상담일','기수·대상','문의 요약','안내·조치','진행 상태','후속 조치','다음 확인일','담당'].map(label=>[label,''])};return {title:x.title+' 교육용 빈 서식',h:['항목','내용'],r:x.fields?x.fields.map(f=>[f.label,'']):[['적용 지침·버전',''],['기관 원본 서식',''],['실제 근거자료',''],['누락·확인 항목',''],['담당·확인일','']]};}
  for(const [k,l] of choices)btn(lb,l,()=>{curr=k;view();},'tab');notice(lb,'공식 서식은 공지 원문에서 받으세요. 아직 확인되지 않은 기관 양식은 대체하지 않습니다.');refList(lb);downloads(rh,model,status);view();
 }
 function home(p){
- const w=add(p,'div','hp'),hero=add(w,'section','hhero'),tx=add(hero,'div','tx');add(tx,'div','bdg','신마산제일요양보호사교육원 · 종사자 AI 실무');
- const h=add(tx,'h1','','교육 준비부터 평가 대비까지, ');add(h,'em','','AI 업무도우미');add(tx,'p','sub','일지는 일반 서식으로 바로 작성하고, 자료를 대조하는 일은 프로젝트에서 시작하세요.');
- const search=add(tx,'div','srch'),inp=add(search,'input');inp.placeholder='찾을 업무 (예: 상담, 홍보, 평가 증빙)';inp.setAttribute('aria-label','업무 찾기');
- const ph=add(hero,'div','ph'),flow=add(ph,'ul');for(const s of ['01  모집·상담','02  수업·실습','03  수료·평가'])add(flow,'li','',s);
- const cols=add(w,'div','cols'),form=add(cols,'section','col'),quick=add(cols,'section','col'),ai=add(cols,'section','col');add(form,'h3','','업무 서식·프로젝트');add(quick,'h3','','업무 바로가기');add(ai,'h3','','AI 앱 활용법');
- const ol=add(form,'ul','ol');const hls=[...modes1,...modes2.map(([v,t])=>[v,t+' 프로젝트']),['original','공식 원본 서식'],['forms','초안 서식·파일 내려받기']];for(const [i,[v,t]] of hls.entries()){const li=add(ol,'li');li.dataset.find=t;add(li,'span','no',i+1);btn(li,t,()=>go(v),'tab nm');btn(li,'열기',()=>go(v),'ob');}
- const qg=add(quick,'div','qg');for(const [v,label,sub,ic] of short){const b=btn(qg,'',()=>go(v),'q');b.dataset.find=label+' '+sub;if(ic==='fire'||ic==='heart'){const im=add(b,'img');im.alt='';im.src='assets/'+ic+'.svg';}else add(b,'span','',ic).style.fontSize='22px';add(b,'b','',label);add(b,'span','',sub);}
- const aw=add(ai,'div','hai');for(const [i,name] of appNames.entries()){const b=btn(aw,'',()=>location.assign(sourceBase+'app-help.html#'+sourceApps[i]),'');b.dataset.k=name;b.dataset.find=name+' '+appNotes[i];logo(b,name);add(b,'b','',name);if(i)add(b,'span','d',appNotes[i]);}
- notice(ai,'실명이나 연락처는 입력하지 않고 AI 초안은 직접 확인하세요.');
- inp.oninput=()=>{const q=inp.value.trim().toLowerCase();w.querySelectorAll('[data-find]').forEach(x=>x.classList.toggle('hide',!!q&&!x.dataset.find.toLowerCase().includes(q)));};
+ const w=add(p,'div','hp'),hero=add(w,'section','hhero'),tx=add(hero,'div','tx');
+ add(tx,'div','bdg','신마산제일요양보호사교육원');
+ const h=add(tx,'h1','','오늘 할 일, ');add(h,'em','','바로 시작하기');
+ add(tx,'p','sub','만들 결과물을 먼저 고르거나 교육원 공지를 붙여넣어 시작하세요.');
+ const top=add(w,'div','cc-home-news');const next=add(top,'div','cc-news-next');
+ const taskNames=[['promo','모집 안내지'],['recruitSms','모집 안내 문자'],['exam','시험 일정·접수'],['examSite','시험장 가는 길'],['alumni','수료·취업 안내'],['followup','취업 여부 확인'],['jobs','구인 정보 안내'],['generator','홍보물 제작 프롬프트']];
+ const byKind={recruit:['promo','recruitSms','image','cardnews'],exam:['exam','examSite','handout'],alumni:['alumni','followup','jobs'],visual:['generator','image','cardnews','poster']};
+ const names=Object.fromEntries([...taskNames,['image','홍보 이미지'],['cardnews','카드뉴스'],['handout','안내지'],['poster','포스터']]);
+ const update=(data)=>{next.replaceChildren();if(!data)return;add(next,'b','','이 소식으로 바로 만들기');const row=add(next,'div','cc-chip-row');for(const k of byKind[data.kind])btn(row,names[k],()=>go(k),'cc-chip');};
+ const mount=add(top,'div');window.CareNews?.mount(mount,update);update(window.CareNews?.get());
+ const menu=add(w,'div','cc-home-menu');
+ const groups=[
+ ['안내 문구','🗓',taskNames.slice(0,7)],
+ ['홍보물 만들기','✦',[['image','홍보·모집 이미지'],['cardnews','카드뉴스'],['poster','포스터'],['newsletter','소식지'],['handout','안내지'],['reference','레퍼런스 따라 만들기'],['generator','전체 홍보물 탭']]]
+ ];
+ for(const [title,icon,items] of groups){const card=add(menu,'section','cc-home-card');add(card,'h2','',icon+' '+title);const row=add(card,'div','cc-card-links');for(const [key,label] of items)btn(row,label,()=>go(key),'cc-chip');}
+ const extras=add(w,'details','cc-home-more');add(extras,'summary','','교육·상담 서식 및 보조 도구');const row=add(extras,'div','cc-chip-row');
+ for(const [k,t] of [...modes1,['original','공식 원본 서식'],['forms','서식 내려받기'],['audit','평가 증빙 점검'],['apps','AI 앱 활용법'],['vent','빡침 번역기'],['mind','마음챙김']])btn(row,t,()=>go(k),'cc-chip');
 }
 function render(){
  if(sourcePages[active()]){location.replace(sourceBase+sourcePages[active()]);return;}
- const v=['donor','month'].includes(active())?'home':known.includes(active())?active():'home',root=$('#app'),nav=$('#nav');root.replaceChildren();nav.replaceChildren();for(const [id,label] of main){const b=btn(nav,label,()=>go(id),'tab'+(group(v)===id?' on':''));if(group(v)===id)b.setAttribute('aria-current','page');}
- if(v==='home')home(root);else if(v==='ledger')ledger(root);else if(modes1.some(a=>a[0]===v))form(v,root);else if(modes2.some(a=>a[0]===v))project(v,root);else if(v==='audit')audit(root);else if(v==='apps')apps(root);else if(v==='forms')forms(root);else if(v==='original'){intro(root,'공식 원본 서식','보건복지부 지침에 첨부된 원본입니다. 교육원에서 따로 쓰는 양식과 구분합니다.');const n=add(root,'div');window.CareOriginalForms?.mount(n);if(!window.CareOriginalForms)refList(n);}else if(commModes[v]){tabs(root,[['promo','모집 안내'],['exam','시험 안내'],['alumni','문자·취업 안내'],['generator','맞춤형 프롬프트 생성기']],({recruit:'promo',exam:'exam',alumni:'alumni',visual:'generator'})[commModes[v]]);window.CareComms?.render(add(root,'div'),commModes[v]);}else generator(v,root);
+ const v=['donor','month','business','results','evaluation'].includes(active())?'home':known.includes(active())?active():'home',root=$('#app'),nav=$('#nav');root.replaceChildren();nav.replaceChildren();for(const [id,label] of main){const b=btn(nav,label,()=>go(id),'tab'+(group(v)===id?' on':''));if(group(v)===id)b.setAttribute('aria-current','page');}
+ if(v==='home')home(root);else if(v==='ledger')ledger(root);else if(modes1.some(a=>a[0]===v))form(v,root);else if(modes2.some(a=>a[0]===v))project(v,root);else if(v==='audit')audit(root);else if(v==='apps')apps(root);else if(v==='forms')forms(root);else if(v==='original'){intro(root,'공식 원본 서식','보건복지부 지침에 첨부된 원본입니다. 교육원에서 따로 쓰는 양식과 구분합니다.');const n=add(root,'div');window.CareOriginalForms?.mount(n);if(!window.CareOriginalForms)refList(n);}else if(commModes[v]){tabs(root,[['promo','모집 안내'],['exam','시험 안내'],['alumni','문자·취업 안내'],['generator','맞춤형 프롬프트 생성기']],({recruit:'promo',exam:'exam',alumni:'alumni',visual:'generator'})[commModes[v]]);window.CareComms?.render(add(root,'div'),commModes[v],{mode:quickModes[v]?.[1]});}else generator(v,root);
 }
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render();});render();
