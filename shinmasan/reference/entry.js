@@ -21,6 +21,16 @@
   if (!location.hash) history.replaceState(null, '', '#' + key);
   // Source files are byte-identical Git copies of Giheung; only the return link is bridged.
   const bridge = `<script>
+    (function(){
+      // Keep selections and local settings in this classroom, never the original classroom.
+      const keyFor=k=>{const s=String(k);return s==='dubaero_owner'||s.startsWith('room_ok:')?s:'shinmasan-source:'+s;};
+      for(const method of ['getItem','setItem','removeItem']){
+        const original=Storage.prototype[method];
+        Storage.prototype[method]=function(key,...values){
+          return original.call(this,this===window.localStorage?keyFor(key):key,...values);
+        };
+      }
+    })();
     window.addEventListener('hashchange',function(){
       if (!location.hash || location.hash === '#home') location.replace('/shinmasan/');
     },true);
