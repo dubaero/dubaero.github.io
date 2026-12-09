@@ -5,23 +5,24 @@ const add=(p,tag,c,t)=>{const a=node(tag,c,t);p.append(a);return a;};
 const btn=(p,t,fn,c='btn')=>{const b=add(p,'button',c,t);b.type='button';b.onclick=fn;return b;};
 const url=(p,label,href,cl='ref')=>{const a=add(p,'a',cl,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
 const sourceBase='/shinmasan/reference/';
-const sourcePages={msg:'index.html#msg',promo:'index.html#promo',donor:'index.html#donor',month:'index.html#month',studio:'index.html#room',vent:'mind/#vent',mind:'mind/#heart',generator:'index.html#gen',artwork:'proj/?v=20261201-80#pr',photo:'index.html#photo',apps:'app-help.html#guide'};
+const sourcePages={vent:'mind/#vent',mind:'mind/#heart',apps:'app-help.html#guide'};
+const commModes={msg:'alumni',promo:'recruit',exam:'exam',alumni:'alumni',generator:'visual',studio:'visual',artwork:'visual',photo:'visual'};
 const sourceApps=['guide','gpt','gem','cla','canva','desktop'];
 const go=(v)=>{if(sourcePages[v]){location.assign(sourceBase+sourcePages[v]);return;}if(location.hash==='#'+v)render();else location.hash=v;};
 const active=()=>location.hash.slice(1)||'home';
 let st={},book=[],openLog=-1;
 try{book=JSON.parse(localStorage.getItem('edu-fictitious-counsel-v1')||'[]');if(!Array.isArray(book))book=[];}catch{book=[];}
-const known=['home','log','counsel','ledger','fieldwork','plan','report','business','results','evaluation','audit','apps','forms',...Object.keys(EXTRA)];
-const main=[['home','홈'],['log','일반 서식'],['business','업무 프로젝트'],['audit','평가 대비'],['apps','AI 앱 활용법']];
-const modes1=[['log','교육 운영일지'],['counsel','상담일지'],['ledger','상담대장'],['fieldwork','현장실습일지'],['plan','기수별 교육계획서'],['report','교육 결과보고서']];
+const known=['home','log','counsel','ledger','fieldwork','plan','report','business','results','evaluation','audit','apps','forms','original',...Object.keys(commModes),...Object.keys(EXTRA)];
+const main=[['home','홈'],['promo','홍보·안내'],['log','교육·상담 서식'],['business','업무 프로젝트'],['audit','평가 대비'],['apps','AI 앱 활용법']];
+const modes1=[['log','교육 운영일지'],['counsel','상담일지'],['ledger','상담대장'],['fieldwork','현장실습일지'],['learner','훈련생 관리'],['fieldprogram','실습 프로그램 기록'],['teacher','강사 관리카드'],['plan','기수별 교육계획서'],['report','교육 결과보고서']];
 const modes2=[['business','사업계획서'],['results','교육 결과보고서'],['evaluation','평가보고서·평가 자료']];
-const short=[['msg','문자·소통','개강·보강·실습 안내','✉'],['promo','홍보·안내','수강생 모집·문자·SNS','▤'],['donor','후원 관리','협력기관·장학 감사','♡'],['log','계획·일지','교육·상담 기록','▤'],['month','이달의 추천','개강·실습·시험 일정','▦'],['studio','프롬프트 디자인실','교육원 디자인 요청문','✦'],['vent','빡침 번역기','상담 답변을 정중하게','fire'],['mind','마음챙김','나를 위한 쉬어 가기','heart'],['generator','맞춤형 프롬프트 생성기','선택형 업무 요청문','✦'],['artwork','홍보물 자동 생성기','모집 포스터·홍보 이미지','▧'],['photo','사진·카드뉴스 생성기','사진으로 만드는 홍보','▧'],['audit','평가 대비','증빙·확인할 항목','▤']];
+const short=[['promo','수강생 모집 안내','반별 모집 안내지·홍보 문자','▤'],['exam','자격시험 안내','접수 방법·시험일·시험장 문자','▦'],['alumni','문자 소통·취업 안내','구인 정보·수료 후 안부·환급 요건','✉'],['generator','맞춤형 프롬프트 생성기','홍보 이미지·카드뉴스·레퍼런스','✦'],['original','공식 원본 서식','공개된 서식과 출처','▤'],['vent','빡침 번역기','상담 답변을 정중하게','fire'],['mind','마음챙김','나를 위한 쉬어 가기','heart']];
 const appNames=['AI 맞춤 설정 가이드','ChatGPT','제미나이','Claude','Canva','데스크톱 앱'];
 const appNotes=['맞춤 지침·메모리·임시 채팅·데이터 설정','문서·이미지·프로젝트','캔버스·이미지·스토리북','긴 문서 정리·검토','포스터·카드뉴스 편집','앱 설치와 웹 사용의 차이'];
 const appUrls={ChatGPT:'https://chatgpt.com/',제미나이:'https://gemini.google.com/app',Claude:'https://claude.com/new',Canva:'https://www.canva.com/'};
 function logo(p,name){const v=add(p,'span','lg');v.innerHTML=ORIGINAL_ICONS[name]||'';return v;}
 function links(p,label=false){for(const name of ['ChatGPT','제미나이','Claude','Canva']){const a=node('a','ai-link');a.href=appUrls[name];a.target='_blank';a.rel='noopener noreferrer';logo(a,name);add(a,'span','',name+(label?' 열기':''));p.append(a);}}
-function group(v){return modes1.some(a=>a[0]===v)?'log':modes2.some(a=>a[0]===v)?'business':v;}
+function group(v){return commModes[v]?'promo':modes1.some(a=>a[0]===v)?'log':modes2.some(a=>a[0]===v)?'business':v;}
 function tabs(p,items,v){const w=add(p,'div','tabs modes');for(const [id,name] of items){const x=btn(w,name,()=>go(id),'tab'+(id===v?' on':''));x.setAttribute('aria-pressed',String(id===v));}}
 function intro(p,title,desc){const top=add(p,'div','topline');add(top,'h1','',title);add(top,'p','',desc);return top;}
 function panes(p,ltitle,rtitle){const w=add(p,'div','view'),l=add(w,'section','pane'),r=add(w,'section','pane sticky');const lh=add(l,'div','hd'),rh=add(r,'div','bar');add(lh,'h2','',ltitle);add(rh,'span','t',rtitle);const lb=add(l,'div','bd'),rb=add(r,'div','result');const status=add(r,'p','status','');status.setAttribute('role','status');return {lh,rh,lb,rb,status};}
@@ -64,8 +65,8 @@ function docRows(v){
  const z=(i)=>val(v,i), get=(i)=>valueOr(z(i));
  if(v==='log'){
   const topic=choiceText(v,3,EDU_TEXT.logTopics,'수업 주제'), method=choiceText(v,4,EDU_TEXT.logMethods,'진행 방법');
-  const body=z(5)||[topic,method].filter(Boolean).join('\n');
-  return [['교육일 / 기수',pairValue(z(0),z(1))],['수업 유형 / 주제',pairValue(z(2),z(3))],['진행 방법',method],['실제 진행 초안',body],['질문·보완',z(6)],['다음 조치',z(7)],['작성 담당',z(8)],['출결 원본·서명','']];
+  const body=z(5)||[EDU_TEXT.logType[z(2)],topic,method].filter(Boolean).join('\n');
+  return [['교육일 / 과정',pairValue(z(0),z(1))],['수업 유형 / 주제',pairValue(z(2),z(3))],['진행 방법',method],['실제 진행 초안',body],['질문·보완',choiceText(v,6,EDU_TEXT.logReview,'질문·보완')],['다음 조치',choiceText(v,7,EDU_TEXT.logNext,'다음 조치')],['작성 담당',z(8)],['출결 원본·서명','']];
  }
  if(v==='counsel'){
   const issue=z(11)||choiceText(v,4,EDU_TEXT.counselQuestions,'문의');
@@ -78,14 +79,14 @@ function docRows(v){
   const feedback=choiceText(v,6,EDU_TEXT.fieldFeedback,'지도·피드백');
   return [['실습일 / 기수·교육생',pairValue(z(0),z(1))],['실습기관·장소',z(2)],['실제 실습시간',z(3)],['실습 형태',z(4)],['실제 활동·관찰 초안',activity],['지도·피드백 초안',feedback],['지도자·담당',z(8)],['후속 조치',z(9)],['증빙 위치',z(10)],['출결·평가점수·서명','']];
  }
- return DATA[v].fields.map((x,i)=>[x.label,get(i)]);
+ return DATA[v].fields.map((x,i)=>[x.label,(DATA[v].phrases?.[i]?choiceText(v,i,DATA[v].phrases[i],x.label):z(i))]);
 }
 function table(p,headers,rows,pair=false,edit=null){
  const w=add(p,'div','scrolltable'),t=add(w,'table',pair?'pair':'wide'),head=add(t,'thead'),hr=add(head,'tr');headers.forEach(h=>add(hr,'th','',h).scope='col');
  const body=add(t,'tbody');for(let i=0;i<rows.length;i++){
   const r=add(body,'tr');rows[i].forEach((v,j)=>{
    const c=add(r,pair&&j===0?'th':'td');if(pair&&j===0)c.scope='row';else c.style.whiteSpace='pre-wrap';
-   if(edit&&j===1){const ta=add(c,'textarea');ta.rows=2;ta.value=v;ta.setAttribute('aria-label',rows[i][0]+' 수정');ta.oninput=()=>edit(i,ta.value);}
+   if(edit&&j===1&&rows[i][0]!=='결재란'){const ta=add(c,'textarea');ta.rows=2;ta.value=v;ta.setAttribute('aria-label',rows[i][0]+' 수정');ta.oninput=()=>edit(i,ta.value);}
    else if(pair&&j===1&&i>=2&&v!==need){c.classList.add('changed');add(c,'mark','',v);}else c.textContent=v;
   });
  }
@@ -103,18 +104,35 @@ function form(v,p){
  const d=DATA[v];intro(p,d.title,'프로젝트를 만들지 않아도 작성할 수 있습니다. 왼쪽 선택과 입력을 오른쪽에서 확인하세요.');
  tabs(p,modes1,v);if(v==='counsel'||v==='log'||v==='fieldwork')notice(p,'선택한 항목을 문장으로 정리합니다. 실제 진행·안내와 다른 표현은 수정하고, 미확인 날짜·인원·서명은 추가하지 마세요. 현장실습 평가점수와 서명은 실제 실습지도자가 원본에 직접 기입합니다.');if(v==='report')btn(p,'지침과 자료로 결과보고서 검토하기',()=>go('results'),'tab');
  const {lh,rh,lb,rb,status}=panes(p,'항목 선택·직접 입력','미리보기');
- const redraw=()=>{rb.replaceChildren();const c=add(rb,'div','paper');add(c,'h3','',d.title);add(c,'p','tag','교육원 실무용 초안 · 기관 원본 서식 및 사실과 대조하세요');table(c,['항목','내용'],rows(),true,editMode?(i,value)=>{patch(v,'override',{...read(v,'override',{}),[i]:value});}:null);};
- const rows=()=>docRows(v).map(([k,x],i)=>[k,read(v,'override',{})[i]??x]);
+ const redraw=()=>{rb.replaceChildren();const c=add(rb,'div','paper');add(c,'h3','',d.title);add(c,'p','tag','교육원 실무용 초안 · 기관 원본 서식 및 사실과 대조하세요');table(c,['항목','내용'],rows(),true,editMode?(i,value)=>{const k=rows()[i][0];if(k!=='결재란')patch(v,'override',{...read(v,'override',{}),[k]:value});}:null);};
+ const rows=()=>{
+  const hidden=read(v,'hidden',[]),over=read(v,'override',{}),extras=read(v,'extras',[]),ap=read(v,'approval',0);
+  const base=docRows(v).filter(([k])=>!hidden.includes(k)).concat(extras.map(k=>[k,'']));
+  if(ap)base.push(['결재란',({2:['작성자','원장'],3:['작성자','검토자','원장'],4:['작성자','검토자','책임자','원장']})[ap].map(x=>x+': __________').join('  /  ')]);
+  return base.map(([k,x])=>[k,k==='결재란'?x:over[k]??x]);
+ };
  let editMode=false;const tick=()=>{if(!editMode)redraw();};
  btn(lh,'가상 예시',()=>{patch(v,'vals',Object.fromEntries(d.sample.map((x,i)=>[i,x])));patch(v,'own',{});patch(v,'ownOn',{});patch(v,'override',{});render();},'btn');
  btn(lh,'초기화',()=>{st[v]={};if(v==='counsel')openLog=-1;render();},'btn');
  formFields(lb,v,d.fields,tick);
+ window.CareTemplate?.mount(lb,{get:rows,download:dl});
+ const setting=add(lb,'details','qrow');add(setting,'summary','gl','서식 항목·결재란 설정');
+ add(setting,'p','opnote','초안에 표시할 항목을 선택하세요. 공식 원본 모양은 이 설정으로 바뀌지 않습니다.');
+ const adjust=()=>{editMode=false;redraw();};
+ const opts=add(setting,'div','chips');
+ for(const [k] of docRows(v)){const b=btn(opts,k,()=>{const h=read(v,'hidden',[]);patch(v,'hidden',h.includes(k)?h.filter(x=>x!==k):[...h,k]);b.classList.toggle('on',!read(v,'hidden',[]).includes(k));b.setAttribute('aria-pressed',String(!read(v,'hidden',[]).includes(k)));adjust();},'chip'+(read(v,'hidden',[]).includes(k)?'':' on'));b.setAttribute('aria-pressed',String(!read(v,'hidden',[]).includes(k)));}
+ const custom=add(setting,'div','forminput');const extra=add(custom,'input');extra.placeholder='추가할 항목 이름';extra.setAttribute('aria-label','추가할 항목 이름');extra.maxLength=45;
+ const recalc=()=>{added.replaceChildren();for(const k of read(v,'extras',[])){btn(added,k+' ×',()=>{patch(v,'extras',read(v,'extras',[]).filter(x=>x!==k));recalc();adjust();},'chip on');}};
+ btn(custom,'항목 추가',()=>{const k=extra.value.trim();if(!k||k==='결재란'||docRows(v).some(([x])=>x===k)||read(v,'extras',[]).includes(k))return;patch(v,'extras',[...read(v,'extras',[]),k]);extra.value='';recalc();adjust();},'btn');
+ const added=add(setting,'div','chips');recalc();
+ const a=add(setting,'div','chips');const aw=[];for(const [i,k] of [[0,'결재란 없음'],[2,'결재 2칸'],[3,'결재 3칸'],[4,'결재 4칸']]){const b=btn(a,k,()=>{patch(v,'approval',i);for(const [j,x] of aw){x.classList.toggle('on',i===j);x.setAttribute('aria-pressed',String(i===j));}adjust();},'chip'+(read(v,'approval',0)===i?' on':''));b.setAttribute('aria-pressed',String(read(v,'approval',0)===i));aw.push([i,b]);}
+
  btn(rh,'수정',()=>{editMode=!editMode;redraw();status.textContent=editMode?'오른쪽 표에서 직접 고칠 수 있어요. 왼쪽 입력으로 돌아가려면 수정 단추를 한 번 더 누르세요.':'';});
  btn(rh,'되돌리기',()=>{patch(v,'override',{});editMode=false;redraw();status.textContent='왼쪽 입력 내용으로 되돌렸습니다.';});
  downloads(rh,()=>({title:d.title,h:['항목','내용'],r:rows()}),status);
  if(v==='counsel')btn(rh,'검토 후 대장에 저장',()=>{
   const key=val(v,1);if(!key){status.textContent='기수·상담 대상을 가상 이름으로 먼저 입력하세요.';return;}
-  const rowMap=Object.fromEntries(rows());const record={id:openLog>=0?book[openLog]?.id:Date.now(),r:rows(),vals:{...read(v,'vals',{})},own:{...read(v,'own',{})},ownOn:{...read(v,'ownOn',{})},override:{...read(v,'override',{})},row:[val(v,0),key,val(v,4),rowMap['안내·조치']||'',rowMap['진행 상태']||'',rowMap['다음 확인일']||'',rowMap['담당']||'',rowMap['문의 내용']||'',rowMap['후속 조치']||'']};if(openLog>=0)book[openLog]=record;else{book.unshift(record);openLog=0;}status.textContent=saveBook()?'이 기기 상담대장에 저장했습니다.':'현재 탭에만 저장했습니다. 브라우저 저장소를 사용할 수 없습니다.';
+  const rowMap=Object.fromEntries(rows());const record={id:openLog>=0?book[openLog]?.id:Date.now(),r:rows(),vals:{...read(v,'vals',{})},own:{...read(v,'own',{})},ownOn:{...read(v,'ownOn',{})},override:{...read(v,'override',{})},hidden:[...read(v,'hidden',[])],extras:[...read(v,'extras',[])],approval:read(v,'approval',0),row:[val(v,0),key,val(v,4),rowMap['안내·조치']||'',rowMap['진행 상태']||'',rowMap['다음 확인일']||'',rowMap['담당']||'',rowMap['문의 내용']||'',rowMap['후속 조치']||'']};if(openLog>=0)book[openLog]=record;else{book.unshift(record);openLog=0;}status.textContent=saveBook()?'이 기기 상담대장에 저장했습니다.':'현재 탭에만 저장했습니다. 브라우저 저장소를 사용할 수 없습니다.';
  },'btn p');
  redraw();
 }
@@ -127,7 +145,7 @@ function ledger(p){
  function redraw(){rb.replaceChildren();const c=add(rb,'div','paper'),m=matches();
   if(!m.length){notice(c,'표시할 기록이 없어요. 상담일지에서 가상 예시를 불러온 뒤 검토하고 저장하세요.');return;}
   table(c,header,m.map(([d])=>header.map((_,j)=>d.row[j]||'')));
-  const w=add(c,'div','tabs');for(const [d,i] of m)btn(w,d.row[1]+' 일지 열기',()=>{openLog=i;st.counsel={vals:{...d.vals},own:{...d.own},ownOn:{...d.ownOn},override:{...d.override}};go('counsel');});
+  const w=add(c,'div','tabs');for(const [d,i] of m)btn(w,d.row[1]+' 일지 열기',()=>{openLog=i;st.counsel={vals:{...d.vals},own:{...d.own},ownOn:{...d.ownOn},override:{...d.override},hidden:d.hidden||[],extras:d.extras||[],approval:d.approval||0};go('counsel');});
  }
  formFields(lb,'ledger',fo,redraw);downloads(rh,()=>({title:'상담대장',h:header,r:matches().map(([d])=>header.map((_,j)=>d.row[j]||''))}),status);
  btn(rh,'새 상담일지',()=>{openLog=-1;st.counsel={};go('counsel');},'btn p');redraw();
@@ -231,7 +249,7 @@ function home(p){
  const search=add(tx,'div','srch'),inp=add(search,'input');inp.placeholder='찾을 업무 (예: 상담, 홍보, 평가 증빙)';inp.setAttribute('aria-label','업무 찾기');
  const ph=add(hero,'div','ph'),flow=add(ph,'ul');for(const s of ['01  모집·상담','02  수업·실습','03  수료·평가'])add(flow,'li','',s);
  const cols=add(w,'div','cols'),form=add(cols,'section','col'),quick=add(cols,'section','col'),ai=add(cols,'section','col');add(form,'h3','','업무 서식·프로젝트');add(quick,'h3','','업무 바로가기');add(ai,'h3','','AI 앱 활용법');
- const ol=add(form,'ul','ol');const hls=[...modes1,...modes2.map(([v,t])=>[v,t+' 프로젝트']),['forms','서식·파일 내려받기']];for(const [i,[v,t]] of hls.entries()){const li=add(ol,'li');li.dataset.find=t;add(li,'span','no',i+1);btn(li,t,()=>go(v),'tab nm');btn(li,'열기',()=>go(v),'ob');}
+ const ol=add(form,'ul','ol');const hls=[...modes1,...modes2.map(([v,t])=>[v,t+' 프로젝트']),['original','공식 원본 서식'],['forms','초안 서식·파일 내려받기']];for(const [i,[v,t]] of hls.entries()){const li=add(ol,'li');li.dataset.find=t;add(li,'span','no',i+1);btn(li,t,()=>go(v),'tab nm');btn(li,'열기',()=>go(v),'ob');}
  const qg=add(quick,'div','qg');for(const [v,label,sub,ic] of short){const b=btn(qg,'',()=>go(v),'q');b.dataset.find=label+' '+sub;if(ic==='fire'||ic==='heart'){const im=add(b,'img');im.alt='';im.src='assets/'+ic+'.svg';}else add(b,'span','',ic).style.fontSize='22px';add(b,'b','',label);add(b,'span','',sub);}
  const aw=add(ai,'div','hai');for(const [i,name] of appNames.entries()){const b=btn(aw,'',()=>location.assign(sourceBase+'app-help.html#'+sourceApps[i]),'');b.dataset.k=name;b.dataset.find=name+' '+appNotes[i];logo(b,name);add(b,'b','',name);if(i)add(b,'span','d',appNotes[i]);}
  notice(ai,'실명이나 연락처는 입력하지 않고 AI 초안은 직접 확인하세요.');
@@ -239,7 +257,7 @@ function home(p){
 }
 function render(){
  if(sourcePages[active()]){location.replace(sourceBase+sourcePages[active()]);return;}
- const v=known.includes(active())?active():'home',root=$('#app'),nav=$('#nav');root.replaceChildren();nav.replaceChildren();for(const [id,label] of main){const b=btn(nav,label,()=>go(id),'tab'+(group(v)===id?' on':''));if(group(v)===id)b.setAttribute('aria-current','page');}
- if(v==='home')home(root);else if(v==='ledger')ledger(root);else if(modes1.some(a=>a[0]===v))form(v,root);else if(modes2.some(a=>a[0]===v))project(v,root);else if(v==='audit')audit(root);else if(v==='apps')apps(root);else if(v==='forms')forms(root);else generator(v,root);
+ const v=['donor','month'].includes(active())?'home':known.includes(active())?active():'home',root=$('#app'),nav=$('#nav');root.replaceChildren();nav.replaceChildren();for(const [id,label] of main){const b=btn(nav,label,()=>go(id),'tab'+(group(v)===id?' on':''));if(group(v)===id)b.setAttribute('aria-current','page');}
+ if(v==='home')home(root);else if(v==='ledger')ledger(root);else if(modes1.some(a=>a[0]===v))form(v,root);else if(modes2.some(a=>a[0]===v))project(v,root);else if(v==='audit')audit(root);else if(v==='apps')apps(root);else if(v==='forms')forms(root);else if(v==='original'){intro(root,'공식 원본 서식','보건복지부 지침에 첨부된 원본입니다. 교육원에서 따로 쓰는 양식과 구분합니다.');const n=add(root,'div');window.CareOriginalForms?.mount(n);if(!window.CareOriginalForms)refList(n);}else if(commModes[v]){tabs(root,[['promo','모집 안내'],['exam','시험 안내'],['alumni','문자·취업 안내'],['generator','맞춤형 프롬프트 생성기']],({recruit:'promo',exam:'exam',alumni:'alumni',visual:'generator'})[commModes[v]]);window.CareComms?.render(add(root,'div'),commModes[v]);}else generator(v,root);
 }
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render();});render();
