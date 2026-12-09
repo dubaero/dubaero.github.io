@@ -4,13 +4,16 @@ const node=(tag,c,t)=>{const e=document.createElement(tag);if(c)e.className=c;if
 const add=(p,tag,c,t)=>{const a=node(tag,c,t);p.append(a);return a;};
 const btn=(p,t,fn,c='btn')=>{const b=add(p,'button',c,t);b.type='button';b.onclick=fn;return b;};
 const url=(p,label,href,cl='ref')=>{const a=add(p,'a',cl,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
-const go=(v)=>{if(location.hash==='#'+v)render();else location.hash=v;};
+const sourceBase='/shinmasan/reference/';
+const sourcePages={msg:'index.html#msg',promo:'index.html#promo',donor:'index.html#donor',month:'index.html#month',studio:'index.html#room',vent:'mind/#vent',mind:'mind/#heart',generator:'index.html#gen',artwork:'proj/?v=20261201-80#pr',photo:'index.html#photo',apps:'app-help.html#guide'};
+const sourceApps=['guide','gpt','gem','cla','canva','desktop'];
+const go=(v)=>{if(sourcePages[v]){location.assign(sourceBase+sourcePages[v]);return;}if(location.hash==='#'+v)render();else location.hash=v;};
 const active=()=>location.hash.slice(1)||'home';
 let st={},book=[],openLog=-1;
 try{book=JSON.parse(localStorage.getItem('edu-fictitious-counsel-v1')||'[]');if(!Array.isArray(book))book=[];}catch{book=[];}
-const known=['home','log','counsel','ledger','plan','report','business','results','evaluation','audit','apps','forms',...Object.keys(EXTRA)];
+const known=['home','log','counsel','ledger','fieldwork','plan','report','business','results','evaluation','audit','apps','forms',...Object.keys(EXTRA)];
 const main=[['home','홈'],['log','일반 서식'],['business','업무 프로젝트'],['audit','평가 대비'],['apps','AI 앱 활용법']];
-const modes1=[['log','교육 운영일지'],['counsel','상담일지'],['ledger','상담대장'],['plan','기수별 교육계획서'],['report','교육 결과보고서']];
+const modes1=[['log','교육 운영일지'],['counsel','상담일지'],['ledger','상담대장'],['fieldwork','현장실습일지'],['plan','기수별 교육계획서'],['report','교육 결과보고서']];
 const modes2=[['business','사업계획서'],['results','교육 결과보고서'],['evaluation','평가보고서·평가 자료']];
 const short=[['msg','문자·소통','개강·보강·실습 안내','✉'],['promo','홍보·안내','수강생 모집·문자·SNS','▤'],['donor','후원 관리','협력기관·장학 감사','♡'],['log','계획·일지','교육·상담 기록','▤'],['month','이달의 추천','개강·실습·시험 일정','▦'],['studio','프롬프트 디자인실','교육원 디자인 요청문','✦'],['vent','빡침 번역기','상담 답변을 정중하게','fire'],['mind','마음챙김','나를 위한 쉬어 가기','heart'],['generator','맞춤형 프롬프트 생성기','선택형 업무 요청문','✦'],['artwork','홍보물 자동 생성기','모집 포스터·홍보 이미지','▧'],['photo','사진·카드뉴스 생성기','사진으로 만드는 홍보','▧'],['audit','평가 대비','증빙·확인할 항목','▤']];
 const appNames=['AI 맞춤 설정 가이드','ChatGPT','제미나이','Claude','Canva','데스크톱 앱'];
@@ -51,17 +54,29 @@ function val(v,i){
 }
 const need='[확인 필요]';
 const valueOr=(v)=>v||need;
-const say=(s)=>s.replace(/[\s.。]+$/,'');
+const quoteDetail=(label,s)=>s?label+'에 관해 직접 입력한 내용: '+s:'';
+const choiceText=(v,i,dict,label)=>{
+ const a=read(v,'vals',{})[i], own=read(v,'ownOn',{})[i]?read(v,'own',{})[i]?.trim():'';
+ return [...(Array.isArray(a)?a.map(x=>dict[x]).filter(Boolean):[]),quoteDetail(label,own)].filter(Boolean).join('\n');
+};
+const pairValue=(a,b)=>[a,b].filter(Boolean).join(' / ');
 function docRows(v){
  const z=(i)=>val(v,i), get=(i)=>valueOr(z(i));
  if(v==='log'){
-  let body=z(5)||(z(3)&&z(4)?say(z(3))+'을 주제로 '+say(z(4))+'을 진행함.':'');
-  return [['교육일 / 기수',get(0)+' / '+get(1)],['수업 유형 / 주제',get(2)+' / '+get(3)],['진행 방법',get(4)],['실제 진행',valueOr(body)],['질문·보완',get(6)],['다음 조치',get(7)],['작성 담당',get(8)],['출결 원본·서명','담당자 원본 확인 · 자동 작성하지 않음']];
+  const topic=choiceText(v,3,EDU_TEXT.logTopics,'수업 주제'), method=choiceText(v,4,EDU_TEXT.logMethods,'진행 방법');
+  const body=z(5)||[topic,method].filter(Boolean).join('\n');
+  return [['교육일 / 기수',pairValue(z(0),z(1))],['수업 유형 / 주제',pairValue(z(2),z(3))],['진행 방법',method],['실제 진행 초안',body],['질문·보완',z(6)],['다음 조치',z(7)],['작성 담당',z(8)],['출결 원본·서명','']];
  }
  if(v==='counsel'){
-  const issue=z(11)||(z(4)?say(z(4))+' 관련 문의를 받음.':''), action=z(12)||(z(5)?'선택한 안내·조치: '+z(5):'');
-  const next=[z(9),z(10),z(8)].filter(Boolean).join(' / ');
-  return [['상담일 / 기수·대상',get(0)+' / '+get(1)],['대상 구분 / 상담 방법',get(2)+' / '+get(3)],['문의 내용',valueOr(issue)],['안내·조치',valueOr(action)],['실제 상담 메모',get(7)],['진행 상태',get(6)],['후속 조치',valueOr(next)],['담당·확인',get(10)+' / 서명은 원본에서 직접 확인']];
+  const issue=z(11)||choiceText(v,4,EDU_TEXT.counselQuestions,'문의');
+  const action=z(12)||choiceText(v,5,EDU_TEXT.counselActions,'안내·조치');
+  const next=z(8)||EDU_TEXT.counselFollow[z(6)]||'';
+  return [['상담일 / 기수·대상',pairValue(z(0),z(1))],['대상 구분 / 상담 방법',pairValue(z(2),z(3))],['문의 내용',issue],['안내·조치',action],['실제 상담 메모',z(7)],['진행 상태',z(6)],['후속 조치',next],['다음 확인일',z(9)],['담당',z(10)]];
+ }
+ if(v==='fieldwork'){
+  const activity=z(7)||choiceText(v,5,EDU_TEXT.fieldTopics,'실습 활동');
+  const feedback=choiceText(v,6,EDU_TEXT.fieldFeedback,'지도·피드백');
+  return [['실습일 / 기수·교육생',pairValue(z(0),z(1))],['실습기관·장소',z(2)],['실제 실습시간',z(3)],['실습 형태',z(4)],['실제 활동·관찰 초안',activity],['지도·피드백 초안',feedback],['지도자·담당',z(8)],['후속 조치',z(9)],['증빙 위치',z(10)],['출결·평가점수·서명','']];
  }
  return DATA[v].fields.map((x,i)=>[x.label,get(i)]);
 }
@@ -69,7 +84,7 @@ function table(p,headers,rows,pair=false,edit=null){
  const w=add(p,'div','scrolltable'),t=add(w,'table',pair?'pair':'wide'),head=add(t,'thead'),hr=add(head,'tr');headers.forEach(h=>add(hr,'th','',h).scope='col');
  const body=add(t,'tbody');for(let i=0;i<rows.length;i++){
   const r=add(body,'tr');rows[i].forEach((v,j)=>{
-   const c=add(r,pair&&j===0?'th':'td');if(pair&&j===0)c.scope='row';
+   const c=add(r,pair&&j===0?'th':'td');if(pair&&j===0)c.scope='row';else c.style.whiteSpace='pre-wrap';
    if(edit&&j===1){const ta=add(c,'textarea');ta.rows=2;ta.value=v;ta.setAttribute('aria-label',rows[i][0]+' 수정');ta.oninput=()=>edit(i,ta.value);}
    else if(pair&&j===1&&i>=2&&v!==need){c.classList.add('changed');add(c,'mark','',v);}else c.textContent=v;
   });
@@ -78,17 +93,17 @@ function table(p,headers,rows,pair=false,edit=null){
 }
 function dl(blob,name){const a=node('a');const object=URL.createObjectURL(blob);a.href=object;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),20000);}
 function downloads(p,doc,status){
- for(const [k,n] of [['hwpx','한글(HWPX)'],['pdf','PDF'],['docx','워드(DOCX)']])btn(p,n+' 내려받기',async()=>{
+ for(const [k,n,short,color] of [['hwpx','한글(HWPX)','한','#168477'],['pdf','PDF','PDF','#B4303D'],['docx','워드(DOCX)','W','#20539C']]){const b=btn(p,'',async()=>{
   try{const {title,h,r}=doc();if(!r.length){status.textContent='내려받을 기록이 없습니다.';return;}const blob=k==='hwpx'?nativeHwp(title,h,r):k==='docx'?nativeWord(title,h,r):await nativePdf(title,h,r);dl(blob,title+'.'+k);status.textContent=n+' 파일을 준비했습니다.';}
   catch(e){status.textContent='파일을 만들지 못했습니다. 다시 시도해 주세요.';console.warn(e);}
- },'btn download');
+ },'btn download');const icon=add(b,'span','download-format',short);icon.setAttribute('aria-hidden','true');icon.style.cssText='display:inline-grid;place-items:center;box-sizing:border-box;min-width:23px;min-height:20px;padding:1px 3px;margin-right:4px;border-radius:3px;color:white;font-size:10px;font-weight:800;background:'+color;add(b,'span','',n+' 내려받기');}
 }
 const saveBook=()=>{try{localStorage.setItem('edu-fictitious-counsel-v1',JSON.stringify(book));return true;}catch{return false;}};
 function form(v,p){
  const d=DATA[v];intro(p,d.title,'프로젝트를 만들지 않아도 작성할 수 있습니다. 왼쪽 선택과 입력을 오른쪽에서 확인하세요.');
- tabs(p,modes1,v);if(v==='report')btn(p,'지침과 자료로 결과보고서 검토하기',()=>go('results'),'tab');
+ tabs(p,modes1,v);if(v==='counsel'||v==='log'||v==='fieldwork')notice(p,'선택한 항목을 문장으로 정리합니다. 실제 진행·안내와 다른 표현은 수정하고, 미확인 날짜·인원·서명은 추가하지 마세요. 현장실습 평가점수와 서명은 실제 실습지도자가 원본에 직접 기입합니다.');if(v==='report')btn(p,'지침과 자료로 결과보고서 검토하기',()=>go('results'),'tab');
  const {lh,rh,lb,rb,status}=panes(p,'항목 선택·직접 입력','미리보기');
- const redraw=()=>{rb.replaceChildren();const c=add(rb,'div','paper');add(c,'h3','',d.title);add(c,'p','tag','교육용 서식 · 실제 원본을 확인하세요');table(c,['항목','내용'],rows(),true,editMode?(i,value)=>{patch(v,'override',{...read(v,'override',{}),[i]:value});}:null);};
+ const redraw=()=>{rb.replaceChildren();const c=add(rb,'div','paper');add(c,'h3','',d.title);add(c,'p','tag','교육원 실무용 초안 · 기관 원본 서식 및 사실과 대조하세요');table(c,['항목','내용'],rows(),true,editMode?(i,value)=>{patch(v,'override',{...read(v,'override',{}),[i]:value});}:null);};
  const rows=()=>docRows(v).map(([k,x],i)=>[k,read(v,'override',{})[i]??x]);
  let editMode=false;const tick=()=>{if(!editMode)redraw();};
  btn(lh,'가상 예시',()=>{patch(v,'vals',Object.fromEntries(d.sample.map((x,i)=>[i,x])));patch(v,'own',{});patch(v,'ownOn',{});patch(v,'override',{});render();},'btn');
@@ -99,7 +114,7 @@ function form(v,p){
  downloads(rh,()=>({title:d.title,h:['항목','내용'],r:rows()}),status);
  if(v==='counsel')btn(rh,'검토 후 대장에 저장',()=>{
   const key=val(v,1);if(!key){status.textContent='기수·상담 대상을 가상 이름으로 먼저 입력하세요.';return;}
-  const record={id:openLog>=0?book[openLog]?.id:Date.now(),r:rows(),vals:{...read(v,'vals',{})},own:{...read(v,'own',{})},ownOn:{...read(v,'ownOn',{})},override:{...read(v,'override',{})},row:[val(v,0),key,val(v,4),rows()[3][1],val(v,6),val(v,9),val(v,10)]};if(openLog>=0)book[openLog]=record;else{book.unshift(record);openLog=0;}status.textContent=saveBook()?'이 기기 상담대장에 저장했습니다.':'현재 탭에만 저장했습니다. 브라우저 저장소를 사용할 수 없습니다.';
+  const rowMap=Object.fromEntries(rows());const record={id:openLog>=0?book[openLog]?.id:Date.now(),r:rows(),vals:{...read(v,'vals',{})},own:{...read(v,'own',{})},ownOn:{...read(v,'ownOn',{})},override:{...read(v,'override',{})},row:[val(v,0),key,val(v,4),rowMap['안내·조치']||'',rowMap['진행 상태']||'',rowMap['다음 확인일']||'',rowMap['담당']||'',rowMap['문의 내용']||'',rowMap['후속 조치']||'']};if(openLog>=0)book[openLog]=record;else{book.unshift(record);openLog=0;}status.textContent=saveBook()?'이 기기 상담대장에 저장했습니다.':'현재 탭에만 저장했습니다. 브라우저 저장소를 사용할 수 없습니다.';
  },'btn p');
  redraw();
 }
@@ -107,14 +122,14 @@ function ledger(p){
  intro(p,'상담대장','검토 후 저장한 상담일지만 반영합니다. 이 기기에만 저장하므로 실제 개인정보는 사용하지 마세요.');tabs(p,modes1,'ledger');
  const {rh,lb,rb,status}=panes(p,'찾기·필터','상담대장');
  const fo=[T('대상·기수·문의 검색','예: A기, 현장실습'),T('시작일','','date'),T('종료일','','date'),F('진행 상태','안내 완료','회신 대기','재확인 예정','담당자 전달')];
- const header=['상담일','기수·대상','문의 유형','안내 요약','진행 상태','다음 확인일','담당'];
+ const header=['상담일','기수·대상','문의 유형','안내 요약','진행 상태','다음 확인일','담당','문의 상세','후속 조치'];
  const matches=()=>book.map((d,i)=>[d,i]).filter(([d])=>d.row.join(' ').toLowerCase().includes(val('ledger',0).toLowerCase())&&(!val('ledger',1)||d.row[0]>=val('ledger',1))&&(!val('ledger',2)||d.row[0]<=val('ledger',2))&&(!val('ledger',3)||d.row[4]===val('ledger',3)));
  function redraw(){rb.replaceChildren();const c=add(rb,'div','paper'),m=matches();
   if(!m.length){notice(c,'표시할 기록이 없어요. 상담일지에서 가상 예시를 불러온 뒤 검토하고 저장하세요.');return;}
-  table(c,header,m.map(([d])=>d.row.map(valueOr)));
+  table(c,header,m.map(([d])=>header.map((_,j)=>d.row[j]||'')));
   const w=add(c,'div','tabs');for(const [d,i] of m)btn(w,d.row[1]+' 일지 열기',()=>{openLog=i;st.counsel={vals:{...d.vals},own:{...d.own},ownOn:{...d.ownOn},override:{...d.override}};go('counsel');});
  }
- formFields(lb,'ledger',fo,redraw);downloads(rh,()=>({title:'상담대장',h:header,r:matches().map(([d])=>d.row.map(valueOr))}),status);
+ formFields(lb,'ledger',fo,redraw);downloads(rh,()=>({title:'상담대장',h:header,r:matches().map(([d])=>header.map((_,j)=>d.row[j]||''))}),status);
  btn(rh,'새 상담일지',()=>{openLog=-1;st.counsel={};go('counsel');},'btn p');redraw();
 }
 function refList(p){const u=add(p,'ul','sources');for(const [t,h,desc] of SOURCES){const li=add(u,'li','ref');url(li,t,h);add(li,'span','',' · '+desc);}}
@@ -153,6 +168,14 @@ const checks={
  '수료·자격':['수료자 명부','개정된 교육수료증명서','수료 기준 확인 기록'],
  '상담·개선':['상담·민원 관리 내역','개선 조치와 담당·확인일','다음 기수 적용 기록']
 };
+const evidenceStep={
+ '지정·운영':'지정서·변경 자료의 발급기관, 적용 시점, 기수 대상이 점검 요청 범위와 일치하는지 확인합니다.',
+ '강사·시설':'강사 자격 증빙과 배정표를 짝지어 대조하고, 변경된 배정과 시설 점검 자료를 구분합니다.',
+ '교육·출결':'해당 차시의 운영일지, 시간표, 원출결을 대조하고 보강이 있었으면 실제 시행기록을 확인합니다.',
+ '현장실습':'실습기관별 배치와 실제 출결을 대조하고, 지도자 확인·실습확인서 원본의 존재 여부를 확인합니다.',
+ '수료·자격':'교육기록과 실습이 확인된 근거를 대조하고, 수료 서류가 적용 양식과 일치하는지 검토합니다.',
+ '상담·개선':'교육생 식별정보를 가린 상담 기록과 후속 조치 근거를 비교하고, 완료를 확인할 자료를 지정합니다.'
+};
 function audit(p){
  intro(p,'평가·지도점검 대비','기관 자체점검과 관할 지자체 지도·점검, 직업훈련기관 평가는 적용 근거가 다릅니다.');
  btn(p,'지침으로 평가보고서 프로젝트 열기',()=>go('evaluation'),'tab');
@@ -160,12 +183,13 @@ function audit(p){
  const defs=[F('구분','교육기관 지도·점검','직업훈련기관 평가','기관 자체점검'),T('기수·기간','예: 가상 A기'),F('점검 항목',...Object.keys(checks))];const header=['증빙 후보','증빙 위치','상태','다음 조치'];
  const box=read('audit','checks',{});
  const type=()=>checks[val('audit',2)]?val('audit',2):'현장실습';
- const entries=()=>(checks[type()]||[]).map(n=>[n,...(box[n]||['','미확인',''])]);
+ const evidenceAction=(name,state)=>!state?'':state==='누락'?'누락된 '+name+'의 원본 또는 대체 근거를 담당자에게 확인합니다. '+evidenceStep[type()]:state==='원본 대조 완료'?'재점검이 필요할 때 대조한 원본의 위치와 확인 근거를 사용합니다.':evidenceStep[type()];
+ const entries=()=>(checks[type()]||[]).map(n=>{const [loc,state,manual]=box[n]||['','',''];return [n,loc,state,manual||evidenceAction(n,state)];});
  function redraw(){rb.replaceChildren();const c=add(rb,'div','paper');add(c,'h3','',(val('audit',0)||'검토 대상 선택 전')+' · '+type());add(c,'p','tag','참고 후보 · 실제 제출물은 해당 공문과 대조');
  const w=add(c,'div','scrolltable'),t=add(w,'table','wide'),head=add(t,'thead'),h=add(head,'tr');header.forEach(x=>add(h,'th','',x));const b=add(t,'tbody');for(const [n,loc,state,action] of entries()){
-  const row=add(b,'tr');add(row,'td','',n);const i=add(add(row,'td','forminput full'),'input');i.value=loc;i.setAttribute('aria-label',n+' 증빙 위치');const se=add(add(row,'td','forminput full'),'select');se.setAttribute('aria-label',n+' 상태');for(const s of ['미확인','보유·원본 확인 필요','누락','원본 대조 완료']){const o=add(se,'option','',s);o.value=s;}se.value=state;const j=add(add(row,'td','forminput full'),'input');j.value=action;j.setAttribute('aria-label',n+' 다음 조치');const store=()=>{box[n]=[i.value,se.value,j.value];};i.oninput=store;j.oninput=store;se.onchange=store;
+  const row=add(b,'tr');add(row,'td','',n);const i=add(add(row,'td','forminput full'),'input');i.value=loc;i.setAttribute('aria-label',n+' 증빙 위치');const se=add(add(row,'td','forminput full'),'select');se.setAttribute('aria-label',n+' 상태');for(const s of ['','미확인','보유·원본 확인 필요','누락','원본 대조 완료']){const o=add(se,'option','',s||'상태 선택');o.value=s;}se.value=state;const j=add(add(row,'td','forminput full'),'input');j.value=action;j.setAttribute('aria-label',n+' 다음 조치');let manual=box[n]?.[2]||'';const save=()=>{box[n]=[i.value,se.value,manual];};i.oninput=save;j.oninput=()=>{manual=j.value;save();};se.onchange=()=>{save();j.value=manual||evidenceAction(n,se.value);};
  }notice(c,'파일명이 있다고 확인 완료로 처리하지 않습니다. 공문이 없으면 공식 제출 목록으로 보지 마세요.');}
- formFields(lb,'audit',defs,redraw);refList(lb);downloads(rh,()=>({title:(val('audit',1)||'교육원')+' '+type()+' 증빙 점검표',h:header,r:entries().map(row=>row.map(valueOr))}),status);redraw();
+ formFields(lb,'audit',defs,redraw);refList(lb);downloads(rh,()=>({title:(val('audit',1)||'교육원')+' '+type()+' 증빙 점검표',h:header,r:entries()}),status);redraw();
 }
 function generator(v,p){
  const x=EXTRA[v];intro(p,x.title,'선택하거나 빨간 기타 입력을 누르면 오른쪽 요청문이 바뀝니다.');
@@ -196,9 +220,9 @@ function forms(p){
  intro(p,'서식·다운로드','아래 파일은 실습용 예시입니다. 실제 기관 원본은 별도로 등록·대조가 필요합니다.');
  const {rh,lb,rb,status}=panes(p,'서식과 출처','예시 내려받기');
  let curr='log';
- const choices=[...modes1.filter(r=>r[0]!=='ledger'),...modes2];
- function view(){rb.replaceChildren();add(rb,'h3','',DATA[curr].title+' · 교육용 표');table(rb,['항목','내용'],model().r,true);}
- function model(){const x=DATA[curr];return {title:x.title+' 교육용 빈 서식',h:['항목','내용'],r:x.fields?x.fields.map(f=>[f.label,'']):[['적용 지침·버전',''],['기관 원본 서식',''],['실제 근거자료',''],['누락·확인 항목',''],['담당·확인일','']]};}
+ const choices=[...modes1,...modes2];
+ function view(){rb.replaceChildren();add(rb,'h3','',(DATA[curr]?.title||'상담대장')+' · 교육용 표');table(rb,['항목','내용'],model().r,true);}
+ function model(){const x=DATA[curr];if(curr==='ledger')return {title:'상담대장 교육용 빈 서식',h:['항목','내용'],r:['상담일','기수·대상','문의 요약','안내·조치','진행 상태','후속 조치','다음 확인일','담당'].map(label=>[label,''])};return {title:x.title+' 교육용 빈 서식',h:['항목','내용'],r:x.fields?x.fields.map(f=>[f.label,'']):[['적용 지침·버전',''],['기관 원본 서식',''],['실제 근거자료',''],['누락·확인 항목',''],['담당·확인일','']]};}
  for(const [k,l] of choices)btn(lb,l,()=>{curr=k;view();},'tab');notice(lb,'공식 서식은 공지 원문에서 받으세요. 아직 확인되지 않은 기관 양식은 대체하지 않습니다.');refList(lb);downloads(rh,model,status);view();
 }
 function home(p){
@@ -209,11 +233,12 @@ function home(p){
  const cols=add(w,'div','cols'),form=add(cols,'section','col'),quick=add(cols,'section','col'),ai=add(cols,'section','col');add(form,'h3','','업무 서식·프로젝트');add(quick,'h3','','업무 바로가기');add(ai,'h3','','AI 앱 활용법');
  const ol=add(form,'ul','ol');const hls=[...modes1,...modes2.map(([v,t])=>[v,t+' 프로젝트']),['forms','서식·파일 내려받기']];for(const [i,[v,t]] of hls.entries()){const li=add(ol,'li');li.dataset.find=t;add(li,'span','no',i+1);btn(li,t,()=>go(v),'tab nm');btn(li,'열기',()=>go(v),'ob');}
  const qg=add(quick,'div','qg');for(const [v,label,sub,ic] of short){const b=btn(qg,'',()=>go(v),'q');b.dataset.find=label+' '+sub;if(ic==='fire'||ic==='heart'){const im=add(b,'img');im.alt='';im.src='assets/'+ic+'.svg';}else add(b,'span','',ic).style.fontSize='22px';add(b,'b','',label);add(b,'span','',sub);}
- const aw=add(ai,'div','hai');for(const [i,name] of appNames.entries()){const b=btn(aw,'',()=>go('apps'),'');b.dataset.k=name;b.dataset.find=name+' '+appNotes[i];logo(b,name);add(b,'b','',name);if(i)add(b,'span','d',appNotes[i]);}
+ const aw=add(ai,'div','hai');for(const [i,name] of appNames.entries()){const b=btn(aw,'',()=>location.assign(sourceBase+'app-help.html#'+sourceApps[i]),'');b.dataset.k=name;b.dataset.find=name+' '+appNotes[i];logo(b,name);add(b,'b','',name);if(i)add(b,'span','d',appNotes[i]);}
  notice(ai,'실명이나 연락처는 입력하지 않고 AI 초안은 직접 확인하세요.');
  inp.oninput=()=>{const q=inp.value.trim().toLowerCase();w.querySelectorAll('[data-find]').forEach(x=>x.classList.toggle('hide',!!q&&!x.dataset.find.toLowerCase().includes(q)));};
 }
 function render(){
+ if(sourcePages[active()]){location.replace(sourceBase+sourcePages[active()]);return;}
  const v=known.includes(active())?active():'home',root=$('#app'),nav=$('#nav');root.replaceChildren();nav.replaceChildren();for(const [id,label] of main){const b=btn(nav,label,()=>go(id),'tab'+(group(v)===id?' on':''));if(group(v)===id)b.setAttribute('aria-current','page');}
  if(v==='home')home(root);else if(v==='ledger')ledger(root);else if(modes1.some(a=>a[0]===v))form(v,root);else if(modes2.some(a=>a[0]===v))project(v,root);else if(v==='audit')audit(root);else if(v==='apps')apps(root);else if(v==='forms')forms(root);else generator(v,root);
 }
