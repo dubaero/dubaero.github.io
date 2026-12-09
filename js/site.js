@@ -130,7 +130,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
 (function(){
   /* 강의 추가: 맨 위에 한 줄 추가 (날짜, 상태, 기관, 교육, 강의 제목, 강의실 주소) */
   var LECTURES=[
-    {keep:true,card:true,date:'2026.12.12 신마산',st:'예정',org:'제일요양보호사교육원',edu:'AI 활용 업무역량강화교육 업무비서 웹앱 실습',link:''},
+    {keep:true,card:true,date:'2026.12.12 신마산',st:'예정',org:'제일요양보호사교육원',edu:'AI 활용 업무역량강화교육 업무비서 웹앱 실습',link:'/shinmasan/',code:'5667152d8a504558b131168a6b8ac131cfbcf05a0fba19cba6111d217d4daef1'},
     {img:'/img/lec-giheung.jpg',keep:true,card:true,date:'2026.12.02',st:'예정',org:'용인시기흥장애인복지관',edu:'반복 업무의 빠른 길 안내, 친절한 AI 비서',link:'/giheung/v2/',code:'f037893010a61f811555d791a220f2e0aa2b46125428c168b10d14b6abd27fca'},
     {date:'2026.12.07 ~ 12.17',st:'예정',org:'마산여성인력개발센터',edu:'AI&챗GPT 활용(기초) · 6회 과정',link:'/masan-course/',code:'8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'},
     {img:'/img/lec-masan-1120.jpg',keep:true,date:'2026.11.20',st:'완료',org:'마산여성새로일하기센터',edu:'취업팡팡 집단상담 · AI 맞춤형 입사지원서 완성',link:'/masan/',code:'43cce5d2f89e9987210baf8b16ac6b75916c5d081c442d51637f7009cea2e8b5',card:true},
@@ -275,8 +275,9 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   var OKD=90*24*60*60*1000;
   function roomOk(L){try{var t=+localStorage.getItem('room_ok:'+L.link);return !!(L.link&&t&&t>Date.now());}catch(e){return false;}}
   function rememberRoom(L){try{if(L&&L.link)localStorage.setItem('room_ok:'+L.link,String(Date.now()+OKD));}catch(e){}}
-  function goRoom(L){var w=null;try{w=window.open(L.link,'_blank');if(w)w.opener=null;}catch(err){}if(!w)window.location.href=L.link;}
+  function goRoom(L){if(L.link==='/shinmasan/'){window.location.assign(L.link);return;}var w=null;try{w=window.open(L.link,'_blank');if(w)w.opener=null;}catch(err){}if(!w)window.location.href=L.link;}
   function openGate(L){
+    if (L.link === '/shinmasan/' && localStorage.getItem('dubaero_owner') === '1') { goRoom(L); return; }
     if (L.link === '/masan-course/') { window.location.assign(L.link); return; }
     if (roomOk(L)) { goRoom(L); return; }
     if (localStorage.getItem('dubaero_owner') === '1' && L.link) {
@@ -301,7 +302,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     /* 소장님 마스터 비밀번호로도 영구 자동 인증 저장 */
     sha(v).then(function(h){
       if (MASTER.indexOf(h)>-1) { localStorage.setItem('dubaero_owner', '1'); var L0=cur; closeGate(); goRoom(L0); return; }
-      if(h===cur.code){rememberRoom(cur);var w=null;try{w=window.open(cur.link,'_blank');if(w)w.opener=null;}catch(err){}
+      if(h===cur.code){rememberRoom(cur);if(cur.link==='/shinmasan/'){var care=cur;closeGate();goRoom(care);return;}var w=null;try{w=window.open(cur.link,'_blank');if(w)w.opener=null;}catch(err){}
       if(w){gMsg.textContent='새 탭에서 강의 자료실을 열었어요.';return;}
       gMsg.textContent='확인됐어요. 아래 버튼을 눌러 자료실을 여세요.';var go=document.createElement('a');go.className='gate-go';go.href=cur.link;go.target='_blank';go.rel='noopener';go.textContent='강의 자료실 열기 →';gMsg.appendChild(document.createElement('br'));gMsg.appendChild(go);}
       else{gMsg.textContent='비밀번호가 맞지 않아요. 강의 때 안내받은 비밀번호를 넣어 주세요.';gIn.select();}
@@ -312,6 +313,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   renderOrgs();
   renderList();
   tellHome();
+  if(gate&&new URLSearchParams(location.search).get('room')==='shinmasan'){var careCard=LECTURES.find(function(L){return L.link==='/shinmasan/';});if(careCard)openGate(careCard);}
   /* 출강 목록: 구글 시트(웹에 게시)에서 읽어 오기. 못 읽으면 위 LECTURES 그대로 */
   var SHEET_CSV=['https://docs.google.com/spreadsheets/d/e/2PACX-1vRVPKseBiPo-tTQZneZZ_d7ljCCF4gHwLCzvNygNbjGLn91H3u4FHIdxYxERN2GxuYBL1oJ-K0QVCon/pub?output=csv'];
   function parseCSV(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=c;}if(f!==''||row.length){row.push(f);rows.push(row);}return rows;}
