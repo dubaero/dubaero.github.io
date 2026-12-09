@@ -6,7 +6,7 @@ const btn=(p,t,fn,c='btn')=>{const b=add(p,'button',c,t);b.type='button';b.oncli
 const url=(p,label,href,cl='ref')=>{const a=add(p,'a',cl,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
 const sourceBase='/shinmasan/reference/';
 const sourcePages={vent:'mind/#vent',mind:'mind/#heart',apps:'app-help.html#guide'};
-const quickModes={recruitSms:['recruit',1],examSite:['exam',3],followup:['alumni',4],jobs:['alumni',2],image:['visual',1],cardnews:['visual',2],poster:['visual',3],newsletter:['visual',6],handout:['visual',7],reference:['visual',8]};
+const quickModes={recruitSms:['recruit',1],examSite:['exam',0],followup:['alumni',4],jobs:['alumni',2],image:['visual',1],cardnews:['visual',2],poster:['visual',3],newsletter:['visual',6],handout:['visual',7],reference:['visual',8]};
 const commModes={msg:'alumni',promo:'recruit',exam:'exam',alumni:'alumni',generator:'visual',studio:'visual',artwork:'visual',photo:'visual',...Object.fromEntries(Object.entries(quickModes).map(([k,x])=>[k,x[0]]))};
 const sourceApps=['guide','gpt','gem','cla','canva','desktop'];
 const go=(v)=>{if(sourcePages[v]){location.assign(sourceBase+sourcePages[v]);return;}if(location.hash==='#'+v)render();else location.hash=v;};
@@ -261,7 +261,7 @@ function home(p){
  const cols=add(w,'div','cols');
  const col=(name,sub)=>{const c=add(cols,'section','col'),head=add(c,'h3','',name);if(sub)add(head,'small','',sub);return c;};
  const list=add(col('안내 문구','모집 · 시험 · 취업'),'ul','ol');list.id='hl';
- const instructions=[['promo','수강생 모집 안내'],['recruitSms','모집 홍보 문자'],['exam','자격시험 일정·접수'],['examSite','시험장 가는 길'],['alumni','수료 후 취업 안내'],['jobs','구인 정보 안내'],['followup','취업 여부 확인']];
+ const instructions=[['promo','수강생 모집 안내'],['recruitSms','모집 홍보 문자'],['exam','자격시험 일정·접수'],['alumni','수료 후 취업 안내'],['jobs','구인 정보 안내'],['followup','취업 여부 확인']];
  instructions.forEach(([id,label],i)=>{const li=add(list,'li');li.dataset.k=label;add(li,'span','no',i+1);btn(li,label,()=>go(id),'nm');const b=btn(li,'열기',()=>go(id),'ob');b.setAttribute('aria-label',label+' 열기');b.insertAdjacentHTML('afterbegin',coverSvg('pen',13));});
  const q=add(col('업무 바로가기'),'div','qg');q.id='hq';
  const shortcuts=[['promo','mega','모집 안내지'],['image','spark','홍보·모집 이미지'],['cardnews','doc','카드뉴스'],['poster','mega','포스터'],['newsletter','mail','소식지'],['handout','doc','안내지'],['reference','link','레퍼런스 따라 만들기'],['generator','spark','맞춤형 프롬프트 생성기'],['exam','cal','자격시험 안내'],['followup','cal','취업 여부 확인'],['vent','fire','빡침 번역기'],['mind','leaf','마음챙김']];

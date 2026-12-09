@@ -8,7 +8,7 @@ const categories=['일반반','국민내일배움카드반','사회복지사 자
 const categoryNotes=['요양보호사 자격 취득을 처음 준비하는 분 대상입니다.','국민내일배움카드 과정의 지원 자격과 본인부담금은 고용24 과정 상세와 교육원 안내를 확인해 주세요.','사회복지사 자격 보유자는 해당 교육과정의 대상 여부와 교육시간을 교육원에 확인해 주세요.','간호조무사 자격 보유자는 해당 교육과정의 대상 여부와 교육시간을 교육원에 확인해 주세요.','간호사 면허 보유자는 해당 교육과정의 대상 여부와 교육시간을 교육원에 확인해 주세요.','자격·경력에 따른 적용 과정과 증빙은 교육원에 먼저 확인해 주세요.'];
 const groups = {
  recruit:{title:'요양보호사 자격증반 모집 안내', modes:['모집 안내지','모집 홍보 문자'],intro:'과정과 안내 형식을 선택하면 모집 문구가 바로 채워집니다.'},
- exam:{title:'요양보호사 시험 안내',modes:['시험 일정','원서 접수 방법','시험 전날 안내','시험장 위치·가는 길'],intro:'국시원에서 확인한 일정과 장소를 입력하면 복사할 문자가 바로 완성됩니다.'},
+ exam:{title:'요양보호사 시험 안내',modes:['시험 일정','원서 접수 방법','시험 전날 안내'],intro:'국시원에서 확인한 일정과 장소를 입력하면 복사할 문자가 바로 완성됩니다.'},
  alumni:{title:'문자 소통 · 수료생 취업지원',modes:['재원생 공지','수료 직후 취업 안내','구인 정보 안내','수료 2개월 안부·취업 확인','수료 후 6개월 이내 취업 여부 확인','취업 후 자부담금 환급 신청 안내'],intro:'대상과 상황을 골라 바로 보낼 수 있는 문자 초안을 만듭니다.'},
  visual:{title:'맞춤형 프롬프트 생성기',modes:['모집 안내','홍보 이미지','카드뉴스','포스터','인포그래픽','인포티콘','소식지','안내지','레퍼런스 따라 만들기'],intro:'교육원 업무에 맞는 홍보물의 제작 프롬프트를 만듭니다.'}
 };
@@ -28,15 +28,15 @@ const layouts={
 };
 const fields={
  contact:['교육원 문의처','예: 실제 대표 전화'], period:['모집 기간','시작일 ~ 마감일'], start:['교육 기간·개강일','예: 개강일과 수업기간'], place:['교육 장소','확인된 장소'], apply:['신청 방법','예: 전화 상담 후 방문'], deadline:['회신·신청 기한','확인된 날짜와 시간'],
- date:['시험 일시·입실 시각','응시표 기준 날짜·시간'], center:['시험센터·주소','응시표 기준 시험장'], way:['교통·집결 안내','예: 정류장·주차·집결 위치'], gear:['준비 사항','확인된 신분증 등'], job:['채용기관·모집직무','확인된 기관명·직무'], region:['근무지·근무조건','예: 지역·시간·형태'], link:['지원 방법·공고 링크','기관 연락처 또는 공고 주소'], notice:['공지할 내용','예: 교육 일정이 변경됐습니다'], optional:['기타 직접 입력','확인된 내용만 덧붙이세요']
+ date:['시험 일시·입실 시각','응시표 기준 날짜·시간'], center:['시험장 장소(시험장명·주소)','응시표에 적힌 시험장명과 주소'], way:['교통·집결 안내','예: 정류장·주차·집결 위치'], gear:['준비 사항','확인된 신분증 등'], job:['채용기관·모집직무','확인된 기관명·직무'], region:['근무지·근무조건','예: 지역·시간·형태'], link:['지원 방법·공고 링크','기관 연락처 또는 공고 주소'], notice:['공지할 내용','예: 교육 일정이 변경됐습니다'], optional:['기타 직접 입력','확인된 내용만 덧붙이세요']
 };
 const fieldsets={
  recruit:()=>['period','start','place','apply','contact','optional'],
- exam:(i)=>[['date','center','contact','optional'],['deadline','contact','optional'],['date','center','gear','contact','optional'],['date','center','way','contact','optional']][i],
+ exam:(i)=>[['date','center','way','contact','optional'],['deadline','contact','optional'],['date','center','gear','way','contact','optional']][i],
  alumni:(i)=>[['notice','deadline','contact','optional'],['deadline','contact','optional'],['job','region','deadline','link','contact','optional'],['deadline','contact','optional'],['deadline','contact','optional'],['deadline','contact','optional']][i],
  visual:(i,s)=> i===0||s.topic===topics[0]?['period','start','place','apply','contact','optional']:s.topic===topics[1]?['date','center','way','contact','optional']:s.topic===topics[3]?['job','region','link','contact','optional']:['notice','contact','optional']
 };
-const essentials={recruit:['period','start','apply','contact'],exam:[['date','center'],['deadline'],['date','center'],['center','way']],alumni:[['notice'],[],['job','link'],[],[],[]],visual:[]};
+const essentials={recruit:['period','start','apply','contact'],exam:[['date','center'],['deadline'],['date','center']],alumni:[['notice'],[],['job','link'],[],[],[]],visual:[]};
 const create=(tag, cls, txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el;};
 const add=(p,tag,cls,txt)=>p.appendChild(create(tag,cls,txt));
 const get=(s,k)=>String(s.fields[k]||'').trim();
@@ -58,10 +58,9 @@ function output(section,s){
       : [header(s,'요양보호사 자격증반 모집'),greet(s),actualCat(s)+' 수강생을 모집합니다.',notes,...basics,extra];
   } else if(section==='exam'){
     const msg=[
-      [needed(s,'date'),needed(s,'center'),'본인의 시험일과 입실 시각은 국시원 응시표에서 확인해 주세요.'],
+      [needed(s,'date'),needed(s,'center'),line(s,'way'),'본인의 시험일과 입실 시각은 국시원 응시표에서 확인해 주세요.'],
       [needed(s,'deadline'),'국시원 상시시험 홈페이지 → 응시원서 접수 → 시험일자·장소 선택 → 응시수수료 결제 → 응시표 확인 순서입니다.','접수: '+examUrl],
-      [needed(s,'date'),needed(s,'center'),line(s,'gear'),'출발 전에 응시표와 국시원 공지에서 입실 시각과 지참물을 다시 확인해 주세요.'],
-      [line(s,'date'),needed(s,'center'),needed(s,'way'),'응시표의 시험센터명과 주소를 확인한 후 출발해 주세요.']
+      [needed(s,'date'),needed(s,'center'),line(s,'gear'),line(s,'way'),'출발 전에 응시표와 국시원 공지에서 입실 시각과 지참물을 다시 확인해 주세요.']
     ][s.mode];
     lines=[header(s,'요양보호사 국가시험 '+mode),greet(s),...msg,contact,extra];
   } else if(section==='alumni'){
@@ -101,6 +100,8 @@ function render(host,section,config={}){
   const def=groups[section];if(!host||!def)return;
   const anime={mode:0,category:categories[0],categoryCustom:'',sourceCourse:'',topic:topics[0],topicCustom:'',audience:visualTargets[0],audienceCustom:'',voice:voices[0],fields:Object.create(null)};
   let lastNews=null;
+  const jobState={url:'',text:'',message:'',busy:false,run:0,applied:Object.create(null)};
+  const validMode=(mode)=>Number.isInteger(mode)&&mode>=0&&mode<def.modes.length?mode:0;
   function fillNews(s,resetMode=true){
     if(!s)return;
     // Drop untouched values from the preceding source, but keep manual changes.
@@ -112,9 +113,9 @@ function render(host,section,config={}){
     if(s.found.course){const v=s.found.course;const index=/내일배움|국민내일/u.test(v)?1:/사회복지사/u.test(v)?2:/간호조무사/u.test(v)?3:/간호사/u.test(v)?4:/일반|신규/u.test(v)?0:5;anime.category=categories[index];anime.categoryCustom=index===5?v:'';}
     if(s.found.aud){anime.audience=visualTargets.at(-1);anime.audienceCustom=s.found.aud;}
     if(section==='visual'){anime.topic=s.kind==='exam'?topics[1]:s.kind==='alumni'?(s.mode===5?topics[4]:topics[3]):s.kind==='recruit'?topics[0]:topics.at(-1);if(anime.topic===topics.at(-1)&&s.found.notice)anime.topicCustom=s.found.notice;if(s.kind!=='recruit'&&anime.mode===0&&config.mode===undefined)anime.mode=1;}
-    else if(resetMode&&s.kind===section&&config.mode===undefined)anime.mode=s.mode;
+    else if(resetMode&&s.kind===section&&config.mode===undefined)anime.mode=validMode(s.mode);
   }
-  if(config.mode!==undefined)anime.mode=config.mode;
+  if(config.mode!==undefined)anime.mode=validMode(config.mode);
   fillNews(window.CareNews?.get());
   const wrapper=create('div','cc-wrap');
   host.replaceChildren(wrapper);
@@ -211,6 +212,82 @@ function render(host,section,config={}){
       if(k==='optional'||k==='notice')voiceFor(row,e);
     }
   }
+  function jobSource(p){
+    const box=add(p,'fieldset','cc-options cc-job-source');
+    add(box,'legend','','채용공고 첨부');
+    add(box,'p','cc-line-tip','사진은 이 기기에서 글자를 읽어요. 링크에서 읽지 못하면, 캡처 사진이나 공고 글을 붙여넣어 주세요.');
+    const linkLabel=add(box,'label','cc-job-label','공개 공고 링크');
+    const url=add(box,'input','cc-input');url.id='cc-job-url';linkLabel.htmlFor=url.id;
+    url.type='url';url.inputMode='url';url.placeholder='https://…';url.value=jobState.url;url.autocomplete='off';
+    url.oninput=()=>{jobState.url=url.value;};
+    const actions=add(box,'div','cc-chip-row');
+    const read=add(actions,'button','cc-chip','링크 읽기');read.type='button';
+    const photoLabel=add(box,'label','cc-job-label','공고 사진 선택');
+    const photo=add(box,'input','cc-job-file');photo.id='cc-job-photo';photoLabel.htmlFor=photo.id;
+    photo.type='file';photo.accept='image/png,image/jpeg,image/webp';
+    const raw=add(box,'details','cc-job-raw');add(raw,'summary','','읽은 글 확인 / 공고 글 붙여넣기');
+    raw.open=Boolean(jobState.text);
+    const rawText=add(raw,'textarea','cc-input');rawText.setAttribute('aria-label','공고 글');rawText.rows=4;rawText.maxLength=20000;rawText.value=jobState.text;rawText.placeholder='직접 붙여넣으려면 기관명, 직무, 장소, 마감일이 보이는 내용을 넣으세요.';
+    rawText.oninput=()=>{jobState.text=rawText.value;};
+    const use=add(raw,'button','cc-chip','공고 글 반영');use.type='button';
+    const info=add(box,'p','cc-job-status',jobState.message);info.setAttribute('role','status');info.setAttribute('aria-live','polite');
+    const enabled=()=>{read.disabled=photo.disabled=use.disabled=jobState.busy;};
+    const say=(message)=>{jobState.message=message;if(box.isConnected)info.textContent=message;};
+    const active=()=>anime.mode===2&&wrapper.isConnected;
+    const validUrl=(value)=>{try{const u=new URL(value.trim());return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
+    function apply(text,sourceUrl){
+      const found=window.CareJobReader.parse(text,sourceUrl);
+      for(const [key,value] of Object.entries(jobState.applied)){
+        if(!found[key]&&get(anime,key)===value){delete anime.fields[key];delete jobState.applied[key];}
+      }
+      let count=0;
+      for(const key of ['job','region','deadline','link']){
+        const value=found[key];if(!value)continue;
+        if(!get(anime,key)||get(anime,key)===jobState.applied[key]){
+          anime.fields[key]=value;jobState.applied[key]=value;count++;
+        }
+      }
+      return count;
+    }
+    function redraw(){
+      if(!active())return;
+      const interacted=box.contains(document.activeElement);
+      renderControls();refresh();
+      if(interacted){const status=left.querySelector('.cc-job-status');if(status){status.tabIndex=-1;status.focus({preventScroll:true});}}
+    }
+    async function run(kind,file){
+      if(jobState.busy)return;
+      const reader=window.CareJobReader;
+      if(!reader){say('읽기 기능을 불러오지 못했어요. 아래 안내 정보 칸에 직접 입력해 주세요.');return;}
+      const urlValue=kind==='link'?validUrl(jobState.url):'';
+      if(kind==='link'&&!urlValue){say('https://로 시작하는 공개 공고 링크를 입력해 주세요.');return;}
+      const id=++jobState.run;
+      jobState.busy=true;enabled();
+      say(kind==='photo'?'사진의 글자를 읽고 있어요.':'공개 링크에서 공고를 확인하고 있어요.');
+      try{
+        const data=kind==='link'?await reader.fromLink(urlValue):{text:await reader.fromImage(file,(progress)=>{if(id===jobState.run&&Number.isFinite(progress))say('사진의 글자를 읽고 있어요. '+Math.max(0,Math.min(100,Math.round(progress*100)))+'%');}),url:validUrl(jobState.url)};
+        if(id!==jobState.run||!wrapper.isConnected)return;
+        jobState.text=String(data.text||'').slice(0,20000);
+        const count=apply(jobState.text,data.url||urlValue);
+        say(count?count+'개 항목을 반영했어요. 원본과 대조해 날짜·연락처를 확인하고, 비어 있는 칸은 직접 입력하세요.':'자동으로 채울 항목이 없어요. 읽은 글을 확인하고, 안내 정보 칸에 직접 입력하세요.');
+      }catch(err){
+        if(id!==jobState.run||!wrapper.isConnected)return;
+        if(urlValue){apply('',urlValue);jobState.text='';}
+        const fallback=kind==='link'?'링크 본문을 읽지 못했어요. 지원 방법 칸을 확인하고, 공고 사진이나 글을 붙여넣어 주세요.':'사진에서 글자를 읽지 못했어요. 글자가 선명한 PNG·JPG·WebP 사진을 올리거나 공고 글을 붙여넣어 주세요.';
+        say(fallback);
+      }finally{if(id===jobState.run){jobState.busy=false;enabled();redraw();}}
+    }
+    read.onclick=()=>run('link');
+    photo.onchange=()=>{if(photo.files?.[0])run('photo',photo.files[0]);};
+    use.onclick=()=>{
+      if(!jobState.text.trim()){say('공고 글을 먼저 붙여넣어 주세요.');return;}
+      if(!window.CareJobReader){say('읽기 기능을 불러오지 못했어요. 안내 정보 칸에 직접 입력해 주세요.');return;}
+      const count=apply(jobState.text,validUrl(jobState.url));
+      say(count?count+'개 항목을 반영했어요. 원본과 대조하고 빠진 칸은 직접 입력하세요.':'자동으로 채울 항목이 없어요. 안내 정보 칸에 직접 입력하세요.');
+      redraw();
+    };
+    enabled();
+  }
   function renderControls(){
     left.replaceChildren();
     options(left,section==='visual'?'무엇을 만들까요?':'필요한 안내',def.modes,def.modes[anime.mode],(v)=>{anime.mode=def.modes.indexOf(v);});
@@ -229,6 +306,7 @@ function render(host,section,config={}){
         const e=add(f,'input','cc-input');e.placeholder='대상 직접 입력';e.setAttribute('aria-label','대상 직접 입력');e.value=anime.audienceCustom;e.addEventListener('input',()=>{anime.audienceCustom=e.value;refresh();});voiceFor(f,e);
       });
     }
+    if(section==='alumni'&&anime.mode===2)jobSource(left);
     options(left,'말투',voices,anime.voice,(v)=>{anime.voice=v;});
     lineSheet(left,fieldsets[section](anime.mode,anime));
   }
