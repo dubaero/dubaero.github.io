@@ -130,7 +130,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
 (function(){
   /* 강의 추가: 맨 위에 한 줄 추가 (날짜, 상태, 기관, 교육, 강의 제목, 강의실 주소) */
   var LECTURES=[
-    {keep:true,card:true,date:'2026.12.12 신마산',st:'예정',org:'제일요양보호사교육원',edu:'AI 활용 업무역량강화교육 업무비서 웹앱 실습',link:'/shinmasan/',code:'819d91561dabfb9b249d516cdb4bfaa0b9d1ba4082bf098e7f5168399b8eadc0'},
+    {keep:true,card:true,date:'2026.12.12 신마산',st:'예정',org:'제일요양보호사교육원',edu:'AI 활용 업무역량강화교육 업무비서 웹앱 실습',link:'/shinmasan/',code:'f4d36deef0eefbb9887688165b2d80f127fe590d757cdb801d1669d82a930f84'},
     {img:'/img/lec-giheung.jpg',keep:true,card:true,date:'2026.12.02',st:'예정',org:'용인시기흥장애인복지관',edu:'반복 업무의 빠른 길 안내, 친절한 AI 비서',link:'/giheung/v2/',code:'f037893010a61f811555d791a220f2e0aa2b46125428c168b10d14b6abd27fca'},
     {date:'2026.12.07 ~ 12.17',st:'예정',org:'마산여성인력개발센터',edu:'AI&챗GPT 활용(기초) · 6회 과정',link:'/masan-course/',code:'8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'},
     {img:'/img/lec-masan-1120.jpg',keep:true,date:'2026.11.20',st:'완료',org:'마산여성새로일하기센터',edu:'취업팡팡 집단상담 · AI 맞춤형 입사지원서 완성',link:'/masan/',code:'43cce5d2f89e9987210baf8b16ac6b75916c5d081c442d51637f7009cea2e8b5',card:true},
