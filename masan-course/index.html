@@ -2631,8 +2631,24 @@ window.masanOpenDraft=(link,value)=>{
    if(isP)sources.hidden=s.type!==5;
    const c=cfg(),{extra}=c,options=groupValues().join('\n');
    if(isP){
-    const [preset,role,,inputs,duties,start]=project();
+    const [preset,,,inputs,duties,start]=project();
     const name=projects[s.type]?preset:(s.projectName?.trim()||'[프로젝트 주제 입력]');
+    const enteredArea=name.replace(/\s+/g,' ');
+    const customArea=enteredArea==='베란다 텃밭'?'베란다 채소 재배':
+      enteredArea==='가게 인스타 홍보'?'소상공인 인스타그램 홍보 콘텐츠 기획':enteredArea;
+    const expertFields={
+     '홍보 콘텐츠 제작':'채널별 홍보 콘텐츠 기획',
+     '식당 운영 관리':'식당 운영·재고 관리',
+     '다이어트·생활습관':'지속 가능한 식사·생활습관 설계',
+     '힐링 여행':'휴식 중심의 맞춤 여행 기획',
+     '나만의 위로 프로젝트':'따뜻한 응원 문구와 마음챙김 콘텐츠 기획',
+     '평생 사주·2027년 운세':'사주명리 문화와 전통 해석',
+     '레시피 개발':'가정 요리·레시피 개발',
+     '건강관리·생활 루틴':'일상 건강 습관과 생활 루틴 설계',
+     '운동·스트레칭 코치':'초보자 운동·스트레칭 지도',
+     '수면·휴식 루틴':'수면 위생과 일상 휴식 습관 설계'
+    };
+    const expertRole='당신은 '+(projects[s.type]?(expertFields[name]||name):customArea)+' 분야의 최고 전문가입니다.';
     const outputs=formatChoices(s.type);
     const [format,formatRule,formatStart,example]=outputs[c.format??0]||[
      c.ownFormat?.trim()||'[원하는 결과 형식 입력]',
@@ -2644,7 +2660,7 @@ window.masanOpenDraft=(link,value)=>{
     const context=c.context?.trim()||'아래 선택과 매번 제공하는 자료를 바탕으로 작업한다.';
     const outputRule=formatRule?'선택한 결과 형식: '+format+'. '+formatRule+' 주제별 작업 규칙과 형식 요구가 충돌하면 안전과 사실 확인 기준은 유지하고, 출력 형식은 이 선택을 우선해.':'주제별 작업 규칙에 맞는 표, 이미지 또는 목록 한 가지로 완성해.';
     setText('instructions',[
-     '[역할] '+role+'.',
+     '[역할] '+expertRole,
      '[상황과 목표] ‘'+name+'’ 작업을 반복할 때 이 기준을 적용해. 지금 대화에서 사용자가 바꾼 조건만 반영하고, 나머지 설정은 유지해.',
      '[맥락과 기본 조건]\n'+context+'\n'+options,
      '[받을 자료] '+inputs+'. 꼭 필요한 정보가 없을 때만 최대 세 가지를 물어봐. 이미 준 정보는 다시 묻지 마.',
@@ -2656,7 +2672,7 @@ window.masanOpenDraft=(link,value)=>{
     ].join('\n\n'));
     const birth=s.type===5?['생년월일: '+(c.born||'[연-월-일]'),'출생 시각: '+(c.hour||'모름'),'출생 도시·나라: '+(c.city||'[입력]')].join('\n'):'';
     setText('opening',[
-     '[첫 대화] 프로젝트에 저장한 지침을 적용해. 주제는 ‘'+name+'’이야. '+(formatStart||start),
+     '[첫 대화] '+expertRole+' 프로젝트에 저장한 지침을 적용해. 주제는 ‘'+name+'’이야. '+(formatStart||start),
      '[이번 요청의 조건]\n'+options+'\n답변 톤: '+tone+'\n결과: '+format,
      c.context?.trim()?'[내 상황과 목적]\n'+c.context.trim():'',
      birth?'[출생 정보 또는 가상 예시]\n'+birth:'',
