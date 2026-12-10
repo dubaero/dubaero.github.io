@@ -2490,6 +2490,17 @@ window.masanOpenDraft=(link,value)=>{
   if(story>=0)fourth.blocks.splice(story+1,0,song);else fourth.blocks.push(song);
  }
  Object.assign(SHORT_LESSON,{'3A':one.title,'3REVIEW':two.title,'3GAME':'캔버스 게임 만들기'});
+ const ownProject=["직접 입력한 주제","사용자가 정한 주제를 반복해서 도와주는 프로젝트 비서",[
+  ["주로 도와줄 일","계획 세우기","기록 정리하기","아이디어 찾기","자료 만들기","결정 돕기"],
+  ["말투","쉬운 말로 차근차근","짧고 핵심만","따뜻하고 친근하게"]
+ ],"내 목표, 참고할 자료, 꼭 지킬 조건","사용자 목표에 맞춰 할 일을 단계로 나누고 결과물 하나를 먼저 보여 줘. 확인된 사실과 아이디어를 구분해.","내 주제로 처음 시작할 때 필요한 준비물과 오늘 할 첫 단계를 알려 줘."];
+ const formats=[
+  ["프로젝트 기본","", "", "입력칸의 예시를 참고해 오늘 사용할 자료를 넣어 보세요."],
+  ["이미지 만들기","이미지의 목적·꼭 들어갈 요소·분위기·비율을 반영해. 이미지 생성이 가능하면 한 장을 만들고, 불가능하면 이미지 생성에 쓸 상세 프롬프트를 줘.","이 주제로 처음 보는 사람도 내용을 알 수 있는 세로 이미지 한 장을 만들어 줘. 글자는 제목과 핵심 한 줄만 넣어 줘.","예: 밝은 배경, 세로 4:5, 넣을 제목은 내가 적은 그대로."],
+  ["표로 정리하기","행마다 한 항목만 두고, 열 제목은 짧고 쉽게 써. 숫자는 단위를 붙이고 모르는 칸은 [확인 필요]로 남겨.","이 주제로 오늘 할 일을 ‘할 일 | 준비물 | 확인할 점’ 세 열의 표로 정리해 줘.","예: 시간이 30분밖에 없어요. 먼저 할 일부터 적어 줘."],
+  ["나란히 비교하기","두 대상을 각각 한 열에 두고, 같은 기준을 행에 두어 비교해. 마지막에 각 선택이 잘 맞는 조건을 한 줄씩 써.","내가 제시한 두 가지 방법을 걸리는 시간, 준비할 것, 장단점으로 나란히 비교해 줘.","예: 혼자 하는 방법과 친구와 함께하는 방법을 비교해 줘."],
+  ["자료 분석하기","주어진 자료에서 확인한 사실과 해석을 구분하고, 눈에 띄는 점·근거·다음 행동을 써. 자료가 없으면 실제로 분석했다고 말하지 마.","내가 붙인 기록에서 반복되는 점 두 가지를 찾아 줘. 각각 근거를 짚고, 다음에 확인할 점을 하나 알려 줘.","예: 최근 3일 메모를 붙이고, 어떤 일이 반복되는지 물어보세요."]
+ ];
  const gameGroups=[
   ['대상',['성인 초보자','가족과 함께','수업에서 짝과 함께','혼자서 가볍게']],
   ['디자인',['밝은 크림과 청록','차분한 남색과 하늘색','따뜻한 파스텔','레트로 오락실']],
@@ -2520,8 +2531,26 @@ window.masanOpenDraft=(link,value)=>{
   open.onclick=()=>{copy(out);};if(gem)gem.onclick=()=>{copy(out);};
   actions.append(open);if(gem)actions.append(gem);
   actions.append(button(isP?'프로젝트 지침 복사':'프롬프트 복사','btn ghost',()=>copy(out)));
-  right.append(actions,el('h3','',isP?'프로젝트 지침':isG?'게임 제작 프롬프트':'예약 프롬프트'),out,status);
-  if(isP)right.append(el('h3','','새 채팅에 넣는 첫 대화'),first,button('첫 대화 복사','btn ghost',()=>copy(first)));
+  const editors={},examples=el('p','ex');
+  function reveal(node,on){node.hidden=!on;node.style.display=on?'':'none';}
+  function projectField(label,key,node){
+   const title=el('h3','',label),box=el('textarea','studio-extra');
+   box.rows=7;reveal(box,false);box.setAttribute('aria-label',label+' 수정');
+   const edit=button(label+' 수정','btn ghost',()=>{
+    if(!box.hidden){reveal(box,false);reveal(node,true);edit.textContent=label+' 수정';return;}
+    box.value=node.textContent;reveal(node,false);reveal(box,true);edit.textContent='수정 닫기';box.focus();
+   });
+   const reset=button('자동 문장으로 복원','btn ghost',()=>{delete record()[key];update();});
+   box.oninput=()=>{record()[key]=box.value;node.textContent=box.value;reveal(reset,true);};
+   reveal(reset,false);editors[key]={box,node,edit,reset,label};
+   right.append(title,edit,reset,node,box);
+  }
+  right.append(actions);
+  if(isP){
+   projectField('프로젝트 지침','instructions',out);right.append(status);
+   projectField('새 채팅에 넣는 첫 대화','opening',first);
+   right.append(button('첫 대화 복사','btn ghost',()=>copy(first)),examples);
+  }else right.append(el('h3','',isG?'게임 제작 프롬프트':'예약 프롬프트'),out,status);
   const guide=el('ol');
   (isP?['ChatGPT에서 새 프로젝트를 만들고 이름을 붙입니다.','프로젝트의 더보기 → 프로젝트 설정 → 지침에 오른쪽 지침만 붙여넣고 저장합니다.','그 프로젝트 안에서 새 채팅을 열고 ‘첫 대화’를 붙여넣습니다. 오늘 자료는 그 다음에 넣습니다.','같은 프로젝트의 새 채팅에서 다른 가상 자료로 한 번 더 요청해 지침이 유지되는지 확인합니다.']:
    isG?['제미나이에서 캔버스를 선택한 뒤 복사한 문장을 붙여넣으세요.','미리보기에서 직접 한 판 해 보고 재시작과 휴대폰 버튼을 확인하세요.','마음에 안 드는 부분 하나만 정해 “그 기능만 바꾸고 나머지는 유지해”라고 요청하세요.']:
@@ -2540,19 +2569,27 @@ window.masanOpenDraft=(link,value)=>{
    });if(own)f.append(own);host.append(f);
   }
   const detail=el('div');
-  if(isP||isG)picker(left,isP?'프로젝트 종류':'어떤 게임을 만들까요?',(isP?projects:games).map(x=>x[0]),s.type,j=>{s.type=j;draw();},isG?(v=>{s.gameName=v;update();}):null,s.gameName,0);
+  if(isP||isG)picker(left,isP?'프로젝트 종류':'어떤 게임을 만들까요?',(isP?projects:games).map(x=>x[0]),s.type,j=>{s.type=j;if(isP)closeEditors();draw();},v=>{if(isP)s.projectName=v;else s.gameName=v;update();},isP?s.projectName:s.gameName,0);
   left.append(detail);
-  const groups=()=>isP?projects[s.type][2]:(isG?gameGroups:taskGroups).map(([label,opts])=>[label,...opts]);
+  const project=()=>projects[s.type]||ownProject;
+  const groups=()=>isP?project()[2]:(isG?gameGroups:taskGroups).map(([label,opts])=>[label,...opts]);
   const cfg=()=>s.types[s.type]??(s.types[s.type]={chosen:[],own:[],extra:''});
+  const record=()=>{const c=cfg();c.edits??={};return c.edits[c.format??0]??(c.edits[c.format??0]={});};
+  function closeEditors(){for(const {box,node,edit,label} of Object.values(editors)){reveal(box,false);reveal(node,true);edit.textContent=label+' 수정';}}
+  function setText(key,value){const {box,node,reset}=editors[key],stored=record()[key];node.textContent=stored??value;if(box.value!==node.textContent)box.value=node.textContent;reveal(reset,stored!==undefined);}
   const groupValues=()=>groups().map(([label,...opts],i)=>label+': '+(opts[cfg().chosen[i]??0]||(cfg().own[i]||'[직접 입력]')));
   function update(){
    if(isP)sources.hidden=s.type!==5;
    const c=cfg(),{extra}=c,options=groupValues().join('\n');
    if(isP){
-    const [name,role,,inputs,duties,start]=projects[s.type];
-    out.textContent=['[역할] '+role+'.','[상황과 목표] 이 프로젝트는 ‘'+name+'’ 작업을 같은 기준으로 반복하기 위해 쓴다. 아래 선택은 기본값이다. 새 대화에서 사용자가 바꾼 조건만 적용해.','[기본 선택]\n'+options,'[받을 자료] '+inputs+'. 부족한 필수 정보만 최대 세 가지로 짧게 확인해. 자료가 없는 값은 [확인 필요]로 표시해.','[진행과 결과 형식] '+duties,'[검수 기준] 사용자가 준 사실과 제안·전통 해석을 분리해. 결과를 한눈에 보이게 짧은 제목과 표 또는 목록으로 정리하고, 마지막에 사람이 확인할 점과 바로 할 수 있는 다음 행동을 남겨. 실제 실행·예약·발송을 했다고 말하지 마.','[반복 작업] 다음 새 대화에서도 같은 결과 형식과 검수 기준을 유지해. 수정 요청을 받으면 지목한 부분만 고치고 바뀐 점을 한 줄로 알려 줘.'].join('\n\n');
+    const [preset,role,,inputs,duties,start]=project();
+    const name=projects[s.type]?preset:(s.projectName?.trim()||'[프로젝트 주제 입력]');
+    const [format,formatRule,formatStart,example]=formats[c.format??0];
+    setText('instructions',['[역할] '+role+'.','[상황과 목표] 이 프로젝트는 ‘'+name+'’ 작업을 같은 기준으로 반복하기 위해 쓴다. 아래 선택은 기본값이다. 새 대화에서 사용자가 바꾼 조건만 적용해.','[기본 선택]\n'+options,'[받을 자료] '+inputs+'. 부족한 필수 정보만 최대 세 가지로 짧게 확인해. 자료가 없는 값은 [확인 필요]로 표시해.','[진행과 결과 형식] '+duties+(formatRule?'\n선택한 결과: '+format+'. '+formatRule+' 이미 정한 기본 결과 형식보다 이 선택을 우선해.':''),'[검수 기준] 사용자가 준 사실과 제안·전통 해석을 분리해. 결과를 한눈에 보이게 짧은 제목과 표 또는 목록으로 정리하고, 마지막에 사람이 확인할 점과 바로 할 수 있는 다음 행동을 남겨. 실제 실행·예약·발송을 했다고 말하지 마.','[반복 작업] 다음 새 대화에서도 같은 결과 형식과 검수 기준을 유지해. 수정 요청을 받으면 지목한 부분만 고치고 바뀐 점을 한 줄로 알려 줘.'].join('\n\n'));
     const birth=isP&&s.type===5?['생년월일: '+(c.born||'[연-월-일]'),'출생 시각: '+(c.hour||'모름'),'출생 도시·나라: '+(c.city||'[입력]')].join('\n'):'';
-    first.textContent='[첫 대화] '+start+(birth?'\n\n[출생 정보 또는 가상 예시]\n'+birth+'\n'+options:'')+(extra.trim()?'\n\n[오늘 자료]\n'+extra.trim():'');return;
+    setText('opening','[첫 대화] '+((formatStart||!projects[s.type]?'프로젝트 주제는 ‘'+name+'’이야. ':'')+(formatStart||start))+(birth?'\n\n[출생 정보 또는 가상 예시]\n'+birth+'\n'+options:'')+(extra.trim()?'\n\n[오늘 자료]\n'+extra.trim():''));
+    examples.textContent='따라 하기: ① 지침을 복사해 새 프로젝트의 설정에 저장해요. ② 그 프로젝트에서 새 채팅을 열고 위 첫 대화를 붙여넣어요. ③ 내 자료를 한 줄 덧붙이고 보내요. '+example;
+    return;
    }
    if(isG){
     const item=games[s.type],name=item?.[0]||(s.gameName?.trim()||'[직접 입력한 게임 이름]');
@@ -2564,6 +2601,8 @@ window.masanOpenDraft=(link,value)=>{
   function draw(){
    detail.replaceChildren();
    const c=cfg();
+   if(isP){picker(detail,'어떤 결과를 만들까요?',formats.map(f=>f[0]),c.format??0,j=>{c.format=j;closeEditors();update();},null,'',1);
+    detail.append(el('p','muted','직접 수정한 문장은 선택한 주제와 결과 형식에 저장돼요. 해당 선택으로 돌아오면 다시 보여요.'));}
    groups().forEach(([label,...opts],i)=>picker(detail,label,opts,c.chosen[i]??0,j=>{c.chosen[i]=j;update();},v=>{c.own[i]=v;update();},c.own[i],i+1));
    if(!isP&&!isG){
     const f=el('section','cfg-group studio-group'),l=el('label','','한국 시간 / 한 번만 예약할 경우 날짜도 입력');
@@ -2579,7 +2618,7 @@ window.masanOpenDraft=(link,value)=>{
    }
    const f=el('section','cfg-group studio-group'),l=el('label','','직접 입력 (선택)'),field=el('textarea','studio-extra');
    decorate(f,0);field.id='d3-direct-'+id;l.htmlFor=field.id;field.maxLength=700;field.rows=2;field.value=c.extra;
-   field.placeholder=isP?projects[s.type][3]:isG?'예: 후보 재료, 게임 이름, 점수 기준, 넣고 싶은 규칙':'예: 내가 고른 알림 제목, 포함할 내용';
+   field.placeholder=isP?project()[3]:isG?'예: 후보 재료, 게임 이름, 점수 기준, 넣고 싶은 규칙':'예: 내가 고른 알림 제목, 포함할 내용';
    field.oninput=()=>{c.extra=field.value;update();};f.append(l,field);detail.append(f);
    if(isP&&s.type===5)detail.append(el('p','ex','전통 해석 실습입니다. 수업에서는 가상 출생 정보를 쓰고, 사적인 출생 정보는 이름 없이 본인의 비공개 채팅에서만 입력하세요.'));
    update();
