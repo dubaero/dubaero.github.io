@@ -16,6 +16,8 @@
     html body:not(#shin-rule-a):not(#shin-rule-b) ${chip}:is(.mfx-cchip,.shin-other):not(:is(.on,[aria-pressed=true],[aria-selected=true])){background:#fff4f1!important;border-color:#edc5b7!important;color:#9a3f32!important}
     html body:not(#shin-rule-a):not(#shin-rule-b) ${chip}:is(.mfx-cchip,.shin-other):is(.on,[aria-pressed=true],[aria-selected=true]){background:#ffe5dc!important;border-color:#ab6655!important;color:#772e24!important;box-shadow:0 2px 0 #e1a191!important}
     .ys-paper,.studio-prompt pre{overflow-wrap:anywhere}
+    .st-flow,#v-vent #v2-tool .formula,[data-shin-flow-note="true"]{display:none!important}
+
   `;
   document.head.append(css);
   const state = new Map();
@@ -31,6 +33,15 @@
     for (const [el, old] of state) restore(el, old);
     state.clear();
     const roots = document.body.querySelectorAll(location.pathname.includes('/reference/mind/') ? '#v-heart,#v-vent' : '#view,#app,.shin-back');
+    // These are static on-screen hints, not selectable steps or prompt contents.
+    for(const el of document.querySelectorAll('#view .emoji-output > p.muted,#view .studio-prompt .usecard > p')){
+      const t=el.textContent.trim();
+      if(!el.querySelector('a,button,input,textarea,select')&&(
+        /^① ChatGPT 열기\s*→\s*② .*→\s*③ 프롬프트 붙여넣기\s*→\s*④/.test(t)||
+        /^새 프로젝트 만들기\s*→\s*① 지침 붙여넣기\s*→.*② 새 채팅에 첫 대화 입력\s*→\s*③ 결과 검토/.test(t)
+      ))el.dataset.shinFlowNote='true';
+      else delete el.dataset.shinFlowNote;
+    }
     const mark = new Set();
     for (const root of roots.length ? roots : [document.body]) {
       for (const el of root.querySelectorAll(tags)) {
