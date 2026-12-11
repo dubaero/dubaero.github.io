@@ -48,3 +48,7 @@
  #app .hp .shin-tiles .q b{font-size:13px}
  #app .hp .shin-tiles .q .shin-art{width:18px;height:18px;flex-basis:18px}
 }
+
+/* Readable shortcut labels, without changing the tile order or grid. */
+#app .hp .shin-tiles .q b{font-size:15px;font-weight:450;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){ #app .hp .shin-tiles .q b{font-size:14px} }
