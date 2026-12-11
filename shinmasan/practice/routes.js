@@ -27,7 +27,12 @@
     const box=make('section');box.className='shin-sketch';
     box.append(make('h1','스케치'));
     for(const [i,alt] of [[1,'황금붕어 스케치와 원본 프롬프트'],[2,'집 스케치와 원본 프롬프트']]){
-      const img=make('img');img.src='/shinmasan/practice-art/sketch-'+i+'.png';img.alt=alt;box.append(img);
+      const block=make('section');block.className='sketch-original';
+      const label=make('label',i===1?'황금붕어 원본 프롬프트':'예쁜 집 원본 프롬프트');
+      const raw=make('textarea');raw.id='shin-sketch-'+i;raw.className='shin-sketch-draft';raw.rows=2;label.htmlFor=raw.id;
+      raw.value=i===1?'이쁜황금붕어가 이쁜 어항에서 헤엄치는 그림 만들어줘':'이쁜 집으로 바꿔줘,, 그리고 뒤에는 이쁜 구름을 가진 하늘을 넣고 앞마당에 강아지도 그려줘';
+      const img=make('img');img.src='/shinmasan/practice-art/sketch-'+i+'.png';img.alt=alt;
+      block.append(label,raw,img);box.append(block);
     }
     viewNode.replaceChildren(box);
   }
