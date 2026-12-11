@@ -14,6 +14,7 @@
   const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
   const css=make('style');
   css.textContent='.shin-back{margin:0 0 14px}.shin-back a{display:inline-block;text-decoration:none;padding:8px 12px;border:1px solid #c8dece;border-radius:8px;background:#eef8f1;color:#265a43;font-weight:650}#tabs.lesson-mast,.wrap>.ft,.two>.list{display:none!important}.wrap>#view>.two{grid-template-columns:minmax(0,1fr)!important}.two>.det,#lesson-panel{min-width:0}.shin-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.shin-options button{border:1px solid #b5d0bc;background:#f4faf6;color:#285a45;border-radius:9px;padding:8px 13px;cursor:pointer}.shin-options button[aria-pressed=true]{background:#d5eadc;font-weight:700}.shin-sketch{display:grid;gap:12px}.shin-sketch img{display:block;max-width:100%;border:1px solid #c9dcd0;border-radius:12px}.shin-source{width:100%;height:max(730px,85vh);border:0;display:block}';
+  css.textContent+='[data-shin-embedded-magazine] .shin-back{display:none!important}';
   document.head.append(css);
   let active=0;
   const find=(code)=>{for(const [r,o] of ROUNDS.entries()){const b=o.blocks.findIndex(x=>x.code===code);if(b!==-1)return {r,b,item:o.blocks[b]};}};
@@ -38,11 +39,12 @@
   }
   function keyed(){
     const key=location.hash.slice(1);
+    document.documentElement.toggleAttribute('data-shin-embedded-magazine',key==='magazine-cover'&&window.parent!==window);
     if(key==='sketch'){renderSketch();return;}
     if(key==='magazine'){
       const nav=make('div');nav.className='shin-options';
       const frame=make('iframe');frame.className='shin-source';frame.title='원본 잡지 화보·포스터 실습';frame.allow='clipboard-write; microphone';
-      ['잡지 화보 스타일','내 인생 영화 포스터'].forEach((t,i)=>{const b=make('button',t);b.type='button';b.onclick=()=>{frame.src=i?local+'#film':local+'tools/photo.html?style=magazine#photo';Array.from(nav.children).forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));};nav.append(b);});
+      ['잡지 화보 스타일','내 인생 영화 포스터'].forEach((t,i)=>{const b=make('button',t);b.type='button';b.onclick=()=>{frame.src=i?local+'#film':local+'#magazine-cover';Array.from(nav.children).forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));};nav.append(b);});
       viewNode.replaceChildren(nav,frame);nav.firstElementChild.click();return;
     }
     if(key==='promo'){
@@ -55,7 +57,7 @@
       ['홍보 이미지·포스터','사진 카드뉴스','카드뉴스 만들기'].forEach((t,i)=>{const b=make('button',t);b.type='button';b.onclick=()=>set(i);nav.append(b);});
       viewNode.replaceChildren(nav,frame);set(0);return;
     }
-    const opts=(key==='cards'?['1A']:key==='film'?['2FALL3']:targets[key])?.map(find).filter(Boolean);
+    const opts=(key==='cards'?['1A']:key==='film'?['2FALL3']:key==='magazine-cover'?['2MAGSHIN']:targets[key])?.map(find).filter(Boolean);
     if(!opts?.length){location.replace('/shinmasan/');return;}
     tabs.hidden=true;
     const entry=opts[active]||opts[0];

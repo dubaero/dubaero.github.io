@@ -20,6 +20,17 @@ const sections={};
 const pack=(code,title,group,items,index)=>{const b=P(code,'',title,'교재 흐름을 따라 예시, 선택 조건과 복사용 프롬프트를 확인해요.','','교재 연계 실습',[],'완성 결과를 확인하세요.','','실습 결과');sections[code]={group,items,index,title};return b;};
 fall.forEach((f,i)=>ROUNDS[1].blocks.push(pack('2FALL'+i,'가을 특강 · '+f.n,'fall',[f],i)));
 book.forEach((list,i)=>ROUNDS[4].blocks.push(pack('5BOOK'+i,'왕초탈 '+(i+1)+'강 · '+labels[i],'book',list,i)));
+const magazine=mk('잡지 화보 스타일',
+ '본인 사진 한 장을 사용할 AI 대화에 첨부하세요.|표지의 주제·분위기·구도와 문구를 고르세요.|얼굴과 제목의 철자를 확인하고 표지 한 장을 저장하세요.',
+ [opt('화보 주제','지금의 나|일하는 나|좋아하는 것을 즐기는 나|새로운 출발'),
+  opt('표지 분위기','차분한 크림·세이지|따뜻한 필름 톤|밝은 자연광|흑백 인물 화보'),
+  opt('사진 구도','상반신과 제목 여백|전신과 넓은 배경|얼굴 중심 인물 화보|원본 구도 그대로'),
+  opt('시선과 표정','사진 속 원래 표정|카메라를 자연스럽게 보기|옆을 보며 살짝 웃기|걷다 고개를 돌리기'),
+  opt('표지 형태','세로 4:5|세로 A4|정사각형 1:1'),
+  opt('표지 제목·한 줄 문구','문구 없이 인물만|오늘의 나|나답게 빛나는 순간|새로운 장을 열다')],
+ '첨부한 내 사진을 바탕으로 내가 주인공인 실사 잡지 표지 한 장을 만들어 줘. 얼굴 생김새와 피부 톤, 실제 나이는 유지해. 고른 구도와 빛으로 자연스럽게 연출하고, 제목의 한글 철자를 정확히 써 줘. 제목이나 문구는 내가 고르거나 직접 적은 것만 넣고, 넣지 않기로 했다면 여백만 남겨 줘. 다른 인물, 실제 잡지 로고, 기관명, 장 번호나 임의 문구는 넣지 마. 사진이 아직 없다면 ‘본인 사진을 한 장 첨부해 주세요.’라고만 알려 줘. 첨부한 사진이 있으면 다시 요구하지 말고 바로 만들어 줘.');
+ROUNDS[1].blocks.push(pack('2MAGSHIN','잡지 화보 스타일','fall',[magazine],0));
+
 const E=(tag,c,s)=>{const x=document.createElement(tag);if(c)x.className=c;if(s)x.textContent=s;return x;};
 const B=(caption,cls,fn)=>{const x=E('button',cls,caption);x.type='button';x.onclick=fn;return x;};
 const state=new Map();
@@ -54,13 +65,19 @@ function lab(root,info,code){
   const bs=items.map(t=>{const btn=B(t,'studio-chip',()=>{inp.value=t;sync();});chips.append(btn);return [t,btn];});
   if(items.length)chips.append(B('기타 · 직접 입력','studio-chip',()=>inp.focus()));
   function sync(){chosen[label]=inp.value;bs.forEach(([t,b])=>b.setAttribute('aria-pressed',String(inp.value===t)));update();}
-  inp.oninput=sync;box.append(E('label','',(i+(info.items.length>1?2:1))+' · '+label),chips,inp);left.append(box);sync();
+  inp.oninput=sync;box.append(E('label','',code==='2MAGSHIN'?label:(i+(info.items.length>1?2:1))+' · '+label),chips,inp);left.append(box);sync();
  });
  const steps=E('ol','course-steps');practical.steps.forEach(x=>steps.append(E('li','',x)));
  const how=E('section','usecard');how.append(E('b','','따라 하는 순서'),steps);right.append(how);
- if(info.group==='fall'&&info.index<4){const tip=E('p','muted','얼굴이 달라졌다면 가장 먼저 넣은 원본을 다시 첨부하세요. ①부터 포스터·엽서까지 같은 AI 대화에 붙여넣으면 앞 이야기를 이어 쓸 수 있어요.');how.append(tip);}
+ if(code==='2MAGSHIN'){
+  toolbar.classList.add('shin-magazine-actions');
+  const style=E('style');
+  style.textContent='.shin-magazine-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.shin-magazine-actions>b{grid-column:1/-1;margin-bottom:2px}.shin-magazine-actions .btn{display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:4px 3px;white-space:nowrap!important;font-size:12.5px!important}@media(max-width:760px){.shin-magazine-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.shin-magazine-actions .btn{min-height:44px}}';
+  right.prepend(style);
+ }
+ if(info.group==='fall'&&info.index<4&&code!=='2MAGSHIN'){const tip=E('p','muted','얼굴이 달라졌다면 가장 먼저 넣은 원본을 다시 첨부하세요. ①부터 포스터·엽서까지 같은 AI 대화에 붙여넣으면 앞 이야기를 이어 쓸 수 있어요.');how.append(tip);}
  const assets=window.MASAN_BOOK_ASSETS?.[info.group==='book'?'w'+info.index:'f'+info.index]??[];
- example.append(E('b','',code==='2FALL5'?'완성 예시 · 첨부할 사진이 아니에요':'예시 이미지'));
+ example.append(E('b','',code==='2MAGSHIN'?'인물 화보 참고 예시 · 첨부할 사진이 아니에요':code==='2FALL5'?'완성 예시 · 첨부할 사진이 아니에요':'예시 이미지'));
  if(assets.length){
   const im=E('img');im.alt='교재 연계 예시 이미지';im.loading='lazy';const controls=E('div','lab-picks');let ix=0;
   const counter=E('span','muted');
@@ -71,12 +88,12 @@ function lab(root,info,code){
  const source=E('div','course-source-list');
  if(info.group==='book'&&info.index===1){const zip=E('a','btn ghost','여행지 배경 이미지 9장');zip.href='assets/travel-backgrounds.zip';zip.download='해외_여행지_배경사진_9장.zip';source.append(zip);}
  example.append(source);right.append(example);
- deck.append(left,right);root.replaceChildren(E('p','course-source',info.group==='fall'?'교재 연계 · 가을, 다시 만나는 나':'교재 연계 · 왕초탈 이미지 '+(info.index+1)+'강'),E('h2','',info.items.length===1?practical.n:info.title),deck);
+ deck.append(left,right);root.replaceChildren(E('p','course-source',code==='2MAGSHIN'?'사진 한 장으로 만드는 나만의 잡지 표지':info.group==='fall'?'교재 연계 · 가을, 다시 만나는 나':'교재 연계 · 왕초탈 이미지 '+(info.index+1)+'강'),E('h2','',info.items.length===1?practical.n:info.title),deck);
 }
 const prev=render;
 render=function(){prev();if(view.tab!=='home'||view.r<0)return;const code=ROUNDS[view.r]?.blocks[view.b]?.code,target=document.querySelector('#lesson-panel .det');if(target&&sections[code])lab(target,sections[code],code);};
 const autumnShort=['가을 화보','과거의 나','10년 뒤의 나','내 인생 영화 포스터','나에게 쓰는 엽서','시간 이모티콘 12칸'];
 const kingShort=['이미지 프롬프트','내 사진 합성','공개 프롬프트 편집','나의 캐릭터 시트','내 캐릭터로 웹툰'];
-for(const [code,x] of Object.entries(sections))SHORT_LESSON[code]=x.group==='fall'?autumnShort[x.index]:'왕초탈 '+(x.index+1)+'강 · '+kingShort[x.index];
+for(const [code,x] of Object.entries(sections))SHORT_LESSON[code]=code==='2MAGSHIN'?'잡지 화보 스타일':x.group==='fall'?autumnShort[x.index]:'왕초탈 '+(x.index+1)+'강 · '+kingShort[x.index];
 render();
 })();
