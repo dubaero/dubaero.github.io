@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><script defer src="/shinmasan/practice/readable.js?v=20261211-practice-v2"></script><script defer src="/shinmasan/practice/launcher.js?v=20261211-full"></script><base href="/giheung/v2/mind/">
+<head><script defer src="/shinmasan/practice/readable.js?v=20261212-type-review"></script><script defer src="/shinmasan/practice/launcher.js?v=20261211-full"></script><base href="/giheung/v2/mind/">
 <script>
 (function(){
  const allowed=['song','studio','prompt'];
@@ -4620,6 +4620,8 @@ img{filter:contrast(1.12) saturate(1.18)}
 <script>
 /* v16 글자 키우기 (2026.11.13): 컴퓨터는 모든 글자 +2px, 휴대폰은 15px 미만 +2px(최소 14px) */
 (function(){
+  // This local copy uses the common Shinmasan text roles, not the legacy inline size boost.
+  if (location.pathname.startsWith('/shinmasan/')) return;
   var MOB=window.matchMedia('(max-width:640px)').matches;
   if(MOB&&!true)return;
   var SKIP='svg,svg *,canvas,script,style,noscript,.swipe-dots,#tiles .flame,#tiles .tile b',done=new WeakSet();

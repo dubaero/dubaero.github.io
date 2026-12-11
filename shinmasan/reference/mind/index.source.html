@@ -785,7 +785,19 @@ function bind(root){root=root||document.getElementById('aig');if(!root||root._b)
 return {html:html,bind:bind};})();
 </script>
 <style>
-/* Shinmasan review: only the vent tab; leave the original shared source behaviour intact. */
+@media(max-width:370px){
+ header.top .wrap{grid-template-columns:minmax(0,1fr) auto!important;column-gap:6px}
+ header.top .ghb{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ header.top #tophome{white-space:normal;line-height:1.35;padding-inline:8px}
+}
+#v-vent #v2-tool .vemp p.sam{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;align-items:baseline;margin:0 0 7px;line-height:1.65}
+#v-vent #v2-tool .vemp p.sam b{margin:0}
+#v-vent #v2-tool #v2-emp .vemp2 span{display:block}
+#v-vent #v2-tool #v2-emp .vemp2 span+span{margin-top:.45em}
+#v-heart #h2-tool #h2-mood button{font-weight:400!important}
+#v-heart #h2-tool #h2-mood button :is(span,strong,b){font-weight:inherit!important}
+
+/* Local Shinmasan vent styles. */
 #v-vent #v2-tool .vsg{margin:0 0 13px!important}
 #v-vent #v2-tool .vsg-h{display:block;margin:0 0 6px;font-size:12.3px!important;line-height:1.35;font-weight:700}
 #v-vent #v2-tool .opts.vsit{gap:6px 7px}
@@ -4229,10 +4241,10 @@ var SAMG=[['열받네','열이 머리끝까지 올라와요!','받아 줄 만큼
 var TAIL={mild:[['아오, 얄미워!','어휴, 진짜 얄밉다.'],['아니 이게 말이 돼요?! 미치고 팔짝 뛰겠네.','아오, 머리에서 김 나요!'],['와, 이건 진짜 선 넘었다!','뚜껑 열리는 소리 "뻥!" 들렸어요.']],
  spicy:[['에이씨, 짜증 나네!','아 진짜 얄미워 죽겠네!'],['와 진짜 개빡치네!','이런 젠장, 뒷목 잡겠네!'],['와 씨, 이건 진짜 선 넘었다! 삐— 백 번!','이런 망할, 에라이!']]};
 var GAMAN=['그래도 더 나은 내가 참는다. 오늘의 나, 인내심 국가대표!','됐다, 수준 맞추지 말자. 더 나은 내가 웃으면서 참는다.','화는 났지만 품격은 지킨다. 참는 나, 오늘도 한 뼘 자랐다.','그래, 내가 어른이다. 참고, 퇴근 후 치킨으로 보상받는다.','싸우면 똑같아진다. 더 멋진 내가 한 번 더 참는다.','이 정도로 무너질 내가 아니지. 우아하게 참고, 할 말은 문자로 한다.','참는 게 지는 게 아니다. 더 나은 내가 웃으며 선을 긋는다.','오늘 참은 화, 모아서 보일러 돌린다. 그래도 이긴 건 나다.'];
-function samL(t){return '<p class="sam"><b>'+esc(t.charAt(0))+'</b>'+esc(t.slice(1))+'</p>';}
+function samL(t){return '<p class="sam"><b>'+esc(t.charAt(0))+'</b> <span>'+esc(t.slice(1).trimStart())+'</span></p>';}
 function emp(fresh){var S=cur>=0?FLAT[cur]:null,key=FL+L;if(fresh||!said[key]||said.s!==cur){var pool=S&&SAM[S.n]?SAM[S.n]:SAMG;said[key]={s:pick(pool,'s'),t:pick(TAIL[FL][L],'t'),g:pick(GAMAN,'g'),e:S?S.emp:(ecVent($('#v2-in').value)||pick(EMPG,'e'))};said.s=cur;}var x=said[key];
   window._ventSay2=x.s.slice(1).join(' ')+' '+x.t+' '+x.e+' '+x.g;
-  $('#v2-emp').innerHTML='<h4>같이 빡쳐 주기 · '+LV3[L][1]+' '+LV3[L][0]+' · '+(FL==='spicy'?'매운맛':'순한 맛')+' · 삼행시 <span class="samk">'+esc(x.s[0])+'</span></h4>'+x.s.slice(1).map(samL).join('')+'<div class="vgap"></div><p class="vemp2">'+esc(x.t+' '+x.e)+'</p><p class="v3">'+esc(x.g)+'</p><div class="va"><button type="button" class="btn mini" id="v2-again">다른 말</button><button type="button" class="btn mini" id="v2-say">소리로 듣기</button></div>';}
+  $('#v2-emp').innerHTML='<h4>같이 빡쳐 주기 · '+LV3[L][1]+' '+LV3[L][0]+' · '+(FL==='spicy'?'매운맛':'순한 맛')+' · 삼행시 <span class="samk">'+esc(x.s[0])+'</span></h4>'+x.s.slice(1).map(samL).join('')+'<div class="vgap"></div><p class="vemp2">'+String(x.t).split(/(?<=[.!?]) +/).concat(x.e).filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join(' ')+'</p><p class="v3">'+esc(x.g)+'</p><div class="va"><button type="button" class="btn mini" id="v2-again">다른 말</button><button type="button" class="btn mini" id="v2-say">소리로 듣기</button></div>';}
 var AP=[
  ['사실·기준 안내',function(S,op,L){return [op,S.fact,S.rule,S.ask,L===2?S.firm:'',L===2?'협조 부탁드립니다.':'감사합니다.'];}],
  ['공감 먼저',function(S,op){return [op,'여러 사정이 있으셨을 거라 생각합니다.',S.fact,S.rule,S.ask,'감사합니다.'];}],
@@ -4625,6 +4637,8 @@ img{filter:contrast(1.12) saturate(1.18)}
 <script>
 /* v16 글자 키우기 (2026.11.13): 컴퓨터는 모든 글자 +2px, 휴대폰은 15px 미만 +2px(최소 14px) */
 (function(){
+  // This local copy uses the common Shinmasan text roles, not the legacy inline size boost.
+  if (location.pathname.startsWith('/shinmasan/')) return;
   var MOB=window.matchMedia('(max-width:640px)').matches;
   if(MOB&&!true)return;
   var SKIP='svg,svg *,canvas,script,style,noscript,.swipe-dots,#tiles .flame,#tiles .tile b',done=new WeakSet();
