@@ -52,7 +52,9 @@
     if (!source.includes('<head>') || !source.includes('용인시기흥장애인복지관')) throw new Error('Source mismatch');
     document.open();
     const adapted=source.replaceAll('용인시기흥장애인복지관','신마산제일요양보호사교육원').replace(/const BIZ=\[[^\n]+\];/, () => "const BIZ=[{\"n\":\"수강생 모집\",\"p\":[\"일반 자격증반 모집 안내\",\"국민내일배움카드반 모집 안내\",\"자격 보유자 과정 안내\"]},{\"n\":\"교육 운영\",\"p\":[\"개강 안내\",\"이론·교내 실기 안내\",\"일정 변경 안내\"]},{\"n\":\"현장실습\",\"p\":[\"실습기관 오리엔테이션\",\"현장실습 준비물 안내\",\"실습 기록 정리\"]},{\"n\":\"국가시험\",\"p\":[\"시험 일정 안내\",\"원서 접수 순서 안내\",\"시험장 위치 안내\"]},{\"n\":\"수료·취업지원\",\"p\":[\"수료 후 취업 안내\",\"구인 정보 안내\",\"환급 요건 확인 안내\"]},{\"n\":\"기타\",\"p\":[\"직접 입력\"]}];");
-    document.write(adapted.replace('<head>', '<head>' + bridge));
+    const typeScale = route === 'mind/index.html'
+      ? '<script defer src="/shinmasan/practice/readable.js?v=20261211-tile-layout"><' + '/script>' : '';
+    document.write(adapted.replace('<head>', '<head>' + bridge + typeScale));
     document.close();
   }).catch(() => {
     document.querySelector('[role=status]').textContent = '원본 실습 화면을 열지 못했습니다. 새로 고침해 주세요.';

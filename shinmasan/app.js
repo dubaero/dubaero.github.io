@@ -259,10 +259,8 @@ function home(p){
  const col=(name,sub)=>{const c=add(cols,'section','col'),head=add(c,'h3','',name);if(sub)add(head,'small','',sub);return c;};
  const openPractice=(id)=>location.assign('/shinmasan/practice/#'+id);
  const shortcut=(p,label,icon,hit,cls='q')=>{const b=btn(p,'',hit,cls);const img=add(b,'img','shin-art');img.src='/shinmasan/practice-art/'+String(icon).padStart(2,'0')+'.webp';img.alt='';add(b,'b','',label);return b;};
- const photoCol=col('사진·이미지 실습');
- const mainCol=col('실습 바로가기');
- shortcut(photoCol.querySelector('h3'),'빡침 번역기',21,()=>go('vent'),'shin-top-tool');
- shortcut(mainCol.querySelector('h3'),'마음 쉼터',22,()=>go('mind'),'shin-top-tool');
+ const photoCol=col('사진·이미지 실습');photoCol.classList.add('shin-exercise-col');
+ const mainCol=col('실습 바로가기');mainCol.classList.add('shin-exercise-col');
  const photos=[
   ['id','증명사진',0],['intro','자기소개 이모티콘',1],['portrait','가장 나다운 내 모습',2],['badge','미래 사원증',3],['encourage','응원 엽서',4],
   ['christmas','크리스마스 인생네컷',5],['background','사진 배경',6],['style','옷·소품·헤어스타일',7],['ages','과거·현재·미래 사진',8],['magazine','잡지 화보·포스터',9]
@@ -274,6 +272,9 @@ function home(p){
  for(const [parent,entries,cls] of [[photoCol,photos,'shin-photos'],[mainCol,practices,'shin-practices']]){
    const grid=add(parent,'div','qg shin-tiles '+cls);
    for(const [id,label,icon] of entries)shortcut(grid,label,icon,()=>openPractice(id));
+   const heart=parent===photoCol;
+   const special=shortcut(grid,heart?'마음 쉼터':'빡침 번역기',heart?22:21,()=>go(heart?'mind':'vent'),'q shin-bottom-tool');
+   if(!heart)special.querySelector('img').src='/shinmasan/practice-art/flame.svg';
  }
  const appCol=col('AI 앱 활용법','기능 · 사용법 · 프롬프트');
  const ai=add(appCol,'div','hai');
