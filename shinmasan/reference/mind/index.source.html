@@ -1665,7 +1665,7 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},1900);}
 function copy(txt,m){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast(m||'복사했어요. AI 창에 붙여 넣으세요.');},function(){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(m||'복사했어요.');}catch(e){toast('길게 눌러 직접 복사해 주세요.');}a.remove();});}
-function openGPT(p){var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null;}
+function openGPT(p){if(window.shinNativeAI?.("gpt",p))return;var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null;}
 function svg(k){return '<svg class="i" viewBox="0 0 24 24">'+ICONS[k]+'</svg>';}
 var NOW=new Date();var TODAY=NOW.getFullYear()+'. '+(NOW.getMonth()+1)+'. '+NOW.getDate()+'.';
 var CURM=NOW.getMonth()+1;
@@ -2132,7 +2132,7 @@ function renderAI(){
   $('#aig-miss').innerHTML=aiMiss(AMODE).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
   $('#aig-rec').hidden=AMODE!=='rec';
 }
-function openAt(url,p,name){copy(p,'프롬프트를 복사했어요. '+name+' 입력창에 붙여 넣으세요.');setTimeout(function(){var w=window.open(url,'_blank');if(w)w.opener=null;},350);}
+function openAt(url,p,name){if(window.shinNativeAI?.(url,p))return;copy(p,'프롬프트를 복사했어요. '+name+' 입력창에 붙여 넣으세요.');setTimeout(function(){var w=window.open(url,'_blank');if(w)w.opener=null;},350);}
 $('#aig-copy').onclick=function(){copy(exify(aiP(AMODE)));};
 $('#aig-gpt').onclick=function(){openGPT(exify(aiP(AMODE)));};
 $('#aig-claude').onclick=function(){openAt('https://claude.ai/new',exify(aiP(AMODE)),'Claude');};
@@ -5152,8 +5152,8 @@ function T(m){try{showToast(m)}catch(e){}}
 function cp(t,m){var ok=function(){T(m||'복사했어요. AI 창에 붙여 넣으세요.')};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb();
  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){T('길게 눌러 직접 복사해 주세요.')}a.remove()}}
-function gpt(p){var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null}
-function gem(p,m){cp(p,m||'프롬프트를 복사했어요. 제미나이 입력창에 붙여 넣으세요.');var w=window.open('https://gemini.google.com/app','_blank');if(w)w.opener=null}
+function gpt(p){if(window.shinNativeAI?.("gpt",p))return;var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null}
+function gem(p,m){if(window.shinNativeAI?.("gem",p))return;cp(p,m||'프롬프트를 복사했어요. 제미나이 입력창에 붙여 넣으세요.');var w=window.open('https://gemini.google.com/app','_blank');if(w)w.opener=null}
 function rnd(a,not){var c=a.filter(function(x){return x!==not});return c[Math.floor(Math.random()*c.length)]||a[0]}
 function q(s){return document.querySelector('#fam-prompt-host '+s)}
 var MIC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
