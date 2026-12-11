@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- 2026-12-08: retry the Pages build without changing the classroom settings. -->
-<html lang="ko"><head><script defer src="/shinmasan/practice/readable.js?v=20261211-practice-v2"></script><script defer src="/shinmasan/practice/launcher.js?v=1"></script><script src="/shinmasan/entry.js"></script><script src="/shinmasan/practice/isolate.js"></script><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script defer src="/shinmasan/practice/readable.js?v=20261211-practice-v2"></script><script defer src="/shinmasan/practice/launcher.js?v=20261211-full"></script><script src="/shinmasan/entry.js"></script><script src="/shinmasan/practice/isolate.js"></script><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>생활 속 AI 실험실 · 따라 하기</title>
 <style>
 *{box-sizing:border-box}
@@ -1527,7 +1527,7 @@ const kakaoHelp='https://help.openai.com/ko-kr/articles/12677933-chatgpt-for-kak
 })();
 
 render();
-</script><script src="lessons-5-6.js?v=14"></script><script src="book-practice.js?v=2"></script><script>
+</script><script src="lessons-5-6.js?v=storybook-v2"></script><script src="book-practice.js?v=2"></script><script>
 (() => {
   const first = ROUNDS[0].blocks, second = ROUNDS[1].blocks;
   const source = second.findIndex(block => block.code === '2PHOTO');
@@ -1672,7 +1672,7 @@ render();
  const face='첨부한 1번 사진을 본인 원본으로 사용해. 사진 속 얼굴형·눈매·코·입·머리 모양·피부색·나이대가 알아볼 만큼 유지되게 해. 인물은 다른 사람, 동물, 눈사람으로 바꾸거나 무단 보정하지 마.';
  const requireOwn='본인 사진이 지금 첨부되어 있거나 같은 대화에서 이미 확인됐으면 다시 묻지 말고 사용해. 없다면 “‘'+phrase+'’”라고 한 번만 답하고 멈춰. 예시 인물을 대신 만들지 마.';
  const locked=new Set(['1K','2C','4E','6B','6D']);
- const mixed=new Set(['1N','6J','4D']);
+ const mixed=new Set(['1N','6J']);
  function mode(code,title,t){
   if(locked.has(code))return 'own';
   if(/^2FALL[0-3]$/.test(code))return 'own';
@@ -2451,4 +2451,4 @@ window.masanOpenDraft=(link,value)=>{
  render();
 })();
 </script>
-<script src="routes.js"></script></body></html>
+<script src="routes.js?v=20261211-full"></script></body></html>
