@@ -20,3 +20,16 @@
 @media(max-width:440px){#app .hp .shin-tiles.qg{--shin-label:13px}#app .hp .shin-tiles .q{padding:3px;min-height:52px}#app .hp .shin-art{width:22px;height:22px;flex-basis:22px}#app .hp .hhero .tx{padding:12px}#app .hp .hhero .idea{font-size:14px}}
 
 @media(max-width:360px){#app .hp .shin-tiles.qg{grid-template-rows:repeat(6,minmax(65px,auto))}}
+
+/* Shinmasan home only: the original icon sits to the left of the shortcut title. */
+#app .hp .hhero .kick{display:none}
+#app .hp .shin-tiles.qg{gap:9px 8px}
+#app .hp .shin-tiles .q{background:#fff;flex-direction:row;justify-content:flex-start;gap:7px;padding:6px 9px;border-radius:11px;text-align:left;box-shadow:none}
+#app .hp .shin-tiles .q b{min-width:0;text-align:left;font-weight:650}
+#app .hp .shin-tiles .q .shin-art{width:24px;height:24px;flex:0 0 24px}
+#app .hp .shin-tiles .shin-bottom-tool{justify-content:center}
+#app .hp .shin-tiles .q:hover{background:#eff7f1}
+@media(max-width:440px){
+ #app .hp .shin-tiles .q{gap:5px;padding-inline:6px}
+ #app .hp .shin-tiles .q .shin-art{width:22px;height:22px;flex-basis:22px}
+}
