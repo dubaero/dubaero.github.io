@@ -52,3 +52,8 @@
 /* Readable shortcut labels, without changing the tile order or grid. */
 #app .hp .shin-tiles .q b{font-size:15px;font-weight:450;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:420px){ #app .hp .shin-tiles .q b{font-size:14px} }
+
+/* The lecture file link lives only in the Shinmasan cover. */
+#app .hp .hhero .shin-lecture-download{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;max-width:100%;margin-top:8px;padding:7px 13px;border-radius:10px;border:1px solid #326050;background:#315c4d;color:white;font-family:inherit;font-size:15px;font-weight:400;line-height:1.35;text-decoration:none}
+#app .hp .hhero .shin-lecture-download:hover{background:#254c3f}
+#app .hp .hhero .shin-lecture-download:focus-visible{outline:2px solid #254c3f;outline-offset:3px}

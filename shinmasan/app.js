@@ -254,6 +254,9 @@ function home(p){
  add(tx,'h1','','생활 속 AI 실험실');
  add(tx,'strong','idea','일상 속의 AI 활용 아이디어');
  add(tx,'p','sub','직접 해보고, 일상에서 바로 쓰는 AI 활용 팁');
+ const lecture=add(tx,'a','shin-lecture-download','강의 자료 다운로드');
+ lecture.href='/shinmasan/materials/lecture-2026-12-12.pdf';
+ lecture.download='신마산_강의자료.pdf';
  add(hero,'div','ph').setAttribute('aria-hidden','true');
  const cols=add(w,'div','cols');
  const col=(name,sub)=>{const c=add(cols,'section','col'),head=add(c,'h3','',name);if(sub)add(head,'small','',sub);return c;};
