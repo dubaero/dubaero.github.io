@@ -179,6 +179,16 @@ textarea{min-height:90px}
 
 #lesson-panel .masan-generator-host{padding:0;border:0;background:transparent;box-shadow:none}
 #lesson-panel .masan-generator-frame{margin:0;height:calc(100dvh - 12px);min-height:735px}
+
+#view .shin-project-guide-heading{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap;margin:0 0 6px}
+#view .shin-project-guide-heading h2{margin:0}
+#view .shin-project-guide-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:15px;font-weight:400;line-height:1.3;min-height:42px;padding:8px 13px;border-radius:10px;border:1px solid #b53942;background:#fff0ef;color:#a02632;cursor:pointer}
+#view .shin-project-guide-toggle[aria-expanded=true]{background:#a02632;border-color:#a02632;color:white}
+#view .shin-project-guide-toggle:focus-visible,#view .shin-project-guide-large:focus-visible{outline:2px solid #8d2027;outline-offset:3px}
+#view .shin-project-guide-panel[hidden]{display:none!important}
+#view .shin-project-guide-panel{display:block;margin:0 0 14px;padding:12px;border:1px solid #efd2d1;border-radius:12px;background:#fffaf8}
+#view .shin-project-guide-img{display:block;width:100%;height:auto;border-radius:8px}
+#view .shin-project-guide-large{display:inline-block;margin:0 0 8px;color:#932733;font-size:15px;line-height:1.4;text-underline-offset:3px}
 </style><style>
 .xmas-desk{--xmas-accent:#8a2f4b;--xmas-soft:#fff0f4}
 .xmas-desk[data-xmas-mode=photo]{--xmas-accent:#245d86;--xmas-soft:#edf7ff}
@@ -2329,6 +2339,32 @@ window.masanOpenDraft=(link,value)=>{
   const title=el('h2','',b.title);
   const summary=el('p','muted',isP?'왼쪽에서 주제를 고르면 오른쪽에 프로젝트에 저장할 지침과 첫 대화가 나와요.':isG?'게임 하나를 고르고 제미나이 캔버스에서 직접 실행해 보세요.':'어제 만든 예약을 확인하거나 새 일정으로 한 번 더 연습해요.');
   pane.style.cssText='';pane.replaceChildren(title,summary,desk);desk.append(left,right);
+  if (isP && location.hash === '#project') {
+   const header=el('div','shin-project-guide-heading');
+   const toggle=el('button','shin-project-guide-toggle','프로젝트 설정 안내서');
+   const panel=el('section','shin-project-guide-panel');
+   const guidePath='/shinmasan/practice/assets/project-setup-guide.png';
+   const preview=el('img','shin-project-guide-img');
+   const large=el('a','shin-project-guide-large','원본 이미지 크게 보기 ↗');
+   toggle.type='button';toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-controls','shin-project-settings-guide');
+   panel.id='shin-project-settings-guide';panel.hidden=true;
+   panel.setAttribute('aria-label','프로젝트 설정 안내서');
+   preview.alt='챗GPT 프로젝트 설정 따라 하기: 새 프로젝트, 이름 입력, 소스, 프로젝트 설정, 지침 저장';
+   preview.width=3200;preview.height=1800;
+   large.href=guidePath;large.target='_blank';large.rel='noopener noreferrer';
+   panel.append(large,preview);
+   header.append(title,toggle);
+   pane.insertBefore(header,summary);
+   pane.insertBefore(panel,desk);
+   toggle.addEventListener('click',()=>{
+    const opening=panel.hidden;
+    if(opening&&!preview.hasAttribute('src'))preview.src=guidePath;
+    panel.hidden=!opening;
+    toggle.setAttribute('aria-expanded',String(opening));
+   });
+  }
+
   const actions=el('div','prompt-actions'),status=el('p','muted');status.setAttribute('role','status');
   const out=el('pre','prompt-body');out.setAttribute('aria-label','현재 프롬프트');out.tabIndex=0;out.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px';
   const first=el('pre','prompt-body');first.setAttribute('aria-label','첫 대화 프롬프트');first.tabIndex=0;first.style.cssText=out.style.cssText;
