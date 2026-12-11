@@ -257,7 +257,7 @@ function home(p){
  add(hero,'div','ph').setAttribute('aria-hidden','true');
  const cols=add(w,'div','cols');
  const col=(name,sub)=>{const c=add(cols,'section','col'),head=add(c,'h3','',name);if(sub)add(head,'small','',sub);return c;};
- const openPractice=(id)=>location.assign('/shinmasan/practice/#'+id);
+ const openPractice=(id)=>location.assign(id==='career'?'/shinmasan/career/':'/shinmasan/practice/#'+id);
  const shortcut=(p,label,icon,hit,cls='q')=>{const b=btn(p,'',hit,cls);const img=add(b,'img','shin-art');img.src='/shinmasan/practice-art/'+String(icon).padStart(2,'0')+'.webp';img.alt='';add(b,'b','',label);return b;};
  const photoCol=col('사진·이미지 실습');photoCol.classList.add('shin-exercise-col');
  const mainCol=col('실습 바로가기');mainCol.classList.add('shin-exercise-col');

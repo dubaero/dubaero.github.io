@@ -33,3 +33,18 @@
  #app .hp .shin-tiles .q{gap:5px;padding-inline:6px}
  #app .hp .shin-tiles .q .shin-art{width:22px;height:22px;flex-basis:22px}
 }
+
+/* Compact home shortcuts. Keep the original two-column order, icons and labels. */
+#app .hp:has(.shin-tiles){min-height:0!important;height:auto}
+#app .hp .shin-tiles.qg{flex:0 0 auto;grid-template-rows:repeat(6,minmax(44px,auto));gap:7px 8px}
+#app .hp .shin-tiles .q{min-height:44px;gap:5px;padding:4px 6px}
+#app .hp .shin-tiles .q b{font-size:14px;line-height:1.22;text-wrap:wrap;overflow-wrap:normal;word-break:keep-all}
+#app .hp .shin-tiles .q .shin-art{width:20px;height:20px;flex:0 0 20px}
+@media(min-width:1150px){
+ #app .hp .shin-tiles .q b{white-space:nowrap}
+}
+@media(max-width:420px){
+ #app .hp .shin-tiles.qg{grid-template-rows:repeat(6,minmax(44px,auto))}
+ #app .hp .shin-tiles .q b{font-size:13px}
+ #app .hp .shin-tiles .q .shin-art{width:18px;height:18px;flex-basis:18px}
+}
