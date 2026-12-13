@@ -2372,6 +2372,8 @@ window.masanOpenDraft=(link,value)=>{
     if(field.readOnly||field.disabled||field.closest('.masan-dictation')||field.matches('#result,[data-no-dictation]'))return;
     const doc=field.ownerDocument;
     if(!field.parentElement)return;
+    // Sessions 4–6: dictation is for direct input, not the generated prompt/editor.
+    if(doc===document&&view.tab==='home'&&view.r>=3&&view.r<=5&&field.closest('#lesson-panel .studio-prompt'))return;
     if(field.id&&[...doc.querySelectorAll('button[data-mic],button[data-for]')].some(b=>b.dataset.mic===field.id||b.dataset.for===field.id))return;
     if(field.id==='ibox')return; // Existing structured multi-line form has its own dictation.
     const location=doc.defaultView.location;
@@ -2453,8 +2455,8 @@ window.masanOpenDraft=(link,value)=>{
     }
     new MutationObserver(scan).observe(scope,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','readonly','disabled']});scan();
   }
-  const view=document.getElementById('view');
-  if(view)watch(document,view);
+  const viewRoot=document.getElementById('view');
+  if(viewRoot)watch(document,viewRoot);
   window.addEventListener('pagehide',cancel);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
 })();
