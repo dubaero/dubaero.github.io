@@ -719,7 +719,7 @@ render();
   const b=ROUNDS[view.r]?.blocks[view.b],p=map[b?.code];if(!p)return;
   const panel=document.getElementById('lesson-panel'),d=panel?.querySelector('.det');if(!d)return;
   const f=document.createElement('iframe');f.className='native-tool';
-  f.title=p[1];f.src='tools/yongin-original.html?v=1#'+p[0];f.allow='clipboard-write; microphone';
+  f.title=p[1];f.src='tools/yongin-original.html?v=2#'+p[0];f.allow='clipboard-write; microphone';
   f.style.cssText='width:100%;min-height:680px;height:85vh;border:0;display:block;background:transparent';
   d.style.cssText='background:transparent;border:0;padding:0;box-shadow:none';d.replaceChildren(f);
  };
