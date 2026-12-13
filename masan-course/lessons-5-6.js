@@ -337,12 +337,50 @@ const postcardTimeline=[
  K('앞으로의 나에게','한 걸음씩 나아갈 나를 응원하기|새로운 도전을 믿어 주기|언제나 내 편이라고 말하기|좋아하는 일을 계속해 보기|나답게 선택하기|조급해하지 않기|잠깐 쉬어 가도 괜찮기|오래 하고 싶은 일 지켜가기|함께 걷는 사람 기억하기|할 수 있는 일부터 하기')
 ];
 const rich4=[
- newD('4R1','제미나이 라이브','음성·실시간 카메라·화면 공유별로 따라 할 상황을 골라요.',[G('라이브 기능',...Object.keys(liveModes)),V('따라 할 상황','라이브 기능',liveTry)],v=>{
-  const k=v['라이브 기능'], m=liveModes[k];
-  return (m?'['+k+']\n'+m.join('\n'):'음성·실시간 카메라·화면 공유 중 어떤 방식이 맞는지 먼저 골라요.')+'\n\n[고른 실습]\n'+v['따라 할 상황']+'\n이렇게 말해 보세요: “지금 '+v['따라 할 상황']+' 실습을 하고 있어. 내가 바로 따라 할 수 있게 쉬운 말로 한 번에 한 단계만 안내해 줘.”\n\n[주의] 계정 화면, 이름·연락처, 다른 사람 얼굴은 공유하지 마세요.';
- },steps('휴대폰 제미나이 앱에서 Live 선택','따라 할 상황을 고른 뒤 한 문장을 말해보기','카메라와 화면 공유가 끝나면 종료'),'gem'),
+ newD('4R1','제미나이 이미지 생성·편집','글로 새 이미지를 만들거나, 사진을 첨부해 원하는 부분만 바꿔요.',[
+  G('할 일','새 이미지 만들기','사진의 일부만 바꾸기'),
+  V('무엇을 만들거나 바꿀까요','할 일',{
+   '새 이미지 만들기':'꽃이 그려진 응원 엽서|여행지 풍경|카페 안내 이미지|나를 닮은 캐릭터|내 이야기 표지|생일 축하 카드|우리 동네 풍경|한식 한 상|반려동물 그림|취미 모임 포스터',
+   '사진의 일부만 바꾸기':'배경만 바꾸기|옷만 바꾸기|가방만 바꾸기|머리 모양만 바꾸기|사진 속 날짜 고치기|뒤에 있는 물건 지우기|조명만 따뜻하게|배경 흐리게|간판 문구만 고치기|특정 소품 색 바꾸기'}),
+  K('원하는 느낌','실제 사진처럼|맑은 수채화|따뜻한 크림색|잔잔한 파스텔|선명한 색감|깔끔한 흰 배경|부드러운 필름 사진|색연필 그림|고전 잡지풍|원본 느낌 그대로')
+ ],v=>v['할 일']==='사진의 일부만 바꾸기'
+  ? '첨부한 원본 사진에서 내가 지정한 부분만 수정해 줘. 사진이 없다면 “수정할 원본 사진을 한 장 첨부해 주세요.”라고만 하고 기다려. 이름·문구·색·위치 등 바꿀 내용이 명확하지 않으면 먼저 한 가지만 물어봐. 별도로 지정하지 않은 얼굴, 표정, 구도, 배경, 옷, 소품, 글자는 원본 그대로 유지하고 전체를 다시 그리지 마. 예를 들어 날짜 수정이면 내가 적은 새 날짜만 교체해 줘. 결과 이미지 한 장을 보여줘.'
+  : v['할 일']==='새 이미지 만들기'
+   ? '선택한 소재와 느낌으로 이미지 한 장을 새로 만들어 줘. 직접 적은 문구나 소재가 있으면 그 내용을 우선해. 넣어 달라고 한 글자가 없으면 글자나 로고를 추가하지 마. 대상, 배경, 빛이 자연스럽게 어울리도록 해.'
+   : '먼저 “① 글로 새 이미지 만들기 ② 원본 사진의 일부만 바꾸기” 중 어떤 걸 할지 물어봐. 고르기 전에는 이미지를 만들지 마.',
+  steps('새 이미지인지, 사진 일부 편집인지 고르기','복사한 프롬프트를 제미나이에 붙여넣기. 편집이라면 원본 사진 한 장 첨부','결과를 보고 필요한 부분만 한 번 더 수정하기'),'gem'),
  newD('4R2','캔버스 게임 만들기','게임을 고르면 전용 디자인과 버튼으로 일어날 일이 바뀌어요.',[G('게임',...Object.keys(gameTable)),V('게임 디자인','게임',pickGame(0)),V('화면 동작','게임',pickGame(1))],v=>'제미나이 캔버스 미리보기에서 실제로 눌러 플레이하는 한국어 게임을 만들어. 소개 페이지만 쓰지 마. 선택한 디자인과 화면 동작을 구별해서 반영해. '+(gameTable[v['게임']]?.[2]||'내가 입력한 게임을 작은 단일 화면에서 실행해. 플레이어가 누를 버튼, 누르면 화면에 나타날 효과, 완료와 다시 시작을 각각 구현해.')+' 첫 화면, 동작 중, 결과, 다시 시작 네 상태를 점검해. 누르기 쉬운 한글 버튼으로 휴대폰 터치와 PC를 지원하고 외부 서버·로그인·광고·결제는 넣지 마.',steps('게임을 고른 뒤 아래 디자인과 동작을 고르기','요청문을 제미나이 캔버스에 넣고 미리보기 열기','시작 버튼 한 번 → 움직임 → 결과 → 다시 하기까지 눌러보기'),'gem'),
- newD('4R3','나만의 스토리북','내 이야기를 먼저 들려준 뒤 주인공과 화풍을 정해 그림책을 만들어요.',[G('이야기 주제',...Object.keys(story)),V('주인공','이야기 주제',byPick(story,0,heroRest)),V('꼭 담을 장면','이야기 주제',byPick(story,1,storyRest)),K('누가 읽을까요',reads),K('화풍',paint),K('참고 사진','사진 없이 시작|내 사진 한 장|장소 사진 한 장|손에 든 물건 사진|가상 인물 스케치|주인공 캐릭터 시트|반려동물 사진|배경과 인물 사진 각각 한 장|색감 참고 그림|질문 뒤 결정'),K('내 이야기 시작점',specialty('x').options.join('|'))],()=> '첫 답변에는 작품을 만들지 마. 내가 이야기를 아직 적지 않았다면 “어떤 이야기를 그림책으로 남기고 싶으세요? 짧게 한 줄도, 길게 들려줘도 좋아요.”라고 먼저 물어. 이미 적은 내용은 되묻지 말고 필요한 질문만 한 번에 하나씩, 최대 10개까지 해. 주인공, 배경, 그때 있었던 일, 행동, 실제 한마디, 바뀐 마음, 결말, 누가 읽을지, 더 넣을 일, 참고 사진·화풍을 확인해. 질문마다 상황에 맞는 선택 예시 세 개와 직접 입력, 건너뛰기를 제안해. 사진 없이도 할 수 있게 하고, 고른 화풍의 예와 대안을 3가지 보여줘. 제목 3개와 장면 6~8개의 페이지별 그림 설명·짧은 본문을 먼저 검토받은 뒤에만 그림책을 만들어. 사실과 내가 허락한 상상은 구분하고 장면마다 캐릭터의 얼굴·의상·색 팔레트를 유지해.',steps('이야기 주제를 고르고 내 이야기·추가 조건 칸에 편하게 적기','AI 질문에 답하고 제목·화풍·페이지 순서 선택','확인한 줄거리로 그림책 만들기'),'gem'),
+ newD('4R3','나만의 스토리북','선택 탭으로 내 이야기를 고르고, 주인공과 실화를 확인한 뒤 그림책을 만들어요.',[
+  G('누구의 이야기','내 이야기','가족 이야기','친구 이야기','은인·동료 이야기'),
+  V('함께 나올 사람','누구의 이야기',{
+   '내 이야기':'나 혼자|가족|친구|동료|스승|이웃|나를 도와준 사람|반려동물|나중에 정하기|직접 정한 인물',
+   '가족 이야기':'부모님|배우자|아들|딸|형제자매|손주|조부모님|가족 모두|나 혼자|나중에 정하기',
+   '친구 이야기':'오랜 친구|동네 친구|학교 친구|여행 친구|운동 친구|새로 만난 친구|다시 만난 친구|친구들|나 혼자|나중에 정하기',
+   '은인·동료 이야기':'선생님|직장 동료|함께 일한 선배|후배|이웃|오래 기억한 손님|나를 응원해 준 사람|다시 만난 동료|나 혼자|나중에 정하기'}),
+  G('이야기 주제 고르기','고마웠던 이야기','잊지 못할 하루','다시 시작한 날','함께한 여행','가족에게 전하고 싶은 말','마음이 바뀐 순간','오래 기억하고 싶은 일','함께 웃었던 순간','작은 용기를 낸 날','새로 배운 날'),
+  V('가장 기억에 남는 장면','이야기 주제 고르기',{
+   '고마웠던 이야기':'힘들 때 곁에 있어 준 일|말없이 도와준 일|먼저 손 내밀어 준 순간|오래 기억하고 싶은 한마디|함께 웃어 준 날|다시 해보라고 응원해 준 날|함께 밤을 지새운 일|나보다 먼저 알아봐 준 순간|조용히 기다려 준 날|내게 건네 준 작은 선물',
+   '잊지 못할 하루':'뜻밖의 만남|함께 걸었던 길|오래 기다린 소식|처음 해낸 순간|즐거운 식사|마지막으로 나눈 말|작게 웃었던 일|다시 보고 싶은 풍경|잊을 수 없는 표정|기억 속 날씨',
+   '다시 시작한 날':'첫발을 내디딘 날|망설이다 도전한 일|다시 일어선 순간|기다려 준 사람|처음 문을 연 아침|새 일을 배운 날|작은 약속|내 편을 만난 날|첫 성과|돌아보고 웃은 날',
+   '함께한 여행':'출발하던 아침|길에서 웃었던 일|한 끼를 나눈 순간|함께 본 풍경|길을 잃은 날|기차 창가|빗속을 걸은 날|바다에서 한 약속|낯선 곳의 친절|집에 돌아온 순간',
+   '가족에게 전하고 싶은 말':'그땐 못 한 고마움|묵묵히 챙겨 준 일|같이 지킨 약속|따뜻했던 밥상|오랜만에 만난 날|곁을 지켜 준 때|함께한 명절|함께 울고 웃은 날|먼저 건넨 사과|앞으로 하고 싶은 말',
+   '마음이 바뀐 순간':'처음 마음을 연 말|오해가 풀린 날|다시 돌아본 일|나를 이해해 준 말|기다려 준 시간|다르게 생각하게 된 일|용서했던 순간|감정을 말할 용기|한 발 물러서 본 날|마음이 편안해진 순간',
+   '오래 기억하고 싶은 일':'함께 만든 물건|기억 속 집|따뜻한 밥상|준비해 준 선물|조용히 기다려 준 사람|한번뿐인 축하|오래된 사진 한 장|마지막으로 갔던 장소|가족의 작은 습관|내가 지키고 싶은 약속',
+   '함께 웃었던 순간':'예상하지 못한 실수|웃음이 터진 밥상|재밌었던 별명|여행 중 생긴 일|어색했던 첫 만남|고장 난 물건|동물과 마주친 순간|게임에서 생긴 일|서로를 놀렸던 말|지금도 생각나는 표정',
+   '작은 용기를 낸 날':'먼저 인사한 순간|혼자 길을 나선 날|내 마음을 말한 날|도움을 청한 날|미뤄 둔 일을 시작한 때|실수 뒤 한 번 더 시도|새 모임에 들어간 날|처음 내 작품을 보여 준 날|한마디 반대를 말한 때|내 속도를 선택한 순간',
+   '새로 배운 날':'첫 수업을 들은 날|혼자 해결한 순간|어려운 도구를 다룬 날|친구와 서로 배운 일|선생님이 해 준 말|기억에 남는 실습|처음 만든 결과|배워서 가족을 도운 날|내가 누군가에게 알려 준 일|다시 공부하고 싶어진 때'
+  }),
+  G('책을 받을 사람','나를 위해','가족에게','친구에게','함께한 사람에게','선물하지 않음','나중에 정하기'),
+  G('사진을 넣을까요','내 사진 한 장 첨부','등장인물 사진 첨부','장소나 물건 사진 첨부','사진 없이 그림으로'),
+  K('그림책 화풍',paint)
+ ],()=> '아직 그림책을 만들지 마. 이미 적거나 고른 답은 다시 묻지 말고, 비어 있는 것만 한 번에 한 가지씩 물어봐.\n'
+  +'① 주인공은 누구이고 이름은 무엇인가? 내가 직접 쓴 이름을 글자 그대로 고정해. 등장인물·받는 사람의 이름과 바꾸지 마.\n'
+  +'② 함께 나오는 사람은 주인공과 어떤 관계이며 이름은 무엇인가? 여럿이면 각각 확인해. 이름을 모르면 관계만 써. 내가 등장시키지 않은 배우자·아들·그 밖의 사람은 넣지 마. 받는 사람은 별도로 확인하고, 등장인물로 자동 추가하지 마.\n'
+  +'③ 어떤 일이 가장 기억에 남고, 왜 그 일을 기억하는가? 필요하면 배경이나 실제 한마디를 물어봐. 고른 장면 탭은 힌트일 뿐이니 실제 사건으로 단정하지 마.\n'
+  +'④ 사진을 쓰기로 했으면 올릴 때까지 기다려. 사진 없이도 진행할 수 있어. 화풍을 아직 고르지 않았다면 내 이야기에 어울리는 화풍을 제안해.\n'
+  +'각 질문은 상황에 맞는 번호 선택지 3~5개와 “기타 직접 입력”, “건너뛰기”를 줘. 여러 항목이 가능한 질문에는 “1, 3”처럼 답할 수 있게 해. 입력한 실제 경험만 쓰고 없는 이름·사건·대사를 지어내지 마. 빠진 내용은 비워 둬.\n'
+  +'답을 다 받으면 주인공 이름, 등장인물별 관계와 이름, 책을 받을 사람, 기억에 남는 사건, 화풍, 제목 후보, 장면 순서를 먼저 보여 주고 확인을 기다려. 제목 후보를 낼 때는 필요하면 확정된 이름을 자연스럽게 써. 내가 확인하면 확정된 실제 내용과 페이지별 간단한 본문·그림 설명을 담은 독립 실행용 요청문 한 블록을 만들어 줘. 새 대화에서 스토리북을 열 수 있게 그 최종 요청문만 “Create a storybook about”로 시작하고, 본문은 한글로 써. 그 전에 스토리북 생성은 시작하지 마.',
+  steps('왼쪽에서 이야기와 인물을 고르고 이름 또는 기억을 짧게 적기','제미나이 새 채팅에서 캔버스를 선택하고 프롬프트를 붙여넣어 번호로 답하기','이름과 줄거리를 확인한 뒤, 받은 최종 문장을 제미나이 스토리북에 넣기'),'gem'),
  newD('4R4','나만의 노래 만들기','내 이야기와 듣는 사람에 어울리는 장르와 악기를 골라요.',[G('노래 목적',...Object.keys(songPurposes)),V('전하고 싶은 말','노래 목적',byPick(songPurposes,0,songRest)),...songGenre(),K('답변 분위기',moods),K('노래 형식',songForm)],()=>sing(),steps('누구에게 들려줄지와 내가 겪은 일을 한 줄 적기','제목·후렴 또는 연주의 첫 소리를 골라보기','선택한 음악 도구에서 결과를 만들고 재생하기'),'gem'),
  newD('4R5','나만의 캐릭터 이모티콘','캐릭터와 그림체를 골라 8·16·17장의 표정과 동작을 기획해요.',packGroups(),v=>packPrompt(v),steps('캐릭터와 장수를 고르기','번호별 다른 상황·표정·몸짓인지 확인','지정한 장수만큼 별도 파일로 저장'),'gem')
 ];
@@ -363,15 +401,21 @@ const rich6=[
 ];
 list[4]=rich4;list[5]=rich5;list[6]=rich6;
 
-const titles=['제미나이 라이브·캔버스·그림책·음악','내 사진 이미지·움짤·음악','내 인생 포스터와 나에게 보내는 편지'];
-const role=b=>b.code==='4R2'?'성인 초보자를 위한 한국어 게임 제작 전문가':b.code==='6R6'?'실제 삶을 존중하는 편지 작가이자 엽서 디자이너':b.code.startsWith('5')?'원본과 연출을 구분하는 이미지·영상 제작 전문가':b.code==='4R3'?'실제 경험을 어린이·성인용 그림책으로 구성하는 그림책 작가':b.code==='4R4'?'내 이야기로 노래의 가사와 분위기를 함께 정하는 작사가 겸 음악 제작자':b.code==='4R5'?'같은 캐릭터의 감정과 몸짓을 다채롭게 그리는 이모티콘 작가':'한국어 창작 실습 전문가';
+const titles=['제미나이 이미지 생성·편집·캔버스·그림책·음악','내 사진 이미지·움짤·음악','내 인생 포스터와 나에게 보내는 편지'];
+const role=b=>b.code==='4R1'?'원본을 존중하는 이미지 생성·편집 전문가':b.code==='4R2'?'성인 초보자를 위한 한국어 게임 제작 전문가':b.code==='6R6'?'실제 삶을 존중하는 편지 작가이자 엽서 디자이너':b.code.startsWith('5')?'원본과 연출을 구분하는 이미지·영상 제작 전문가':b.code==='4R3'?'실제 경험을 어린이·성인용 그림책으로 구성하는 그림책 작가':b.code==='4R4'?'내 이야기로 노래의 가사와 분위기를 함께 정하는 작사가 겸 음악 제작자':b.code==='4R5'?'같은 캐릭터의 감정과 몸짓을 다채롭게 그리는 이모티콘 작가':'한국어 창작 실습 전문가';
 const originalBooks=ROUNDS[4].blocks.filter(b=>/^5BOOK[0-4]$/.test(b.code));
 for(const n of [4,5,6]){
  const r=ROUNDS[n-1];
  r.topic=titles[n-4];HOME_CODES[n]=[];
  const rows=list[n].map(b=>{
   const groups=b.groups.map(g=>({n:g.name,items:g.options,variants:g.variants,dep:g.dep,only:g.only}));
-  if(b.code!=='4R1')groups.push(F('추가조건','추가 조건 없음'));
+  const guided=b.code==='4R1'||b.code==='4R3';
+  if(b.code==='4R3'){
+   groups.splice(2,0,{n:'주인공 이름',items:[],hint:'예: 이소정. 꼭 주인공으로 쓸 이름만 적어요.'},{n:'함께 나올 사람의 이름',items:[],hint:'예: 아들 민준, 친구 예나. 이름 없이 관계만 골라도 돼요.'});
+   groups.splice(7,0,{n:'받는 사람 이름',items:[],hint:'선물할 사람 이름만 적어요. 등장인물과는 별개예요.'});
+   groups.push({n:'내가 들려줄 기억',items:[],hint:'한두 줄이면 충분해요. 말하기 어려우면 위에서 장면만 골라도 돼요.'});
+  }else if(b.code==='4R1')groups.push({n:'이미지에 넣거나 바꿀 내용',items:[],hint:'예: 날짜를 12월 15일로 바꿔 주세요.'});
+  else groups.push(F('추가조건','추가 조건 없음'));
   const phrasing={
    '4R3':'내 이야기 직접 입력 (한 줄부터)',
    '4R4':'내 이야기나 꼭 넣을 말 (선택)',
@@ -381,14 +425,17 @@ for(const n of [4,5,6]){
    '6R2':'내 이야기·제목·주인공 소개·광고 문구 직접 입력',
    '6R6':'지난·지금·앞으로의 나에게 할 말 직접 입력'
   };
-  const fields=groups.map(g=>({n:g.n,initial:g.items[0],ex:''}));
+  const fields=groups.map(g=>({n:g.n,initial:guided?'':g.items[0],ex:''}));
   const read=f=>document.getElementById('f-'+f.n.replace(/\s/g,''))?.value?.trim()||'';
   const how=b.how.slice();
   if(b.code==='6R6')how[1]='오른쪽 완성 프롬프트를 복사해 원하는 AI에 붙여넣기';
   const item={code:b.code,title:b.title,feat:b.desc,fields,steps:how,check:how[how.length-1],out:b.title,tip:''};
   Object.defineProperty(item,'prompt',{get(){
    const v=Object.fromEntries(fields.map(f=>[f.n,read(f)||f.initial]));
-   if(b.code==='4R1')return b.make(v);
+   if(guided){
+    const lines=fields.filter(f=>v[f.n]).map(f=>f.n+': {'+f.n+'}').join('\n');
+    return ['[역할] '+role(b),lines?'[내가 고르거나 적은 내용]\n'+lines:'','[작업 요청]\n'+b.make(v)].filter(Boolean).join('\n\n');
+   }
    const opts=b.groups.filter(g=>!g.only||v[g.only[0]]===g.only[1]).map(g=>g.name+': {'+g.name+'}').join('\n');
    const note=read(fields[fields.length-1]);
    return ['[역할] '+role(b),'[실습 목표] '+b.desc,'[선택한 조건]\n'+opts,
@@ -396,35 +443,11 @@ for(const n of [4,5,6]){
     '[작업 요청]\n'+b.make(v)].filter(Boolean).join('\n\n');
   }});
   SHORT_LESSON[b.code]=b.title;
-  map.set(b.code,{groups,meaning:b.desc,contentOnly:true,extraLabel:phrasing[b.code]});
+  map.set(b.code,{groups,meaning:b.desc,contentOnly:true,guided,extraLabel:phrasing[b.code]});
   return item;
  });
  r.blocks=rows.concat(n===5?originalBooks.slice(0,3):n===6?originalBooks.slice(3):[]);
 }
-const showPrior=render;
-render=function(){
- showPrior();
- if(view.tab!=='home'||view.r!==3||ROUNDS[3].blocks[view.b]?.code!=='4R1')return;
- const right=document.querySelector('#lesson-panel .studio-prompt'), prompt=right?.querySelector('#prompt');
- if(!prompt)return;
- const title=prompt.previousElementSibling;
- if(title?.tagName==='LABEL')title.textContent='라이브 기능과 직접 해보기';
- const actions=right.querySelector('.prompt-actions,.studio-actions');
- if(actions){
-  const e=(t,u)=>{const a=document.createElement('a');a.className='btn ghost';a.textContent=t;a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;};
-  actions.replaceChildren(e('제미나이 열기','https://gemini.google.com/'),e('라이브 공식 사용 안내','https://support.google.com/gemini/answer/15274899?hl=ko'));
-  const head=actions.nextElementSibling;
-  if(head?.textContent?.includes('라이브 프롬프트'))head.remove();
- }
- const result=right.querySelector('#result');
- if(result){
-  const label=result.previousElementSibling, controls=result.nextElementSibling;
-  if(label?.tagName==='LABEL')label.remove();
-  if(controls?.querySelector('button'))controls.remove();
-  result.remove();
- }
- right.querySelector('.re-fold')?.remove();
-};
 render();
 },{once:true});
 const prev=render;
@@ -470,8 +493,8 @@ render=function(){
     if(key===prevKey)return;
     const rowChoices=Object.prototype.hasOwnProperty.call(g.variants,key)?g.variants[key]:null;
     const next=rowChoices?(Array.isArray(rowChoices)?rowChoices:rowChoices.split('|')):null;
-    if(prevKey!==undefined||!inp.value.trim()||!next?.includes(inp.value))inp.value=next?.[0]||'직접 선택한 조건에 맞게 제안';
-    prevKey=key;choices=next||['장소와 상황을 바탕으로 제안받기','내가 입력한 내용 그대로 사용'];
+    if(m.guided){if(prevKey!==undefined)inp.value='';}else if(prevKey!==undefined||!inp.value.trim()||!next?.includes(inp.value))inp.value=next?.[0]||'직접 선택한 조건에 맞게 제안';
+    prevKey=key;choices=next||(m.guided?(key&&g.n==='가장 기억에 남는 장면'?['함께한 순간','기억에 남는 한마디','내 마음이 달라진 순간','처음 시작했던 날','다시 보고 싶은 풍경','나중에 답하기']:[]):['장소와 상황을 바탕으로 제안받기','내가 입력한 내용 그대로 사용']);
     expanded=false;draw();inp.dispatchEvent(new Event('input',{bubbles:true}));
    };
    source?.addEventListener('input',sync);sync();
@@ -485,7 +508,20 @@ render=function(){
    label.textContent=m.extraLabel||'추가 조건 (선택)';
    if(m.extraLabel){inp.placeholder='내 이야기나 원하는 조건을 직접 적으세요';}
   }
-  box.append(label,row,inp);if(g.n==='추가조건'&&B.code==='4R3')side.prepend(box);else side.append(box);
+  if(g.hint)inp.placeholder=g.hint;
+  box.append(label,row,inp);side.append(box);
+ }
+ if(B.code==='4R3'){
+  for(const [sourceName,targetName] of [['함께 나올 사람','함께 나올 사람의 이름'],['책을 받을 사람','받는 사람 이름']]){
+   const byName=n=>document.getElementById('f-'+n.replace(/\s/g,''));
+   const source=byName(sourceName), target=byName(targetName);
+   let prior=source?.value.trim();
+   source?.addEventListener('input',()=>{
+    const value=source.value.trim();
+    if(prior&&value!==prior&&target?.value){target.value='';target.dispatchEvent(new Event('input',{bubbles:true}));}
+    prior=value;
+   });
+  }
  }
  const clearOld=out.querySelector('.learn-preview');if(clearOld)clearOld.remove();
  const sample=e('div','usecard'), parts=e('p','',m.example);sample.append(e('b','','결과 예시'),parts);
