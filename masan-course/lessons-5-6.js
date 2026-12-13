@@ -239,7 +239,7 @@ render();
  '발표자료 3장':{sample:'제목·핵심 내용·다음 행동',fields:[F('발표 주제','나의 취미|동네 모임|작은 프로젝트 결과'),F('청중','수강생|가족|직장 동료'),F('디자인','진초록과 민트|남색과 크림|연보라와 흰색')],do:'발표 3장을 제목·핵심 내용·다음 행동 순서로 만들어 주세요. 장마다 문장 또는 항목은 3개 이하, 화살표나 카드로 관계를 보여 주고 글자가 잘 보이게 해 주세요.'}
  };
  const lessons={
- '3A':{title:'프로젝트 만들기',intro:'용인 프로젝트와 같은 순서로 지침을 한 번 넣고, 첫 대화는 따로 복사해요.',groups:[F('프로젝트 종류',Object.keys(proj).join('|'))],extra:t=>proj[t]?.topics??proj['식단 관리'].topics,tool:'gpt',sample:s=>proj[s['프로젝트 종류']]?.example??proj['식단 관리'].example,
+ '3A':{title:'프로젝트 만들기',intro:'프로젝트에 지침을 한 번 넣고, 첫 대화는 따로 복사해요.',groups:[F('프로젝트 종류',Object.keys(proj).join('|'))],extra:t=>proj[t]?.topics??proj['식단 관리'].topics,tool:'gpt',sample:s=>proj[s['프로젝트 종류']]?.example??proj['식단 관리'].example,
  path:'ChatGPT 왼쪽 프로젝트 → 새 프로젝트 → 프로젝트 설정의 지침에 ① 붙여넣기 → 프로젝트 안 새 채팅에서 ② 보내기. 예제 자료는 필요할 때만 첨부하세요.',
  outputs:s=>{const t=s['프로젝트 종류'],p=proj[t]??proj['식단 관리'],args=p.topics.map(([n])=>n+': '+s[n]).join('\n');return [['① 프로젝트 지침 · 한 번 저장','당신은 ‘'+t+'’의 실습 도우미입니다. '+p.rule+'\n한국어로 쉽고 짧게, 확정한 정보와 제안을 구분하고 꼭 필요한 질문만 한 번에 하세요. 개인정보나 확인되지 않은 실적은 요구하거나 지어내지 마세요.'],['② 첫 대화 프롬프트 · 오늘 실행',t+'을(를) 시작하고 싶어요. 아래 조건과 내가 추가한 자료만 사용해 주세요.\n'+args+'\n추가 요청: '+s['추가 요청']+'\n프로젝트 지침에 맞춰 결과 초안을 보여 주세요.']];}},
  '3K':{title:'예약 작업 만들기',intro:'받고 싶은 내용·언제·얼마나 자주를 정하고, 만든 예약을 확인해요.',groups:[F('예약 주제',Object.keys(topics).join('|'))],extra:t=>[topics[t]??topics['아침 일정 브리핑'],F('받을 때','매일 아침|평일 아침|매일 저녁|다음 주 월요일 아침 한 번'),F('결과 형식','핵심 3줄|확인할 일 3개|한 줄과 쉬운 예시')],tool:'gpt',sample:s=>s['예약 주제']+' · '+s['받을 때']+' · '+s['결과 형식'],
@@ -708,7 +708,7 @@ render();
 })();
 (()=>{
  const r=ROUNDS[1],existing=r.blocks.find(x=>x.code==='2C'),pos=r.blocks.indexOf(existing);
- const photo=P('2PHOTO','','나만의 사진관','용인 사진관 원본에서 사진 실습을 합니다.','본인 사진','사진관에서 설정한 요청문',['왼쪽에서 사진의 용도와 스타일을 선택합니다.'],'원하는 사진 프롬프트 하나','','사진 한 장');
+ const photo=P('2PHOTO','','나만의 사진관','나만의 사진관에서 사진 실습을 합니다.','본인 사진','사진관에서 설정한 요청문',['왼쪽에서 사진의 용도와 스타일을 선택합니다.'],'원하는 사진 프롬프트 하나','','사진 한 장');
  if(existing&&!r.blocks.some(b=>b.code==='2PHOTO'))r.blocks.splice(pos+1,0,photo);
  SHORT_LESSON['2PHOTO']='나만의 사진관';SHORT_LESSON['3L']='AI 작곡실';
  const map={'2PHOTO':['studio','나만의 사진관'],'2N':['prompt','프롬프트 디자인실'],'3L':['song','AI 작곡실']};

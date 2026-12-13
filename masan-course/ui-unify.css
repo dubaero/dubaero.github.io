@@ -1,0 +1,65 @@
+/* =====================================================================
+   마산여성인력개발센터 자료실 — 실습 화면 공통 디자인 (원본: 기흥 v2 기준)
+   ---------------------------------------------------------------------
+   · 모든 회차 실습 화면(#lesson-panel)의 글꼴·글자 크기·질문 상자·선택 칩 색을
+     원본과 같은 값으로 맞춥니다. 질문마다 노랑·주황·파랑으로 달랐던 색을 하나로.
+   · index.html 맨 끝에서 불러와 가장 나중에 적용됩니다.
+   · 글 내용·기능·결과 카드·AI 앱(ChatGPT·제미나이·Claude) 버튼 색은 건드리지 않습니다.
+   ===================================================================== */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+#lesson-panel{
+  --u-font:"Pretendard","Pretendard Variable",-apple-system,"Malgun Gothic",sans-serif;
+  --u-ink:#263331; --u-sub:#66746f; --u-line:#D5E5DA; --u-teal:#2a9d8f; --u-deep:#17503e;
+  --u-label-c:#1f5a47; --u-label-bg:#f1f5f3;
+  --u-chip-text:#111827; --u-chip-bd:#dce5e0; --u-chip-on-bg:#e7f5ee; --u-chip-on-bd:#8fbfa2;
+}
+
+/* 1. 글꼴 하나로 (시스템 글꼴·Noto 섞임 → Pretendard) */
+#lesson-panel#lesson-panel .det,
+#lesson-panel#lesson-panel .det :is(div,section,label,span,p,b,strong,small,li,button,input,textarea,select,pre,mark,summary,h2,h3,h4,a,figcaption){
+  font-family:var(--u-font)!important; letter-spacing:-.2px}
+
+/* 2. 글자 크기 — 원본 본문 15.5px 기준 */
+#lesson-panel#lesson-panel .det{font-size:15.5px!important;color:var(--u-ink)!important}
+#lesson-panel#lesson-panel .det h2{font-size:19px!important;font-weight:700!important;color:var(--u-ink)!important;letter-spacing:-.6px}
+#lesson-panel#lesson-panel .det h3{font-size:17px!important;font-weight:800!important;color:var(--u-ink)!important}
+#lesson-panel#lesson-panel .det :is(p,li,summary,.ex,.reuse-note,figcaption,.masan-dictate-note){font-size:14.5px!important;line-height:1.6}
+#lesson-panel#lesson-panel .det .muted{font-size:14.5px!important;color:var(--u-sub)!important}
+#lesson-panel#lesson-panel .det :is(input,textarea,select){font-size:15.5px!important;color:var(--u-ink)!important;border-color:var(--u-line)!important}
+#lesson-panel#lesson-panel .det :is(pre.prompt,.ys-paper){font-size:15px!important;line-height:1.7}
+#lesson-panel#lesson-panel .det .ys-paper mark{font-size:inherit!important}
+#lesson-panel#lesson-panel .det .btn{font-size:14.5px!important}
+
+/* 3. 질문 제목 — 노랑·주황·파랑 제각각 → 원본 연초록 상자 하나 */
+#lesson-panel#lesson-panel .det :is(.ys-question,.masan-field-title){
+  font-size:14.5px!important;font-weight:800!important;color:var(--u-label-c)!important;
+  background:var(--u-label-bg)!important;border:0!important;border-radius:8px!important;padding:5px 11px!important}
+#lesson-panel#lesson-panel .det :is(.ys-question,.masan-field-title) > span:first-child{
+  background:var(--u-teal)!important;color:#fff!important;font-size:12.5px!important;font-weight:800!important;
+  border-radius:999px!important;min-width:20px;height:20px;display:inline-flex!important;align-items:center;justify-content:center}
+#lesson-panel#lesson-panel .det .cfg-group{border-color:var(--u-line)!important;background:#fff!important}
+
+/* 4. 선택 칩 — 질문마다 다른 테두리·바탕 → 원본 흰 칩 + 연초록 선택 */
+#lesson-panel#lesson-panel .det .studio-chip{
+  font-size:15.5px!important;font-weight:600!important;color:var(--u-chip-text)!important;
+  background:#fff!important;border:1px solid var(--u-chip-bd)!important;border-radius:8px!important;
+  padding:5px 11px!important;box-shadow:none!important}
+#lesson-panel#lesson-panel .det .studio-chip:hover{border-color:#b9d3c6!important;background:#fbfdfc!important}
+#lesson-panel#lesson-panel .det .studio-chip:is(.on,.active,.sel,[aria-pressed="true"]){
+  font-weight:800!important;background:var(--u-chip-on-bg)!important;border-color:var(--u-chip-on-bd)!important;
+  box-shadow:0 0 0 2px rgba(143,191,162,.15)!important}
+
+/* 5. 음성 입력 버튼·카드 테두리도 원본 선 색으로 */
+#lesson-panel#lesson-panel .det .masan-dictate{border-color:var(--u-line)!important;color:var(--u-deep)!important;font-size:14.5px!important}
+#lesson-panel#lesson-panel .det :is(.usecard,.ys-output){border-color:var(--u-line)!important}
+
+/* 6. 왼쪽 실습 목록 — 카드마다 다른 무지개 줄·그라데이션 → 원본 칩과 같은 흰 카드 + 연초록 선택 */
+.lesson-tabs.lesson-tabs .li:not(#u){
+  font-family:var(--u-font,"Pretendard",sans-serif)!important;font-size:14.5px!important;font-weight:600!important;color:#263331!important;
+  background:#fff!important;background-image:none!important;border:1px solid #dce5e0!important;border-left:4px solid #dce5e0!important;box-shadow:none!important}
+.lesson-tabs.lesson-tabs .li:not(#u):hover{border-color:#b9d3c6!important;background:#fbfdfc!important}
+.lesson-tabs.lesson-tabs .li.on:not(#u){
+  font-weight:800!important;background:#e7f5ee!important;border-color:#8fbfa2!important;border-left-color:#2a9d8f!important;
+  box-shadow:0 0 0 2px rgba(143,191,162,.15)!important}
+.lesson-tabs.lesson-tabs .li:not(#u) *{font-family:inherit!important}

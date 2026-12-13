@@ -20,7 +20,7 @@ html[data-masan-yongin] main.wrap{padding:4px 7px!important}
 </style>
 <script>if(!location.hash)history.replaceState(null,"","#heart");</script><script src="/js/room-gate.js?v=1"></script>
 <meta charset="utf-8">
-<title>용인시기흥장애인복지관 업무도우미 | 두배로</title>
+<title>마산여성인력개발센터 AI 실습 도우미 | 두배로</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -806,7 +806,7 @@ return {html:html,bind:bind};})();
 <body>
 <header class="top"><div class="wrap">
   <span class="tl"><a class="back" href="/giheung/v2/">← 업무도우미 홈으로</a><button type="button" id="tophome" class="tophome" data-home hidden>⌂ 업무도우미 홈으로</button></span>
-  <span class="draft">용인시기흥장애인복지관 전용</span>
+  <span class="draft">마산여성인력개발센터 실습용</span>
 </div></header>
 
 <main class="wrap">
@@ -816,8 +816,8 @@ return {html:html,bind:bind};})();
   <section class="hero">
 
     <div class="hero-t">
-      <div class="org" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span id="h-org">용인시기흥장애인복지관 종사자</span> · 2026.11.19 AI 실무 워크숍</div>
-      <h1><em>용인시기흥장애인복지관 업무도우미</em></h1>
+      <div class="org" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span id="h-org">마산여성인력개발센터 수강생</span> · 2026.11.19 AI 실무 워크숍</div>
+      <h1><em>마산여성인력개발센터 AI 실습 도우미</em></h1>
       <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="찾을 업무를 입력하세요 (예: 상담일지, 결과보고, 프로그램 기획)"></label>
     </div>
     <div class="hero-art hero-side"><img src="/img/hero-jeonbuk-map.webp" alt="전북특별자치도 지도 위에 전주 한옥마을, 무주 덕유산, 군산, 고창, 부안, 익산, 정읍이 그려져 있고, 다양한 가족이 함께 웃는 전북특별자치도 복지관 그림" width="1774" height="887"></div>
@@ -1690,7 +1690,7 @@ var CURM=NOW.getMonth()+1;
 var OKEY='dubaero_family_org',ORG={};
 try{ORG=JSON.parse(localStorage.getItem(OKEY)||'{}')||{};}catch(e){ORG={};}
 function O(){var n=ORG.name||'';return{name:n||'○○복지관',head:ORG.head||(n?n+'장':'○○복지관장'),team:ORG.team||'',staff:ORG.staff||'',addr:ORG.addr||'',tel:ORG.tel||'',fax:ORG.fax||'',mail:ORG.mail||'',set:!!n};}
-function orgUI(){var o=O();$('#org-state').textContent=o.set?o.name+(o.staff?' · '+o.staff:'')+' (수정하려면 누르기)':'서식에 자동 입력';$('#h-org').textContent=o.set?o.name:'용인시기흥장애인복지관 종사자';}
+function orgUI(){var o=O();$('#org-state').textContent=o.set?o.name+(o.staff?' · '+o.staff:'')+' (수정하려면 누르기)':'서식에 자동 입력';$('#h-org').textContent=o.set?o.name:'마산여성인력개발센터 수강생';}
 var OF=['name','head','team','staff','addr','tel','fax','mail'];
 function openOrg(){OF.forEach(function(k){$('#o-'+k).value=ORG[k]||'';});$('#org-modal').hidden=false;}
 function closeOrg(){$('#org-modal').hidden=true;try{localStorage.setItem(OKEY+'_seen','1');}catch(e){}}
@@ -2352,7 +2352,7 @@ SIMPLE.img={t:'홍보 이미지 시안',free:1,s:'카드뉴스, 인포그래픽,
     var season=v.season||SEASON_NOW;
     var S=SEASON[season]||SEASON[SEASON_NOW];
     var memo=(v.memo||'').trim();
-    var c='용인시기흥장애인복지관';
+    var c='[기관·모임 이름]';
 
     if(type.indexOf('카드뉴스')>-1){
       var count=5;
@@ -3255,7 +3255,7 @@ function make(){var m=(document.querySelector('#h-mood button.on')||{}).textCont
 function saveImg(){var cv=document.createElement('canvas'),W=1080;cv.width=W;cv.height=W;var x=cv.getContext('2d');x.fillStyle='#FBF8F1';x.fillRect(0,0,W,W);x.fillStyle='#E6F0DF';x.fillRect(0,0,W,150);
   x.fillStyle='#2F4F3A';x.font='bold 46px sans-serif';x.fillText('오늘의 마음챙김 5줄',80,95);x.font='36px sans-serif';var y=250;
   cur.forEach(function(t){var line='',ws=t.split(' ');ws.forEach(function(w){var tt=line?line+' '+w:w;if(x.measureText(tt).width>W-160){x.fillText(line,80,y);y+=54;line=w;}else line=tt;});x.fillText(line,80,y);y+=86;});
-  x.fillStyle='#8A8A80';x.font='26px sans-serif';x.fillText('용인시기흥장애인복지관 업무도우미',80,W-60);
+  x.fillStyle='#8A8A80';x.font='26px sans-serif';x.fillText('마산여성인력개발센터 AI 실습 도우미',80,W-60);
   var a=document.createElement('a');a.download='마음챙김5줄.png';a.href=cv.toDataURL('image/png');a.click();}
 mk.onclick=make;
 })();
@@ -4176,7 +4176,7 @@ var CUSS={mild:[
  ['와 씨, 이건 진짜 선 넘었다! 💥 개빡침 지수 MAX, 삐— 소리 백 번 나와도 인정!','이런 망할! 🤬🔥 이건 뚜껑 안 열리면 사람 아니죠.','아 진짜 열받아서 미치겠네! 🌋 제가 대신 "에라이!" 백 번 외쳐 드릴게요.']]};
 var EMPG=['화가 나는 게 당연한 상황이에요. 지금 그 마음, 하나도 이상하지 않아요.','그 상황에서 여기까지 버틴 것만으로도 대단해요.','이건 당신이 예민한 게 아니라 상황이 진짜 이상한 거예요.'];
 var CHEER=['그 와중에 웃으며 응대한 당신, 오늘의 MVP예요 🏆 트로피는 퇴근 후 치킨으로! 🍗','오늘 참은 화를 모으면 보일러 한 달은 돌리겠어요 🔥 그만큼 대단했다는 거예요.','당신 멘탈, 국가대표급이에요 🥇 오늘은 금메달 따고 퇴근하세요.','화난 건 당신 잘못이 아니라 상황이 이상한 거예요. 당신은 오늘도 일 잘했어요 👍','이 화, 3분 뒤엔 반으로 줄어들어요. 대신 커피는 두 배로! ☕☕','이 정도 버틴 사람이면 센터 명예의 전당에 사진 걸어야 해요 🖼️✨','오늘 인내심 만렙 찍었습니다 🎮 레벨 업 축하해요!','지금 이 화는 일을 제대로 하고 싶은 마음에서 나온 거예요 💪 그 마음, 멋져요.'];
-var OPEN={'이용자·보호자':'안녕하세요, 용인시기흥장애인복지관입니다.','동료·다른 팀':'[이름]님, 안녕하세요.','상사·결재권자':'[직함]님, 보고드립니다.','협력 기관·강사':'안녕하세요, 용인시기흥장애인복지관 [담당자]입니다.','상위 기관·지자체':'안녕하십니까. 용인시기흥장애인복지관 [담당자]입니다.'};
+var OPEN={'이용자·보호자':'안녕하세요, [기관명]입니다.','동료·다른 팀':'[이름]님, 안녕하세요.','상사·결재권자':'[직함]님, 보고드립니다.','협력 기관·강사':'안녕하세요, [기관명] [담당자]입니다.','상위 기관·지자체':'안녕하십니까. [기관명] [담당자]입니다.'};
 var decks={};function pick(a,k){var d=decks[k];if(!d||d.src!==a||!d.q.length){var q=a.slice().sort(function(){return Math.random()-0.5;});if(q.length>1&&q[0]===last[k])q.push(q.shift());d=decks[k]={src:a,q:q};}var r=d.q.shift();last[k]=r;return r;}
 var said={};
 var FUN={
@@ -6070,7 +6070,7 @@ b,strong,th,h1,h2,h3,h4,.btn,button,.n{font-weight:700}
 #dw-body .note{font-size:15px;line-height:1.6;color:#4a5552}
 #dw-body mark.hl{background:linear-gradient(transparent 62%,#cfe9c2 62%);color:#1d2826;font-weight:500;padding:0 1px}
 </style>
-<!-- 2026.11.26 기흥: 마음 쉼터 탭 색·엽서 왼쪽 선택/오른쪽 프롬프트, 빡침 번역기 해결 방안 왼쪽, 상단 홈 버튼 가운데 -->
+<!-- 2026.11.26 마음 쉼터 탭 색·엽서 왼쪽 선택/오른쪽 프롬프트, 빡침 번역기 해결 방안 왼쪽, 상단 홈 버튼 가운데 -->
 <style id="gh-mind">
 header.top .tl a.back{display:none!important}
 header.top .wrap{position:relative}
@@ -6199,7 +6199,7 @@ footer{background:#2E3B37!important}
 :is(#v-heart,#v-vent)>*:not(.vbar){margin-left:14px!important;margin-right:14px!important}
 :is(#v-heart,#v-vent) :is(#h2-tool,#v2-tool,.tool){border:0!important;box-shadow:none!important;padding:0!important}
 </style>
-<script>(function(){var w=document.querySelector('header.top .wrap');if(w&&!w.querySelector('.ghb')){w.insertAdjacentHTML('afterbegin','<span class="ghb"><i>AI</i>용인시기흥장애인복지관 AI 업무도우미</span>');}
+<script>(function(){var w=document.querySelector('header.top .wrap');if(w&&!w.querySelector('.ghb')){w.insertAdjacentHTML('afterbegin','<span class="ghb"><i>AI</i>마산여성인력개발센터 AI 실습 도우미</span>');}
 var t=document.getElementById('tophome');if(t)t.textContent='← 업무도우미 홈으로 이동';
 ['v-prompt','v-studio','v-gbiz','v-song','v-heart','v-vent'].forEach(function(id){var b=document.querySelector('#'+id+' .vback');if(b)b.textContent='← 홈';});
 var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡실';})();</script>
