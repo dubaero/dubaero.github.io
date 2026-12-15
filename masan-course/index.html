@@ -2735,4 +2735,28 @@ window.masanOpenDraft=(link,value)=>{
  render();
 })();
 </script>
+<style id="masan-travel-gallery-style">
+#masan-travel-gallery { margin:0 0 12px; }
+#masan-travel-gallery .masan-travel-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+#masan-travel-gallery .masan-travel-photo { display:block; width:min(100%,480px); margin:8px 0 0; }
+#masan-travel-gallery .masan-travel-photo img { display:block; width:100%; height:auto; border-radius:8px; }
+</style>
+<script id="masan-travel-gallery-script">
+(()=>{
+ const previousRender=render;
+ render=function(){
+  previousRender();
+  if(view.tab!=='home'||(view.r!==4&&view.r!==5))return;
+  const list=document.querySelector('#view>.two');
+  if(!list)return;
+  const gallery=document.createElement('section');
+  gallery.id='masan-travel-gallery';
+  gallery.className='usecard';
+  gallery.setAttribute('aria-label','해외 여행지 배경 사진 9장');
+  gallery.innerHTML='<div class="masan-travel-actions"><strong>해외 여행지 배경 사진 9장</strong><a class="btn gold" href="assets/travel-backgrounds.zip" download="해외_배경_사진_9장.zip">사진 9장 한 번에 다운로드</a></div><a class="masan-travel-photo" href="assets/travel-gallery-5-6.webp" target="_blank" rel="noopener" aria-label="해외 여행지 배경 사진 9장 크게 보기"><img src="assets/travel-gallery-5-6.webp" width="1582" height="1222" alt="해외 배경 사진 9장: 베네치아, 런던, 바르셀로나, 교토, 기자, 시드니, 파리, 산토리니, 아그라"></a>';
+  list.before(gallery);
+ };
+ render();
+})();
+</script>
 <link rel="stylesheet" href="ui-unify.css?v=3"><!-- 실습 화면 공통 디자인(원본 기준): 맨 끝에서 불러와 우선 적용 --></body></html>
