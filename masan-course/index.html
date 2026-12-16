@@ -2740,6 +2740,16 @@ window.masanOpenDraft=(link,value)=>{
 #masan-travel-gallery .masan-travel-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
 #masan-travel-gallery .masan-travel-photo { display:block; width:min(100%,480px); margin:8px 0 0; }
 #masan-travel-gallery .masan-travel-photo img { display:block; width:100%; height:auto; border-radius:8px; }
+
+#masan-travel-gallery .masan-six-details { margin-top:8px; }
+#masan-travel-gallery .masan-six-details summary { cursor:pointer; padding:5px 2px; font-size:inherit; }
+#masan-travel-gallery .masan-six-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:760px; margin-top:8px; }
+#masan-travel-gallery .masan-six-grid figure { min-width:0; margin:0; padding:8px; border:1px solid #e8ddc5; border-radius:8px; }
+#masan-travel-gallery .masan-six-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:5px; }
+#masan-travel-gallery .masan-six-grid figcaption { margin:5px 0; }
+#masan-travel-gallery .masan-six-grid .btn { white-space:normal; }
+#masan-travel-gallery .masan-six-assessment { margin-top:9px; }
+@media(max-width:540px) {#masan-travel-gallery .masan-six-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
 </style>
 <script id="masan-travel-gallery-script">
 (()=>{
@@ -2754,6 +2764,41 @@ window.masanOpenDraft=(link,value)=>{
   gallery.className='usecard';
   gallery.setAttribute('aria-label','해외 여행지 배경 사진 9장');
   gallery.innerHTML='<div class="masan-travel-actions"><strong>해외 여행지 배경 사진 9장</strong><a class="btn gold" href="assets/travel-backgrounds.zip" download="해외_배경_사진_9장.zip">사진 9장 한 번에 다운로드</a></div><a class="masan-travel-photo" href="assets/travel-gallery-5-6.webp" target="_blank" rel="noopener" aria-label="해외 여행지 배경 사진 9장 크게 보기"><img src="assets/travel-gallery-5-6.webp" width="1582" height="1222" alt="해외 배경 사진 9장: 베네치아, 런던, 바르셀로나, 교토, 기자, 시드니, 파리, 산토리니, 아그라"></a>';
+
+  if(view.r===5){
+   const retained=gallery.querySelector('.masan-travel-actions a');
+   const toolbar=gallery.querySelector('.masan-travel-actions');
+   toolbar.replaceChildren(retained);
+   [['구글 플로우 바로가기','https://flow.google.com/'],['브루 바로가기','https://vrew.ai/ko/']].forEach(([label,url])=>{
+    const a=document.createElement('a');
+    a.className='btn'; a.textContent=label; a.href=url; a.target='_blank'; a.rel='noopener';
+    toolbar.append(a);
+   });
+   gallery.querySelector('.masan-travel-photo').remove();
+   const galleryDetails=document.createElement('details');galleryDetails.className='masan-six-details';
+   galleryDetails.setAttribute('aria-label','해외 여행지 배경 사진 9장');
+   const summary=document.createElement('summary'); summary.textContent='해외 여행지 배경 사진 9장 보기';
+   const grid=document.createElement('div');grid.className='masan-six-grid';
+   const images=[["01", "베네치아", "01_베네치아.jpg", 1024, 576], ["02", "런던", "02_런던.jpg", 1024, 576], ["03", "바르셀로나", "03_바르셀로나.jpg", 1024, 576], ["04", "교토", "04_교토.jpg", 1024, 576], ["05", "기자", "05_기자.jpg", 1024, 576], ["06", "시드니", "06_시드니.jpg", 1024, 576], ["07", "파리", "07_파리.jpg", 680, 850], ["08", "산토리니", "08_산토리니.jpg", 680, 850], ["09", "아그라", "09_아그라.jpg", 680, 850]];
+   for(const [slug,city,filename,width,height] of images){
+    const src='assets/travel-originals/'+slug+'.jpg';
+    const card=document.createElement('figure');
+    const preview=document.createElement('a');preview.href=src;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label',city+' 사진 크게 보기');
+    const image=document.createElement('img');image.src=src;image.alt=city+' 여행지 배경';image.width=width;image.height=height;image.loading='lazy';preview.append(image);
+    const caption=document.createElement('figcaption');caption.textContent=city;
+    const download=document.createElement('a');download.className='btn';download.href=src;download.download=filename;download.textContent='이 사진 받기';download.setAttribute('aria-label',city+' 원본 사진 받기');
+    card.append(preview,caption,download);grid.append(card);
+   }
+   galleryDetails.append(summary,grid);
+   gallery.append(galleryDetails);
+   const poster=ROUNDS[5].blocks.findIndex(b=>b.code==='6R2');
+   if(poster>=0){
+    const action=document.createElement('div');action.className='masan-six-assessment';
+    const button=document.createElement('button');button.type='button';button.className='btn';button.textContent='실습 평가 · 내 인생 스토리 영화 포스터';
+    button.addEventListener('click',()=>{if(view.tab==='home'&&view.r===5)goBlock(poster);});
+    action.append(button);gallery.append(action);
+   }
+  }
   list.before(gallery);
  };
  render();
