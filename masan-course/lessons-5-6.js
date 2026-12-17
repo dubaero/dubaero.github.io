@@ -399,28 +399,28 @@ const rich5=[
 ];
 const rich6=[
  newD('6R1','내가 기억하고 싶은 순간 엽서','지나온 삶에서 기억하고 싶은 순간과 그때의 마음을 한 장에 담아요.',[G('기억 주제',...Object.keys(story)),V('담을 순간','기억 주제',byPick(story,1,storyRest)),K('누가 읽을까요',reads),G('배경',...pickSceneAll),scenesAt(pickSceneAll,'세부 풍경','배경'),K('화풍',paint),K('말투',tones)],()=> '내가 직접 적은 경험만 사용해. 기억이 비어 있으면 “어떤 순간을 잊지 않고 간직하고 싶어요?”라고 한 번 물어봐. 5문장 정도의 편지로 그 순간, 느낀 마음, 앞으로도 간직할 것을 담아. 가로 엽서 왼쪽은 선택한 풍경과 짧은 제목, 오른쪽은 편지 전체와 날짜 없는 작은 우표·소인으로 만들어. 한글이 또렷하고 잘리지 않게 하고, 빈 엽서를 완성본으로 내지 마. 가족이나 관계·사건을 임의로 만들지 마.',steps('남기고 싶은 순간을 한 줄 적기','배경과 화풍을 고른 뒤 요청문을 붙여 넣기','엽서 안에 글과 그림이 함께 보이는지 확인'),'chat'),
- newD('6R2','내 인생 스토리 영화 포스터','내가 살아온 시간과 앞으로 해낼 일을 한 편의 영화로 소개해요.',[
-  G('주인공 이름 또는 별명'),
-  G('과거 · 이야기가 시작된 때','20대의 나','첫 일을 시작한 때','가족을 돌보던 때','다시 배우기 시작한 때'),
-  G('과거 · 어떤 일이 기억에 남나요?','첫 직장에서 배운 일','누군가를 돌본 경험','봉사에서 만난 사람','취미를 이어온 일','새롭게 도전한 일'),
-  G('과거 · 그때 어떤 마음이었나요?','설렘','두려움','고마움','책임감','뿌듯함'),
-  G('현재 · 여기까지 어떤 노력을 했나요?','포기하지 않고 다시 시작했어요','일과 돌봄 사이에서도 꾸준히 배웠어요','두려워도 한 걸음씩 도전했어요','주변과 도움을 주고받으며 버텼어요'),
-  G('현재 · 어떤 사람으로 성장했나요?','실수해도 다시 시도하는 나','내 속도로 배울 줄 아는 나','경험을 나눌 줄 아는 나','나의 선택을 믿는 나'),
-  G('현재 · 무엇을 해냈고 무엇이 뿌듯한가요?','미뤘던 배움을 끝까지 이어갔어요','처음으로 내 힘으로 결과물을 완성했어요','일이나 돌봄의 어려운 고비를 넘었어요','누군가에게 내 경험이 도움이 됐어요'),
-  G('현재 · 나에게 어떤 말을 건네고 싶나요?','여기까지 온 것만으로도 대단해','그때의 네가 버텨 줘서 고마워','매일 애쓴 너를 이제는 알아줘도 돼','조금 쉬어도 괜찮아. 지금도 잘하고 있어'),
-  G('미래 · 언제, 어디에서 살고 싶나요?','1년 뒤 내가 일하는 곳','3년 뒤 나만의 가게나 작업 공간','5년 뒤 내가 사는 동네','앞으로 가족과 함께할 공간','앞으로 내가 편히 쉴 수 있는 곳'),
-  G('미래 · 무엇을 이루고 어떤 모습이고 싶나요?','내 가게를 잘 운영해 손님을 반갑게 맞는 나','좋아하는 일을 직업으로 삼아 자리 잡은 나','자녀가 바라던 길을 이루도록 곁에서 응원하는 나','내 시간을 지키고 나만의 쉼을 누리는 나','내가 배운 것을 이웃에게 나누는 나'),
-  G('미래 · AI나 디지털이 어떻게 도와주면 좋겠나요?','메뉴·홍보물을 만들어 내 가게를 알리기','지원서와 새 기술을 준비해 원하는 일에 도전하기','가족의 추억을 사진이나 영상으로 남기기','취미와 휴식 계획을 세워 나만의 시간 만들기','반복 업무를 줄여 소중한 사람과 시간 보내기'),
-  G('영화 장르','AI 맞춤 추천','따뜻한 성장 영화','인생 다큐멘터리','희망찬 재출발','잔잔한 인생 드라마'),
-  G('이야기 방향','AI 맞춤 추천','그때의 경험이 지금의 강점이 되기까지','작은 배움이 새로운 일로 이어진 순간','나만의 방식으로 다시 시작하는 이야기','받은 도움을 다음 사람에게 돌려주는 이야기'),
-  G('주인공 표현','본인 사진 사용','나를 나타내는 캐릭터 사용')
- ],v=>[
-  '내가 주인공인 인생 영화의 감독이야. 이름·시기·경험은 그대로 두고 과거의 일과 마음 → 노력 → 지금의 성장·성취와 나에게 건네는 말 → 미래의 장소·시기·목표와 AI의 도움을 한 이야기로 엮어. 과거와 현재의 빈칸은 생략하고 사실을 꾸며내지 마. 미래는 바람으로 써.',
-  [v['영화 장르'],v['이야기 방향']].includes('AI 맞춤 추천')?'AI 맞춤 추천 항목은 내 이야기에 맞는 새 방향이나 장르 하나를 골라 반영해. 직접 고른 답은 유지해.':'내가 고른 장르와 이야기 방향을 유지해.',
-  '첫 답변에는 영화 줄거리 3~4문장, 제목 하나, 포스터 한 줄 문구 하나를 보여주고 딱 한 번만 “이 이야기로 영화 포스터를 만들까요?”라고 확인해. 다른 질문이나 선택지, 제목·문구 개별 확인은 하지 마. 내가 동의하거나 고친 내용을 주면 다시 묻지 말고 즉시 생성해. 만들지 말라고 하면 멈춰.',
-  '주인공 한 사람이 중심인 세로 영화 포스터 이미지 한 장을 실제로 생성해. 큰 한글 제목과 한 줄 문구를 넣고, 이미지 바로 아래 “이 영화는…”으로 시작하는 최종 줄거리를 써. 요청받으면 문구·배경·표정·소품 중 지정한 한 곳만 수정해. 개인정보 확인 후 평가 앱에는 이미지 한 장만 제출하며 공개 게시나 유료 결제는 하지 마.',
-  '본인 사진 한 장을 첨부해 주세요. 이미 있으면 얼굴과 나이대를 유지하고 다시 요청하지 마. 본인 사진을 골랐는데 없으면 첫 확인 문장에만 첨부 안내를 덧붙이고 준비될 때까지 기다려. 캐릭터를 골랐다면 사진 없이 진행해.'
- ].join('\n\n'),steps('주인공과 과거·현재·미래를 고르거나 직접 적기','프롬프트를 챗GPT에 붙여넣고 필요하면 사진 한 장 첨부','줄거리·제목·한 줄 문구를 보고 한 번만 확인한 뒤 포스터 만들기'),'chat'),
+ newD('6R2','내 인생 스토리 영화 포스터','다시 만나고 싶은 순간부터 내일의 나까지, 나의 인생을 한 편의 영화로 담아요.',[
+  G("주인공 이름 또는 별명"),
+  G("과거 · 다시 돌아가고 싶은 때","AI 맞춤 추천","어릴 적 집 앞 골목","열아홉 살, 세상이 넓어 보이던 때","스무 살의 첫 출발","첫 직장에 가던 아침","처음 내 힘으로 돈을 벌었던 날","가족과 가장 많이 웃던 날","아이의 손을 처음 잡은 순간","오래된 친구와 떠난 여행","좋아하는 일을 처음 시작한 날","처음 나만의 공간을 마련한 날","어려운 일을 끝낸 그날","늦게라도 새로 시작한 날"),
+  G("과거 · 그 순간을 다시 만나고 싶은 이유","AI 맞춤 추천","처음 내 가능성을 믿었던 순간이라서","소중한 사람과 마음껏 웃었던 날이라서","그때의 나에게 수고했다고 말해주고 싶어서","두려운데도 도전한 내가 대견해서","다시 느끼고 싶은 자유와 설렘이 있어서","그 장소의 냄새와 공기가 아직 기억나서","지금의 나를 만든 시작점이라서","고마웠지만 제때 전하지 못한 말이 있어서","평범했지만 가장 마음이 편했던 날이라서","그 시절의 나를 꼭 한 번 안아주고 싶어서"),
+  G("과거 · 그때의 느낌이나 장면","AI 맞춤 추천","문을 열기 직전의 떨림","처음 해냈을 때의 뿌듯함","계속 웃음이 났던 저녁","말로 다 못한 그리움","내 편이 있다는 안도감","내 발로 한 걸음 내디딘 설렘","바람과 햇살까지 생생한 오후","울컥했지만 마음은 따뜻한 순간","두렵지만 해보고 싶었던 마음","혼자 조용히 오래 간직한 기쁨"),
+  G("현재 · 무엇을 위해 여기까지 왔나요?","AI 맞춤 추천","가족이 함께 웃을 수 있는 일상","내 힘으로 일어서는 경제적 독립","내가 좋아하는 일을 놓치지 않기","나와 가족이 조금 더 편안한 삶","누군가의 시작을 도와주는 일","나를 믿고 내 선택을 존중하기","배우고 다시 일할 기회","아픈 시간을 지나 되찾은 평온","배운 것을 다음 사람과 나누기","나만의 속도로 오래 일하기"),
+  G("현재 · 어떤 자세로 살아왔나요?","AI 맞춤 추천","포기하지 않고 다시 시도했어요","맡은 몫을 책임지고 끝까지 해냈어요","아무도 보지 않아도 성실하게 쌓았어요","일과 돌봄을 오가며 하루를 지켜냈어요","틀리면 배우고 다음 날 다시 시작했어요","약속을 지키려고 작은 일부터 해냈어요","도움을 청할 용기도 배웠어요","두려워도 내 판단을 믿고 움직였어요","한꺼번에 이루기보다 매일 조금씩 했어요","함께하는 사람에게 마음을 쓰며 버텼어요"),
+  G("현재 · 지금 가장 나다운 모습은?","AI 맞춤 추천","나의 선택을 믿을 줄 아는 사람","책임을 다하되 나도 챙길 줄 아는 사람","실수해도 끝까지 배워가는 사람","주변 사람에게 따뜻한 자리를 내어주는 사람","조용하지만 중요한 때 한 걸음 내딛는 사람","가족이 안심할 수 있는 내 자리를 지킨 사람","필요할 때 도움을 청할 줄 아는 사람","새로운 일을 시작하는 데 늦지 않았다고 믿는 사람","내 속도를 찾고 여유를 누리는 사람","배운 것을 다정하게 나누는 사람"),
+  G("현재 · 무엇을 해냈고 어떤 마음인가요?","AI 맞춤 추천","미뤄 둔 배움을 끝까지 이어가서 뿌듯해요","내 힘으로 번 돈이 생겨 조금 더 떳떳해요","가족과 어려운 고비를 지나 한숨 돌렸어요","처음으로 내 손으로 끝낸 결과물이 있어요","누군가가 내 도움으로 다시 시작해 기뻤어요","새 직장이나 역할을 익혀 자신감이 생겼어요","완벽하지 않아도 지금의 나에게 만족해요","아직 가는 중이지만 여기까지 온 내가 대견해요","비교를 멈추고 나를 돌보게 되어 마음이 놓여요","두려워도 내 몫을 해낸 하루가 자랑스러워요"),
+  G("현재 · 나에게 건네는 응원과 위로","AI 맞춤 추천","아무도 보지 않을 때 얼마나 애썼는지 나는 알아.","여기까지 온 너, 정말 잘해 왔어.","서툰 날도 있었지만 다시 시작한 너가 대견해.","지키려 애쓴 마음도, 조금 지친 마음도 모두 소중해.","다 이루지 않아도 지금의 너는 충분히 잘하고 있어.","그때 포기하지 않은 너 덕분에 오늘이 있어.","조금 쉬어도 괜찮아. 여기까지 잘 왔어.","남과 비교하지 않아도 돼. 너는 너의 길을 왔어.","오래 버틴 너에게 오늘은 고맙다고 말하고 싶어.","지금의 너를 인정하고, 앞으로의 너를 믿어."),
+  G("미래 · 언제 어디에서 꿈을 잇고 싶나요?","AI 맞춤 추천","1년 뒤 내가 일하는 곳","3년 뒤 내가 꾸린 작은 가게","3년 뒤 나만의 작업실","5년 뒤 더 편안한 우리 집","5년 뒤 동네 배움터","10년 뒤 바다가 보이는 곳","언젠가 가족과 느긋하게 모이는 자리","좋아하는 일로 만나게 될 새로운 일터","지금 사는 동네에서 조금씩","나를 편히 쉴 수 있게 하는 새로운 공간"),
+  G("미래 · 무엇을 이루고 싶나요?","AI 맞춤 추천","내 가게를 꾸려 경제적으로 자립하기","좋아하는 일로 자리 잡기","가족과 더 자주 웃는 시간 만들기","나만의 쉼과 여유 되찾기","배운 것을 이웃에게 나누기","자녀가 꿈을 이루도록 곁에서 응원하기","내 힘으로 새 직업에 도전하기","일과 돌봄을 감당할 나만의 균형 찾기","새로운 곳을 여행하며 이야기 남기기","누군가 다시 시작할 수 있도록 돕기"),
+  V("미래 · 그 꿈에 AI를 어떻게 쓰고 싶나요?","미래 · 무엇을 이루고 싶나요?",{"내 가게를 꾸려 경제적으로 자립하기": "AI 맞춤 추천|메뉴와 가격표를 보기 쉽게 만들기|내 가게 이야기로 홍보 영상 만들기|손님 질문을 모아 안내판 만들기|매장 업무를 정리해 시간을 아끼기", "좋아하는 일로 자리 잡기": "AI 맞춤 추천|내 경험을 소개하는 포트폴리오 만들기|새 직무 공부 계획 세우기|손에 익은 일을 강의 자료로 바꾸기", "가족과 더 자주 웃는 시간 만들기": "AI 맞춤 추천|가족의 추억을 짧은 사진 영상으로 남기기|함께 갈 여행 계획을 한눈에 정리하기|반복 일을 줄여 가족과의 시간 만들기", "나만의 쉼과 여유 되찾기": "AI 맞춤 추천|쉬는 날에 만나는 나만의 산책 코스 만들기|나를 응원하는 작은 사진 일기 만들기|취미와 휴식 시간을 한눈에 계획하기", "배운 것을 이웃에게 나누기": "AI 맞춤 추천|내가 배운 것을 쉬운 따라 하기 자료로 만들기|초보자가 자주 묻는 말에 맞춤 안내 쓰기|동네 배움 모임을 쉽게 알리기", "자녀가 꿈을 이루도록 곁에서 응원하기": "AI 맞춤 추천|배우고 싶은 일을 쉬운 순서로 정리하기|시간이 오래 걸리는 일을 줄이기|사진과 글로 내 경험을 남기기|다른 사람과 함께 쓸 자료 만들기", "내 힘으로 새 직업에 도전하기": "AI 맞춤 추천|배우고 싶은 일을 쉬운 순서로 정리하기|시간이 오래 걸리는 일을 줄이기|사진과 글로 내 경험을 남기기|다른 사람과 함께 쓸 자료 만들기", "일과 돌봄을 감당할 나만의 균형 찾기": "AI 맞춤 추천|배우고 싶은 일을 쉬운 순서로 정리하기|시간이 오래 걸리는 일을 줄이기|사진과 글로 내 경험을 남기기|다른 사람과 함께 쓸 자료 만들기", "새로운 곳을 여행하며 이야기 남기기": "AI 맞춤 추천|배우고 싶은 일을 쉬운 순서로 정리하기|시간이 오래 걸리는 일을 줄이기|사진과 글로 내 경험을 남기기|다른 사람과 함께 쓸 자료 만들기", "누군가 다시 시작할 수 있도록 돕기": "AI 맞춤 추천|배우고 싶은 일을 쉬운 순서로 정리하기|시간이 오래 걸리는 일을 줄이기|사진과 글로 내 경험을 남기기|다른 사람과 함께 쓸 자료 만들기"}),
+  G("영화 장르","AI 맞춤 추천","따뜻한 성장 영화","인생 다큐멘터리","희망이 남는 재출발","잔잔한 인생 드라마","일상을 담은 한 편의 에세이","가족의 시간을 담은 영화","용기를 되찾는 드라마","꿈을 다시 잇는 영화","담백한 자전 영화","행복을 찾아가는 영화"),
+  G("이야기 방향","AI 맞춤 추천","그때의 경험이 지금의 강점이 되기까지","작은 배움이 새로운 일로 이어진 순간","어려운 시간을 지나 나를 받아들이는 과정","그동안 지켜낸 것이 내일의 희망이 되는 이야기","나만의 속도로 다시 시작하는 이야기","가족을 지키는 마음에서 나를 돌보는 마음으로","책임을 다해 온 사람이 자기 꿈을 되찾기까지","나의 경험이 다른 사람의 시작을 돕는 이야기","불안해도 한 발 더 내딛은 순간","일상을 지켜온 사람이 자기 삶의 주인공이 되는 이야기"),
+  G("포스터 사진 연출","AI 맞춤 추천","이미 찍은 ‘가장 나다운 나’ 사진을 중심으로","첨부한 사진을 참고해 새 영화 장면으로","과거와 현재 사진을 함께 참고해서","사진 없이 나를 나타내는 캐릭터로")
+ ],()=>[
+  '내 인생을 영화로 엮어. 내가 고른 과거의 순간·이유·마음, 현재까지의 노력·성취·위로, 미래의 꿈과 AI 활용을 이어줘. 과거와 현재는 입력한 사실만 쓰고 미래는 꿈으로 써. AI 맞춤 추천은 이야기와 어울리는 표현을 골라 줘.',
+  '첫 답변에 줄거리, 짧은 제목, 주인공 대사와 예고편 자막 네 줄을 보여줘. 기존 사진을 쓸지 새 장면을 만들지 함께 제안하고 “이 이야기와 사진 연출로 영화 포스터를 만들까요?”라고 한 번만 물어. 승인 또는 수정 답변을 받으면 다시 묻지 말고 제작해.',
+  '한국 영화 개봉 광고 같은 세로 포스터 한 장. 가운데 현재의 나를 가장 크게, 위 양옆에 과거와 미래를 한 장면씩 살짝 겹쳐. 제목 위에 주인공 대사, 아래에 예고편 자막 4줄, 맨 아래에는 이름이 있으면 주연 표기. 이미지 아래 “이 영화는…”으로 영화 소개를 써. 평가에는 이미지 한 장만, 공개·유료 결제 없음.',
+  '사진 장수를 강제하지 마. 이미 찍은 ‘가장 나다운 나’ 한 장이나 과거·현재 두 장 등 원하는 사진만 참고해 얼굴을 유지해. 실제 얼굴을 원하는데 사진이 없으면 첫 확인에만 첨부 안내를 넣어. 캐릭터면 사진은 필요 없어.'
+ ].join('\n\n'),steps('다시 돌아가고 싶은 순간과 지금·미래를 고르거나 적기','오른쪽 자막과 완성 프롬프트를 보고 챗GPT에서 원하는 사진만 첨부','줄거리와 사진 연출을 한 번 확인하고 포스터 한 장 만들기'),'chat'),
  newD('6R3','크리스마스 이모티콘','크리스마스 장면을 8·16·17개의 개별 파일로 만들어요.',[...packGroups(),K('크리스마스 장면','산타와 손하트|깜짝 선물 받기|눈 내리는 거리 인사|벽난로 옆 손 흔들기|트리 조명 켜기|장난스러운 별 안경|빨간 모자 쓰고 웃기|선물 리본 풀기|문 앞에서 인사|겨울 우체국에서 인사')],v=>packPrompt(v,'크리스마스에서 고른 상황을 중심으로 하고, 산타를 골랐으면 별도의 인물로만 둬.'),steps('캐릭터·장수·장면 선택','번호별 동작과 문구 확인','개별 파일로 저장'),'chat'),
  newD('6R4','내년의 나를 응원하는 이모티콘','내가 힘을 얻고 싶은 순간을 여러 표정과 몸짓으로 남겨요.',[...packGroups(),K('응원 순간','처음 시작할 때|잠깐 쉬고 싶을 때|실수했을 때|다시 도전할 때|해냈을 때|용기를 낼 때|혼자라고 느낄 때|천천히 가고 싶을 때|오늘 하루 끝에|나답게 결정할 때')],v=>packPrompt(v,'나에게 보내는 응원으로, 내가 고른 순간을 시리즈 첫 장면으로 사용해.'),steps('나를 응원하고 싶은 상황과 장수 선택','말이 반복되지 않는지 확인','원하는 장수만큼 각각 저장'),'chat'),
  newD('6R5','카카오톡 챗GPT 이모티콘 이어 만들기','저장한 이모티콘을 다른 AI에 첨부해 바꾸고 싶은 항목만 다르게 만들어요.',[...packGroups(),K('다시 고칠 부분','인사말|표정|배경|손짓|계절|작은 소품|눈빛|포즈|표시 색|문구 위치')],v=>packPrompt(v,'이미 만든 이모티콘을 첨부했다면 그 캐릭터를 유지하면서 고친 부분만 컷마다 다르게 만들어.'),steps('카톡에서 만든 이모티콘을 저장','다른 AI에 첨부하고 한 가지 변화와 장수를 선택','번호별 파일과 원래 캐릭터를 비교'),'kakao'),
@@ -563,10 +563,25 @@ for(const n of [4,5,6]){
   if(b.code==='6R6')how[1]='오른쪽 완성 프롬프트를 복사해 원하는 AI에 붙여넣기';
   const item={code:b.code,title:b.title,feat:b.desc,fields,steps:how,check:how[how.length-1],out:b.title,tip:''};
   Object.defineProperty(item,'prompt',{get(){
-   const v=Object.fromEntries(fields.map(f=>[f.n,read(f)||f.initial]));
+    const v=Object.fromEntries(fields.map(f=>[f.n,read(f)||f.initial]));
+    if(b.code==='6R2'){
+     const piece=tag=>Object.entries(v).find(([k])=>k.includes(tag))?.[1]?.trim()||'';
+     const val=tag=>{const t=piece(tag);return t==='AI 맞춤 추천'?'':t.replace(/[.!?。]+$/,'');};
+     const at=val('돌아가고 싶은 때'),why=val('다시 만나고 싶은 이유'),feeling=val('느낌이나 장면');
+     const present=val('무엇을 해냈고'),style=val('가장 나다운 모습은'),heart=val('건네는 응원');
+     const future=val('무엇을 이루고 싶나요'),when=val('어디에서 꿈');
+     const moment=[at,feeling].filter(Boolean).join(' · ');
+     v.posterTrailer=[
+      moment?('다시 마음이 머무는 순간, '+moment+(why?' — '+why:'')+'.'):(why?'그때를 다시 만나고 싶은 이유, '+why+'.':'다시 만나고 싶은 그날, 이야기의 첫 장이 열린다.'),
+      present?present+'.':style?'시간이 지나, 나는 '+style+'이 되었다.':'수많은 날을 지나, 지금의 내가 여기에 서 있다.',
+      heart?heart+'.':'여기까지 온 나에게, 정말 잘해 왔다고 말해주고 싶다.',
+      future?((when?when+', ':'')+future+'. 그다음 장을 써갈 나를 응원한다.'):((when?when+'의 나에게. ':'')+'지금도 잘해 왔으니, 앞으로의 나도 믿어보기로 했다.')
+     ].map((line,i)=>(i+1)+'. '+line).join('\n');
+    }
    if(guided){
     const lines=fields.filter(f=>v[f.n]&&!(isBookCompare(b.code)&&f.n==='함께 나올 사람의 이름'&&v['함께 나올 사람']==='나 혼자')).map(f=>f.n+': {'+f.n+'}').join('\n');
-    return ['[역할] '+role(b),lines?'[내가 고르거나 적은 내용]\n'+lines:'','[작업 요청]\n'+b.make(v)].filter(Boolean).join('\n\n');
+    const trailer=b.code==='6R2'?v.posterTrailer:''; 
+    return ['[역할] '+role(b),lines?'[내가 고르거나 적은 내용]\n'+lines:'',trailer?'[선택을 반영한 예고편 자막 4줄 초안]\n'+trailer:'','[작업 요청]\n'+b.make(v)].filter(Boolean).join('\n\n');
    }
    const opts=b.groups.filter(g=>!g.only||v[g.only[0]]===g.only[1]).map(g=>g.name+': {'+g.name+'}').join('\n');
    const note=read(fields[fields.length-1]);
@@ -627,7 +642,7 @@ render=function(){
     const rowChoices=Object.prototype.hasOwnProperty.call(g.variants,key)?g.variants[key]:null;
     const next=rowChoices?(Array.isArray(rowChoices)?rowChoices:rowChoices.split('|')):null;
     if(m.guided){if(prevKey!==undefined)inp.value='';}else if(prevKey!==undefined||!inp.value.trim()||!next?.includes(inp.value))inp.value=next?.[0]||'직접 선택한 조건에 맞게 제안';
-    prevKey=key;choices=next||(m.guided?(key&&g.n==='가장 기억에 남는 장면'?['함께한 순간','기억에 남는 한마디','내 마음이 달라진 순간','처음 시작했던 날','다시 보고 싶은 풍경','나중에 답하기']:[]):['장소와 상황을 바탕으로 제안받기','내가 입력한 내용 그대로 사용']);
+    prevKey=key;choices=next||(B.code==='6R2'?['AI 맞춤 추천','일상이나 일에서 시간을 아끼고 싶어요','사진이나 글로 내 경험을 남기고 싶어요']:m.guided?(key&&g.n==='가장 기억에 남는 장면'?['함께한 순간','기억에 남는 한마디','내 마음이 달라진 순간','처음 시작했던 날','다시 보고 싶은 풍경','나중에 답하기']:[]):['장소와 상황을 바탕으로 제안받기','내가 입력한 내용 그대로 사용']);
     expanded=false;draw();inp.dispatchEvent(new Event('input',{bubbles:true}));
    };
    source?.addEventListener('input',sync);sync();
@@ -645,7 +660,7 @@ render=function(){
   box.append(label,row,inp);side.append(box);
  }
  if(B.code==='6R2'){
-  const notice=e('p','muted','본인 사진 한 장을 챗GPT에 첨부해 주세요. 사진 대신 나를 나타내는 캐릭터를 써도 됩니다.');
+  const notice=e('p','muted','주인공으로 쓰고 싶은 사진만 챗GPT에 첨부하세요. 지금 사진 한 장이나 과거·현재 두 장도 좋아요. ‘가장 나다운 나’ 사진을 쓰거나 새 장면을 만들 수 있고, 캐릭터를 쓰면 사진은 필요 없어요.');
   notice.id='masan-poster-photo-note';
   const title=d.querySelector('h2');
   title?.before(notice);
@@ -679,26 +694,46 @@ render=function(){
   }
  }
  if(B.code==='6R2'){
-  const note=e('p','muted','챗GPT가 빈 입력창으로 열리면 복사된 프롬프트를 붙여넣으세요.');
+  const note=e('p','muted','챗GPT 입력창이 비어 있으면 복사한 프롬프트를 붙여넣으세요.');
   note.id='masan-poster-handoff';note.setAttribute('role','status');
-  out.querySelector('#copymsg')?.before(note);
-  if(!note.isConnected)out.append(note);
+  const fallback=e('textarea');fallback.id='masan-poster-manual-copy';fallback.readOnly=true;fallback.rows=5;fallback.hidden=true;
+  fallback.setAttribute('aria-label','직접 복사할 영화 포스터 프롬프트');
+  const direct=e('a','btn ghost','챗GPT 따로 열기');direct.href='https://chatgpt.com/';direct.target='_blank';direct.rel='noopener noreferrer';direct.hidden=true;
+  direct.style.display='none';
+  out.append(note,fallback,direct);
+  d.addEventListener('input',()=>{fallback.hidden=true;direct.hidden=true;direct.style.display='none';},true);
   d.addEventListener('click',evt=>{
    if(view.r!==5||ROUNDS[5]?.blocks[view.b]?.code!=='6R2')return;
    const control=evt.target.closest('button,a');
-   if(!control?.closest('.prompt-actions,.studio-actions,.learn-top-actions')||!/^(?:복사하고\s*)?(?:ChatGPT|챗GPT)(?:로)?(?:\s*열기)?$/i.test(control.textContent.trim()))return;
+   if(!control?.closest('.prompt-actions,.studio-actions,.learn-top-actions'))return;
+   const label=control.textContent.trim(),launch=/^(?:복사하고\s*)?(?:ChatGPT|챗GPT)(?:로)?(?:\s*열기)?$/i.test(label);
+   if(!launch&&!/^(?:프롬프트\s*)?복사$/.test(label))return;
    const raw=out.querySelector('textarea.ys-paper,textarea.studio-live,#prompt,pre[aria-label="현재 프롬프트"]');
    const draft=String(raw?.value??raw?.textContent??'').trim();if(!draft)return;
    evt.preventDefault();evt.stopImmediatePropagation();
-   let clip;try{clip=navigator.clipboard?.writeText(draft);}catch{}
-   const safePreset=m.groups.every(g=>{const value=document.getElementById('f-'+g.n.replace(/\s/g,''))?.value?.trim();return !value||g.items.includes(value);});
-   let edited=false;try{edited=localStorage.getItem('masan-handtyped:6R2')==='yes';}catch{}
    const base='https://chatgpt.com/';
-   const link=safePreset&&!edited?(window.masanFollow?.(base,draft)||base):base;
-   window.open(link,'_blank','noopener,noreferrer');
-   const ok=()=>{note.textContent=link===base?'프롬프트를 복사했어요. 챗GPT 입력창에서 Ctrl+V 또는 붙여넣기를 하세요.':'프롬프트를 복사했어요. 챗GPT 입력창이 비어 있으면 Ctrl+V 또는 붙여넣기를 하세요.';};
-   const fail=()=>{note.textContent='복사가 되지 않았어요. 이 화면에서 프롬프트를 직접 복사한 뒤 챗GPT에 붙여넣으세요.';};
-   if(clip)clip.then(ok,fail);else fail();
+   const preset=m.groups.every(g=>{const v=document.getElementById('f-'+g.n.replace(/\s/g,''))?.value?.trim();return !v||g.items.includes(v);});
+   let edited=false;try{edited=localStorage.getItem('masan-handtyped:6R2')==='yes';}catch{}
+   const link=launch&&preset&&!edited?(window.masanFollow?.(base,draft)||base):base;
+   direct.hidden=true;direct.style.display='none';
+   fallback.value=draft;fallback.hidden=false;fallback.focus({preventScroll:true});fallback.select();
+   let legacy=false;try{legacy=document.execCommand('copy');}catch{}
+   const success=()=>{
+    fallback.hidden=true;
+    if(launch){direct.hidden=false;direct.style.display='inline-flex';}
+    note.textContent=launch?'프롬프트를 복사했어요. 챗GPT 입력창이 비어 있으면 Ctrl+V 또는 붙여넣기를 하세요.':'현재 프롬프트를 복사했어요.';
+   };
+   const fail=()=>{
+    fallback.hidden=false;fallback.focus();fallback.select();fallback.setSelectionRange(0,draft.length);
+    if(launch){direct.hidden=false;direct.style.display='inline-flex';}
+    note.textContent='복사가 막혀 프롬프트 전체를 선택했어요. 컴퓨터에서는 Ctrl+C, 휴대폰에서는 복사를 누른 뒤 챗GPT에 붙여넣으세요.';
+   };
+   // Keep the clipboard request in the original click and open the tab only after synchronous copy
+   // or when a safe prefill URL is available. Otherwise keep the selected text in view.
+   if(legacy){success();if(launch)window.open(link,'_blank','noopener,noreferrer');return;}
+   let pending;try{pending=navigator.clipboard?.writeText(draft);}catch{}
+   if(pending)pending.then(()=>{success();if(launch)window.open(link,'_blank','noopener,noreferrer');},fail);
+   else fail();
   },true);
  }
  const clearOld=out.querySelector('.learn-preview');if(clearOld)clearOld.remove();
