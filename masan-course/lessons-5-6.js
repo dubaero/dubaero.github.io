@@ -694,7 +694,7 @@ render=function(){
   }
  }
  if(B.code==='6R2'){
-  const note=e('p','muted','프롬프트는 복사하거나 파일로 받을 수 있어요. 챗GPT는 따로 열립니다.');
+  const note=e('p','muted','챗GPT 열기를 누르면 현재 포스터 프롬프트를 함께 넘겨요. 입력칸이 비어 있으면 붙여넣으세요.');
   note.id='masan-poster-handoff';note.setAttribute('role','status');
   const fallback=e('textarea');fallback.id='masan-poster-manual-copy';fallback.readOnly=true;fallback.rows=5;fallback.hidden=true;
   fallback.setAttribute('aria-label','직접 복사할 영화 포스터 프롬프트');
@@ -733,15 +733,19 @@ render=function(){
    const control=evt.target.closest('button,a');
    if(!control?.closest('.prompt-actions,.studio-actions,.learn-top-actions'))return;
    const label=control.textContent.trim();
-   if(!/^(?:(?:포스터|프롬프트)\s*)?복사$/.test(label))return;
-   evt.preventDefault();evt.stopImmediatePropagation();
+   const launch=/^(?:ChatGPT|챗GPT)\s*열기$/i.test(label);
+   if(!launch&&!/^(?:(?:포스터|프롬프트)\s*)?복사$/.test(label))return;
    const draft=current();if(!draft)return;
+   evt.preventDefault();evt.stopImmediatePropagation();
+   const base='https://chatgpt.com/';
+   const link=launch?(window.masanFollow?.(base,draft)||base):base;
    select(draft,false);
    let legacy=false;try{legacy=document.execCommand('copy');}catch{}
-   const success=()=>{fallback.hidden=true;note.textContent='영화 포스터 프롬프트를 복사했어요.';};
-   const fail=()=>{select(draft);note.textContent='복사가 막혀 전체를 선택했어요. Ctrl+C를 누르거나 프롬프트 파일 받기를 사용하세요.';};
+   let pending;if(!legacy)try{pending=navigator.clipboard?.writeText(draft);}catch{}
+   if(launch)window.open(link,'_blank','noopener,noreferrer');
+   const success=()=>{fallback.hidden=true;note.textContent=launch?(link!==base?'현재 포스터 프롬프트를 함께 넘겼어요. 엽서 초안이 남거나 비어 있으면 Ctrl+A → Ctrl+V로 바꾸세요.':'현재 포스터 문장을 복사했어요. 열린 입력칸에서 Ctrl+A → Ctrl+V로 붙여넣으세요.'):'영화 포스터 프롬프트를 복사했어요.';};
+   const fail=()=>{select(draft);note.textContent=launch&&link!==base?'현재 포스터 프롬프트를 함께 넘겼어요. 입력칸에 보이지 않으면 여기서 Ctrl+C를 누르거나 파일을 받으세요.':'복사가 막혀 전체를 선택했어요. Ctrl+C를 누르거나 프롬프트 파일 받기를 사용하세요.';};
    if(legacy){success();return;}
-   let pending;try{pending=navigator.clipboard?.writeText(draft);}catch{}
    if(pending)pending.then(success,fail);else fail();
   },true);
  }
