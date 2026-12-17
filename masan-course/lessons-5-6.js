@@ -694,46 +694,55 @@ render=function(){
   }
  }
  if(B.code==='6R2'){
-  const note=e('p','muted','챗GPT 입력창이 비어 있으면 복사한 프롬프트를 붙여넣으세요.');
+  const note=e('p','muted','프롬프트는 복사하거나 파일로 받을 수 있어요. 챗GPT는 따로 열립니다.');
   note.id='masan-poster-handoff';note.setAttribute('role','status');
   const fallback=e('textarea');fallback.id='masan-poster-manual-copy';fallback.readOnly=true;fallback.rows=5;fallback.hidden=true;
   fallback.setAttribute('aria-label','직접 복사할 영화 포스터 프롬프트');
-  const direct=e('a','btn ghost','챗GPT 따로 열기');direct.href='https://chatgpt.com/';direct.target='_blank';direct.rel='noopener noreferrer';direct.hidden=true;
-  direct.style.display='none';
-  out.append(note,fallback,direct);
-  d.addEventListener('input',()=>{fallback.hidden=true;direct.hidden=true;direct.style.display='none';},true);
+  out.append(note,fallback);
+  const current=()=>{
+   const raw=out.querySelector('textarea.ys-paper,textarea.studio-live,#prompt,pre[aria-label="현재 프롬프트"]');
+   return String(raw?.value??raw?.textContent??'').trim();
+  };
+  const select=(draft,scroll=true)=>{
+   fallback.value=draft;fallback.hidden=false;fallback.focus({preventScroll:!scroll});fallback.select();
+   fallback.setSelectionRange(0,draft.length);
+  };
+  const manual=()=>{const draft=current();if(!draft)return;select(draft);note.textContent='프롬프트 전체를 선택했어요. Ctrl+C 또는 휴대폰 복사를 누르세요.';};
+  const download=()=>{
+   const draft=current();if(!draft)return;
+   const url=URL.createObjectURL(new Blob(['\uFEFF',draft],{type:'text/plain;charset=utf-8'}));
+   const a=e('a');a.href=url;a.download='내_인생_영화_포스터_프롬프트.txt';
+   document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   note.textContent='받은 .txt 파일을 열어 복사하거나, 챗GPT에 첨부해 주세요.';
+  };
+  queueMicrotask(()=>{
+   if(!d.isConnected)return;
+   const bar=out.querySelector('.ys-head .prompt-actions,.prompt-actions,.studio-actions');
+   if(!bar)return;
+   const a=e('button','btn ghost','전체 선택'),b=e('button','btn ghost','프롬프트 파일 받기');a.type=b.type='button';
+   a.onclick=manual;b.onclick=download;bar.after(note,fallback);bar.append(a,b);
+   const copy=[...bar.querySelectorAll('button')].find(x=>x.textContent.trim()==='복사');
+   if(copy)copy.textContent='포스터 복사';
+   const chat=[...bar.querySelectorAll('button,a')].find(x=>/^(?:ChatGPT|챗GPT)$/i.test(x.textContent.trim()));
+   if(chat){const link=e('a',chat.className,'챗GPT 열기');link.href='https://chatgpt.com/';link.target='_blank';link.rel='noopener noreferrer';chat.replaceWith(link);}
+  });
+  d.addEventListener('input',()=>{fallback.hidden=true;},true);
   d.addEventListener('click',evt=>{
    if(view.r!==5||ROUNDS[5]?.blocks[view.b]?.code!=='6R2')return;
    const control=evt.target.closest('button,a');
    if(!control?.closest('.prompt-actions,.studio-actions,.learn-top-actions'))return;
-   const label=control.textContent.trim(),launch=/^(?:복사하고\s*)?(?:ChatGPT|챗GPT)(?:로)?(?:\s*열기)?$/i.test(label);
-   if(!launch&&!/^(?:프롬프트\s*)?복사$/.test(label))return;
-   const raw=out.querySelector('textarea.ys-paper,textarea.studio-live,#prompt,pre[aria-label="현재 프롬프트"]');
-   const draft=String(raw?.value??raw?.textContent??'').trim();if(!draft)return;
+   const label=control.textContent.trim();
+   if(!/^(?:(?:포스터|프롬프트)\s*)?복사$/.test(label))return;
    evt.preventDefault();evt.stopImmediatePropagation();
-   const base='https://chatgpt.com/';
-   const preset=m.groups.every(g=>{const v=document.getElementById('f-'+g.n.replace(/\s/g,''))?.value?.trim();return !v||g.items.includes(v);});
-   let edited=false;try{edited=localStorage.getItem('masan-handtyped:6R2')==='yes';}catch{}
-   const link=launch&&preset&&!edited?(window.masanFollow?.(base,draft)||base):base;
-   direct.hidden=true;direct.style.display='none';
-   fallback.value=draft;fallback.hidden=false;fallback.focus({preventScroll:true});fallback.select();
+   const draft=current();if(!draft)return;
+   select(draft,false);
    let legacy=false;try{legacy=document.execCommand('copy');}catch{}
-   const success=()=>{
-    fallback.hidden=true;
-    if(launch){direct.hidden=false;direct.style.display='inline-flex';}
-    note.textContent=launch?'프롬프트를 복사했어요. 챗GPT 입력창이 비어 있으면 Ctrl+V 또는 붙여넣기를 하세요.':'현재 프롬프트를 복사했어요.';
-   };
-   const fail=()=>{
-    fallback.hidden=false;fallback.focus();fallback.select();fallback.setSelectionRange(0,draft.length);
-    if(launch){direct.hidden=false;direct.style.display='inline-flex';}
-    note.textContent='복사가 막혀 프롬프트 전체를 선택했어요. 컴퓨터에서는 Ctrl+C, 휴대폰에서는 복사를 누른 뒤 챗GPT에 붙여넣으세요.';
-   };
-   // Keep the clipboard request in the original click and open the tab only after synchronous copy
-   // or when a safe prefill URL is available. Otherwise keep the selected text in view.
-   if(legacy){success();if(launch)window.open(link,'_blank','noopener,noreferrer');return;}
+   const success=()=>{fallback.hidden=true;note.textContent='영화 포스터 프롬프트를 복사했어요.';};
+   const fail=()=>{select(draft);note.textContent='복사가 막혀 전체를 선택했어요. Ctrl+C를 누르거나 프롬프트 파일 받기를 사용하세요.';};
+   if(legacy){success();return;}
    let pending;try{pending=navigator.clipboard?.writeText(draft);}catch{}
-   if(pending)pending.then(()=>{success();if(launch)window.open(link,'_blank','noopener,noreferrer');},fail);
-   else fail();
+   if(pending)pending.then(success,fail);else fail();
   },true);
  }
  const clearOld=out.querySelector('.learn-preview');if(clearOld)clearOld.remove();
