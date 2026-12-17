@@ -2749,6 +2749,13 @@ window.masanOpenDraft=(link,value)=>{
 #masan-travel-gallery .masan-six-grid figcaption { margin:5px 0; }
 #masan-travel-gallery .masan-six-grid .btn { white-space:normal; }
 #masan-travel-gallery .masan-six-assessment { margin-top:9px; }
+#masan-travel-gallery .masan-six-shortcut { display:flex; flex-direction:column; align-items:flex-start; min-width:0; max-width:100%; }
+#masan-travel-gallery .masan-six-address { display:block; margin:3px 0 0; overflow-wrap:anywhere; color:inherit; text-decoration:underline; }
+#view .masan-six-assessment-guide { margin:0 0 14px; padding:12px 14px; line-height:1.55; overflow-wrap:anywhere; }
+#view .masan-six-assessment-guide h3 { margin:0 0 8px; font-size:1.05em; }
+#view .masan-six-assessment-guide ol { margin:0; padding-left:1.45em; }
+#view .masan-six-assessment-guide li+li { margin-top:5px; }
+#view .masan-six-assessment-guide p { margin:8px 0 0; }
 @media(max-width:540px) {#masan-travel-gallery .masan-six-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
 </style>
 <script id="masan-travel-gallery-script">
@@ -2772,7 +2779,9 @@ window.masanOpenDraft=(link,value)=>{
    [['구글 플로우 바로가기','https://flow.google.com/'],['브루 바로가기','https://vrew.ai/ko/']].forEach(([label,url])=>{
     const a=document.createElement('a');
     a.className='btn'; a.textContent=label; a.href=url; a.target='_blank'; a.rel='noopener';
-    toolbar.append(a);
+    const shortcut=document.createElement('div'); shortcut.className='masan-six-shortcut';
+    const address=document.createElement('a'); address.className='masan-six-address'; address.href=url; address.target='_blank'; address.rel='noopener'; address.textContent=url;
+    shortcut.append(a,address); toolbar.append(shortcut);
    });
    gallery.querySelector('.masan-travel-photo').remove();
    const galleryDetails=document.createElement('details');galleryDetails.className='masan-six-details';
@@ -2797,6 +2806,17 @@ window.masanOpenDraft=(link,value)=>{
     const button=document.createElement('button');button.type='button';button.className='btn';button.textContent='실습 평가 · 내 인생 스토리 영화 포스터';
     button.addEventListener('click',()=>{if(view.tab==='home'&&view.r===5)goBlock(poster);});
     action.append(button);gallery.append(action);
+    const pane=view.b===poster?document.querySelector('#lesson-panel .det'):null;
+    if(pane){
+     const guide=document.createElement('section'); guide.id='masan-six-assessment-guide'; guide.className='usecard masan-six-assessment-guide';
+     guide.setAttribute('aria-labelledby','masan-six-assessment-title');
+     const title=document.createElement('h3'); title.id='masan-six-assessment-title'; title.textContent='실습명: 디지털 미래, 나답게 주인공이 되다';
+     const steps=document.createElement('ol');
+     for(const text of ["지금까지 일해온 경험이나 살아오면서 기억에 남는 일 한 가지를 고르세요. 직장 일뿐 아니라 돌봄·봉사·취미·새로운 도전도 좋습니다.", "그 경험을 바탕으로 AI나 디지털을 나답게 활용하는 나의 모습을 떠올리세요. 내가 어디에서 무엇을 하는지 한두 문장으로 적으세요.", "챗GPT에 나를 주인공으로 넣어 잡지 표지 또는 영화 포스터 한 장으로 만들어 달라고 요청하세요. 장면과 분위기를 알려 주고, 제목과 한 줄 문구를 넣으세요.", "결과를 보고 문구·배경·표정·소품 중 한 가지를 고쳐 보세요. 본인 사진 대신 나를 나타내는 캐릭터를 써도 됩니다.", "개인정보가 드러나지 않는지 확인하고 완성 이미지 한 장을 평가 앱에 제출하세요. 실제 공개 게시나 유료 결제는 하지 않습니다."]){const item=document.createElement('li');item.textContent=text;steps.append(item);}
+     const example=document.createElement('p'); example.textContent="예시: 오랫동안 동네 가게에서 일해온 내가, AI를 활용해 손님이 보기 쉬운 메뉴를 만드는 장면";
+     const footer=document.createElement('p'); footer.textContent="평가자는 요청과 수정 과정을 확인합니다. 훈련생이 제출할 결과물은 완성 이미지 한 장입니다.";
+     guide.append(title,steps,example,footer);pane.prepend(guide);
+    }
    }
   }
   list.before(gallery);
