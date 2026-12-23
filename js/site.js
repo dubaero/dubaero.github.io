@@ -132,7 +132,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   var LECTURES=[
     {keep:true,card:true,date:'2026.12.12 신마산',st:'예정',org:'제일요양보호사교육원',edu:'AI 활용 업무역량강화교육 업무비서 웹앱 실습',link:'/shinmasan/',code:'f4d36deef0eefbb9887688165b2d80f127fe590d757cdb801d1669d82a930f84'},
     {img:'/img/lec-giheung.jpg',keep:true,card:true,date:'2026.12.02',st:'예정',org:'용인시기흥장애인복지관',edu:'반복 업무의 빠른 길 안내, 친절한 AI 비서',link:'/giheung/v2/',code:'f037893010a61f811555d791a220f2e0aa2b46125428c168b10d14b6abd27fca'},
-    {date:'2026.12.07 ~ 12.17',st:'예정',org:'마산여성인력개발센터',edu:'AI&챗GPT 활용(기초) · 6회 과정',link:'/masan-course/',code:'8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'},
+    {keep:true,ord:'20261213',date:'2026.12.07 ~ 12.17',st:'예정',org:'마산여성인력개발센터',edu:'AI&챗GPT 활용(기초) · 6회 과정',link:'/masan-course/',code:'8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'},
     {img:'/img/lec-masan-1120.jpg',keep:true,date:'2026.11.20',st:'완료',org:'마산여성새로일하기센터',edu:'취업팡팡 집단상담 · AI 맞춤형 입사지원서 완성',link:'/masan/',code:'43cce5d2f89e9987210baf8b16ac6b75916c5d081c442d51637f7009cea2e8b5',card:true},
     {img:'/img/lec-jeonbuk-family.jpg',date:'2026.11.19',st:'완료',org:'전북특별자치도 가족센터',edu:'시군가족센터 종사자 AI 실무 워크숍',link:'/family/',code:'27782676119a0706a707ff64a30386cdf9bdea6ef1033726fbd8b36a5a55caff',card:true},
     {img:'/img/lec-masan-1117.jpg',date:'2026.11.17',st:'완료',org:'마산여성새로일하기센터',edu:'경력단절 여성 구직자 AI 리터러시',link:'/masan/',code:'58610cf8357f0868fdd4bee0a42894aadfa6b73a8a2aaac0e8a7459e9fdf3491',card:true},
@@ -163,6 +163,11 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     {date:'2026.08.17',st:'완료',org:'밀양시 농어촌사업팀',edu:'생성형 AI 교육 · 마을 사업계획서 만들기',link:''},
     {date:'2026.08.14',st:'완료',org:'서울시교육청 교육연수원',edu:'생성형 AI 교육',link:''}
   ];
+  /* 2026.12.23 상태는 날짜로 자동 계산 (한국 시간): 시작 전 예정 / 기간 안 진행 중 / 끝나면 완료 */
+  function span(d){var a=(d||'').match(/(\d{4})\.(\d{2})\.(\d{2})(?:\s*[~·]\s*(?:(\d{4})\.)?(\d{2})\.(\d{2}))?/);if(!a)return null;
+    var s=a[1]+a[2]+a[3],e=s;if(a[5]){e=(a[4]||a[1])+a[5]+a[6];if(!a[4]&&e<s)e=(+a[1]+1)+a[5]+a[6];}return [s,e];}
+  function autoState(){var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');LECTURES.forEach(function(L){var p=span(L.date);if(p)L.st=t<p[0]?'예정':(t>p[1]?'완료':'진행 중');});}
+  autoState();
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
   var cards=document.getElementById('room-cards');
   var LOGO={'마산여성새로일하기센터':'saeil','마산여성인력개발센터':'saeil','전북특별자치도 가족센터':'family','함양군사회복지사협회':'welfare','근로복지공단 인재개발원':'comwel','근로복지공단':'comwel','지역아동센터부산지원단':'child'};
@@ -235,12 +240,15 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
     var pg=document.getElementById('lec-pages'); if(pg)pg.remove();
     var q=(document.getElementById('lec-q').value||'').replace(/\s+/g,'').toLowerCase();
     var rows=LECTURES.filter(function(L){return (filter==='all'||L.st===filter)&&(!q||(L.org+L.edu).replace(/\s+/g,'').toLowerCase().indexOf(q)>-1);});
+    /* 다른 날짜로 바뀐 옛 일정(시트에 남은 11.23 시작 과정)은 보이지 않게 */
+    rows=rows.filter(function(L){return !(L.org==='마산여성인력개발센터'&&L.date.indexOf('2026.11.23')===0);});
+    rows=rows.map(function(L,i){return {L:L,i:i,s:L.ord||(span(L.date)||['0'])[0]};}).sort(function(a,b){return a.s<b.s?1:a.s>b.s?-1:a.i-b.i;}).map(function(x){return x.L;});
     var pages=Math.max(1,Math.ceil(rows.length/LIMIT)); if(page>=pages)page=pages-1;
     count.textContent=q?('찾은 강의 '+rows.length+'개'):('총 '+rows.length+'개 강의');
     if(!rows.length){var em=el('div','lrow lempty','찾는 기관이 없어요. 기관명을 짧게 넣어 보세요. (예: 가족센터)');list.appendChild(em);}
     rows.slice(page*LIMIT,(page+1)*LIMIT).forEach(function(L){
       var r=el('div','lrow');
-      r.appendChild(el('span','ld',L.date));
+      r.appendChild(el('span','ld',L.date.replace(/(\d)\s+[^\d~·\s]+$/,'$1')));
       r.appendChild(el('span','ls'+(L.st==='완료'?' done':(L.st==='진행 중'?' now':'')),L.st));
       r.appendChild(el('span','lo',L.org));
       r.appendChild(el('span','le',L.edu));
@@ -255,13 +263,13 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
       list.after(nav);
     }
   }
-  var lecQ=document.getElementById('lec-q');if(lecQ)lecQ.addEventListener('input',function(){page=0;renderList();});
+  var lecQ=document.getElementById('lec-q');var lecT;if(lecQ)lecQ.addEventListener('input',function(){page=0;renderList();clearTimeout(lecT);var h=document.getElementById('all-lectures');if(!h||!document.querySelector('.bn12 #lec-q')||lecQ.value.replace(/\s+/g,'').length<2)return;var o={};[].forEach.call(document.querySelectorAll('#lec-list .lrow:not(.lhd) .lo'),function(e){o[e.textContent.trim()]=1;});var n=Object.keys(o).length;if(!n)return;/* 기관이 하나로 좁혀지면 바로, 여러 곳이면 입력이 멈춘 뒤 목록으로 이동 */lecT=setTimeout(function(){if(n===1)lecQ.blur();h.scrollIntoView({behavior:'smooth',block:'start'});},n===1?700:1800);});
   document.querySelectorAll('#lec-tabs button').forEach(function(b){
     b.addEventListener('click',function(){document.querySelectorAll('#lec-tabs button').forEach(function(x){x.classList.toggle('on',x===b);});filter=b.getAttribute('data-f');page=0;renderList();});
   });
 
   /* 강의 자료실 비밀번호: 비밀번호를 SHA-256으로 바꾼 값만 저장 (code 칸) */
-  var gate=document.getElementById('gate'),gIn=document.getElementById('gate-in'),gMsg=document.getElementById('gate-msg'),gTitle=document.getElementById('gate-title'),cur=null;
+  var gate=document.getElementById('gate'),gIn=document.getElementById('gate-in'),gMsg=document.getElementById('gate-msg'),gTitle=document.getElementById('gate-title'),cur=null,back=null;
   function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');});}
 
   /* 소장님(서정님) 프리패스 자동 연결 확인 */
@@ -274,7 +282,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   /* 2026.11 한 번 비밀번호를 맞힌 기기는 90일 동안 다시 묻지 않음 (자료실마다 따로 기억) */
   var OKD=90*24*60*60*1000;
   function roomOk(L){try{var t=+localStorage.getItem('room_ok:'+L.link);return !!(L.link&&t&&t>Date.now());}catch(e){return false;}}
-  function rememberRoom(L){try{if(L&&L.link)localStorage.setItem('room_ok:'+L.link,String(Date.now()+OKD));}catch(e){}}
+  function rememberRoom(L){try{if(L&&L.link){var u=String(Date.now()+OKD);localStorage.setItem('room_ok:'+L.link,u);var r=L.link.match(/^\/[^\/]+\//);if(r)localStorage.setItem('room_ok:'+r[0],u);}}catch(e){}}
   function goRoom(L){if(L.link==='/shinmasan/'){window.location.assign(L.link);return;}var w=null;try{w=window.open(L.link,'_blank');if(w)w.opener=null;}catch(err){}if(!w)window.location.href=L.link;}
   function openGate(L){
     if (L.link === '/shinmasan/' && localStorage.getItem('dubaero_owner') === '1') { goRoom(L); return; }
@@ -287,27 +295,27 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
       window.location.href = L.link;
       return;
     }
-    cur=L;gTitle.textContent=L.org;gMsg.textContent='';gIn.value='';gate.hidden=false;setTimeout(function(){gIn.focus();},30);
+    back=document.activeElement;cur=L;gTitle.textContent=L.org;gIn.value='';var ready=!!(L.link&&L.code);gIn.hidden=!ready;if(eyeBtn)eyeBtn.hidden=!ready;gMsg.textContent=ready?'':'아직 준비 중인 자료실이에요.';gate.hidden=false;if(!ready){document.getElementById('gate-x').focus();return;}setTimeout(function(){gIn.focus();},30);
   }
   var eyeBtn=document.getElementById('gate-eye');
-  function setEye(show){gIn.type=show?'text':'password';eyeBtn.setAttribute('aria-pressed',show?'true':'false');eyeBtn.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보이기');}
-  eyeBtn.addEventListener('click',function(){setEye(gIn.type==='password');gIn.focus();});
-  function closeGate(){setEye(false);gate.hidden=true;cur=null;}
+  function setEye(show){if(!eyeBtn)return;gIn.type=show?'text':'password';eyeBtn.setAttribute('aria-pressed',show?'true':'false');eyeBtn.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보이기');}
+  if(eyeBtn)eyeBtn.addEventListener('click',function(){setEye(gIn.type==='password');gIn.focus();});
+  function closeGate(){setEye(gate.classList.contains('g12'));gate.hidden=true;cur=null;gIn.value='';if(back&&back.focus)back.focus();back=null;}
   document.getElementById('gate-x').addEventListener('click',closeGate);
   gate.addEventListener('click',function(e){if(e.target===gate)closeGate();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!gate.hidden)closeGate();});
-  document.getElementById('gate-form').addEventListener('submit',function(e){
-    e.preventDefault();var v=gIn.value.trim();if(!v||!cur)return;
-    if(!cur.code||!cur.link){gMsg.textContent='아직 준비 중인 자료실이에요.';return;}
-    /* 소장님 마스터 비밀번호로도 영구 자동 인증 저장 */
-    sha(v).then(function(h){
-      if (MASTER.indexOf(h)>-1) { localStorage.setItem('dubaero_owner', '1'); var L0=cur; closeGate(); goRoom(L0); return; }
-      if(h===cur.code){rememberRoom(cur);if(cur.link==='/shinmasan/'){var care=cur;closeGate();goRoom(care);return;}var w=null;try{w=window.open(cur.link,'_blank');if(w)w.opener=null;}catch(err){}
-      if(w){gMsg.textContent='새 탭에서 강의 자료실을 열었어요.';return;}
-      gMsg.textContent='확인됐어요. 아래 버튼을 눌러 자료실을 여세요.';var go=document.createElement('a');go.className='gate-go';go.href=cur.link;go.target='_blank';go.rel='noopener';go.textContent='강의 자료실 열기 →';gMsg.appendChild(document.createElement('br'));gMsg.appendChild(go);}
-      else{gMsg.textContent='비밀번호가 맞지 않아요. 강의 때 안내받은 비밀번호를 넣어 주세요.';gIn.select();}
-    }).catch(function(){gMsg.textContent='이 화면에서는 확인할 수 없어요. 강의 때 받은 QR로 들어와 주세요.';});
-  });
+  /* 2026.12.23 맞는 비밀번호를 다 치면 바로 열림. 틀렸다는 안내는 엔터를 눌렀을 때만 */
+  function tryOpen(enter){var v=gIn.value.trim();if(!v||!cur||!cur.link||!cur.code)return;var L=cur;
+    sha(v).then(function(h){if(cur!==L||gIn.value.trim()!==v)return;
+      var master=MASTER.indexOf(h)>-1,ok=LECTURES.some(function(x){return x.link===L.link&&x.code===h;});
+      if(master||ok){if(master)localStorage.setItem('dubaero_owner','1');else rememberRoom(L);closeGate();goRoom(L);return;}
+      if(enter){gMsg.textContent='비밀번호가 맞지 않아요.';gIn.select();}
+    }).catch(function(){gMsg.textContent='이 화면에서는 확인할 수 없어요. 강의 때 받은 QR로 들어와 주세요.';});}
+  gIn.addEventListener('input',function(){gMsg.textContent='';tryOpen(false);});
+  document.getElementById('gate-form').addEventListener('submit',function(e){e.preventDefault();tryOpen(true);});
+  /* 위쪽 강의 배너: data-room 주소로 자료실을 찾아 엶 */
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-room]');if(!b)return;var L=LECTURES.find(function(x){return x.link===b.getAttribute('data-room')&&x.code;});if(L)openGate(L);});
+  var lf=document.getElementById('lec-find');if(lf)lf.addEventListener('submit',function(e){e.preventDefault();clearTimeout(lecT);var q=document.getElementById('lec-q');page=0;renderList();if(!q.value.trim()){q.focus();return;}q.blur();document.getElementById('all-lectures').scrollIntoView({behavior:'smooth',block:'start'});});
   var hl=document.getElementById('career-lec');
   function renderOrgs(){if(!hl)return;hl.innerHTML='';var seen={},names=[];LECTURES.forEach(function(L){var n=L.org.replace(/\s*\(.*?\)\s*/g,'').trim();n=({'근로복지공단':'근로복지공단 인재개발원','한국환경공단':'한국환경공단 인재개발원','현대로템':'현대로템 기술교육원','현대로템 창원공장 기술교육원':'현대로템 기술교육원','서울시교육청':'서울시교육청 교육연수원'})[n]||n;if(!seen[n]){seen[n]=1;names.push(n);}});names.forEach(function(n,i){hl.appendChild(el('span',null,n));});}
   renderOrgs();
@@ -320,7 +328,7 @@ document.querySelectorAll('[data-copy]').forEach(function(el){
   function applySheet(t){var r=parseCSV(t);if(r.length<2)return false;var h=r[0].map(function(x){return x.trim();});var iD=h.indexOf('날짜'),iS=h.indexOf('상태'),iO=h.indexOf('기관'),iE=h.indexOf('교육');if(iD<0||iS<0||iO<0||iE<0)return false;
     var old=LECTURES.slice(),out=[];r.slice(1).forEach(function(c){var d=(c[iD]||'').trim(),o=(c[iO]||'').trim();if(!d||!o)return;var L={date:d,st:(c[iS]||'').trim()||'예정',org:o,edu:(c[iE]||'').trim(),link:''};
       var m=old.filter(function(x){return x.org===o&&x.date===d;})[0];if(m){['img','code','link','card','title'].forEach(function(k){if(m[k])L[k]=m[k];});}out.push(L);});
-    if(!out.length)return false;try{window.DUBAERO_LECTURES=LECTURES;}catch(e){}function d0(x){var m=(x||'').match(/\d{4}\.\d{2}\.\d{2}/);return m?m[0]:'';}old.forEach(function(x){if(!x.keep)return;if(out.some(function(y){return y.org===x.org&&y.date===x.date;}))return;var k=0;while(k<out.length&&d0(out[k].date)>=d0(x.date))k++;out.splice(k,0,x);});LECTURES.length=0;Array.prototype.push.apply(LECTURES,out);renderCards();renderOrgs();renderList();tellHome();return true;}
+    if(!out.length)return false;try{window.DUBAERO_LECTURES=LECTURES;}catch(e){}function d0(x){var m=(x||'').match(/\d{4}\.\d{2}\.\d{2}/);return m?m[0]:'';}old.forEach(function(x){if(!x.keep)return;if(out.some(function(y){return y.org===x.org&&y.date===x.date;}))return;var k=0;while(k<out.length&&d0(out[k].date)>=d0(x.date))k++;out.splice(k,0,x);});LECTURES.length=0;Array.prototype.push.apply(LECTURES,out);autoState();renderCards();renderOrgs();renderList();tellHome();return true;}
   (function tryNext(i){if(i>=SHEET_CSV.length||!window.fetch)return;fetch(SHEET_CSV[i],{cache:'no-store'}).then(function(res){if(!res.ok)throw 0;return res.text();}).then(function(t){if(!applySheet(t))tryNext(i+1);}).catch(function(){tryNext(i+1);});})(0);
 })();
 

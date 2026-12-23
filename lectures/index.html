@@ -21,12 +21,10 @@
 <link rel="stylesheet" href="/css/v4-header.css?v=40">
 <link rel="stylesheet" href="/css/v4.css?v=71">
 <link rel="stylesheet" href="/css/v5.css?v=20261202a">
+<link rel="stylesheet" href="/css/lectures12.css?v=48">
 <style id="materials-room-accent">
 .hd .hd-nav a[href="/lectures/"]{background:#dceeff;border-color:#6f9bd0;color:#163f70}
 .hd .hd-nav a[href="/lectures/"]:hover,.hd .hd-nav a[href="/lectures/"]:focus-visible{background:#cde5ff;border-color:#457ab3}
-#room-cards .rc.rc-masan{background:#fff1e4;border-color:#c47748;border-left-color:#b65d32}
-#room-cards .rc.rc-masan .rc-go{color:#944321!important}
-#room-cards .rc.rc-masan:focus-visible{outline:2px solid #944321;outline-offset:2px}
 </style>
 </head>
 <body class="lec"><script src="/js/fs.js?v=1"></script>
@@ -35,26 +33,38 @@
 
 
 <main>
-<section class="rooms4" id="rooms">
+<section class="bn12 na" aria-label="최근 강의">
   <div class="wrap">
-    <div class="hd-row page-h room-h">
-      <div>
-        <h2>강의 자료실</h2>
-        <p class="lead">들으신 강의를 누르고, 안내받은 비밀번호를 넣어 주세요.</p>
+    <h1 class="sr">강의 자료실</h1>
+    <div class="bn-g">
+      <div class="bn-i bn-big" data-room="/masan-course/" style="--k:#866640">
+        <img class="bn-p" src="/img/lec12/masan-cover.jpg?v=1" alt="마산여성인력개발센터 강의안 첫 화면" width="942" height="513">
+        <span class="bn-t"><span class="bn-l"><img src="/img/logo/saeil.png" alt=""></span><b class="bn-o">마산여성인력개발센터</b><button type="button" class="bn-b">강의 자료실</button><span class="bn-k" aria-hidden="true">교육<br>내용</span><span class="bn-c"><span>챗GPT 활용 · 계획서 · 입사지원서 · 프로젝트</span><span>이미지 편집 · 영상 제작 · 예약 기능</span></span></span>
       </div>
-      <div class="rc-btns">
-        <a class="rc-wc" href="/wordcloud/">워드클라우드</a>
-        <a class="rc-list" href="#all-lectures" data-find>내 강의 자료 찾기</a>
-        <button type="button" class="rc-ask" data-pw-ask>비밀번호 문의</button>
-      </div>
+      <button type="button" class="bn-i" data-room="/giheung/v2/" aria-label="용인시기흥장애인복지관 강의 자료실 열기" style="--k:#866640">
+        <img class="bn-p" src="/img/lec12/giheung.jpg?v=1" alt="용인시기흥장애인복지관 강의안 첫 화면" width="976" height="549">
+        <span class="bn-t"><span class="bn-l"><img src="/img/lec12/logo-giheung.png" alt=""></span><b class="bn-o">용인시기흥장애인복지관</b><span class="bn-k" aria-hidden="true">교육<br>내용</span><span class="bn-c"><span>사업계획서 · 결과보고서</span><span>공문서 · 카드뉴스 · 홍보물</span></span></span>
+      </button>
+      <button type="button" class="bn-i" data-room="/family/" aria-label="전북특별자치도 가족센터 강의 자료실 열기" style="--k:#B9503A">
+        <img class="bn-p" src="/img/lec12/family.jpg?v=1" alt="전북특별자치도 가족센터 강의안 첫 화면" width="976" height="549">
+        <span class="bn-t"><span class="bn-l"><img src="/img/logo/family.png" alt=""></span><b class="bn-o">전북특별자치도 가족센터</b><span class="bn-k" aria-hidden="true">교육<br>내용</span><span class="bn-c"><span>사업계획서 · 결과보고서</span><span>회의록 · 안내문 · 프로젝트</span></span></span>
+      </button>
+      <button type="button" class="bn-i" data-room="/shinmasan/" aria-label="제일요양보호사교육원 강의 자료실 열기" style="--k:#96650F">
+        <img class="bn-p" src="/img/lec12/shinmasan.jpg?v=1" alt="제일요양보호사교육원 강의안 첫 화면" width="976" height="549">
+        <span class="bn-t"><span class="bn-l"></span><b class="bn-o">제일요양보호사교육원</b><span class="bn-k" aria-hidden="true">교육<br>내용</span><span class="bn-c"><span>사업계획서 · 결과보고서</span><span>공문서 · 홍보물 · 웹 교재</span></span></span>
+      </button>
+      <button type="button" class="bn-i" data-room="/masan/" aria-label="마산여성새로일하기센터 강의 자료실 열기" style="--k:#3D6A86">
+        <img class="bn-p" src="/img/lec12/masan.jpg?v=1" alt="마산여성새로일하기센터 강의안 첫 화면" width="976" height="549">
+        <span class="bn-t"><span class="bn-l"><img src="/img/logo/saeil.png" alt=""></span><b class="bn-o">마산여성새로일하기센터</b><span class="bn-k" aria-hidden="true">교육<br>내용</span><span class="bn-c"><span>흥미적성 · 유망 직종 카드</span><span>입사지원서 · 면접 · 사원증</span></span></span>
+      </button>
     </div>
-    <div class="room-grid rc-grid" id="room-cards">
-      <a class="rc rc-masan" href="/masan-course/" aria-label="마산여성인력개발센터 강의 자료실 열기" style="text-decoration:none">
-        <span class="rc-bd"><span class="rc-top"><span class="rc-org">마산여성인력개발센터</span></span><span class="rc-edu">AI&amp;챗GPT 활용(기초) · 6회 과정</span><span class="rc-bot"><span class="rc-date">12.07~12.17</span><span class="rc-go">자료실 들어가기 →</span></span></span>
-      </a>
-    </div>
-
-    <div class="lec-head" id="all-lectures"><h3>전체 출강 목록</h3><div class="ltabs" id="lec-tabs" role="tablist"><button type="button" class="on" data-f="all">전체</button><button type="button" data-f="예정">예정</button><button type="button" data-f="진행 중">진행 중</button><button type="button" data-f="완료">완료</button></div><span class="lcount" id="lec-count"></span><label class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="lec-q" placeholder="기관명을 입력하세요 (예: 가족센터)" aria-label="기관명 또는 교육명으로 강의 찾기" autocomplete="off"></label></div>
+    <div class="bn-f"><a class="bn-go" href="#all-lectures">출강 목록<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><form class="l12-s" id="lec-find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="lec-q" placeholder="기관명을 입력하세요 (예: 가족센터)" aria-label="기관명 또는 교육명으로 강의 찾기" autocomplete="off"><button type="submit">내 강의 자료 찾기</button></form></div>
+    <script>if(window.matchMedia('(max-width:760px)').matches)document.getElementById('lec-q').placeholder='기관명을 입력하세요';</script>
+  </div>
+</section>
+<section class="rooms4 l12" id="rooms">
+  <div class="wrap">
+    <div class="l12-h" id="all-lectures"><h2>출강 목록</h2><span class="sr" id="lec-count" aria-live="polite"></span></div>
     <div class="lrows" id="lec-list">
       <div class="lrow lhd" aria-hidden="true"><span>날짜</span><span>상태</span><span>기관</span><span>교육</span><span></span></div>
     </div>
@@ -112,19 +122,15 @@
 <footer class="ft"><div class="ft-in"><div class="ft-b"><b>이서정 · 생성형 AI 전문강사</b><span>오늘두AI · 디지털이음연구소</span></div><div class="ft-l"><span>dltjwjd59@gmail.com<button type="button" class="hc-copy" data-copy="dltjwjd59@gmail.com">복사</button></span><a href="https://blog.naver.com/ricewitch" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/jeong260622/" target="_blank" rel="noopener">인스타그램</a><span>카카오톡 li8093</span><a href="/ansim-filter/">개인정보 안심 필터</a><button type="button" id="qr-open">홈페이지 QR</button></div><div class="ft-c">© 2026 Lee Seojeong. All rights reserved.</div></div></footer>
 
 <div class="qr-ov" id="qr-ov" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-label="홈페이지 QR"><button type="button" class="qr-x" id="qr-x" aria-label="닫기">×</button><div class="qr-stage"><img class="qr-bgi" src="/img/qr-dubaero.png?v=4" alt="한 번 찍으면 두 배로! 이서정 강사 홈페이지 QR 코드" width="1176" height="1026"></div></div></div>
-<div class="gate" id="gate" hidden>
+<div class="gate g12" id="gate" hidden>
   <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <button type="button" class="gate-x" id="gate-x" aria-label="닫기">×</button>
-    <p class="gate-k">강의 자료실</p>
     <h3 id="gate-title">기관</h3>
-    <p class="gate-d">강의 때 안내받은 비밀번호를 입력해 주세요.</p>
-    <form id="gate-form" class="gate-f" autocomplete="off">
+    <form id="gate-form" autocomplete="off">
       <label for="gate-in" class="sr">비밀번호</label>
-      <span class="pw"><input id="gate-in" type="password" placeholder="비밀번호" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="gate-eye" aria-label="비밀번호 보이기" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="eye-off" x1="3" y1="3" x2="21" y2="21"/></svg></button></span>
-      <button type="submit" class="btn fill">들어가기</button>
+      <span class="g12-pw"><input id="gate-in" type="text" placeholder="비밀번호를 입력하세요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" id="gate-eye" aria-label="비밀번호 숨기기" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="eye-off" x1="3" y1="3" x2="21" y2="21"/></svg></button></span>
     </form>
     <p class="gate-m" id="gate-msg" aria-live="polite"></p>
-    <div class="gate-help"><b>비밀번호를 모르시나요?</b><span>교육 담당자님이 보낸 안내 문자를 확인하시거나, 카카오톡·메일로 문의해 주세요.</span><button type="button" data-pw-ask>카카오톡·메일 문의</button></div>
   </div>
 </div>
 
@@ -150,49 +156,15 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-pw-a
 if(e.target===m||e.target.closest('[data-pwq-x]')){m.hidden=true;return;}
 var c=e.target.closest('.pwq-c');if(c){var v=c.getAttribute('data-copy');(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){c.textContent='복사됐어요';setTimeout(function(){c.textContent=v+' 복사';},1500);},function(){});}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true;});
-function goFind(){var h=document.getElementById('all-lectures'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);}
+var go=document.querySelector('.bn-go');if(go)go.addEventListener('click',function(e){e.preventDefault();document.getElementById('all-lectures').scrollIntoView({behavior:'smooth',block:'start'});});
+function goFind(){var h=document.getElementById('lec-find'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);}
 if(location.hash==='#find'){try{history.scrollRestoration='manual';}catch(e){}
-  var jump=function(){var h=document.getElementById('all-lectures'),q=document.getElementById('lec-q');if(!h)return;var y=h.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'instant'});if(q)q.focus({preventScroll:true});};
+  var jump=function(){var h=document.getElementById('lec-find'),q=document.getElementById('lec-q');if(!h)return;var y=h.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'instant'});if(q)q.focus({preventScroll:true});};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(jump,0);});else setTimeout(jump,0);
   window.addEventListener('load',jump);}
-document.addEventListener('click',function(e){var f=e.target.closest('[data-find]');if(!f)return;e.preventDefault();var h=document.getElementById('all-lectures'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);});})();
+document.addEventListener('click',function(e){var f=e.target.closest('[data-find]');if(!f)return;e.preventDefault();var h=document.getElementById('lec-find'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);});})();
 </script>
 <script src="/js/logos.js?v=3"></script>
-<script>
-(function () {
-  // Keep the active Masan classroom link stable even when an older shared list is cached.
-  var grid = document.getElementById('room-cards');
-  var list = document.getElementById('lec-list');
-  var pin = grid && grid.querySelector('a[href="/masan-course/"]');
-  if (!pin || !list) return;
-  var org = '마산여성인력개발센터';
-  function reconcile() {
-    Array.prototype.slice.call(grid.children).forEach(function (card) {
-      var name = card.querySelector('.rc-org');
-      if (card !== pin && name && name.textContent.trim() === org) card.remove();
-    });
-    if (grid.firstElementChild !== pin) grid.insertBefore(pin, grid.firstChild);
-    Array.prototype.slice.call(list.querySelectorAll('.lrow:not(.lhd)')).forEach(function (row) {
-      var name = row.querySelector('.lo'), date = row.querySelector('.ld');
-      if (!name || !date || name.textContent.trim() !== org) return;
-      if (date.textContent.indexOf('11.23') !== -1) { row.remove(); return; }
-      if (date.textContent.indexOf('12.07') === -1) return;
-      var old = row.querySelector('button.lg');
-      if (!old) return;
-      var a = document.createElement('a');
-      a.href = pin.getAttribute('href');
-      a.className = old.className;
-      a.textContent = old.textContent;
-      a.style.textDecoration = 'none';
-      old.replaceWith(a);
-    });
-  }
-  var observer = new MutationObserver(reconcile);
-  observer.observe(grid,{childList:true});
-  observer.observe(list,{childList:true,subtree:true});
-  reconcile();
-})();
-</script>
-<script src="/js/site.js?v=20261209-shinmasan-r3"></script>
+<script src="/js/site.js?v=20261223-lec12e"></script>
 </body>
 </html>
