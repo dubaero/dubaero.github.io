@@ -1,0 +1,7 @@
+/* 메인: 배너 아래 여백을 두고 출강 목록, 제목 옆에 검색창 */
+@media (min-width:761px){.hm-list.lec .wrap{max-width:1200px}}
+.hm-list.lec #rooms.l12{padding-top:64px;padding-bottom:0}
+.hm-list.lec .l12-h{scroll-margin-top:84px;margin-bottom:16px}
+.hm-list.lec .l12-h h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+@media (min-width:761px){.hm-list.lec .l12-s{width:560px;flex:0 1 560px}}
+@media (max-width:760px){.hm-list.lec #rooms.l12{padding-top:40px}}

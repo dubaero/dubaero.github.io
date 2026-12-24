@@ -208,3 +208,148 @@
   .lec .bn-go:focus-visible{outline:3px solid #1D5FB4;outline-offset:4px;border-radius:6px}
 }
 @media (min-width:1181px){.lec .bn-f{margin-top:58px}.lec .bn12{padding:24px 0}.lec .l12-h{scroll-margin-top:12px}}
+/* 2026.12.24 예전 구도: 크림 배경, 테두리 없음, 왼쪽·오른쪽 반반, 교육 내용 세 줄 */
+/* 휴대폰(760px 이하)은 손대지 않음 */
+@media (max-width:760px){.lec .bn-d{display:none}}
+@media (min-width:761px){
+.lec .bn12{background:#FAF5E9}
+.lec .bn12 .bn-i,.lec .bn12 .bn-i:not(.bn-big),.lec .bn12 .bn-big,.lec .bn12 .bn-big:hover{border:0;box-shadow:0 2px 12px #5a403014}
+.lec .bn12 .bn-i:not(.bn-big):hover,.lec .bn12 .bn-i:not(.bn-big):focus-visible{box-shadow:0 12px 24px #5a403026}
+.lec .bn12.na .bn-i:not(.bn-big){display:flex;flex-direction:column;align-items:stretch}
+.lec .bn12.na .bn-i:not(.bn-big) .bn-p{width:100%;height:auto;aspect-ratio:976/549;flex:none}
+.lec .bn12.na .bn-i:not(.bn-big) .bn-t{flex:1;align-content:center;grid-template-columns:28px minmax(0,1fr);column-gap:8px;row-gap:3px;padding:6px 10px 8px 12px;white-space:normal}
+.lec .bn12 .bn-k,.lec .bn12 .bn-c{display:none}
+.lec .bn-d{grid-column:1/-1;display:grid;row-gap:0;min-width:0}
+.lec .bn-r{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-items:baseline;color:#1C2430;font-weight:500;font-size:13.6px;line-height:1.45;letter-spacing:-.02em}
+.lec .bn-r i{font-style:normal;font-weight:700;font-size:12px;text-align:center;color:var(--k);white-space:nowrap}
+.lec .bn-r b{font-weight:inherit;white-space:nowrap}
+.lec .bn-big .bn-t{white-space:normal}
+.lec .bn-big .bn-r{grid-template-columns:54px minmax(0,1fr);column-gap:16px;font-size:17px;line-height:1.5}.lec .bn-big .bn-r i{font-size:14.5px}.lec .bn-big .bn-d{row-gap:3px}
+}
+@media (min-width:1181px){
+  .lec .wrap,.lec .hd-in{max-width:1226px}
+  .lec .bn12{--G:20px;--S:280px;padding:18px 0;min-height:calc(100vh - 56px)}
+  .lec .bn12.na .bn-g{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,var(--S)));grid-template-rows:repeat(2,auto);gap:var(--G) 14px;width:calc(var(--S)*4 + 42px);max-width:100%;margin:0 auto}
+  .lec .bn12.na .bn-big{grid-row:1/3;margin-right:0}
+  .lec .bn-f{width:calc(var(--S)*4 + 42px);max-width:100%;margin:30px auto 0}
+  .lec .bn12 .bn-f .l12-s,.lec .bn12.na .bn-f .l12-s{width:calc(var(--S)*2 + 14px);margin:0}
+}
+@media (min-width:1181px) and (max-height:690px){.lec .bn12{--G:12px;--S:264px;padding:10px 0}.lec .bn-f{margin-top:14px}}
+@media (max-width:1180px) and (min-width:761px){
+  .lec .bn12.na .bn-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.lec .bn12.na .bn-big{grid-row:auto;grid-column:1/3;grid-template-columns:50% minmax(0,1fr);align-items:center}
+  .lec .bn-big .bn-r{grid-template-columns:44px minmax(0,1fr);column-gap:10px;font-size:min(16px,1.7vw)}
+}
+/* PC 첫 화면은 배너만, 위아래 여백 넉넉히. 출강 목록 + 검색창 줄은 내리면 목록 바로 위에 */
+@media (min-width:1181px){
+  .lec .bn12{--G:18px;--S:270px;--V:max(calc(100vh - 56px),590px);display:block;min-height:0;padding:0;border-bottom:0;background:linear-gradient(#FAF5E9,#FAF5E9) 0 0/100% var(--V) no-repeat #fff}
+  .lec .bn12>.wrap>.sr{position:absolute}
+  .lec .bn12.na .bn-g{min-height:var(--V);align-content:center}
+  .lec .bn-f{margin:40px auto 0}
+  .lec .bn-go{pointer-events:none}.lec .bn-go svg{display:none}
+  .lec #rooms.l12{padding-top:20px}
+  .lec .l12-h{margin:0;scroll-margin-top:62px}.lec .l12-h h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (min-width:1181px) and (max-height:690px){.lec .bn12{--G:14px;--S:262px}}
+/* 메뉴·배너·목록 양 끝 맞춤 */
+@media (min-width:1181px){.lec .wrap,.lec .hd-in{max-width:1186px}.lec .l12-h{scroll-margin-top:78px}}
+@media (min-width:1181px) and (max-height:690px){.lec .wrap,.lec .hd-in{max-width:1154px}}
+/* 교육 내용 두 줄, 양 끝 맞춤 + 첫 화면 아래 목록 탭 */
+.lec .bn-r s{text-decoration:none}
+.lec .bn-tab{display:none}
+@media (min-width:761px){.lec .bn-r>span{display:flex;justify-content:space-between;white-space:nowrap}}
+@media (min-width:1181px){
+  .lec .bn12{position:relative}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-t{padding:8px 13px 11px 12px;column-gap:7px;row-gap:4px}
+  .lec .bn-i:not(.bn-big) .bn-r{column-gap:7px;font-size:13.4px}
+  .lec .bn-big .bn-t{padding-right:24px}
+  .lec .bn-tab{position:absolute;left:50%;top:calc(var(--V) - 42px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 26px;box-sizing:border-box;background:#fff;border-radius:14px 14px 0 0;color:#17304F;font-size:16px;font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;box-shadow:0 -3px 12px #5a40301a}
+  .lec .bn-tab svg{width:18px;height:18px;transition:transform .22s ease}
+  .lec .bn-tab:hover{color:#1D5FB4}.lec .bn-tab:hover svg{transform:translateY(3px)}
+  .lec .bn-tab:focus-visible{outline:3px solid #1D5FB4;outline-offset:-3px}
+  .lec .bn12.na .bn-g{padding-bottom:26px;box-sizing:border-box}
+}
+@media (max-width:1180px) and (min-width:761px){.lec .bn12.na .bn-big{grid-template-columns:45% minmax(0,1fr)}.lec .bn-big .bn-r{font-size:min(16px,1.58vw)}}
+/* 강사님이 고른 예전 그림의 여백 그대로: 전체 1234, 큰 배너 609x494, 작은 배너 299x241, 사이 13/11, 위아래 75 */
+@media (min-width:1181px){
+  .lec .wrap,.lec .hd-in{max-width:1298px}
+  .lec .bn12{--V:max(calc(100vh - 56px),644px)}
+  .lec .bn12.na .bn-g{width:100%;max-width:1234px;grid-template-columns:minmax(0,609fr) minmax(0,299fr) minmax(0,299fr);gap:11px 13px;padding-bottom:0}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-t{padding:5px 14px 8px 14px;column-gap:8px;row-gap:1px}
+  .lec .bn-f{width:100%;max-width:1234px}
+  .lec .bn12 .bn-f .l12-s,.lec .bn12.na .bn-f .l12-s{width:49.6%}
+  .lec .bn-tab{display:none}
+}
+@media (max-width:1180px) and (min-width:761px){.lec .bn-big .bn-r>span{flex-wrap:wrap;justify-content:flex-start;column-gap:5px}}
+/* 첫 화면 아래 여백 가운데에 작은 탭 */
+@media (min-width:1181px){
+  .lec .bn-tab{display:inline-flex;top:calc(var(--V) - 56px);height:34px;padding:0 16px;gap:5px;border-radius:17px;font-size:14px;box-shadow:0 1px 6px #5a40301f}
+  .lec .bn-tab svg{width:15px;height:15px}
+}
+@media (min-width:1181px) and (max-height:690px){
+  .lec .wrap,.lec .hd-in{max-width:1204px}
+  .lec .bn12{--V:max(calc(100vh - 56px),580px)}
+  .lec .bn12.na .bn-g,.lec .bn-f{max-width:1140px}
+}
+@media (min-width:1181px) and (max-height:690px){.lec .bn-tab{top:calc(var(--V) - 45px)}}
+@media (min-width:1181px){.lec .bn12 .bn-tab{background:none;box-shadow:none;color:#4A5563}}
+/* 교육 내용: 모든 배너 같은 진한 남색, 두껍게 */
+.lec .bn12 .bn-i .bn-r,.lec .bn12 .bn-i .bn-r i,.lec .bn12 .bn-i .bn-k,.lec .bn12 .bn-i .bn-c{color:#17304F;font-weight:700}
+@media (min-width:1181px) and (max-width:1260px){.lec .bn12 .bn-big .bn-r{font-size:16px}}
+.lec .bn12 .bn-i .bn-r i,.lec .bn12 .bn-i .bn-k{color:#C2510C}
+/* 교육 내용 뺌: 로고 + 기관명만, 큰 배너에만 과정 한 줄 */
+.lec .bn-n{grid-column:2;color:#C2510C;font-weight:700;font-size:17px;line-height:1.4;letter-spacing:-.02em;white-space:nowrap}
+.lec .bn12 .bn-big .bn-t{row-gap:4px}
+@media (min-width:761px){.lec .bn12.na .bn-i:not(.bn-big) .bn-t{padding:14px 16px}}
+@media (max-width:760px){.lec .bn-n{font-size:min(14px,3.7vw)}.lec .bn12.na .bn-i:not(.bn-big) .bn-t{align-content:center}}
+/* 휴대폰: 큰 배너 하나, 그 아래 작은 배너 좌우 2개씩, 기관명은 그림 밑 */
+@media (max-width:760px){
+  .lec .bn12.na .bn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px 10px}
+  .lec .bn12.na .bn-g>.bn-i{margin:0;grid-row:auto}
+  .lec .bn12.na .bn-g>.bn-big{grid-column:1/3}
+  .lec .bn12.na .bn-i:not(.bn-big){display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-p{width:100%;height:auto;aspect-ratio:976/549;flex:none}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-t{display:flex;flex:1;align-items:center;justify-content:center;gap:1.3vw;padding:10px 2px;min-height:44px;box-sizing:border-box}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-l{flex:none;width:auto}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-l:empty{display:none}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-l img{width:auto;height:5.4vw;max-width:6vw;max-height:28px;object-fit:contain}
+  .lec .bn12.na .bn-i:not(.bn-big) .bn-o{font-size:min(3.3vw,20px);letter-spacing:-.04em;white-space:nowrap}
+}
+/* 큰 배너: 로고 - 기관명 - NCS 과정 - 버튼 한 줄 */
+.lec .bn12.na .bn-big .bn-t{display:flex;align-items:center;gap:14px;padding:0 24px}
+.lec .bn12.na .bn-big .bn-l{flex:none}
+.lec .bn12.na .bn-big .bn-o{flex:none;white-space:nowrap}
+.lec .bn12.na .bn-big .bn-b{flex:none;margin-left:auto}
+.lec .bn12.na .bn-big .bn-n{font-size:15.5px;min-width:0}
+@media (min-width:1181px) and (max-width:1300px),(min-width:1181px) and (max-height:690px){.lec .bn12.na .bn-big .bn-t{gap:10px;padding:0 18px}.lec .bn12.na .bn-big .bn-o{font-size:20px}.lec .bn12.na .bn-big .bn-n{font-size:14.5px}}
+@media (min-width:761px) and (max-width:1180px){.lec .bn12.na .bn-big .bn-t{gap:1vw;padding:0 1.6vw}.lec .bn12.na .bn-big .bn-o{font-size:min(20px,2.1vw)}.lec .bn12.na .bn-big .bn-n{font-size:min(14px,1.6vw)}.lec .bn-n span{display:none}}
+@media (max-width:760px){.lec .bn12.na .bn-big .bn-t{gap:1.9vw;padding:12px 3vw}.lec .bn12.na .bn-big .bn-l img{max-width:7vw}.lec .bn12.na .bn-big .bn-o{font-size:min(4.25vw,26px)}.lec .bn12.na .bn-big .bn-n{font-size:min(3.2vw,20px)}.lec .bn-n span{display:none}.lec .bn12.na .bn-big .bn-b{padding-left:2.4vw;padding-right:2.4vw;font-size:min(3.6vw,20px)}}
+/* 좁은 화면은 자리가 없어 NCS 글자를 뺌(표지 그림 안에 있음) */
+@media (max-width:899px){.lec .bn12.na .bn-big .bn-n{display:none}}
+@media (max-width:760px){.lec .bn12.na .bn-big .bn-t{gap:2.4vw;padding:12px 3.2vw}.lec .bn12.na .bn-big .bn-o{font-size:min(4.8vw,26px)}}
+/* PC: 첫 화면 맨 아래에 검색창(글자 탭 대신), 출강 목록 제목은 목록 위로 */
+@media (min-width:1181px){
+  .lec .bn-tab,.lec .bn12 .bn-go{display:none}
+  .lec .bn12>.wrap{display:flex;flex-direction:column;justify-content:center;min-height:var(--V)}
+  .lec .bn12.na .bn-g{min-height:0}
+  .lec .bn-f{display:flex;justify-content:center;margin:34px auto 0}
+  .lec .bn12 .bn-f .l12-s,.lec .bn12.na .bn-f .l12-s{width:640px;margin:0}
+  .lec #rooms.l12{padding-top:36px}
+  .lec .l12-h{margin:0 0 14px;scroll-margin-top:76px}
+  .lec .l12-h h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+@media (min-width:1181px) and (max-height:690px){.lec .bn-f{margin-top:24px}}
+@media (min-width:1181px){.lec .l12-h{scroll-margin-top:0}}
+/* PC: 검색창은 첫 화면 맨 아래 선에 붙임, 배너는 남는 공간 가운데 */
+@media (min-width:1181px){
+  .lec .bn12>.wrap{justify-content:flex-start}
+  .lec .bn12.na .bn-g{margin:auto}
+  .lec .bn12.na .bn-f{margin:0 auto 8px}
+}
+@media (min-width:1181px) and (max-height:690px){.lec .bn12{--V:max(calc(100vh - 56px),530px)}}
+/* 순서: 첫 화면 - 움직이는 강의 후기 - 출강 목록 */
+.lec #rooms .rv-head{margin-top:0}
+.lec .l12-b{margin-top:44px}
+.lec .l12-b .l12-h{scroll-margin-top:84px}
+.lec .l12-b{min-height:calc(100vh - 340px)}
+/* 자료실: 배너 - 검색창 - 강의 후기만 */
+.lec #rooms .lfx4{margin-bottom:0}

@@ -1,0 +1,7 @@
+/* 강사 소개: 스크롤이 짧게 여백만 줄임 */
+.ab{padding:30px 0 22px}
+.cert{padding-top:18px}
+.career{padding:30px 0 34px}
+@media (min-width:761px){.ab-photo img{height:250px}.cr-r{padding-top:9px;padding-bottom:9px}}
+@media (max-width:760px){.ab{padding:20px 0 12px}.cert{padding-top:10px}.career{padding:22px 0 24px}}
+@media (max-width:760px){.cf-c{padding:12px 14px}.cf-c ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:6px;font-size:14px}}
