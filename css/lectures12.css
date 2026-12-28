@@ -374,3 +374,25 @@
   .lec .lec-top-btns{width:100%}
   .lec .lec-top-btns button,.lec .lec-top-btns a{flex:1;height:44px;font-size:15px;padding:0 8px}
 }
+
+/* ===== 상단 네이비 박스 탭 ===== */
+.lec .lec-top-box{background:#17304F;border-radius:18px;padding:30px 36px;margin:0 0 20px;color:#fff;box-sizing:border-box}
+.lec .lec-top-box h2{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.03em;margin:0;line-height:1.3}
+.lec .lec-top-box>p{font-size:15px;color:#C0D0E2;margin:6px 0 0}
+.lec .lec-top-find{display:flex;gap:12px;margin:20px 0 0;padding:0}
+.lec .lec-top-find input{flex:1;min-width:0;height:58px;box-sizing:border-box;border:0;border-radius:12px;padding:0 18px;font:inherit;font-size:17px;color:#17304F;background:#fff}
+.lec .lec-top-find button{flex:none;height:58px;padding:0 30px;border:0;border-radius:12px;background:#C0571C;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.lec .lec-top-find button:hover{background:#A84814}
+.lec .lec-top-tabs{display:flex;gap:10px;margin-top:14px}
+.lec .lec-top-tab{display:inline-flex;align-items:center;justify-content:center;flex:none;height:46px;padding:0 20px;box-sizing:border-box;border:1.5px solid #C0D0E2;border-radius:10px;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.lec .lec-top-tab:hover{background:#1F3F66}
+@media (max-width:760px){
+  .lec .lec-top-box{padding:22px 18px;border-radius:14px}
+  .lec .lec-top-box h2{font-size:22px}
+  .lec .lec-top-box>p{font-size:14px}
+  .lec .lec-top-find{flex-direction:column;gap:10px}
+  .lec .lec-top-find input{height:54px;font-size:16px}
+  .lec .lec-top-find button{width:100%;height:54px;font-size:17px}
+  .lec .lec-top-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lec .lec-top-tab{width:100%;height:48px;padding:0 6px;font-size:15px}
+}
