@@ -353,3 +353,24 @@
 .lec .l12-b{min-height:calc(100vh - 340px)}
 /* 자료실: 배너 - 검색창 - 강의 후기만 */
 .lec #rooms .lfx4{margin-bottom:0}
+
+/* 강의 자료실 상단: 내 강의 자료 찾기 · 비밀번호 문의 · 워드클라우드 (2026.12.28) */
+.lec .lec-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin:0 0 18px}
+.lec .lec-top-find{display:flex;align-items:center;gap:10px;flex:1 1 380px;min-width:0;height:58px;box-sizing:border-box;margin:0;padding:0 5px 0 18px;border:3px solid #1D5FB4;border-radius:14px;background:#F8FAFB}
+.lec .lec-top-find:focus-within{box-shadow:0 0 0 3px #C9DDF5}
+.lec .lec-top-find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;font-weight:500;color:#17304F;padding:0}
+.lec .lec-top-find input::placeholder{color:#56626D;opacity:1}
+.lec .lec-top-find button{flex:none;font:inherit;font-size:16px;font-weight:700;color:#fff;background:#1D5FB4;border:0;border-radius:10px;height:46px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.lec .lec-top-find button:hover{background:#164A8D}
+.lec .lec-top-btns{display:flex;gap:10px;flex:none}
+.lec .lec-top-btns button,.lec .lec-top-btns a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:46px;padding:0 14px;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none;border-radius:10px;border:2px solid #1D5FB4;background:#fff;color:#1D5FB4;cursor:pointer}
+.lec .lec-top-btns a.lec-top-wc{border-color:#B5651D;background:#FFF6EC;color:#8A4B12}
+.lec .lec-top-btns button:focus-visible,.lec .lec-top-btns a:focus-visible,.lec .lec-top-find button:focus-visible{outline:3px solid #17304F;outline-offset:2px}
+@media (max-width:760px){
+  .lec .lec-top{gap:10px;margin-bottom:14px}
+  .lec .lec-top-find{flex-basis:100%;height:54px;padding-left:12px;gap:7px}
+  .lec .lec-top-find input{font-size:16px}
+  .lec .lec-top-find button{font-size:15px;height:44px;padding:0 10px}
+  .lec .lec-top-btns{width:100%}
+  .lec .lec-top-btns button,.lec .lec-top-btns a{flex:1;height:44px;font-size:15px;padding:0 8px}
+}

@@ -36,6 +36,17 @@
 <section class="bn12 na" aria-label="최근 강의">
   <div class="wrap">
     <h1 class="sr">강의 자료실</h1>
+    <div class="lec-top">
+      <form class="lec-top-find" action="/" method="get" role="search">
+        <label for="top-q" class="sr">내 강의 자료 찾기</label>
+        <input type="search" id="top-q" name="q" placeholder="기관명을 입력하세요" autocomplete="off" required>
+        <button type="submit">내 강의 자료 찾기</button>
+      </form>
+      <div class="lec-top-btns">
+        <button type="button" class="lec-top-pw" data-pw-ask>비밀번호 문의</button>
+        <a class="lec-top-wc" href="/wordcloud/">워드클라우드</a>
+      </div>
+    </div>
     <div class="bn-g">
       <div class="bn-i bn-big" data-room="/masan-course/" style="--k:#866640">
         <img class="bn-p" src="/img/lec12/masan-cover.jpg?v=1" alt="마산여성인력개발센터 강의안 첫 화면" width="942" height="513">
