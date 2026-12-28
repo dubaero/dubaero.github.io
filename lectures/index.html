@@ -118,6 +118,13 @@
         </div></div>
       </div></div>
   </div>
+
+<div class="wrap lec-list-wrap">
+<div class="l12-h" id="all-lectures"><h2>출강 목록</h2><form class="l12-s" id="lec-find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="lec-q" placeholder="기관명을 입력하세요" aria-label="기관명 또는 교육명으로 강의 찾기" autocomplete="off"><button type="submit">내 강의 자료 찾기</button></form><span class="sr" id="lec-count" aria-live="polite"></span></div>
+  <div class="lrows" id="lec-list">
+    <div class="lrow lhd" aria-hidden="true"><span>날짜</span><span>상태</span><span>기관</span><span>교육</span><span></span></div>
+  </div>
+</div>
 </section>
 <section class="ask-band"><div class="wrap"><div class="ct"><div><h2>우리 기관에 맞는 AI 교육이 필요하신가요?</h2><p>교육 대상·인원·일정·목적을 알려 주시면 맞춤 구성안을 보내 드립니다.</p></div><a class="b4 orange" href="/contact/">강의 문의하기</a></div></div></section>
 </main>
@@ -168,9 +175,11 @@ if(location.hash==='#find'){try{history.scrollRestoration='manual';}catch(e){}
   window.addEventListener('load',jump);}
 document.addEventListener('click',function(e){var f=e.target.closest('[data-find]');if(!f)return;e.preventDefault();var h=document.getElementById('lec-find'),q=document.getElementById('lec-q');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});if(q)setTimeout(function(){q.focus({preventScroll:true});},450);});})();
 </script>
-<script>/* 출강 목록과 검색창은 메인에 있음: 예전 주소는 메인 목록으로 */
-if(location.hash==='#all-lectures'||location.hash==='#find')location.replace('/#all-lectures');</script>
+
 <script src="/js/logos.js?v=3"></script>
 <script src="/js/site.js?v=20261223-lec12e"></script>
+<script>/* 자료실 검색: 입력한 기관명으로 아래 출강 목록을 필터링하고 목록으로 이동 */
+(function(){var f=document.querySelector('.lec-top-find');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('top-q').value;var q=document.getElementById('lec-q');if(q){q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));}var h=document.getElementById('all-lectures');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});});})();
+</script>
 </body>
 </html>
