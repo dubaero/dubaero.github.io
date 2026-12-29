@@ -238,29 +238,13 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
     plan:{k:0,no:12,fm:'자원봉사프로그램 실행계획서',req:[[['워드','사업계획서_빈서식.docx'],['한글','사업계획서_빈서식.hwp']],[['PDF 원본','2026년_자원봉사센터_운영지침.pdf']],[['워드','2026년_사업계획서(가상).docx'],['한글','2026년_사업계획서(가상).hwpx']]],more:[['전년도 결과보고서','2026년_사업결과보고서(가상).docx','2026년_사업결과보고서(가상).hwpx']],ex:'사업계획서_완성예시(가상)'},
     result:{k:1,no:13,fm:'자원봉사활동 결과보고서',req:[[['워드','결과보고서_빈서식.docx'],['한글','결과보고서_빈서식.hwp']],[['PDF 원본','2026년_자원봉사센터_운영지침.pdf']],[['워드','2025년_사업결과보고서(가상).docx'],['한글','2025년_사업결과보고서(가상).hwpx']]],more:[['올해 활동 실적','2026년_활동실적자료(가상).docx','2026년_활동실적자료(가상).hwpx'],['올해 사업계획서','2026년_사업계획서(가상).docx','2026년_사업계획서(가상).hwpx']],ex:'결과보고서_완성예시(가상)'}};
   const dl=(t,n)=>'<a class="pfb" href="'+encodeURI(FD+n)+'" download="'+esc(n)+'">'+t+'</a>';
-  let pv='f',px='';
-  /* 일반 프롬프트: 프로젝트를 만들지 않고 빈 서식과 자료를 첨부해 한 번에 채운다 */
-  const gj=()=>{try{return JSON.parse(localStorage.getItem('gj2')||'{}')}catch(e){return{}}},gm=()=>!!gj().gm;
-  const GEN={
-    plan:{f:['사업계획서 빈 서식 · 이 서식의 칸을 채워 줘','2026년 자원봉사센터 운영지침(행정안전부 원본 PDF) · 꼭 지킬 기준','2026년 사업계획서 · 이어 갈 내용','2026년 사업 결과보고서 · 지난 실적과 부족했던 점'],
-      r:['[프로그램 목적]에는 지난해 실적과 부족했던 점을 근거로 왜 필요한지 써','[활동내용]은 준비 → 활동 → 마무리 순서로, 봉사자가 하는 일을 구체적으로 써','[프로그램 스케줄]은 월별로 쓰고 지난해에 고칠 점을 반영해','[평가]에는 성과지표, 올해 목표, 확인 방법과 기대되는 변화를 함께 써','[물품소요]는 산출식을 다시 계산하고 지난해 예산과 견주어 써. 새로 정한 단가에는 (안)을 붙여'],
-      t:['[준비인력]은 성명 | 부서 | 직위 | 담당 역할','[물품소요]는 품명 | 단위 | 금액 | 비고','[외부구입 물품 구매 계획]은 품명 | 구매방식 | 구매계획일'],
-      l:'프로그램명,프로그램 목적,활동내용,자격,프로그램 스케줄,교육제공,혜택,소요시간,활동기간 및 인정 상한시간,필요 소요자원,평가,실행관리자(정),실행관리자(부),준비인력,물품소요,외부구입 물품 구매 계획,기타 필요사항'},
-    result:{f:['결과보고서 빈 서식 · 이 서식의 칸을 채워 줘','2026년 자원봉사센터 운영지침(행정안전부 원본 PDF) · 꼭 지킬 기준','2025년 사업 결과보고서 · 견주어 볼 지난해 숫자','2026년 활동 실적 자료 · 올해 실제로 한 일과 집행액','2026년 사업계획서 · 목표와 예산'],
-      r:['올해 실적은 활동 실적 자료의 숫자만 써. 계획이나 지난해 숫자를 올해 실적으로 쓰지 마','월별 숫자를 더해 합계를 내고, 계산이 맞는지 한 번 더 확인해','[활동내용]은 준비 → 활동 → 마무리 순서로, 봉사자가 한 일과 규모를 구체적으로 써','[잘된 점]은 목표와 실적, 달성률, 지난해와 달라진 점, 참여자 의견을 근거로 써','[개선할 점]은 까닭과 고칠 방법을 짝지어 써','달성률과 집행률은 소수점 첫째 자리까지 적어'],
-      t:[],l:'팀명,작성자,활동일자,활동시간,프로그램명,수요처명,자원봉사 참여자수,작성일,활동내용,잘된 점,개선할 점,다음 활동을 위한 준비사항,활동 사진,증빙자료'}};
-  const gen=(d,p)=>{const g=GEN[d.id],t=docs[d.id].title;return ['너는 '+scope().replace('올해 ','')+' '+t+' 담당자야. 첨부한 파일을 모두 읽고, 빈 서식 「'+p.fm+'」의 칸에 맞게 채워 줘.',
-    '[첨부한 파일]\n'+g.f.map((x,i)=>(i+1)+'. '+x).join('\n'),
-    '[꼭 지킬 것]\n- 빈 서식의 항목 이름, 순서, 표를 그대로 써. 항목을 빼거나 더하지 마\n- 지난 문서와 운영지침이 다르면 운영지침을 따라. 운영지침을 근거로 쓴 곳에는 쪽수를 적고, 운영지침에 없는 기준은 지어내지 마\n- '+g.r.join('\n- ')+'\n- 자료에 없는 숫자, 날짜, 소감은 만들지 말고 [확인 필요]로 둬\n- 문장은 "~함", "~임"으로 짧게 끝내\n- 이름, 전화번호, 주소는 쓰지 마',
-    '[보여 주는 방법]\n- 항목마다 [항목 이름]을 한 줄로 쓰고, 그 아래 줄에 내용을 써'+(g.t.length?'\n- 표는 한 줄에 한 행씩 | 로 나눠 써\n- '+g.t.join('\n- '):'')+'\n- 항목은 이 순서대로: '+g.l.split(',').map(x=>'['+x+']').join(' ')+'\n- 읽지 못한 파일이 있으면 지어내지 말고 파일 이름을 알려 줘\n- 맨 끝에 확인할 것만 따로 모아 줘',
-    '[파일로 받기]\n글을 보여 준 뒤, 첨부한 빈 서식의 칸에 그대로 채운 워드 파일도 만들어 줘. 서식을 새로 만들지 마. 만들지 못했으면 못 만들었다고 말해 줘.'].join('\n\n')};
+  let pv='r';
+  const gj=()=>{try{return JSON.parse(localStorage.getItem('gj2')||'{}')}catch(e){return{}}};
   const gmT=g=>'<span class="gmtab" role="tablist">'+[['m0','프로젝트 지침'],['m1','일반 프롬프트']].map((x,i)=>'<button type="button" role="tab" aria-selected="'+(i===g)+'" class="'+(i===g?'on':'')+'" data-pf="'+x[0]+'">'+x[1]+'</button>').join('')+'</span>';
-  const fill=(d,p)=>'<p class="s">운영지침 업무 제'+p.no+'호 「'+p.fm+'」 원본이에요. AI에서 나온 글을 붙이면 이 칸에 채워져요.</p><textarea id="pfx" aria-label="프로젝트에서 나온 글" placeholder="프로젝트에서 나온 글을 모두 복사해 붙여 넣으세요">'+esc(px)+'</textarea><div class="pft"><button type="button" class="pfg" data-pf="go">서식에 채우기</button><button type="button" class="pfg" data-pf="ph">'+(d.id==='result'?'사진 넣기 · ':'')+'항목 빼기·추가</button><button type="button" data-pf="f" class="'+(pv==='f'?'on':'')+'">빈 서식</button><button type="button" data-pf="r" class="'+(pv==='r'?'on':'')+'">채워진 예시</button></div><div class="pfp">'+((window.GJFV||{})[d.id]||{})[pv]+'</div><p class="pfe">채워진 예시 받기 '+dl('워드',p.ex+'.docx')+dl('한글',p.ex+'.hwpx')+'</p>';
-  document.addEventListener('input',e=>{if(e.target.id==='pfx')px=e.target.value});
+  const fill=(d,p)=>'<p class="s">운영지침 업무 제'+p.no+'호 「'+p.fm+'」 원본에 채운 연습용 예시예요.</p><div class="pft"><button type="button" data-pf="r" class="'+(pv==='r'?'on':'')+'">채워진 예시</button><button type="button" data-pf="f" class="'+(pv==='f'?'on':'')+'">빈 서식</button></div><div class="pfp">'+((window.GJFV||{})[d.id]||{})[pv]+'</div><p class="pfe">채워진 예시 받기 '+dl('워드',p.ex+'.docx')+dl('한글',p.ex+'.hwpx')+'</p>';
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-pf]'),p=PF[DWT];if(!b||!p)return;const a=b.dataset.pf;
     if(a==='f'||a==='r'){pv=a;document.querySelector('.pfp').innerHTML=GJFV[DWT][a];document.querySelectorAll('[data-pf="f"],[data-pf="r"]').forEach(x=>x.classList.toggle('on',x===b));return}
-    if(a==='go'||a==='ph'){if(a==='go'&&!px.trim()){document.getElementById('pfx').focus();b.textContent='글을 먼저 붙여 넣으세요';setTimeout(()=>b.textContent='서식에 채우기',1800);return}let S={};try{S=JSON.parse(localStorage.getItem('gj2')||'{}')}catch(x){}S.kt=p.k;S.kv='r';if(px.trim())S.kx=Object.assign({},S.kx,{[p.k]:px});if(a==='ph')S.fxo=true;localStorage.setItem('gj2',JSON.stringify(S));location.href='../#docf';return}
-    if(a==='m0'||a==='m1'){const S=gj();S.gm=a==='m1'?1:0;localStorage.setItem('gj2',JSON.stringify(S));dwRender();window.scrollTo(0,0);setTimeout(()=>{const c=document.querySelector('.gmtab')?.closest('.dw-step'),y=c?.getBoundingClientRect().top;if(y!=null)window.scrollTo(0,Math.max(0,scrollY+y-90))},60);return}
+    if(a==='m0'||a==='m1'){if(a==='m0')return;const S=gj();S.gm=1;S.kt=p.k;S.kv='r';localStorage.setItem('gj2',JSON.stringify(S));location.href='../#docf';return}
     if(a==='zip'){const t=b.textContent;b.textContent='받는 중이에요';try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/js/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
       const z=new JSZip();await Promise.all([...p.req.map(r=>['워드 (AI에 첨부)/',r[0][1]]),...p.more.map(m=>['워드 (AI에 첨부)/',m[1]]),...p.req.filter(r=>r[1]).map(r=>['한글/',r[1][1]]),...p.more.map(m=>['한글/',m[2]])].map(async([dir,n])=>{const r=await fetch(encodeURI(FD+n));if(!r.ok)throw 0;z.file(dir+n,await r.blob())}));
       const T=document.createElement('a');T.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));T.download=docs[DWT].title+'_실습파일.zip';T.click();b.textContent='받았어요';}catch(x){b.textContent='받지 못했어요. 다시 눌러 주세요'}setTimeout(()=>b.textContent=t,2500)}
@@ -270,16 +254,15 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
     const t=docs[d?.id];if(!t)return oldDrawer.apply(this,arguments);const p=PF[d.id];
     DWTXT.proj=t.title+' 프로젝트';
     const src=n=>step(n,p?'서식과 예시 자료 받기':'필수 첨부자료 3가지',p?sources(t).map((s,i)=>'<div class="pfr"><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"><b>'+esc(s)+'</b></label>'+p.req[i].map(x=>dl(x[0],x[1])).join('')+'</div>').join('')+'<p class="pfl">같이 넣으면 좋은 자료</p>'+p.more.map(m=>'<div class="pfr"><label><b>'+m[0]+'</b></label>'+dl('워드',m[1])+(m[2]?dl('한글',m[2]):'')+'</div>').join('')+'<button type="button" class="pfz" data-pf="zip">실습 파일 '+(3+p.more.length)+'개 한 번에 받기</button><p class="s">빈 서식과 운영지침은 원본이에요. 지난 문서와 실적만 연습용 가상 자료예요. 우리 센터 파일로 할 때는 개인정보를 빼고 첨부하세요.</p>':'<table class="src compact-doc-sources">'+sources(t).map((s,i)=>'<tr><td><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"> <b>'+esc(s)+'</b></label></td></tr>').join('')+'</table><p class="s">이름과 연락처 등 개인정보는 빼고 첨부하세요.</p>');
-    if(p&&gm()){DWTXT.gen=gen(d,p);return src(1)+step(2,gmT(1),section(DWTXT.gen),cpBtn('gen','프롬프트 복사'))+step(3,'AI에 파일 첨부하기','<ol><li>1번에서 받은 <b>워드 파일과 운영지침 PDF를 모두</b> 첨부하세요.</li><li>프롬프트를 붙여 넣고(Ctrl+V) 보내세요.</li></ol><div class="pft">'+AIB+'</div><p class="s">AI 단추를 누르면 프롬프트가 복사돼요.</p>')+step(4,'원본 서식에 채우기',fill(d,p));}
     return step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(DWTXT.proj)+'</b>')+'</div>'+(p?nav.replace('필수 자료 3개 올리기','첨부자료 모두 올리기'):nav),cpBtn('proj','이름 복사'))+
       step(2,p?gmT(0):'프로젝트 지침',dwInstr(d),cpBtn('ins','지침 복사'))+
       src(3)+
-      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+'항목별 작성 방향·필요한 질문 한 번 → 승인 → 서식에 맞춘 파일 제공 → 재검토 여부 확인'+'</div>',cpBtn('first','프롬프트 복사')+'<span class="aifs">'+AIB+'</span>')+(p?step(5,'원본 서식에 채우기',fill(d,p)):'');
+      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+'항목별 작성 방향·필요한 질문 한 번 → 승인 → 서식에 맞춘 파일 제공 → 재검토 여부 확인'+'</div>',cpBtn('first','프롬프트 복사')+'<span class="aifs">'+AIB+'</span>')+(p?step(5,'완성 예시 보기',fill(d,p)):'');
   };
-  document.addEventListener('click',e=>{const b=e.target.closest('.pft [data-ai],.aifs [data-ai]');if(!b)return;const f=b.closest('.aifs'),x=f?DWTXT.first:DWTXT.gen;if(!x)return;copy(x,f?'첫 대화를 복사했어요. 만든 프로젝트를 열고 붙여 넣으세요.':'프롬프트를 복사했어요. 파일을 첨부하고 붙여 넣으세요.');const w=window.open({gpt:'https://chatgpt.com/',gem:'https://gemini.google.com/app',cla:'https://claude.ai/new',muse:'https://muse.ai/',pickle:'https://pickle.com/'}[b.dataset.ai],'_blank');if(w)w.opener=null});
+  document.addEventListener('click',e=>{const b=e.target.closest('.aifs [data-ai]');if(!b)return;const f=1,x=DWTXT.first;if(!x)return;copy(x,f?'첫 대화를 복사했어요. 만든 프로젝트를 열고 붙여 넣으세요.':'프롬프트를 복사했어요. 파일을 첨부하고 붙여 넣으세요.');const w=window.open({gpt:'https://chatgpt.com/',gem:'https://gemini.google.com/app',cla:'https://claude.ai/new',muse:'https://muse.ai/',pickle:'https://pickle.com/'}[b.dataset.ai],'_blank');if(w)w.opener=null});
   /* 프로젝트 지침이 먼저 나오고, 그 옆 탭으로 일반 프롬프트를 연다 */
   const rd=dwRender,tag=document.getElementById('dw-tag'),tag0=tag?tag.textContent:'';
-  dwRender=function(){const v=rd.apply(this,arguments),on=!!PF[DWT],g=on&&gm(),dr=document.getElementById('v-drawer');dr.classList.toggle('gm1',g);let bar=document.getElementById('gmbar');if(!on){if(bar)bar.remove();if(tag&&!tag.dataset.k)return v;if(tag){tag.textContent=tag0;delete tag.dataset.k}return v}
+  dwRender=function(){const v=rd.apply(this,arguments),on=!!PF[DWT],g=false,dr=document.getElementById('v-drawer');dr.classList.toggle('gm1',g);let bar=document.getElementById('gmbar');if(!on){if(bar)bar.remove();if(tag&&!tag.dataset.k)return v;if(tag){tag.textContent=tag0;delete tag.dataset.k}return v}
     if(bar)bar.remove();
     if(g)document.getElementById('dw-h').textContent=docs[DWT].title;if(tag){tag.dataset.k=1;tag.textContent=g?'서식을 첨부해 바로 채우기':tag0}return v};
   if(['plan','result','perf'].includes(DWT))dwRender();

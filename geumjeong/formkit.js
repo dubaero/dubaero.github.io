@@ -38,7 +38,7 @@ function cut(B,hid){const L=scan(B),kill=L.filter(i=>hid.includes(i.n));if(!kill
 const fine=B=>B.every(b=>{if(b.t!=='table')return true;const A=tblAt(b.rows),W=wide(b.rows),g=A.map(()=>Array(W).fill(0));let k=true;A.forEach((r,i)=>r.forEach(c=>{for(let a=0;a<(c.rs||1);a++)for(let z=0;z<(c.span||1);z++){if(!g[i+a])k=false;else g[i+a][c._at+z]++}}));return k&&g.every(r=>r.every(x=>x===1))});
 const items=()=>{const g=fine(BASE);return scan(BASE).filter(i=>/[가-힣]{2}/.test(i.n)&&(!g||fine(cut(BASE,[i.n]))))};
 /* 공문처럼 가. 나. 다. 로 된 줄은 다시 번호를 매긴다 */
-function reno(B){let n=0;return B.map(b=>b.t==='p'&&/^\s+[가-하]\. /.test(b.text)?Object.assign({},b,{text:b.text.replace(/^(\s+)[가-하]\./,(m,a)=>a+'가나다라마바사아자차카타파하'[n++]+'.')}):b)}
+function reno(B){let n=0;return B.map(b=>{if(b.t==='p'&&/^\d+\. /.test(b.text))n=0;return b.t==='p'&&/^\s+[가-하]\. /.test(b.text)?Object.assign({},b,{text:b.text.replace(/^(\s+)[가-하]\./,(m,a)=>a+'가나다라마바사아자차카타파하'[n++]+'.')}):b})}
 function plus(B,A){if(!A.length)return B;const L=scan(B),line=L.filter(i=>i.k==='line').pop();
  if(line){const o=B.slice();o.splice(line.bi+1,0,...A.map(a=>({t:'p',text:'    가. '+a.n+': '+(a.text||'[입력]')})));return o}
  const cnt={};L.forEach(i=>{if(i.k==='pair')cnt[i.bi]=(cnt[i.bi]||0)+1});const bi=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
