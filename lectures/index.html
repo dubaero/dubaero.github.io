@@ -46,17 +46,14 @@
         <button type="button" class="lec-top-pw" data-pw-ask>비밀번호 문의</button>
       </div>
     </div>
-    <style>.wcb{display:flex;align-items:center;gap:8px 18px;margin:0 0 14px;padding:14px 16px 14px 24px;border-radius:14px;background:#17304F;color:#fff;text-decoration:none}.wcb b{font-size:22px;font-weight:700;white-space:nowrap}.wcb span{flex:1;min-width:0;font-size:17px;word-break:keep-all}.wcb em{flex:none;font-style:normal;font-size:17px;font-weight:700;padding:10px 22px;border-radius:9px;background:#FFB26B;color:#17304F}.wcb:hover em,.wcb:focus-visible em{background:#FFC58F}@media(max-width:640px){.wcb{flex-wrap:wrap;margin:14px 0;padding:16px}.wcb b{font-size:20px;width:100%}.wcb span{flex:1 1 100%;font-size:16px}.wcb em{width:100%;text-align:center}}</style>
-    <a class="wcb" id="wcb" href="/wordcloud/"><b>워드클라우드</b><span>AI에게 맡기고 싶은 업무를 먼저 골라 주세요</span><em>참여하기</em></a>
     <div class="bn-g" id="bn-g"></div>
     <script>
     /* 강의 자료실 배너: 새 강의는 아래에 한 줄만 추가하면 됩니다.
        날짜가 가장 최근인 강의가 큰 배너가 되고, 그다음 4개가 최근 순서로 옆에 놓이며, 더 오래된 것은 저절로 빠집니다.
-       d 마지막 강의 날짜, o 기관, n 큰 배너 설명, u 자료실 주소, i 표지, g 로고, k 색, w 1이면 배너에서 비밀번호를 묻지 않고 자료실로 바로 감,
-       c 배너 앞 워드클라우드가 열 주소 (없으면 모두가 쓰는 /wordcloud/) */
+       d 마지막 강의 날짜, o 기관, n 큰 배너 설명, u 자료실 주소, i 표지, g 로고, k 색, w 1이면 배너에서 비밀번호를 묻지 않고 자료실로 바로 감 */
     (function(){
       var B=[
-        {d:'2026-12-30',o:'금정구자원봉사센터',n:'AI 업무비서',u:'/geumjeong/',i:'/img/lec12/geumjeong-20261230.webp',k:'#866640',w:1,c:'/geumjeong/#wcloud'},
+        {d:'2026-12-30',o:'금정구자원봉사센터',n:'AI 업무비서',u:'/geumjeong/',i:'/img/lec12/geumjeong-20261230.webp',k:'#866640',w:1},
         {d:'2026-12-17',o:'마산여성인력개발센터',n:'NCS 과정<span> · AI 활용 기초</span>',u:'/masan-course/',i:'/img/lec12/masan-cover.jpg?v=1',g:'/img/logo/saeil.png',k:'#866640'},
         {d:'2026-12-12',o:'제일요양보호사교육원',n:'AI 업무비서',u:'/shinmasan/',i:'/img/lec12/shinmasan.jpg?v=1',k:'#96650F'},
         {d:'2026-12-02',o:'용인시기흥장애인복지관',n:'AI 업무비서',u:'/giheung/v2/',i:'/img/lec12/giheung.jpg?v=1',g:'/img/lec12/logo-giheung.png',k:'#866640'},
@@ -64,7 +61,6 @@
         {d:'2026-11-19',o:'전북특별자치도 가족센터',n:'AI 실무 워크숍',u:'/family/',i:'/img/lec12/family.jpg?v=1',g:'/img/logo/family.png',k:'#B9503A'}
       ];
       B.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0});
-      if(B[0].c)document.getElementById('wcb').href=B[0].c;
       document.getElementById('bn-g').innerHTML=B.slice(0,5).map(function(x,j){
         var go=x.w?' data-go="'+x.u+'"':' data-room="'+x.u+'"',pic='<img class="bn-p" src="'+x.i+'" alt="'+x.o+' 강의안 첫 화면" width="976" height="549">',logo=x.g?'<img src="'+x.g+'" alt="">':'';
         return j?'<button type="button" class="bn-i"'+go+' aria-label="'+x.o+' 강의 자료실 열기" style="--k:'+x.k+'">'+pic+'<span class="bn-t"><span class="bn-l">'+logo+'</span><b class="bn-o">'+x.o+'</b></span></button>'
