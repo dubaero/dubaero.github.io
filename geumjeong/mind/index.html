@@ -4806,7 +4806,7 @@ var INFO=[['내 얼굴이 잘 나온 셀카 1장','없어요 (왼쪽에서 고�
  ['1단계에서 만든 증명사진','지금의 나를 가장 빛나게 할 풍경','단풍만이 아니라 야경·노을·바다·설경도 좋아요 · 옷이 어색하면 "계절에 맞는 옷으로 다시"'],
  ['1단계에서 만든 증명사진','10년 후 꿈 · 배경','어색하면 "표정을 더 자연스럽게", "나이를 조금 더 젊게"처럼 한 줄만 보내요'],null,
  ['내 얼굴이 잘 나온 사진 1장','상 이름','올 한 해 애쓴 나에게 주는 상이에요 · 글자가 틀리면 "글자만 다시"라고 보내요'],
- ['내 사진이나 활동 사진 1장','없어요 (왼쪽에서 고르기)','움직이는 영상은 뮤즈·플로우·제미나이에서 만들어요']];
+ ['내 사진이나 활동 사진 1장','없어요 (왼쪽에서 고르기)','움직이는 영상은 플로우·뮤즈·피클에서 만들어요']];
 function card4(){return '<div class="st-box st-card4"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="8" y="14" width="144" height="86" rx="8" fill="#fffaf2" stroke="#C96A2B" stroke-width="3"/><path d="M80 18v78" stroke="#e8cdb6" stroke-width="2"/><rect x="16" y="24" width="56" height="64" rx="4" fill="#ffd9b8"/><circle cx="44" cy="46" r="10" fill="#fff3c4"/><path d="M18 84l18-20 14 12 20-22v38H18z" fill="#f3a46b"/><rect x="118" y="22" width="24" height="28" rx="2" fill="#ffe2cf" stroke="#C96A2B"/><path d="M88 34h22M88 46h26M88 58h24M88 70h20" stroke="#9a8a7c" stroke-width="3" stroke-linecap="round"/><path d="M128 4c-8 0-8 12 0 10 8 2 8-10 0-10z" fill="#f59ab5"/></svg><div><b style="font-size:21px">10년 후의 내가 지금의 나에게 보내는 엽서</b><p style="margin:6px 0 10px;color:#4e5e56">1~3단계로 그린 10년 후의 꿈을 응원 엽서로 마무리해요. "마음 쉼터 → 나를 응원하는 엽서"에서 10년 후 꿈과 지금까지 잘 해 온 나를 고르면 돼요.</p><div class="st-acts"><button type="button" class="h" data-stgo="heart">응원 엽서 만들러 가기 →</button></div></div></div>'}
 function body(){var s=ST.step;
  var head='<div class="st-steps">'+STEPS.map(function(n,i){return '<button type="button" data-sts="'+i+'"'+(i===s?' class="on"':'')+'><i>'+(i+1)+'</i>'+esc(n)+'</button>'}).join('')+'</div>';
@@ -4814,8 +4814,8 @@ function body(){var s=ST.step;
  var I=INFO[s];
  return head+'<div class="st-info"><span><b>사진 첨부</b>'+esc(I[0])+'</span><span><b>채울 빈칸</b>'+esc(I[1])+'</span><span><b>도움말</b>'+esc(I[2])+'</span></div>'+
  '<div class="st-grid"><div class="st-box" id="st-left">'+left()+'</div><div class="st-box"><p class="st-flow">① 사진 넣기 → ② 프롬프트 붙여넣기 → ③ 초록 글씨 확인 → ④ 보내기</p>'+
- '<div class="st-acts sttop">'+[['gpt','챗GPT'],['gem','제미나이'],['cla','클로드'],['muse','뮤즈'],['pickle','피클']].map(function(a){return '<button type="button" class="s" data-ai="'+a[0]+'" data-sto="'+a[0]+'">'+a[1]+'</button>'}).join('')+(s===5?'<button type="button" class="s" data-sto="flow">플로우</button>':'')+'<button type="button" class="s" data-sto="cp">복사만</button>'+'</div><div class="st-pv" id="st-pv">'+prompt(true)+'</div>'+
- '<ul class="st-help"><li>챗GPT는 프롬프트가 자동으로 들어가요. 사진만 올리면 돼요. 다른 AI는 사진을 넣고 붙여넣기(길게 누르기 → 붙여넣기) 해요.</li><li>얼굴 사진이 걱정되면 "AI 맞춤 설정 가이드"의 임시 채팅·학습 끄기를 먼저 확인해요.</li><li>무료 계정은 하루 그림 수가 적어요. 안 나오면 다른 앱이나 내일 다시 해요.</li></ul></div></div>'}
+ '<div class="st-acts sttop">'+(s===5?[['flow','플로우'],['muse','뮤즈'],['pickle','피클']]:[['gpt','챗GPT'],['gem','제미나이'],['cla','클로드'],['muse','뮤즈'],['pickle','피클']]).map(function(a){return '<button type="button" class="s" data-ai="'+a[0]+'" data-sto="'+a[0]+'">'+a[1]+'</button>'}).join('')+'<button type="button" class="s" data-sto="cp">복사만</button>'+'</div><div class="st-pv" id="st-pv">'+prompt(true)+'</div>'+
+ '<ul class="st-help"><li>'+(s===5?'단추를 누르면 프롬프트가 복사돼요. 열린 앱에 사진을 넣고 붙여넣기(길게 누르기 → 붙여넣기) 해요.':'챗GPT는 프롬프트가 자동으로 들어가요. 사진만 올리면 돼요. 다른 AI는 사진을 넣고 붙여넣기(길게 누르기 → 붙여넣기) 해요.')+'</li><li>얼굴 사진이 걱정되면 "AI 맞춤 설정 가이드"의 임시 채팅·학습 끄기를 먼저 확인해요.</li><li>무료 계정은 하루에 만들 수 있는 수가 적어요. 안 나오면 다른 앱이나 내일 다시 해요.</li></ul></div></div>'}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}}
 function toast(m){if(typeof showToast==='function')showToast(m)}
 function refresh(full){var r=document.getElementById('st-root');if(!r)return;if(full){r.innerHTML=body();return}var pv=document.getElementById('st-pv');if(pv)pv.innerHTML=prompt(true)}
@@ -6713,7 +6713,7 @@ main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:a
 /* 맨 위 '← 업무도우미 홈으로 이동' 버튼도 조금 더 크게 */
 @media (min-width:641px){header.top #tophome,header.top .tophome{font-size:16.5px!important;font-weight:800!important;padding:11px 24px!important;border-radius:999px!important;box-shadow:0 2px 7px rgba(14,64,40,.22)!important}}
 </style>
-<script src="../ai-brand.js?v=3"></script>
+<script src="../ai-brand.js?v=4"></script>
 
 <style id="giheung-guideline-ul-1202">
 /* 2026.12.02 안내·지침·주의 문구에 밑줄(화면 표시용) */
