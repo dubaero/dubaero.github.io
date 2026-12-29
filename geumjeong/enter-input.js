@@ -468,7 +468,7 @@
         ['참여자', qt + ' · ' + qm + ' / ' + (V('people') || '[참여 인원]')],
         ['담당자·연락처', (V('staff') || '[담당자]') + ' ' + (V('tel') || '[전화번호]')],
         ['활동 목표', GJLOG.goal(g, k)],
-        ['활동내용', GJLOG.act(p, k, window.GJREP && GJREP[p], V('act')).replace('\n○ 안전관리', () => '\n○ 진행 순서\n' + GJLOG.steps(k, K.steps) + '\n○ 안전관리')],
+        ['활동내용', GJLOG.act(p, k, window.GJREP && GJREP[p], V('act')) + '\n' + GJLOG.steps(k, K.steps)],
         ['참여 모습', GJLOG.part(S.rc ?? 0, xVal('rc'), cg, '', M)],
         ['평가', GJLOG.ev(k, g, S.rc ?? 0, qe)],
         ['특이사항', GJLOG.note],
