@@ -100,18 +100,18 @@ const HA=[[/이발/,'barber','heart'],[/김치|반찬|둘리|공실|빵|모찌|�
 window.GJTHA=t=>{const q=t.split(' | '),h=HA.find(x=>x[0].test(q[0]))||HA.find(x=>x[0].test(q[1]||''))||[0,'town','heart'];return{n:h[1],s:SC[h[1]],m:h[2]}};
 const T=(n,g,s,d,f,m,p)=>({n,g,s:SC[s],d,f,m,p:p.map(a=>({n:'',bg:a[0],b2:a[1],ink:a[2],main:a[3],acc:a[4],soft:a[5],dk:a[6]||0}))});
 window.GJTH=[
-T('크리스마스','겨울','xmas',[0,2,3,1],0,['star','snow','heart'],[['#B3202C','#8E1420','#3A1416','#C22A36','#FFD978','#F6C9C6',1],['#FFF8EC','#F6E8D2','#4A1D1D','#C22A36','#F2B544','#F9D8D0'],['#1C5B41','#123F2D','#173A2B','#1F6B4A','#FFD978','#CFE6D8',1],['#F0F7F1','#D7EADC','#1D3F2E','#1F6B4A','#F2A65A','#CDE5D5']]),
-T('겨울 눈마을','겨울','snow',[2,0,3,1],0,['snow','heart','star'],[['#DDF0FB','#A9D3EC','#1B3B57','#2C74A8','#FFC94D','#C8E3F3'],['#22345F','#4A6EA6','#1E2F54','#3C67A6','#FFE08A','#C9D8EE',1],['#F3F0FB','#CFC8EA','#33295A','#6A56A8','#FFC978','#DED5F2']]),
-T('새해·설날','명절','newyear',[1,2,0,3],3,['bowl','star','flower'],[['#FFF6E6','#FFE1BE','#4A2016','#C8402B','#F2B544','#FFD9B8'],['#1E2C54','#3A4C86','#1F2B4E','#2F4F9A','#FFD978','#CBD6EE',1],['#FDEEF0','#F8CFD4','#4B1D2A','#C23A5A','#F2B544','#F9D2DA']]),
-T('화사한 꽃밭','봄','flower',[2,0,1,3],0,['flower','heart','flower'],[['#FFF1F5','#FFD9E4','#4B2230','#E0507C','#FF9E6B','#FFC9D8'],['#FFFBE3','#FFEFAE','#4A3A10','#D9742B','#F2788F','#FFE58A'],['#EEF9F2','#CDEEDC','#1F4431','#2F9466','#FF8FA8','#BFE8D0'],['#F6F0FD','#E3D3F6','#3A2756','#8757C2','#FFB067','#DCC8F3']]),
-T('벚꽃','봄','cherry',[0,2,1,3],2,['flower','heart','letter'],[['#DDF1FC','#FBE6EF','#23405A','#3B86B8','#FF93B5','#FFD0DF'],['#FFEDF3','#FFD3E1','#54213A','#D9527F','#FFC07A','#FFC4D6'],['#FBFBFF','#EFE3F5','#3C2B50','#8B62B0','#FF9EBB','#EBD6F2']]),
-T('초록 새싹','봄','sprout',[1,0,2,3],0,['sprout','leaf','heart'],[['#EAF8FD','#DFF3D2','#1F4430','#2F8A4E','#FFC23D','#C5E8C4'],['#FFFBE0','#E9F3BE','#3C4212','#6E8B1E','#FF9E4A','#E6EDA6'],['#F0FAEF','#CDEBC9','#1E402B','#23794A','#FFB84D','#BDE3BC']]),
-T('여름 바다','여름','sea',[3,2,1,0],3,['wave','star','heart'],[['#D8F3FC','#A6E0F2','#0F3F56','#0F7FAE','#FFC23D','#BCE8F6'],['#FFF6DD','#FFE3AE','#4A3514','#D9782B','#35B2CF','#FFE1A0'],['#0E4F73','#1C7DA3','#123F58','#14779F','#FFDF85','#BFE3F0',1],['#E3FAF4','#B4ECDD','#124A41','#1A8F7C','#FF9A6B','#BDEBDF']]),
-T('단풍 가을','가을','autumn',[0,3,1,2],2,['leaf','heart','star'],[['#FFF4E2','#FFDDB0','#4A2712','#C4541F','#F2A93B','#FFD5A6'],['#6B2A1E','#A04A24','#4A1F14','#B8482A','#FFCF70','#F3CDB0',1],['#FBF6DC','#F0DE9C','#4A3B0E','#A8720C','#D9502E','#F2E09E']]),
-T('보름달 추석','명절','moon',[2,0,3,1],5,['bowl','star','heart'],[['#1D2A55','#4A4C86','#222C52','#3D4F96','#FFE08A','#CBD0EC',1],['#FFF8E1','#FBE3AC','#4A3512','#B0741A','#E4804A','#F8E0A4'],['#3A2350','#7A4B7C','#371F4C','#7A4690','#FFD98A','#E2CDEA',1]]),
-T('손편지','사계절','letter',[4,0,4,2],1,['letter','heart','flower'],[['#FBF4E4','#F0E3C6','#43301F','#B5562E','#E8A45C','#F3DCC0'],['#EEF5FB','#D5E5F2','#1E3A54','#2F6FA8','#F2A65A','#CFE2F2'],['#FFF0F2','#FAD9DF','#4B2230','#C74B70','#FFB77A','#FBD2DC']]),
-T('신나는 축하','사계절','party',[0,1,2,3],0,['party','star','heart'],[['#FFF9E6','#FFEFC4','#443310','#C8662B','#5CC6A7','#FFE7A6'],['#EAF4FF','#D0E4FC','#1C355A','#2F6DC0','#FF8A97','#CCE1FB'],['#FFF0F4','#FFD9E4','#4B2036','#CF4678','#FFC23D','#FFCEDC'],['#3A2F6B','#6A4FA0','#33295C','#6B4DB0','#FFD766','#DACDF3',1]]),
-T('깔끔한 잡지','사계절','block',[1,3,1,5],4,['spark','star','heart'],[['#FFFFFF','#EEF2F6','#1B2430','#D9472F','#FFD9C9','#FFE9DF'],['#F4F6F8','#E2E8EE','#16283F','#1F4F86','#CFE0F2','#DCE8F5'],['#FFFDF4','#F4EFD9','#2C2A1C','#2A7A55','#FFE07A','#D8EEDF'],['#FBF6FF','#ECE0F8','#2D1F45','#7446B0','#D9F0E6','#EADCF7']])];
+T('크리스마스','겨울','xmas',[0,2,3,1],0,['star','snow','heart'],[['#FFF8EE','#F6E7D8','#4A332B','#B0605A','#E3BC7C','#F3D9CF'],['#F6F6EC','#E4EBDC','#38463A','#5F8265','#DDA98C','#D9E5D3']]),
+T('겨울 눈마을','겨울','snow',[2,0,3,1],0,['snow','heart','star'],[['#F3F7F9','#DCE8EE','#38495A','#5D7F9B','#EBCB93','#DAE7EE'],['#FBF6EF','#EEE3DA','#4C4038','#A0776A','#BBD0DC','#EFDFD5']]),
+T('새해·설날','명절','newyear',[1,2,0,3],3,['bowl','star','flower'],[['#FFF7EA','#FBE6CF','#4D362A','#B5654A','#E6BC74','#F8DFC8'],['#FDF3F0','#F5DDD8','#50363A','#B36A70','#E6BC74','#F5D9D6']]),
+T('화사한 꽃밭','봄','flower',[2,0,1,3],0,['flower','heart','flower'],[['#FFF5F3','#FBE2DF','#513A3F','#B5687A','#F0B697','#F8D7D7'],['#FFF9EA','#F8EBCB','#4D4028','#A0753F','#EAA9A6','#F6E6BF']]),
+T('벚꽃','봄','cherry',[0,2,1,3],2,['flower','heart','letter'],[['#FFF5F5','#F9E1E4','#513A42','#B5687A','#F0C29F','#F8D8DE'],['#FFF9F1','#FAE9DB','#4E3A30','#B0705A','#F2BFC2','#F9E0D0']]),
+T('초록 새싹','봄','sprout',[1,0,2,3],0,['sprout','leaf','heart'],[['#F7F9EE','#E4EDD5','#3B4937','#5F8258','#EBC47F','#DAE8CB'],['#FFFAEA','#F3EDCF','#47442C','#7B7B3E','#EBB184','#EBE8C3']]),
+T('여름 바다','여름','sea',[3,2,1,0],3,['wave','star','heart'],[['#F0F8F7','#D6E9EA','#344C54','#4F8290','#F0C690','#D0E6E8'],['#FFF8EA','#F7E8CD','#4D4130','#B07548','#9CC7CB','#F6E3C2']]),
+T('단풍 가을','가을','autumn',[0,3,1,2],2,['leaf','heart','star'],[['#FFF6E9','#F8E0C6','#4E3728','#B0643C','#E6B566','#F6DABD'],['#FBF6E7','#EFE4C4','#4A4027','#96733A','#DB9874','#EEE0B8']]),
+T('보름달 추석','명절','moon',[2,0,3,1],5,['bowl','star','heart'],[['#FFF8E8','#F6E6C4','#4B3D28','#A0753F','#E3A77C','#F3E2BC'],['#F6F3F6','#E3DDE8','#433B4E','#7E7096','#EACB8F','#E1DAE6']]),
+T('손편지','사계절','letter',[4,0,4,2],1,['letter','heart','flower'],[['#FBF5E9','#F0E4CF','#48382B','#A8694B','#E2B183','#F1DEC8'],['#FDF4F1','#F5E0DA','#4E393A','#B0686C','#ECBF98','#F4DAD6']]),
+T('신나는 축하','사계절','party',[0,1,2,3],0,['party','star','heart'],[['#FFF9EC','#FBEBCF','#4B3D28','#B0713F','#A5CDBB','#F8E6C2'],['#FFF5F3','#F9E0DC','#4F393D','#B5687A','#F0CD8C','#F7D9D6']]),
+T('깔끔한 잡지','사계절','block',[1,3,1,5],4,['spark','star','heart'],[['#FFFFFF','#F5F1EC','#38332F','#A8694B','#F3DCCB','#F6E9DF'],['#FBFAF6','#EBEEE7','#36403A','#5F8265','#E6E0C8','#E0E8DE']])];
 /* 달마다 권하는 분위기 */
 window.GJTHM=[2,1,5,4,3,5,6,6,8,7,7,0];
 })();
