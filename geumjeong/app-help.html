@@ -1602,7 +1602,7 @@ if(typeof VIEW!=='undefined'&&VIEW==='apps')render();
 (function(){
 if(typeof APPS==='undefined'||!window.__ig)return;
 const m=APPS.find(a=>a.n==='제미나이');if(!m)return;
-const add=[['Deep Research',1,'출처 달린 조사 보고서'],['가이드 학습',1,'질문하며 차근차근 배우기'],['태스크',1,'여러 단계 일 맡기기'],['예약',0,'정해진 시간 자동 실행'],['개인 인텔리전스',1,'내 메일·사진으로 맞춤 답변'],['맞춤설정',1,'나만의 업무 도우미(Gem)']];
+const add=[['라이브러리',1,'만든 자료 보관함과 센터 스타일'],['Deep Research',1,'출처 달린 조사 보고서'],['가이드 학습',1,'질문하며 차근차근 배우기'],['태스크',1,'여러 단계 일 맡기기'],['예약',0,'정해진 시간 자동 실행'],['개인 인텔리전스',1,'내 메일·사진으로 맞춤 답변'],['맞춤설정',1,'나만의 업무 도우미(Gem)']];
 add.forEach(a=>{if(!m.cards.some(c=>c.n===a[0]))m.cards.push({n:a[0],f:a[1],what:a[2]});if(typeof FLX!=='undefined')FLX['제미나이|'+a[0]]=[[],a[2],'']});
 if(window.__ai)Object.assign(window.__ai.CIC,{'Deep Research':'search','가이드 학습':'book','태스크':'zap','예약':'zap','개인 인텔리전스':'spark','맞춤설정':'gear'});
 const G=window.__ig;
@@ -2639,6 +2639,7 @@ const current=render;render=function(){const result=current.apply(this,arguments
   '음악 30초':[['Gemini 앱으로 음악 생성하기',g(16901237)]],
   '영상 만들기':[['Gemini 앱으로 동영상 생성하기',g(16126339)]],
   '노트북':[['Gemini 앱의 노트북으로 프로젝트 정리하기',g(16972047)]],
+  '라이브러리':[['Gemini 앱으로 스타일 만들고 관리하기',g(19038835)]],
   '캔버스':[['Canvas로 문서와 앱 만들기',g(16047321)]],
   'Deep Research':[['Gemini 앱에서 Deep Research 사용하기',g(15719111)]],
   '가이드 학습':[['Gemini 앱에서 학습 도구 사용하기',g(16448384)]],
@@ -2702,7 +2703,7 @@ const current=render;render=function(){const result=current.apply(this,arguments
  function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
  const names={
  'ChatGPT':{'이미지 편집 화면':'GPT 이미지 편집 안내','움짤 GIF':'GPT 움짤 생성 기능 소개','라이브러리':'GPT 라이브러리 안내','내 dot':'닷 기능 안내','스페이스':'GPT 스페이스 안내','예약':'GPT 예약 작업 안내','플러그인':'GPT 연결 앱 안내','프로젝트':'GPT 프로젝트 안내','웹 검색':'GPT 웹 검색 안내','심층 리서치':'GPT 심층 리서치 안내','스케치':'GPT 스케치 기능 소개','파일 가져오기':'GPT 파일 첨부 안내'},
- '제미나이':{'음악 30초':'제미나이 음악 생성 안내','영상 만들기':'제미나이 동영상 생성 안내','노트북':'제미나이 노트북 안내','캔버스':'제미나이 Canvas 안내','Deep Research':'제미나이 Deep Research 안내','가이드 학습':'제미나이 가이드 학습 안내','태스크':'제미나이 작업 안내','예약':'제미나이 작업 예약 안내','개인 인텔리전스':'제미나이 개인화 안내'},
+ '제미나이':{'라이브러리':'제미나이 스타일 안내','음악 30초':'제미나이 음악 생성 안내','영상 만들기':'제미나이 동영상 생성 안내','노트북':'제미나이 노트북 안내','캔버스':'제미나이 Canvas 안내','Deep Research':'제미나이 Deep Research 안내','가이드 학습':'제미나이 가이드 학습 안내','태스크':'제미나이 작업 안내','예약':'제미나이 작업 예약 안내','개인 인텔리전스':'제미나이 개인화 안내'},
  'Claude':{'예약됨':'Claude 반복 작업 예약 안내','Design':'Claude Design 안내','한글 서식 스킬':'Claude 맞춤 스킬 관련 안내','Skill 녹화':'Claude 스킬 관련 안내','모션그래픽':'Claude 아티팩트 관련 안내'},
  'Canva':{'이미지 편집 사용설명서':'Canva 이미지 편집 안내','원고 → PPT 흐름':'Canva 원고로 PPT 만들기 안내','AI 앱과 연결':'Canva 연결 앱 안내'}
  };
@@ -2796,6 +2797,7 @@ const lessons={
 '스케치':['완성 그림을 그리지 않아도 대충 그린 밑그림으로 원하는 배치를 알려줄 수 있어요.','포스터 배치 · 그림 구도 잡기','입력창 도구에서 스케치 찾기|간단히 그리기|어떤 그림으로 만들지 적기','위에는 행사 제목, 가운데에는 큰 사진 한 장이 들어가게 이 밑그림으로 포스터 시안을 만들어 줘.','손그림 → 포스터 시안','상자 두 개로 그린 배치가 제목과 사진이 있는 시안으로 바뀌어요.','edit'],
 '파일 가져오기':['지금 할 일에 참고할 파일을 채팅에 붙이는 기능이에요. 파일을 찾아 모아 보는 라이브러리와 달라요.','빈 보고서 서식 붙이기 · 예전 발표자료 참고','입력창 ＋ 누르기|컴퓨터 파일 또는 저장된 파일 선택|무엇을 할지 적기','첨부한 결과보고서에서 제목과 칸 순서만 뽑아 줘.','서식 항목 목록','사업명 → 진행 내용 → 결과 → 다음 계획.','file']},
 '제미나이':{
+'라이브러리':['제미나이로 만든 문서, 그림, 영상, 음악이 모여 있는 보관함이에요. 센터 로고와 색을 스타일로 저장해 두고 홍보물마다 똑같이 쓸 수도 있어요.','지난 활동 카드뉴스 다시 찾기 · 모집 포스터 색 맞추기 · 캠프별 홍보물 분위기 맞추기','왼쪽 메뉴에서 라이브러리 열기|문서·스타일·미디어 고르기|스타일에서 우리 센터 스타일 만들기','','센터 스타일로 만든 홍보물','','library'],
 '음악 30초':['글로 분위기를 말하면 짧은 음악을 만들어 들려줘요.','행사 영상 배경음 · 밝은 오프닝','음악 만들기 도구가 보이면 선택|길이와 분위기 적기|재생해서 듣기','가사 없이 통통 튀는 행사 오프닝 음악을 만들어 줘.','밝은 행사 오프닝 음악','결과에서 재생해 보고 영상 분위기에 맞는지 들어요.','gif'],
 '영상 만들기':['장면을 글로 설명하거나 참고 그림을 올려 짧은 영상으로 만들어요.','행사 홍보 영상 · 활동 소개 장면','영상 만들기 도구 선택|장면과 움직임 설명|영상 재생','종이 단풍잎이 천천히 떨어지고 카메라는 움직이지 않는 짧은 영상을 만들어 줘.','단풍잎이 움직이는 짧은 영상','멈춘 그림과 달리 단풍잎이 떨어지는 장면을 볼 수 있어요.','gif'],
 '노트북':['한 주제의 자료를 한곳에 모아 놓고 그 자료를 보며 질문하는 공책이에요.','교육 자료 묶기 · 사업안내 요약','노트북 메뉴가 보이면 열기|주제에 맞는 자료 추가|자료에 대해 질문','첨부한 교육 안내에서 대상과 신청 서류를 뽑아 줘.','교육 안내 요약','대상 · 신청 서류를 확인하고 원문과 대조해요.','file'],
@@ -2891,7 +2893,7 @@ function addLesson(){
  const result=make('figure',null,'gh-l-result');
  const art=make('div',null,'gh-l-art');art.innerHTML='<svg aria-hidden="true" viewBox="0 0 136 80">'+draw[name==='움짤 GIF'?'gif':type==='gif'?'file':type]+'</svg>';
  const caption=make('figcaption');caption.append(make('span',name==='움짤 GIF'?'설명용 움직임 그림':typeLabels[name]||'결과 예시','gh-l-label'),make('strong',outcome),make('p',detail));result.append(art,caption);
- if(name==='라이브러리'){const l=make('ul',null,'gh-l-files');['PDF · 활동 결과보고서','이미지 · 카드뉴스','슬라이드 · 교육 발표자료'].forEach(v=>l.append(make('li',v)));caption.append(l)}
+ if(name==='라이브러리'&&app.n==='ChatGPT'){const l=make('ul',null,'gh-l-files');['PDF · 활동 결과보고서','이미지 · 카드뉴스','슬라이드 · 교육 발표자료'].forEach(v=>l.append(make('li',v)));caption.append(l)}
  const extras=make('div',null,'gh-l-pics');
  if(name!=='라이브러리'){
   for(const node of current){
@@ -2914,6 +2916,7 @@ render=function(){
 })();
 </script>
 <script>homeAppHash();render();</script>
+<script src="gemlib.js?v=1"></script>
 <style id="giheung-guideline-ul-1202">
 /* 2026.12.02 안내·지침·주의 문구에 밑줄(화면 표시용) */
 @media screen{
@@ -2921,4 +2924,4 @@ render=function(){
   .tipbox .tt,.gdesc b,.warnl b,.hwpn b{text-decoration:none}
 }
 </style>
-<style id="gj-green">html,body{background:#FFF8F0!important}header,.wrap{background:transparent!important}</style><style>.gjnews{border:1.5px solid #7FC29B;background:#F3FAF5;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:16px;line-height:1.55}.gjnews h4{font-size:17px;color:#1D663E;margin:0 0 6px}.gjnews p{margin:3px 0}.gjnews b{color:#B4561C;margin-right:6px}.gjnews a{color:#9e3529;font-weight:700;font-size:15px}</style><script>(()=>{const N={"ChatGPT":[["12월 14일","채팅과 Work 탭이 하나로 합쳐졌어요. 어려운 일은 입력창의 모델 이름을 눌러 높은 추론을 골라요. (유료부터 차례로 적용)"],["12월 11일","예전 고급 음성·표준 음성이 끝나고 새 음성 대화로 바뀌었어요. 12월 18일에 목소리 15개가 늘었어요."],["https://help.openai.com/en/articles/6825453-chatgpt-release-notes","ChatGPT 공식 업데이트 안내"]],"제미나이":[["12월 14일","제미나이 에이전트가 나왔어요. 왼쪽 메뉴의 에이전트에서 여러 일을 한 번에 맡겨요. (만 18세 이상 개인 계정, 한국어 지원)"],["12월 15일","윈도우 앱에 작은 채팅창이 생겼어요. Alt+G를 누르면 어디서든 떠요."],["https://gemini.google/release-notes/","제미나이 공식 업데이트 안내"]],"Claude":[["12월 18일","연결한 앱으로 파일을 보내고, 그 앱에서 파일을 저장해 달라고 부탁할 수 있어요."],["https://claude.com/ko/changelog/also-shipped-december-14-2026","Claude 공식 업데이트 안내"]],"Canva":[["12월 8일","새 AI 도우미 코라(Cora)가 나왔어요. 무료·유료에 차례로 적용 중이라, 계정에 따라 예전 Canva AI 화면이 보일 수 있어요."],["https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/","코라 출시 기사 (영어)"]]};function put(){const h=document.querySelector('.gh-source-hint');const k={gpt:'ChatGPT',gem:'제미나이',cla:'Claude',canva:'Canva'}[location.hash.slice(1).split(/[/?&]/)[0]||'gpt'];const old=document.querySelector('.gjnews');if(!h||!k){if(old)old.remove();return}if(old&&old.dataset.k===k&&old.nextElementSibling===h)return;if(old)old.remove();const L=N[k],s=L[L.length-1];const d=document.createElement('section');d.className='gjnews';d.dataset.k=k;d.innerHTML='<h4>12월에 바뀐 점</h4>'+L.slice(0,-1).map(x=>'<p><b>'+x[0]+'</b>'+x[1]+'</p>').join('')+'<a href="'+s[0]+'" target="_blank" rel="noopener">'+s[1]+' ↗</a>';h.before(d)}new MutationObserver(put).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(put,50));put()})()</script></body></html>
+<style id="gj-green">html,body{background:#FFF8F0!important}header,.wrap{background:transparent!important}</style><style>.gjnews{border:1.5px solid #7FC29B;background:#F3FAF5;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:16px;line-height:1.55}.gjnews h4{font-size:17px;color:#1D663E;margin:0 0 6px}.gjnews p{margin:3px 0}.gjnews b{color:#B4561C;margin-right:6px}.gjnews a{color:#9e3529;font-weight:700;font-size:15px}</style><script>(()=>{const N={"ChatGPT":[["12월 14일","채팅과 Work 탭이 하나로 합쳐졌어요. 어려운 일은 입력창의 모델 이름을 눌러 높은 추론을 골라요. (유료부터 차례로 적용)"],["12월 11일","예전 고급 음성·표준 음성이 끝나고 새 음성 대화로 바뀌었어요. 12월 18일에 목소리 15개가 늘었어요."],["https://help.openai.com/en/articles/6825453-chatgpt-release-notes","ChatGPT 공식 업데이트 안내"]],"제미나이":[["12월 8일","라이브러리에 스타일이 생겼어요. 센터 로고와 색을 저장해 두고 홍보물마다 똑같이 써요."],["12월 14일","제미나이 에이전트가 나왔어요. 왼쪽 메뉴의 에이전트에서 여러 일을 한 번에 맡겨요. (만 18세 이상 개인 계정, 한국어 지원)"],["12월 15일","윈도우 앱에 작은 채팅창이 생겼어요. Alt+G를 누르면 어디서든 떠요."],["https://gemini.google/release-notes/","제미나이 공식 업데이트 안내"]],"Claude":[["12월 18일","연결한 앱으로 파일을 보내고, 그 앱에서 파일을 저장해 달라고 부탁할 수 있어요."],["https://claude.com/ko/changelog/also-shipped-december-14-2026","Claude 공식 업데이트 안내"]],"Canva":[["12월 8일","새 AI 도우미 코라(Cora)가 나왔어요. 무료·유료에 차례로 적용 중이라, 계정에 따라 예전 Canva AI 화면이 보일 수 있어요."],["https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/","코라 출시 기사 (영어)"]]};function put(){const h=document.querySelector('.gh-source-hint');const k={gpt:'ChatGPT',gem:'제미나이',cla:'Claude',canva:'Canva'}[location.hash.slice(1).split(/[/?&]/)[0]||'gpt'];const old=document.querySelector('.gjnews');if(!h||!k){if(old)old.remove();return}if(old&&old.dataset.k===k&&old.nextElementSibling===h)return;if(old)old.remove();const L=N[k],s=L[L.length-1];const d=document.createElement('section');d.className='gjnews';d.dataset.k=k;d.innerHTML='<h4>12월에 바뀐 점</h4>'+L.slice(0,-1).map(x=>'<p><b>'+x[0]+'</b>'+x[1]+'</p>').join('')+'<a href="'+s[0]+'" target="_blank" rel="noopener">'+s[1]+' ↗</a>';h.before(d)}new MutationObserver(put).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',()=>setTimeout(put,50));put()})()</script></body></html>
