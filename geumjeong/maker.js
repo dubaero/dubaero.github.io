@@ -12,14 +12,18 @@ const FT=[['둥근 글씨','Jua',400,1],['손글씨','Gaegu',700,1.14],['붓펜'
 const SZ=[['정사각형',1080,1080],['세로 (인스타)',1080,1350]];
 const COV=['새해 첫 나눔, 반가워요','봄을 기다리는 마음','새싹처럼 돋는 나눔','꽃피는 이웃 이야기','맞잡은 손, 고마운 5월','초록으로 물든 나눔','더위를 식힌 고마운 손길','파도처럼 번지는 나눔','보름달처럼 둥근 마음','가을빛으로 물든 나눔','함께 채우는 따뜻한 겨울','마음을 켜는 12월'];
 /* ---------- 상태 (사진은 메모리에만) ---------- */
-const s=()=>{const x=S.mkr=S.mkr||{};x.n=x.n===10?10:14;x.mo=x.mo||12;x.d=x.d??-1;x.c=x.c??-1;x.f=x.f??-1;x.th=x.th??-1;x.mx=x.mx||0;x.z=x.z||0;x.fit=x.fit||0;x.ed=x.ed||{};if(!x.sel)x.sel=pick(x);return x};
+const s=()=>{const x=S.mkr=S.mkr||{};x.n=[10,14,20].includes(x.n)?x.n:14;x.own=x.own||[];x.mo=x.mo||12;x.d=x.d??-1;x.c=x.c??-1;x.f=x.f??-1;x.th=x.th??-1;x.mx=x.mx||0;x.z=x.z||0;x.fit=x.fit||0;x.ed=x.ed||{};if(!x.sel)x.sel=pick(x);return x};
 const mOf=a=>+(/\. (\d+)\./.exec(a[2])||[0,0])[1];
 const pick=x=>ACTS.filter(a=>mOf(a)===x.mo).slice(0,x.n-3).map(a=>'a'+a[0]);
+/* 달이나 장수를 바꿔도 직접 고르고 적은 활동은 남긴다 */
+const resel=x=>{const k=x.sel.filter(i=>i[0]!=='a').slice(0,x.n-3);return k.concat(pick(x).slice(0,x.n-3-k.length))};
+const dt=v=>{const m=/(?:(\d{4})\s*[년.\-\/]\s*)?(\d{1,2})\s*[월.\-\/]\s*(\d{1,2})\s*[일.]?(.*)/.exec(v||'');return m?(m[1]?m[1]+'. ':'')+m[2]+'. '+m[3]+'.'+m[4]:v||''};
 let PH=[],MAN={},OPEN={},uid=1,PG=[],LK={};
 /* ---------- 자료 ---------- */
 const matchW=n=>{const k=Object.keys(window.GJW||{}).find(k=>n.startsWith(k)||k.startsWith(n));return k?GJW[k]:null};
 const A=id=>{ /* 활동 하나의 사실 */
  if(id[0]==='a'){const a=ACTS.find(q=>'a'+q[0]===id);if(!a)return null;const w=matchW(a[1]),t=(window.GJWZT||{})[a[0]];return{id,n:a[1],d:a[2],p:a[3],w:a[4],m:a[5],b:t?t[1]:a[5]+'.',h:a[6],s:a[7],c:[a[7]].concat(w?w.c:[]),e:w?w.e:'다음에도 함께해요',mo:mOf(a)}}
+ if(id[0]==='u'){const o=s().own.find(q=>'u'+q.id===id);if(!o||!o.n)return null;const m=(o.m||'').trim();return{id,n:o.n,tg:o.h?o.n:'활동 소식',d:dt(o.d),p:o.p||'',w:o.w||'',m,b:m&&!/[.!?]$/.test(m)?m+'.':m,h:o.h||o.n,s:'',c:[o.h||o.n],e:'',mo:0}}
  const n=id.slice(1),st=window.gjStory&&gjStory(n),a=gjActOf(n),w=matchW(n)||{h:n||'함께한 하루',c:['설레는 마음으로 모인 우리','손과 손을 더해 만든 시간','서로에게 건넨 따뜻한 미소'],e:'다음에도 함께해요'};
  return{id,st,n:n||'활동 이름',d:'',p:'',w:'',m:a?a[3]:'함께 뜻깊은 시간을 보냈어요',b:(a?a[3]:'함께 뜻깊은 시간을 보냈어요')+'.',h:w.h,s:w.c[0],c:w.c.concat(a&&window.GJWT?GJWT[a[2]]||[]:[]),e:w.e,mo:0}};
 /* 분위기: 고르지 않으면 달에 맞춰 자동 */
@@ -33,7 +37,7 @@ const day=d=>{const m=/(\d+)\. (\d+)\.(\(.\))?/.exec(d.replace(/^\d{4}\. /,''));
 function pages(){const x=s(),z=SZ[x.z],mk=(k,o)=>Object.assign({key:k,W:z[1],H:z[2],ph:[]},o);let L=[];
  {const slots=x.n-3;let acts=x.sel.map(A).filter(Boolean).sort((a,b)=>(a.d||'9').localeCompare(b.d||'9',undefined,{numeric:true})).slice(0,slots);if(!acts.length)acts=[A('p'+P())];
   const per=acts.map((a,i)=>Math.floor(slots/acts.length)+(i<slots%acts.length?1:0)),body=[];
-  acts.forEach((a,i)=>{for(let j=0;j<per[i];j++)body.push(j?{key:'w'+a.id+'_'+j,kind:'photo',tag:a.n,title:a.c[j%a.c.length]||a.n,sub:'',body:'',meta:[],a}:{key:'w'+a.id,kind:'act',tag:a.n,title:a.h,sub:'',body:a.b,meta:meta(a),a})});
+  acts.forEach((a,i)=>{for(let j=0;j<per[i];j++)body.push(j?{key:'w'+a.id+'_'+j,kind:'photo',tag:a.id[0]==='u'?'활동 사진':a.n,title:a.c[j%a.c.length]||a.n,sub:'',body:'',meta:[],a}:{key:'w'+a.id,kind:'act',tag:a.tg||a.n,title:a.h,sub:'',body:a.b,meta:meta(a),a})});
   const ch=chunk(PH,body.length);
   L=[mk('wcov',{kind:'cover',big:x.mo,tag:ORG+' 웹진',iss:'2026년 '+x.mo+'월호',title:COV[x.mo-1],sub:acts.length+'가지 봉사 이야기를 전합니다',ph:PH.slice(0,1)})]
    .concat(body.map((b,i)=>mk(b.key,Object.assign(b,{ph:ch[i],v:i,no:i+2}))))
@@ -181,8 +185,15 @@ window.mkPg=async(i,el)=>{const L=await load(el.files);el.value='';if(!L.length)
 window.mkPX=i=>{const k=PG[i].key;if(MAN[k]&&MAN[k].length)delete MAN[k];else MAN[k]=[];RIGHT()};
 window.mkMv=(i,d)=>{const j=i+d;if(j<0||j>=PH.length)return;[PH[i],PH[j]]=[PH[j],PH[i]];gjKeep()};window.mkDel=i=>{PH.splice(i,1);gjKeep()};window.mkClr=()=>{PH=[];MAN={};gjKeep()};
 /* ================= 동작 ================= */
-window.mkS=(k,v)=>{const x=s();x[k]=v;if(k==='n'||k==='mo')x.sel=pick(x);if(k==='mo')x.th=-1;if(k==='th'||k==='mo'){x.c=-1;x.d=-1;x.f=-1}save();gjKeep()};
-window.mkSel=id=>{const x=s(),i=x.sel.indexOf(id);i<0?x.sel.push(id):x.sel.splice(i,1);save();gjKeep()};
+window.mkS=(k,v)=>{const x=s();x[k]=v;if(k==='n'||k==='mo')x.sel=resel(x);if(k==='mo')x.th=-1;if(k==='th'||k==='mo'){x.c=-1;x.d=-1;x.f=-1}save();gjKeep()};
+const nmOf=id=>id[0]==='a'?(ACTS.find(a=>'a'+a[0]===id)||[,''])[1]:id[0]==='u'?(s().own.find(o=>'u'+o.id===id)||{}).n||'직접 입력한 활동':id.slice(1);
+/* 자리가 다 차면 센터 갤러리 활동부터 하나 빼고 새로 고른 것을 넣는다 */
+const room=id=>{const x=s();if(x.sel.length>=x.n-3){let j=-1;x.sel.forEach((q,i)=>{if(q[0]==='a')j=i});if(j<0)j=x.sel.length-1;const [o]=x.sel.splice(j,1);toast("자리가 다 차서 '"+nmOf(o)+"' 활동을 뺐어요 · 장수를 늘리면 다시 넣을 수 있어요")}x.sel.push(id)};
+window.mkSel=id=>{const x=s(),i=x.sel.indexOf(id);i<0?room(id):x.sel.splice(i,1);save();gjKeep()};
+window.mkOwn=()=>{const x=s(),id=Math.max(0,...x.own.map(o=>o.id))+1;x.own.push({id});room('u'+id);save();gjKeep();setTimeout(()=>{const t=document.getElementById('gl_own'+id);if(t){t.scrollIntoView({block:'center'});t.focus()}},60)};
+window.mkOwnX=id=>{const x=s();x.own=x.own.filter(o=>o.id!==id);x.sel=x.sel.filter(q=>q!=='u'+id);save();gjKeep()};
+const later=()=>{clearTimeout(tm);tm=setTimeout(()=>RIGHT(),350)};
+const ownBox=()=>{const x=s(),K=['n','d','p','w','h','m'];return'<div class="gjh"><b>우리가 직접 적는 활동</b></div>'+x.own.map((o,i)=>gjLines('own'+o.id,'직접 적은 활동 '+(i+1),[['활동 이름',o.n,'어르신 텃밭 가꾸기'],['날짜',o.d,'2027. 1. 20.(수)'],['장소',o.p,'센터 앞 텃밭'],['함께한 분',o.w,'봉사자 8명'],['큰 제목',o.h,'안 적으면 활동 이름이 들어가요'],['한 일',o.m,'상추를 심고 물을 주었어요',1]],(j,v)=>{o[K[j]]=v;save();later()},'<button type="button" class="mkcl" onclick="mkOwnX('+o.id+')">빼기</button>')).join('')+'<button type="button" class="mkad" onclick="mkOwn()">'+(x.own.length?'＋ 활동 하나 더 적기':'＋ 직접 입력')+'</button>'};
 window.mkBz=i=>{s().bz=i;save();gjKeep()};
 window.mkV=i=>{const x=s(),e=x.ed[PG[i].key]=x.ed[PG[i].key]||{};e.v=(e.v||0)+1;save();RIGHT()};
 window.mkO=i=>{const k=PG[i].key;OPEN[k]=!OPEN[k];RIGHT()};
@@ -197,9 +208,9 @@ const sd=a=>{const m=/\d{4}\. (\d+)\. (\d+)\./.exec(a[2]);return m?m[1]+'월 '+m
 const moods=()=>{const x=s(),c=thOf(),z=SZ[x.z];return'<div class="gl">4. 분위기 고르기 <small>그림을 누르면 전체가 바뀌어요</small></div><div class="mkth2">'+TH.map((t,i)=>'<button type="button" class="'+(c===i?'on':'')+'" aria-pressed="'+(c===i)+'" onclick="mkS(\'th\','+i+')"><canvas data-th="'+i+'" aria-hidden="true" style="aspect-ratio:'+z[1]+'/'+z[2]+'"></canvas><b>'+t.n+'</b><span>'+(GJTHM[x.mo-1]===i?x.mo+'월 추천':t.g)+'</span></button>').join('')+'</div><div class="gl">속 장 디자인</div>'+tabs('mx',[[0,'활동마다 다르게'],[1,'고른 분위기로 통일']],x.mx)};
 const design=()=>{const x=s();return'<div class="gl">사진 틀</div>'+tabs('d',[[-1,'자동']].concat(DS.map((d,i)=>[i,d])),x.d)+'<div class="gl">색</div>'+tabs('c',[[-1,'분위기 색 그대로']].concat(CO.map((d,i)=>[i,d.n,'<i style="background:'+d.main+'"></i>'])),x.c)+'<div class="gl">제목 글씨</div>'+tabs('f',[[-1,'자동']].concat(FT.map((d,i)=>[i,d[0]])),x.f)+'<div class="gl">사진 맞춤</div>'+tabs('fit',[[0,'꽉 차게'],[1,'잘리지 않게 전체']],x.fit)};
 function left(){const x=s();let h=phBox();
- {const mo=ACTS.filter(a=>mOf(a)===x.mo),bz=x.bz||0,sl=x.n-3,k=x.sel.length;h+='<div class="gl">2. 몇 장으로 만들까요?</div>'+tabs('n',[[10,'10장'],[14,'14장']],x.n)+'<div class="gl">3. 몇 월호인가요?</div>'+tabs('mo',Array.from({length:12},(_,i)=>[i+1,i+1+'월']),x.mo)
+ {const mo=ACTS.filter(a=>mOf(a)===x.mo),bz=x.bz||0,sl=x.n-3,k=x.sel.length;h+='<div class="gl">2. 몇 장으로 만들까요?</div>'+tabs('n',[[10,'10장'],[14,'14장'],[20,'20장']],x.n)+'<div class="gl">3. 몇 월호인가요?</div>'+tabs('mo',Array.from({length:12},(_,i)=>[i+1,i+1+'월']),x.mo)
   +moods()+'<div class="gl">5. 넣을 프로그램 <small>'+k+'개 골랐어요 · '+(k>sl?sl+'개까지 들어가요':k<sl?'남는 '+(sl-(k||1))+'장은 사진 모음이 돼요':'딱 맞아요')+'</small></div>'+(mo.length?'<div class="gjh"><b>센터 갤러리 '+x.mo+'월 활동</b></div><div class="gjg mkg">'+mo.map(a=>card1(x.sel.includes('a'+a[0]),a[1],sd(a),'mkSel(\'a'+a[0]+'\')')).join('')+'</div>':'')
-  +'<div class="gjh"><b>우리 사업 프로그램</b></div><div class="mkc">'+BIZ.filter(b=>b.n!=='기타').map((b,i)=>'<button type="button" class="'+(bz===i?'on':'')+'" onclick="mkBz('+i+')">'+esc(b.n)+'</button>').join('')+'</div><div class="gjg mkg">'+BIZ[bz].p.map(n=>card1(x.sel.includes('p'+n),n,(gjActOf(n)||[])[1]||'','mkSel(\'p'+n.replace(/'/g,'')+'\')')).join('')+'</div>'
+  +ownBox()+'<div class="gjh"><b>우리 사업 프로그램</b></div><div class="mkc">'+BIZ.filter(b=>b.n!=='기타').map((b,i)=>'<button type="button" class="'+(bz===i?'on':'')+'" onclick="mkBz('+i+')">'+esc(b.n)+'</button>').join('')+'</div><div class="gjg mkg">'+BIZ[bz].p.map(n=>card1(x.sel.includes('p'+n),n,(gjActOf(n)||[])[1]||'','mkSel(\'p'+n.replace(/'/g,'')+'\')')).join('')+'</div>'
   +'<div class="gl">크기</div>'+tabs('z',SZ.map((q,i)=>[i,q[0]]),x.z)+design()}
  return'<div class="mkl">'+h+'</div>'}
 /* ---------- 오른쪽 ---------- */
@@ -207,10 +218,10 @@ const pgCard=(p,i)=>{const e=s().ed[p.key],in1=(f,l,v,a)=>'<label>'+l+(a?'<texta
  return'<div class="mkcard"><canvas data-mk="'+i+'" role="img" aria-label="'+(i+1)+'장 '+esc(p.title)+'" style="aspect-ratio:'+p.W+'/'+p.H+'"></canvas><div class="mkb"><b>'+(i+1)+'장</b>'+(pic?'<label class="mkf">사진<input type="file" accept="image/*" multiple onchange="mkPg('+i+',this)"></label>':'')+'<button onclick="mkO('+i+')" aria-expanded="'+!!o+'">글</button>'+(['act','photo'].includes(p.kind)?'<button onclick="mkV('+i+')">배치</button>':'')+'<button onclick="mkCopy('+i+')">복사</button><button class="g" onclick="mkOne('+i+')">받기</button></div>'
  +(o?'<div class="mked">'+in1('title','제목',p.title,/\n/.test(p.title))+(['cover','end','poster'].includes(p.kind)?in1('sub','한마디',p.sub||''):'')+(['act','photo'].includes(p.kind)?in1('body','설명',p.body||'',1):'')+(p.kind==='act'?in1('meta','일시·장소',(p.meta||[]).map(m=>(m[0]?m[0]+': ':'')+m[1]).join('\n'),1):'')+(e?'<button onclick="mkER('+i+')">처음 글로</button>':'')+(MAN[p.key]?'<button onclick="mkPX('+i+')">자동 사진으로</button>':pic&&p.ph.length?'<button onclick="mkPX('+i+')">이 장 사진 빼기</button>':'')+'</div>':'')+'</div>'};
 function right(){const x=s();PG=pages();setTimeout(()=>paint(),0);
- return'<div class="bar"><span class="t">웹진 '+x.mo+'월호 · '+PG.length+'장</span><button class="btn p" onclick="mkPdf()">PDF로 받기</button><button class="btn p" onclick="mkZip()">그림 모두 받기</button></div><div class="out mkr">'+(PH.length?'':'<div class="aipic">왼쪽 <b>사진 고르기</b>를 누르면 사진이 아래 그림에 바로 들어가요. 챗GPT로 가지 않아도 돼요.</div>')+'<div class="mkgr">'+PG.map(pgCard).join('')+'</div></div>'}
+ return'<div class="bar"><span class="t">웹진 '+x.mo+'월호 · '+PG.length+'장</span><button class="btn p mkvo" onclick="mkVideo()">영상으로 만들기</button><button class="btn p" onclick="mkPdf()">PDF로 받기</button><button class="btn p" onclick="mkZip()">그림 모두 받기</button></div><div class="out mkr">'+(PH.length?'':'<div class="aipic">왼쪽 <b>사진 고르기</b>를 누르면 사진이 아래 그림에 바로 들어가요. 챗GPT로 가지 않아도 돼요.</div>')+'<div class="mkgr">'+PG.map(pgCard).join('')+'</div></div>'}
 VIEWS.maker=()=>view('웹진 만들기',left(),right);
-RSTV.maker=1;RSTKEYS.maker=['mkr','b','p','pname','name'];const _rs=v2reset;v2reset=window.v2reset=function(){if(VIEW==='maker'){PH=[];MAN={};OPEN={};LK={};_rs();save();render();return}return _rs()};
-window.GJMK={pages,draw,cvOf,pdf,jpgs,get PG(){return PG},get PH(){return PH},load,add:async f=>{PH=PH.concat(await load(f));gjKeep()}};
+RSTV.maker=1;RSTKEYS.maker=['mkr','b','p','pname','name'];const _rs=v2reset;v2reset=window.v2reset=function(){if(VIEW==='maker'){PH=[];MAN={};OPEN={};LK={};if(window.mkVx)mkVx();_rs();save();render();return}return _rs()};
+window.GJMK={nm,fonts,pages,draw,cvOf,pdf,jpgs,get PG(){return PG},get PH(){return PH},load,add:async f=>{PH=PH.concat(await load(f));gjKeep()}};
 /* ---------- 다른 화면과 첫 화면에서 들어오는 길 ---------- */
 {const o=VIEWS.poster;if(o)VIEWS.poster=function(){const h=o.apply(this,arguments);return S.ps&&S.ps.m===1?h.replace('<div class="bd">','<div class="bd"><button type="button" class="mkgo" onclick="mkGo()"><b>사진 넣고 웹진 만들기</b><span>10장·14장</span></button>'):h}}
 HL.unshift(['웹진 만들기','mkGo()','사진 넣기']);
@@ -229,7 +240,7 @@ const css=document.createElement('style');css.textContent=`
 .mkp{border:1.5px solid #7FC29B;border-radius:13px;background:#fff;margin-top:14px;overflow:hidden}.mkph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:9px 12px;background:#F3FAF5;border-bottom:1px solid #d9ebdf}.mkph b{font-size:17px;color:#1D5636}.mkph span{display:flex;flex-wrap:wrap;gap:5px}.mk-블로그{border-color:#03c75a}.mk-인스타그램{border-color:#e1306c}.mk-인스타그램 .mkph{background:#fdeef4}.mk-인스타그램 .mkph b{color:#a81d50}.mk-카카오톡{border-color:#e6c800}.mk-카카오톡 .mkph{background:#fffbe0}.mk-카카오톡 .mkph b{color:#3a1d1d}
 .mkpt{padding:14px 18px;font-size:16.5px;line-height:1.75;outline-offset:-3px}.mkpic{padding:14px 18px 0}.mkst{display:grid;gap:10px;max-width:460px;margin:10px auto 0}.mkst canvas,.mksw canvas{border-radius:6px;border:1px solid #eee}.mksw{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mksw canvas{flex:0 0 78%;width:78%;scroll-snap-align:start}.mk2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .mkr .nth small{font-weight:500;margin-left:10px;font-size:15px}.mkby{font-size:14.5px;color:#5b5558;margin:6px 0}
-.mkgo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;text-align:left;border:1.5px solid #E8A45C;background:#FFF1DE;border-radius:12px;padding:10px 14px;margin:0 0 10px;color:#302A2C}.mkgo b{font-size:17px;color:#A14A0C}.mkgo b:after{content:' ›'}.mkgo span{font-size:15px}
+.mkad{width:100%;min-height:46px;border:1.5px solid #E8A45C;background:#FFE9CF;color:#8A4308;border-radius:10px;font-size:16.5px;font-weight:800;margin:6px 0 10px}.bar .btn.mkvo{background:#D9602B!important;border-color:#D9602B!important;color:#fff!important}.mkgo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;text-align:left;border:1.5px solid #E8A45C;background:#FFF1DE;border-radius:12px;padding:10px 14px;margin:0 0 10px;color:#302A2C}.mkgo b{font-size:17px;color:#A14A0C}.mkgo b:after{content:' ›'}.mkgo span{font-size:15px}
 @media(max-width:900px){#app>.view:has(.mkl){grid-template-columns:minmax(0,1fr)!important}.mkgr,.mk2{grid-template-columns:minmax(0,1fr)}}`;document.head.appendChild(css);
 if(/^#maker$/.test(location.hash))VIEW='maker';if(['home','maker','poster'].includes(VIEW))render();
 })();
