@@ -116,7 +116,7 @@ function right(){PG=pages();setTimeout(paint,0);const miss=[['t','제목'],['d',
 }
 let job=0;async function paint(){const me=++job,P=PG;await G.fonts(P);if(me!==job)return;document.querySelectorAll('canvas[data-gn]').forEach(cv=>{const p=P[+cv.dataset.gn];if(p)G.draw(cv,p,.62)});G.wishDraw('gn')}
 G.wishOn.gn={get:()=>s(),set:w=>{const x=s();x.th=w.th;x.c=w.c;x.f=w.f;x.d=w.d;x.sh={};x.v.wish=x.dw;save();gjKeep()},pg:()=>PG.filter(p=>p.W===1080).slice(0,1)};
-window.GNX={OU,nmx,s,val,yy,rows,head,HI,lines};
+window.GNX={OU,nmx,s,val,yy,rows,head,HI,lines,quick:o=>{s().o=o;PG=pages().slice(0,2);PG.forEach(p=>p.ai=0);setTimeout(paint,0);return IMG().replace(/<p class="mktip">.*?<\/p>/,'')}};
 VIEWS.gongji=()=>view('홍보물 만들기',left(),right);RSTV.gongji=1;RSTKEYS.gongji=['gn'];
 {const r=v2reset;v2reset=window.v2reset=function(){if(VIEW==='gongji')PH=[];return r.apply(this,arguments)}}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&/^gn_/.test(e.target.id)){const i=FD.findIndex(f=>'gn_'+f[0]===e.target.id),n=FD[i+1]&&$('gn_'+FD[i+1][0]);if(n){e.preventDefault();n.focus()}}});
