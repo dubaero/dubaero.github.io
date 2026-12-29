@@ -18,13 +18,13 @@ html body #app .hp #hl li{min-height:0!important;padding:3px 0!important;gap:5px
 html body #app .hp #hq.qg{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:6px!important;height:auto!important;flex:none!important}html body #app .hp #hq .q{min-height:52px!important;height:auto!important;padding:6px 10px!important}
 html body #app .hp .hai{display:grid!important;grid-auto-rows:auto!important;gap:5px!important;height:auto!important;flex:none!important}html body #app .hp .hai button[data-k]{min-height:42px!important;height:auto!important;padding:4px 10px!important}
 /* 안쪽 화면: 왼쪽과 오른쪽을 따로 넘겨 페이지는 움직이지 않는다 */
-body:has(#app>.view .gjpick,#app>.view .ntw,#app>.view .rvp) header{height:auto!important;min-height:0!important;padding-top:3px!important;padding-bottom:3px!important}
-#app>.view:has(.gjpick,.ntw,.rvp){height:calc(100dvh - var(--gjt,56px) - 6px)!important;min-height:420px;overflow:hidden;align-items:stretch}
-body:has(#app>.view .gjpick,#app>.view .ntw,#app>.view .rvp) .gfoot{display:none}
-#app>.view:has(.gjpick,.ntw,.rvp)>*{min-height:0!important;height:100%!important;max-height:100%!important;overflow:auto!important;box-sizing:border-box}
-#app>.view:has(.gjpick,.ntw,.rvp) .pane>.hd{position:sticky;top:0;z-index:5;padding:5px 12px!important;margin-bottom:2px!important;min-height:0!important}
-#app>.view:has(.gjpick,.ntw,.rvp) .pane .bd{overflow:visible!important;height:auto!important;max-height:none!important}
-#app>.view:has(.gjpick,.ntw,.rvp) #R .out,#app>.view:has(.gjpick,.ntw,.rvp) #R .lst{overflow:visible!important;max-height:none!important;height:auto!important}
+body:has(#app>.view .gjpick,#app>.view .ntw,#app>.view .rvp,#app>.view .mkl) header{height:auto!important;min-height:0!important;padding-top:3px!important;padding-bottom:3px!important}
+#app>.view:has(.gjpick,.ntw,.rvp,.mkl){height:calc(100dvh - var(--gjt,56px) - 6px)!important;min-height:420px;overflow:hidden;align-items:stretch}
+body:has(#app>.view .gjpick,#app>.view .ntw,#app>.view .rvp,#app>.view .mkl) .gfoot{display:none}
+#app>.view:has(.gjpick,.ntw,.rvp,.mkl)>*{min-height:0!important;height:100%!important;max-height:100%!important;overflow:auto!important;box-sizing:border-box}
+#app>.view:has(.gjpick,.ntw,.rvp,.mkl) .pane>.hd{position:sticky;top:0;z-index:5;padding:5px 12px!important;margin-bottom:2px!important;min-height:0!important}
+#app>.view:has(.gjpick,.ntw,.rvp,.mkl) .pane .bd{overflow:visible!important;height:auto!important;max-height:none!important}
+#app>.view:has(.gjpick,.ntw,.rvp,.mkl) #R .out,#app>.view:has(.gjpick,.ntw,.rvp,.mkl) #R .lst{overflow:visible!important;max-height:none!important;height:auto!important}
 }
 /* 고르는 칸은 이름만 짧게 */
 .view .gjg:not(.l10):not(.ktg) .gja{min-height:36px;align-content:center;padding:4px 9px}.view .gjg:not(.l10):not(.ktg) .gja span{display:none}.view .gjg{gap:4px}
