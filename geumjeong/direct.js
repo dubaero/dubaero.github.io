@@ -9,7 +9,7 @@ const AL={'부탁할 내용':'덧붙일 말','함께 전할 말':'덧붙일 말'
 const line=l=>{for(const ta of document.querySelectorAll('.pane textarea[data-gl]')){const T=[...ta.closest('table').querySelectorAll('th')].map(t=>t.title);let i=T.indexOf(l);if(i<0)i=T.indexOf(AL[l]);if(i<0)i=T.indexOf(l.replace(/ \(.*$/,''));if(i>-1)return [ta,i]}return null};
 const getL=q=>q[0].value.split('\n')[q[1]]||'',setL=(q,v)=>{const L=q[0].value.split('\n');while(L.length<=q[1])L.push('');L[q[1]]=v;q[0].value=L.join('\n');q[0].dispatchEvent(new Event('input',{bubbles:true}))};
 /* 서식 종류에서 직접 입력을 누르면 서류 이름과 항목을 적는 화면으로 */
-const KIND=/서식 종류|공문 종류|업무 고르기|어떤 문서를 만들까요|어떤 서류를 만들까요|함께 쓰는 서식|바로 해 보기/;
+const KIND=/서식 종류|공문 종류|업무 고르기|어떤 문서를 만들까요|어떤 서류를 만들까요|어느 공모에 낼까요|함께 쓰는 서식|바로 해 보기/;
 const name=g=>{const r=g.closest('.gjr');if(r)return clean(r.querySelector('label'));let e=g;for(let k=0;k<4&&e;k++){let p=e.previousElementSibling;while(p){if(p.matches('.gl,.gjh,.gjfh,.qh,b,h3,h4'))return clean(p);const q=p.querySelector&&p.querySelector(':scope>.gl');if(q)return clean(q);p=p.previousElementSibling}e=e.parentElement;if(!e||e.matches('.bd,.view'))break}return ''};
 function run(){const P=document.querySelector('#app .view .pane');if(!P)return;
  P.querySelectorAll('.gjc,.gjb,.gjg,.tb,.chips').forEach(g=>{if(g.dataset.di||g.closest('.t16w,.l10a,.gjs,.wkg,.kts,.hpr,.mkg'))return;g.dataset.di=1;const bs=[...g.children].filter(c=>c.tagName==='BUTTON');if(!bs.length||/직접 입력/.test(g.textContent)||bs.length===1&&!/^\+/.test(bs[0].textContent)&&/QR/.test(bs[0].textContent))return;

@@ -363,7 +363,7 @@
     return out;
   }
   function genKeys() {
-    var keys = ['gt', 'gp', 'gr', 'gs', 'sy', 'sz', 'gn'];
+    var keys = ['gt', 'gp', 'gr', 'gs', 'sy', 'sz', 'gtn'];
     var i = S.gt ?? 0;
     Object.keys(S).forEach(function (k) {
       if (/^go\d+_\d+O$/.test(k)) { var base = k.slice(0, -1); if (keys.indexOf(base) < 0) keys.push(base); }
