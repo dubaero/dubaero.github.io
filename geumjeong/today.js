@@ -62,8 +62,8 @@ window.lsZip=async()=>{const z=new JSZip();D.forEach(d=>z.file(d.f,body(d)));z.f
 window.lsC=()=>copyTxt(req(D[s().i]));window.lsAI=a=>openAI(a,req(D[s().i]));
 window.lsForm=()=>{const d=D[s().i];if(d.kf){S.kp=GJK.indexOf(fk(d));S.kv='f';save();go('kit');return}const i=GJK.findIndex(k=>k.no===d.no);S.kt=i;S.kv='f';save();go('docf')};
 /* 오늘 할 10가지: [이름, 설명, 누르면, 화면 안 자료 번호] */
-const pj=n=>()=>{S.kp=GJK.findIndex(k=>k.n===n);S.kv='f';save();go('kit')},wk=i=>()=>wkGo(i),ps=(m,o)=>()=>{S.ps=Object.assign(S.ps||{},{m},o);save();go('poster')};
-const L10=[['웹진 만들기','프로젝트 · 센터 12월호 14장',pj('웹진 만들기')],['사업계획서 쓰기','프로젝트 · 운영지침 서식',pj('사업계획서 쓰기')],
+const pj=n=>()=>{if(n==='사업계획서 쓰기')return pjGo('dw-plan');S.kp=GJK.findIndex(k=>k.n===n);S.kv='g';save();go('kit')},wk=i=>()=>wkGo(i),ps=(m,o)=>()=>{S.ps=Object.assign(S.ps||{},{m},o);save();go('poster')};
+const L10=[['웹진 만들기','프로젝트 · 센터 12월호 14장',pj('웹진 만들기')],['사업계획서 쓰기','프로젝트 · 원본 서식에 채우기',pj('사업계획서 쓰기')],
 ['회의 메모로 계획서 쓰기','사업·활동·공모·교육 계획서',wk(0)],['회의 메모로 결과보고서 쓰기','김치 나눔 189박스',wk(6)],['회의 메모로 회의록 쓰기','정한 일과 할 일 나누기',wk(11)],['회의 메모로 업무일지 쓰기','하루 한 일 정리',wk(2)],
 ['봉사 실적 오류 찾기','엑셀로 300건 확인',null,1],['공지로 카드뉴스 만들기','포스터·팝업·현수막까지',ps(0,{f:1})],['활동 사진으로 후기 쓰기','블로그·인스타·홈페이지 글',ps(2,{h:0})],['우수사례 글 쓰기','공모전 서식의 항목대로',null,5]];
 const MR=[['현장 메모로 결과보고서',null,0],['평가 간담회 녹취로 회의록',null,2],['만족도 100건 분석',null,3],['평가 자료로 2027년 계획',null,4],['공모 신청서 프로젝트',pj('공모 신청서 쓰기')],['협조 요청 공문',()=>t16Go('협조 요청 공문')],['행사 소식과 감사글',()=>t16Go('행사 소식과 감사글')],['자원봉사 활동일지',()=>{S.dk=1;save();go('diary')}],['만든 그림으로 영상',ps(3,{})]];

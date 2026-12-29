@@ -154,7 +154,7 @@ document.head.insertAdjacentHTML('beforeend', '<style id="giheung-project-type-1
     const memoBox='<label for="gh-memo-text"><b>이번 회의 메모 한 장</b></label><textarea id="gh-memo-text" rows="5" placeholder="회의 때 적은 메모를 그대로 붙여넣으세요.">'+esc(memoText)+'</textarea><p class="s">메모가 첫 대화에 바로 반영돼요. 페이지를 새로고침하면 사라집니다.</p><button type="button" class="btn mini" id="gh-memo-sample">가상 메모 예시 넣기</button>';
     const follow='<div id="gh-meeting-follow">'+more.map(([id,cap,p])=>'<p><b>'+esc(cap)+'</b></p>'+lines(p)+cpBtn('gh-memo-'+id,'요청문 복사')).join('')+'</div>';
     body.innerHTML='<div class="gh-l">'+
-      step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+name+'</b>')+'</div>'+nav,cpBtn('proj','이름 복사'))+
+      step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+name+'</b>')+'</div>'+(p?nav.replace('필수 자료 3개 올리기','첨부자료 모두 올리기'):nav),cpBtn('proj','이름 복사'))+
       step(3,'소스와 회의 메모',src+memoBox)+
       step(5,'이어서 만들기',follow)+
       '</div><div class="gh-r">'+
@@ -205,13 +205,13 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
     '너는 자원봉사센터의 '+expert(d)+'다. '+scope+' '+d.title+'를 작성한다.',
     '필수 첨부자료 3가지: '+sources(d).join(' / ')+'. 올해 서식은 구조, 올해 지침은 판단 기준, 전년도 문서는 참고 자료로 사용한다. 이미 받은 자료는 다시 묻지 않는다. 선택 보완자료 예: '+d.extra+'.',
     '작성 전: 올해 빈 서식의 실제 대항목과 순서를 짚고, 각 항목에 어떤 자료를 반영할지 한 줄씩 안내한다. 별도 분석표나 긴 브리핑을 쓰지 않는다. 자료가 섞였거나 핵심 실적·근거가 누락된 경우에만 꼭 필요한 질문을 최대 3개 한 번에 묻고, “이 방향으로 올해 서식에 맞춰 작성할까요?”라고 물은 뒤 승인까지 기다린다.',
-    '승인 후: 올해 서식의 제목·항목·순서·표를 유지해 모든 항목을 충분히 작성한다. 서식을 읽을 수 없으면 읽을 수 있는 PDF나 항목 순서만 요청한다. '+details[d.title].body+' 확인되지 않은 정보는 [확인 필요]로 표시하고, 실명·연락처 등 개인정보 대신 집계나 비식별 정보를 쓴다.',
-    '파일 전달: 채팅 글로만 끝내지 않고 다운로드할 수 있는 문서 파일로 먼저 제공한다. 원래 편집 형식 또는 HWPX가 가능하면 우선하고, 불가능하면 실제 DOCX 파일을 제공하며 차이는 한 줄로 밝힌다. 만들지 않은 파일을 만들었다고 말하지 않는다.',
-    '파일 전달 후: “평가자 관점에서 이 '+d.title+'를 한 번 더 검토할까요?”라고 묻고 기다린다. 동의하면 '+details[d.title].review+'를 원자료와 대조한다. 중요한 보완점과 구체적인 수정 문구를 제시한다. 사용자가 반영을 원할 때만 원본을 남기고 보완본 파일로 제공한다.',
+    '승인 후: 올해 서식의 제목·항목·순서·표를 유지해 모든 항목을 충분히 작성한다. 서식을 읽을 수 없으면 읽을 수 있는 PDF나 항목 순서만 요청한다. '+details[d.title].body+' 확인되지 않은 정보는 [확인 필요]로 표시하고, 실명·연락처 등 개인정보 대신 집계나 비식별 정보를 쓴다. 답변에도 항목마다 [서식의 항목 이름]을 한 줄로 쓰고 그 아래에 내용을 쓴다. 표는 한 줄에 한 행씩 칸을 | 로 나눈다.',
+    '파일 전달: 채팅 글로만 끝내지 않고 다운로드할 수 있는 문서 파일로 먼저 제공한다. 첨부한 빈 서식 파일의 칸 안에 내용을 채운 파일로 준다. 서식을 새 모양으로 다시 만들지 않는다. 원래 편집 형식 또는 HWPX가 가능하면 우선하고, 불가능하면 실제 DOCX 파일을 제공하며 차이는 한 줄로 밝힌다. 만들지 않은 파일을 만들었다고 말하지 않는다.',
+    '파일 전달 후: “평가자 관점에서 이 '+d.title+'를 한 번 더 검토할까요?”라고 묻고 기다린다. 동의하면 '+details[d.title].review+'을 원자료와 대조한다. 중요한 보완점과 구체적인 수정 문구를 제시한다. 사용자가 반영을 원할 때만 원본을 남기고 보완본 파일로 제공한다.',
   ].join('\n\n');
   const planHow = '작성 전: 올해 빈 서식의 실제 대항목과 순서를 그대로 짚고, 각 항목에 올해 지침과 전년도 계획의 무엇을 반영할지 한 줄씩 안내한다. 서식에 없는 항목은 추가하지 않는다. 빠졌거나 충돌하는 핵심 정보가 있으면 이미 받은 것은 제외하고 이 답변에서 최대 3개를 한 번에 묻는다. 그다음 “이 방향으로 올해 서식에 맞춰 작성할까요?”라고 묻고 승인을 기다린다. 긴 비교표나 별도 브리핑은 쓰지 않는다.';
-  const planDraft = '작성 승인 후: 올해 빈 서식의 제목·항목·순서·표 구조를 그대로 따라 전체를 충분히 작성한다. 줄이는 것은 첨부 목록과 질문뿐이며, 서식의 항목이나 본문 분량을 임의로 줄이지 않는다. 올해 지침을 우선하고, 전년도 사업계획서 중 이어갈 내용을 올해 사업에 맞게 반영한다. 목적·목표·세부활동·일정·예산·평가 등 실제 서식에 있는 항목은 빠짐없이 작성한다. 답변 없이 진행하라고 하면 불명확한 수치·근거는 [확인 필요]로 표시한다. 근거 있는 제안도 [제안값]으로 구분하고 확정 사실처럼 쓰지 않는다. 양식이 읽히지 않으면 읽을 수 있는 PDF나 항목 순서만 요청한다.';
-  const planFile = '파일 전달: 작성한 사업계획서는 채팅 본문으로 끝내지 말고 다운로드 가능한 파일로 먼저 제공한다. 첨부된 올해 양식의 항목·순서·표를 최대한 유지하며, 사용 가능한 환경에서는 원래 형식 또는 HWPX를 우선한다. 해당 형식을 생성 또는 확인할 수 없으면 DOCX로 실제 파일을 제공하고 차이를 한 줄로 알린다. 파일 생성이 안 된 경우에는 성공한 것처럼 말하지 않는다.';
+  const planDraft = '작성 승인 후: 올해 빈 서식의 제목·항목·순서·표 구조를 그대로 따라 전체를 충분히 작성한다. 줄이는 것은 첨부 목록과 질문뿐이며, 서식의 항목이나 본문 분량을 임의로 줄이지 않는다. 올해 지침을 우선하고, 전년도 사업계획서 중 이어갈 내용을 올해 사업에 맞게 반영한다. 목적·목표·세부활동·일정·예산·평가 등 실제 서식에 있는 항목은 빠짐없이 작성한다. 답변 없이 진행하라고 하면 불명확한 수치·근거는 [확인 필요]로 표시한다. 근거 있는 제안도 [제안값]으로 구분하고 확정 사실처럼 쓰지 않는다. 양식이 읽히지 않으면 읽을 수 있는 PDF나 항목 순서만 요청한다. 답변에도 항목마다 [서식의 항목 이름]을 한 줄로 쓰고 그 아래에 내용을 쓴다. 표는 한 줄에 한 행씩 칸을 | 로 나눈다.';
+  const planFile = '파일 전달: 작성한 사업계획서는 채팅 본문으로 끝내지 말고 다운로드 가능한 파일로 먼저 제공한다. 첨부한 빈 서식 파일의 칸 안에 내용을 채운 파일로 준다. 서식을 새 모양으로 다시 만들지 않는다. 첨부된 올해 양식의 항목·순서·표를 최대한 유지하며, 사용 가능한 환경에서는 원래 형식 또는 HWPX를 우선한다. 해당 형식을 생성 또는 확인할 수 없으면 DOCX로 실제 파일을 제공하고 차이를 한 줄로 알린다. 파일 생성이 안 된 경우에는 성공한 것처럼 말하지 않는다.';
   const planReview = '파일 전달 후: “평가자 관점에서 사업계획서를 한 번 더 검토할까요?”라고 한 번 묻고 기다린다. 동의하면 올해 지침 충족, 항목 누락, 근거, 목표·활동 연결, 예산 산출, 평가지표를 확인한다. 중요한 보완점과 구체적인 수정 문구만 짧게 제시한다. 원본 파일은 그대로 두고, 사용자가 반영을 원하면 보완본 파일을 따로 제공한다.';
   const planIns = scope => ['너는 자원봉사센터의 사업계획서 작성 전문가다. '+scope+' 사업계획서를 작성한다.', '필수 첨부자료 3가지: 올해 사업계획서 빈 서식, 올해 해당 사업 안내 지침, 전년도 사업계획서. 올해 서식은 구조, 올해 지침은 작성 기준, 전년도 사업계획서는 참고 자료로 사용한다. 이미 올린 자료는 다시 요청하지 않는다.',planHow,planDraft,planFile,planReview].join('\n\n');
   const planFirst = (scope,checked) => ['너는 자원봉사센터의 사업계획서 작성 전문가야. '+scope+' 사업계획서를 작성할 거야.',...(checked.length?['첨부한 자료: '+checked.join(', ')+'.']:[]),'올해 빈 서식의 항목과 순서를 확인해 각 항목에 올해 지침과 전년도 계획을 어떻게 반영할지 한 줄씩 알려줘. 꼭 필요한 질문만 한 번에 묻고, 작성해도 되는지 물은 뒤 멈춰줘.','내가 승인하면 올해 서식의 모든 항목을 충분히 작성하고, 다운로드 가능한 파일로 먼저 줘. 파일을 준 뒤 평가자 관점에서 한 번 더 검토할지 물어봐. 내가 동의하면 보완할 점과 수정 문구를 알려줘.'].join('\n');
@@ -232,13 +232,29 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
   DW.forEach(d=>{if(docs[d.id])d.src=sources(docs[d.id]).map(x=>[x,'','꼭']);});
   dwInstr=function(d){const t=docs[d?.id];if(!t)return oldInstr.apply(this,arguments);DWTXT.ins=d.id==='plan'?planIns(scope()):ins(t,scope());return section(DWTXT.ins);};
   dwFirst=function(d){const t=docs[d?.id];if(!t)return oldFirst.apply(this,arguments);const checked=sources(t).filter((s,i)=>DWCHK[key(d,i)]);DWTXT.first=d.id==='plan'?planFirst(scope(),checked):first(t,scope(),checked);return section(DWTXT.first);};
+  /* 실습 자료: 서류마다 그 서류의 원본 서식 하나, 지침, 지난 문서 */
+  const FD='../files/프로젝트/',PF={
+    plan:{k:0,no:12,fm:'자원봉사프로그램 실행계획서',req:[[['워드','사업계획서_빈서식.docx'],['한글','사업계획서_빈서식.hwp']],[['워드','2027년_사업운영지침(가상).docx']],[['워드','2026년_사업계획서(가상).docx']]],more:[['지난해 결과보고서','2026년_사업결과보고서(가상).docx']],ex:'사업계획서_완성예시(가상)'},
+    result:{k:1,no:13,fm:'자원봉사활동 결과보고서',req:[[['워드','결과보고서_빈서식.docx'],['한글','결과보고서_빈서식.hwpx']],[['워드','2026년_사업운영지침(가상).docx']],[['워드','2025년_사업결과보고서(가상).docx']]],more:[['올해 활동 실적','2026년_활동실적자료(가상).docx'],['올해 사업계획서','2026년_사업계획서(가상).docx']],ex:'결과보고서_완성예시(가상)'}};
+  const dl=(t,n)=>'<a class="pfb" href="'+encodeURI(FD+n)+'" download="'+esc(n)+'">'+t+'</a>';
+  let pv='f',px='';
+  const fill=(d,p)=>'<p class="s">운영지침 업무 제'+p.no+'호 「'+p.fm+'」 원본이에요. 프로젝트에서 나온 글을 붙이면 이 칸에 채워져요.</p><textarea id="pfx" aria-label="프로젝트에서 나온 글" placeholder="프로젝트에서 나온 글을 모두 복사해 붙여 넣으세요">'+esc(px)+'</textarea><div class="pft"><button type="button" class="pfg" data-pf="go">서식에 채우기</button><button type="button" data-pf="f" class="'+(pv==='f'?'on':'')+'">빈 서식</button><button type="button" data-pf="r" class="'+(pv==='r'?'on':'')+'">채워진 예시</button></div><div class="pfp">'+((window.GJFV||{})[d.id]||{})[pv]+'</div><p class="pfe">채워진 예시 받기 '+dl('워드',p.ex+'.docx')+dl('한글',p.ex+'.hwpx')+'</p>';
+  document.addEventListener('input',e=>{if(e.target.id==='pfx')px=e.target.value});
+  document.addEventListener('click',async e=>{const b=e.target.closest('[data-pf]'),p=PF[DWT];if(!b||!p)return;const a=b.dataset.pf;
+    if(a==='f'||a==='r'){pv=a;document.querySelector('.pfp').innerHTML=GJFV[DWT][a];document.querySelectorAll('[data-pf="f"],[data-pf="r"]').forEach(x=>x.classList.toggle('on',x===b));return}
+    if(a==='go'){if(!px.trim()){document.getElementById('pfx').focus();b.textContent='글을 먼저 붙여 넣으세요';setTimeout(()=>b.textContent='서식에 채우기',1800);return}let S={};try{S=JSON.parse(localStorage.getItem('gj2')||'{}')}catch(x){}S.kt=p.k;S.kv='r';S.kx=Object.assign({},S.kx,{[p.k]:px});localStorage.setItem('gj2',JSON.stringify(S));location.href='../#docf';return}
+    if(a==='zip'){const t=b.textContent;b.textContent='받는 중이에요';try{if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/js/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+      const z=new JSZip(),N=[...p.req.map(r=>r[0][1]),...p.more.map(m=>m[1])];await Promise.all([...N.map(n=>['프로젝트에 넣을 파일/',n]),['한글 서식/',p.req[0][1][1]]].map(async([dir,n])=>{const r=await fetch(encodeURI(FD+n));if(!r.ok)throw 0;z.file(dir+n,await r.blob())}));
+      const T=document.createElement('a');T.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));T.download=docs[DWT].title+'_프로젝트_실습파일.zip';T.click();b.textContent='받았어요';}catch(x){b.textContent='받지 못했어요. 다시 눌러 주세요'}setTimeout(()=>b.textContent=t,2500)}
+  });
+  document.head.insertAdjacentHTML('beforeend','<style>.pfr{display:flex;align-items:center;gap:6px;border:1px solid #dfe3e7;border-left:5px solid #237A4B;border-radius:8px;padding:6px 10px;margin-top:6px}.pfr label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15.5px}.pfr b{color:#172b49}.pfb,.pft button,.pfz{display:inline-flex;align-items:center;justify-content:center;border:1px solid #7FC29B!important;background:#fff!important;color:#1D663E!important;border-radius:8px;min-height:36px;padding:4px 12px;font-size:15px;font-weight:700;text-decoration:none;margin-left:4px}.pfz,.pft .pfg{background:#237A4B!important;color:#fff!important;margin:10px 0 4px}.pft{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pft button{margin:0}.pft .pfg{margin:6px 0}.pft .on{background:#EAF6EF!important;border-width:2px!important}.pfl{font-weight:700;margin:12px 0 0;font-size:15.5px}#pfx{width:100%;box-sizing:border-box;min-height:84px;border:1px solid #c9d6cd;border-radius:9px;padding:9px;font:inherit;font-size:15px;resize:vertical}#pfx{min-height:110px}@media(max-width:640px){#dw-body .pfp{padding:10px 8px;font-size:12.5px}#dw-body .pfp th{padding:4px 2px}}.pfp{border:1px solid #cfe3d6;border-radius:8px;background:#fff;padding:18px 20px;margin-top:6px;max-height:640px;overflow:auto;font-size:14.5px;color:#222}.pfp .d-title{display:block;text-align:center;font-size:1.35em;font-weight:900;margin:0 0 .6em;letter-spacing:2px}.pfp table{width:100%;border-collapse:collapse;margin:.4em 0}.pfp th,.pfp td{border:1px solid #666;padding:5px 7px;vertical-align:top;text-align:left;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.pfp th{text-align:center;vertical-align:middle;font-weight:700}.pfp .v{display:block;min-height:1.4em;white-space:pre-wrap}.pfp .d-p{margin:.3em 0;white-space:pre-wrap}.pfe{margin-top:8px;font-size:15px}</style>');
   dwDrawer=function(d){
-    const t=docs[d?.id];if(!t)return oldDrawer.apply(this,arguments);
+    const t=docs[d?.id];if(!t)return oldDrawer.apply(this,arguments);const p=PF[d.id];
     DWTXT.proj=t.title+' 프로젝트';
-    return step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(DWTXT.proj)+'</b>')+'</div>'+nav,cpBtn('proj','이름 복사'))+
+    return step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(DWTXT.proj)+'</b>')+'</div>'+(p?nav.replace('필수 자료 3개 올리기','첨부자료 모두 올리기'):nav),cpBtn('proj','이름 복사'))+
       step(2,'프로젝트 지침',dwInstr(d),cpBtn('ins','지침 복사'))+
-      step(3,'필수 첨부자료 3가지','<table class="src compact-doc-sources">'+sources(t).map((s,i)=>'<tr><td><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"> <b>'+esc(s)+'</b></label></td></tr>').join('')+'</table><p class="s">이름과 연락처 등 개인정보는 빼고 첨부하세요.</p>')+
-      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+'항목별 작성 방향·필요한 질문 한 번 → 승인 → 서식에 맞춘 파일 제공 → 재검토 여부 확인'+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>');
+      step(3,'필수 첨부자료 3가지',p?sources(t).map((s,i)=>'<div class="pfr"><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"><b>'+esc(s)+'</b></label>'+p.req[i].map(x=>dl(x[0],x[1])).join('')+'</div>').join('')+'<p class="pfl">같이 넣으면 좋은 자료</p>'+p.more.map(m=>'<div class="pfr"><label><b>'+m[0]+'</b></label>'+dl('워드',m[1])+'</div>').join('')+'<button type="button" class="pfz" data-pf="zip">실습 파일 '+(3+p.more.length)+'개 한 번에 받기</button><p class="s">실습용 가상 자료예요. 우리 센터 파일로 할 때는 개인정보를 빼고 첨부하세요.</p>':'<table class="src compact-doc-sources">'+sources(t).map((s,i)=>'<tr><td><label><input type="checkbox" data-chk="'+key(d,i)+'"'+(DWCHK[key(d,i)]?' checked':'')+' aria-label="'+esc(s)+'"> <b>'+esc(s)+'</b></label></td></tr>').join('')+'</table><p class="s">이름과 연락처 등 개인정보는 빼고 첨부하세요.</p>')+
+      step(4,'첫 대화',dwFirst(d)+'<div class="apply">'+'항목별 작성 방향·필요한 질문 한 번 → 승인 → 서식에 맞춘 파일 제공 → 재검토 여부 확인'+'</div>',cpBtn('first','프롬프트 복사')+'<button type="button" class="btn mini" data-open="gpt">ChatGPT 열기</button>')+(p?step(5,'원본 서식에 채우기',fill(d,p)):'');
   };
   if(['plan','result','perf'].includes(DWT))dwRender();
 })();
@@ -343,7 +359,7 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
     const chips=(name,list,on)=>'<div class="gj-chips" data-pick="'+name+'">'+list.map(x=>'<button type="button" aria-pressed="'+(x===on)+'" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>';
     const nav='<ol class="project-entry-path"><li><b>ChatGPT → 프로젝트 → 새 프로젝트</b></li><li><b>이름 붙여넣기 → 만들기</b></li><li><b>프로젝트 설정 → 지침 붙여넣기 → 저장</b></li><li><b>파일 추가 → 새 대화 → 첫 대화 붙여넣기</b></li></ol>';
     body.innerHTML='<div class="gh-l"><div class="gj-pick"><b>사업</b>'+chips('biz',BIZ,s.biz)+'<b>'+d.kindLabel+'</b>'+chips('kind',Object.keys(d.kinds),s.kind)+'</div>'+
-      step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(d.name)+'</b>')+'</div>'+nav,cpBtn('proj','이름 복사'))+
+      step(1,'프로젝트 만들기','<div class="ins">'+row('프로젝트 이름: <b>'+esc(d.name)+'</b>')+'</div>'+(p?nav.replace('필수 자료 3개 올리기','첨부자료 모두 올리기'):nav),cpBtn('proj','이름 복사'))+
       step(3,'첨부자료와 메모','<table class="src">'+d.src.map(x=>'<tr><td><b>'+esc(x[0])+'</b><br><span>'+esc(x[1])+'</span></td></tr>').join('')+'</table>'+
         '<a class="gj-form" id="gj-form" download href="../'+formOf(k)+'">실습용 빈 서식 받기 (워드)</a>'+
         '<p class="dw-no">이름·전화번호·1365 아이디는 빼고 넣으세요.</p><label for="gj-memo"><b>'+d.memoLabel+'</b></label><textarea id="gj-memo" rows="5" placeholder="메모를 그대로 적거나 붙여넣으세요.">'+esc(s.memo)+'</textarea><p class="s">적은 내용이 첫 대화에 바로 들어가요. 새로고침하면 사라집니다.</p><button type="button" class="btn mini" id="gj-sample">가상 메모 예시 넣기</button>')+

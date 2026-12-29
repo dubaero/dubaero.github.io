@@ -76,7 +76,7 @@ const N=[
 당첨자 발표: 2026. 10. 16.(금)
 선물: 추첨으로 네이버페이 포인트 상품권`,
  a:'공책 위에 붙인 스크랩북. 가운데 커다란 말풍선 안에 햇살, 커피, 강아지, 음악 같은 작은 행복들이 스티커처럼 모여 있고 여러 손이 새 스티커를 붙인다',y:'색연필로 쓴 듯 귀여운 손글씨',c:'흰 모눈종이에 파랑과 노랑, 분홍 스티커'},
-{id:110,n:'유공자 표창 추천',d:'센터 한글 서식 있음',k:'금정구 표창 추천서',o:{u:'forms/cite2026.hwp',n:'2026 금정구 자원봉사 유공자 표창 추천 서식.hwp'},t:`자원봉사 유공자를 추천해 주세요
+{id:110,n:'유공자 표창 추천',d:'센터 한글 서식 있음',o:{u:'forms/cite2026.hwp',n:'2026 금정구 자원봉사 유공자 표창 추천 서식.hwp'},t:`자원봉사 유공자를 추천해 주세요
 2026 금정구 자원봉사자 만남의 날 표창
 추천 기한: 2026. 9. 28.(월) 16:00까지
 추천 대상: 1365 금정구 소속, 공적 기간 3년 이상인 자원봉사자와 단체
@@ -228,7 +228,7 @@ const help={'레시피':()=>'너는 자원봉사 공모전 글쓰기를 돕는 �
 '영상':()=>'너는 짧은 영상 기획자야. 자원봉사를 알리는 1분 이내 세로 영상의 장면표를 만들어 줘.\n\n[조건]\n- 직접 한 자원봉사 활동이 꼭 나와야 함\n- 길이 30초~1분 30초, 한글 자막\n- 장면 번호, 시간, 화면, 자막, 촬영 방법을 표로\n- 첫 3초에 눈길을 끄는 장면\n- 필수 해시태그: #세자해 #세계자원봉사자의해 #K자원봉사\n\n[내 활동 · 가상 예시]\n버려진 우산을 고쳐 시장 앞에 두고 이웃과 함께 쓰는 활동'};
 window.psHelp=()=>openAI('gpt',help[N[s().i].w]());
 window.psForm=()=>openAI('gpt','너는 자원봉사센터 행사 담당자야. 아래 안내로 네이버 폼 신청서 문항을 만들어 줘.\n\n[규칙]\n- 문항 이름, 답하는 방식(짧은 글, 하나 고르기, 여러 개 고르기), 꼭 답해야 하는지를 표로 정리해\n- 꼭 필요한 개인정보만 받아. 주민등록번호는 묻지 마\n- 맨 앞에 안내글, 맨 뒤에 개인정보 수집·이용 동의 문항(항목, 목적, 보관 기간, 거부할 권리)을 넣어. 보관 기간은 [확인 필요]로 둬\n- 신청이 끝난 뒤 보일 인사말도 써 줘\n- 안내에 없는 내용은 지어내지 마\n\n[안내]\n'+txt());
-window.psOr=()=>ktFile(N[s().i].o);window.psKit=()=>{S.kp=GJK.findIndex(k=>k.n===N[s().i].k);S.kv='f';save();go('kit')};
+window.psOr=()=>ktFile(N[s().i].o);window.psKit=()=>{S.kp=GJK.findIndex(k=>k.n===N[s().i].k);S.kv='g';save();go('kit')};
 window.psS=(k,v)=>{s()[k]=v;save();gjKeep()};let tm;window.psT=v=>{s().t[key()]=v;save();clearTimeout(tm);tm=setTimeout(()=>RIGHT(),300)};window.psR=()=>{delete s().t[key()];save();gjKeep()};
 window.psGo=m=>{s().m=m;save();go('poster')};
 function left(){const x=s(),card=(k,L,cur)=>'<div class="gjg">'+L.map((q,i)=>'<button type="button" class="gja'+(i===cur?' on':'')+'" aria-pressed="'+(i===cur)+'" onclick="psS(\''+k+'\','+i+')"><b>'+q[0]+'</b><span>'+q[1]+'</span></button>').join('')+'</div>',chip=(k,L,cur)=>'<div class="gjb">'+L.map((q,i)=>'<button type="button" class="'+(i===cur?'on':'')+'" aria-pressed="'+(i===cur)+'" onclick="psS(\''+k+'\','+i+')">'+q[0]+'</button>').join('')+'</div>',gl=t=>'<div class="gl">'+t+'</div>',link=(t,id)=>'<a href="'+U+t+'&wr_id='+id+'" target="_blank" rel="noopener">'+(t==='gallery'?'갤러리에서 사진 받기':'센터 원본 보기')+'</a>';
