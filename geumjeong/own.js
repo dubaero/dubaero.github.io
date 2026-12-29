@@ -49,16 +49,23 @@ function find(items){const F=[],names={},add=(n,o)=>{n=tidy(n).slice(0,40);if(!n
     if(!l){const a=C.find(y=>!blank(y)&&y.c===c.c&&y.cs===c.cs&&y.r+y.rs===c.r&&!used.has(y));l=a}
     if(!l||l.text.length>60||/•/.test(l.text)||SK.test(tidy(l.text)))return;used.add(c);const g=C.find(y=>y!==l&&y.rs>1&&y.c+y.cs===l.c&&y.r<=l.r&&y.r+y.rs>l.r&&!blank(y)&&y.text.length<=12);add((g?tidy(g.text)+' ':'')+tidy(l.text),{cell:c})})}
   last=''});return F}
-async function open(file){const ext=file.name.split('.').pop().toLowerCase(),buf=await file.arrayBuffer(),o={name:file.name,ext};
+/* 실제 공모 서식처럼 자리를 아는 파일: [이름, 항목 칸 찾기, 자리(r 오른쪽·b 아래·s 그 칸·g 아래 표), 몇 번째·표 머리글] */
+function pick(items,M){const sq=t=>t.replace(/\s/g,'');let id=0;items.forEach(it=>{if(it.t==='p')return;it.cells.forEach(c=>c.id=id++)});
+ return M.map(([n,re,d,x])=>{for(const it of items){if(it.t!=='tbl')continue;const H=it.cells.filter(c=>re.test(sq(c.text)));if(!H.length)continue;const l=H[d==='s'?x||0:0];if(!l)continue;if(d==='s')return {n,cell:l};
+  if(d==='g'){const cs=it.cells,at=r=>cs.filter(c=>c.r===r).sort((a,b)=>a.c-b.c),rows=[],w=at(l.r).length;for(let r=l.r+1;at(r).length===w;r++)rows.push(at(r));return {n,cols:x,rows,tbl:it,lock:true,force:true}}
+  const c=cs(it,l,d);if(c)return {n,cell:c}}return null}).filter(Boolean)}
+const cs=(it,l,d)=>it.cells.find(c=>d==='r'?c.r===l.r&&c.c===l.c+l.cs:c.c===l.c&&c.r===l.r+l.rs);
+const look=(items,M)=>M?pick(items,M):find(items);
+async function open(file,map){const ext=file.name.split('.').pop().toLowerCase(),buf=await file.arrayBuffer(),o={name:file.name,ext,map};
  if(ext==='hwp')o.items=await readHwp(buf);
  else if(ext==='hwpx'||ext==='docx'){let z;try{z=await JSZip.loadAsync(buf)}catch(e){throw Error('type')}const P=ext==='docx'?['word/document.xml']:Object.keys(z.files).filter(n=>/^Contents\/section\d+\.xml$/i.test(n)).sort((a,b)=>parseInt(a.match(/\d+/))-parseInt(b.match(/\d+/)));if(!P.length||!z.file(P[0]))throw Error(z.file('META-INF/manifest.xml')?'lock':'type');
   o.buf=buf;o.paths=P;const D=await load(z,P);o.items=readX(D,ext)}else throw Error('type');
- o.fields=find(o.items);const t=o.items.find(i=>i.t==='p'&&i.text&&i.text.length<=40&&!/[:：]\s*$/.test(i.text));const one=o.items.find(i=>i.cells&&i.cells.filter(c=>c.text).length===1);o.title=tidy((t&&t.text)||(one&&one.cells.find(c=>c.text).text)||'')||file.name.replace(/\.\w+$/,'');o.ed={};return o}
+ o.fields=look(o.items,map);const t=o.items.find(i=>i.t==='p'&&i.text&&i.text.length<=40&&!/[:：]\s*$/.test(i.text));const one=o.items.find(i=>i.cells&&i.cells.filter(c=>c.text).length===1);o.title=tidy((t&&t.text)||(one&&one.cells.find(c=>c.text).text)||'')||file.name.replace(/\.\w+$/,'');o.ed={};return o}
 const load=async(z,P)=>{const D=[];for(const p of P){const d=new DOMParser().parseFromString(await z.file(p).async('string'),'text/xml');if(d.getElementsByTagName('parsererror').length)throw Error('type');D.push(d)}return D};
 /* 항목 값 → 칸 번호별 글. 줄이 모자라면 more에 남긴다 */
 function place(o,r,cut){const V={},more=[];o.fields.forEach((f,i)=>{const v=r[f.n];if(!v)return;if(!f.cols){V[(f.cell||f.p).id]=v.join('\n');return}
   let L=v.filter(l=>!/^[\s|:\-–]+$/.test(l)).map(l=>cut(l,f.cols.length)).filter(x=>x.join('').replace(/\s/g,'')!==f.cols.join('').replace(/\s/g,''));
-  const pre=f.rows.some(x=>x.some(c=>!blank(c))),done=new Set();f.rows.forEach((row,ri)=>{let x=L[ri];if(pre){const c0=row.find(c=>!blank(c)),nm=c0&&c0.text.replace(/\s/g,''),k=c0?row.indexOf(c0):0;x=nm?(L.find(y=>y[k].replace(/\s/g,'')===nm)||(L.some(y=>f.rows.some(w=>w[k]&&!blank(w[k])&&w[k].text.replace(/\s/g,'')===y[k].replace(/\s/g,'')))?null:L[ri])):L[ri]}if(x)done.add(x);if(x)row.forEach((c,ci)=>{if(blank(c))V[c.id]=x[ci]})});
+  const pre=!f.force&&f.rows.some(x=>x.some(c=>!blank(c))),done=new Set();f.rows.forEach((row,ri)=>{let x=L[ri];if(pre){const c0=row.find(c=>!blank(c)),nm=c0&&c0.text.replace(/\s/g,''),k=c0?row.indexOf(c0):0;x=nm?(L.find(y=>y[k].replace(/\s/g,'')===nm)||(L.some(y=>f.rows.some(w=>w[k]&&!blank(w[k])&&w[k].text.replace(/\s/g,'')===y[k].replace(/\s/g,'')))?null:L[ri])):L[ri]}if(x)done.add(x);if(x||f.force)row.forEach((c,ci)=>{if(f.force||blank(c))V[c.id]=x?x[ci]:''})});
   const rest=L.filter(x=>!done.has(x));if(rest.length)more.push([i,rest])});
  return {V:Object.assign(V,o.ed),more}}
 function put(p0,lines,ext,cell){const d=p0.ownerDocument,ns=p0.namespaceURI,px=p0.prefix?p0.prefix+':':'',mk=(n)=>d.createElementNS(ns,px+n);
@@ -67,7 +74,7 @@ function put(p0,lines,ext,cell){const d=p0.ownerDocument,ns=p0.namespaceURI,px=p
   const e=mk('t');if(wn)e.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');e.textContent=t;r.append(e);p.append(r);return p});
  const box=p0.parentNode;if(cell)kids(box,'p').filter(p=>p!==p0).forEach(p=>p.remove());made.forEach(p=>box.insertBefore(p,p0));p0.remove()}
 /* 원래 파일에 값 넣기 */
-async function fill(o,r,cut){const z=await JSZip.loadAsync(o.buf),D=await load(z,o.paths),items=readX(D,o.ext),F=find(items),{V,more}=place(o,r,cut),by={};items.forEach(i=>{if(i.t==='p'){if(i.id!==undefined)by[i.id]=i}else i.cells.forEach(c=>by[c.id]=c)});
+async function fill(o,r,cut){const z=await JSZip.loadAsync(o.buf),D=await load(z,o.paths),items=readX(D,o.ext),F=look(items,o.map),{V,more}=place(o,r,cut),by={};items.forEach(i=>{if(i.t==='p'){if(i.id!==undefined)by[i.id]=i}else i.cells.forEach(c=>by[c.id]=c)});
  const setC=(c,t)=>{const ps=all(c.el,'p').filter(p=>up(p,'tc')===c.el);if(ps.length)put(ps[0],String(t).split('\n'),o.ext,true)};
  more.forEach(([i,L])=>{const f=F[i],lastR=f.rows[f.rows.length-1],tr=lastR[0].tr,cs=f.tbl.cells,ri=lastR[0].r,safe=!f.lock&&!cs.some(c=>c.rs>1&&c.r<=ri&&c.r+c.rs>ri)&&cs.filter(c=>c.r===ri).length===lastR.length;
   if(!safe){lastR.forEach((c,ci)=>{V[c.id]=[V[c.id]].concat(L.map(x=>x[ci])).filter(Boolean).join('\n')});return}
@@ -75,11 +82,11 @@ async function fill(o,r,cut){const z=await JSZip.loadAsync(o.buf),D=await load(z
   let at=tr;L.forEach((x,k)=>{const t=tr.cloneNode(true);at.after(t);at=t;all(t,'tc').filter(c=>up(c,'tr')===t).forEach((c,ci)=>{if(o.ext==='hwpx')kid(c,'cellAddr').setAttribute('rowAddr',ri+1+k);setC({el:c},x[ci]||'')})})});
  Object.entries(V).forEach(([k,t])=>{const e=by[k];if(!e||t===undefined)return;if(e.t==='p'){put(e.el,[e.text+' '+String(t).split('\n').join(' ')],o.ext,false)}else setC(e,t)});
  if(o.ext==='hwpx')D.forEach(d=>all(d,'linesegarray').forEach(x=>x.remove()));
- const S=new XMLSerializer();o.paths.forEach((p,i)=>{const s=S.serializeToString(D[i]);z.file(p,s.startsWith('<?xml')?s:XM+s)});if(o.ext==='hwpx'&&z.file('mimetype'))z.file('mimetype',await z.file('mimetype').async('string'),{compression:'STORE'});
+ const S=new XMLSerializer();o.paths.forEach((p,i)=>{const s=S.serializeToString(D[i]);z.file(p,s.startsWith('<?xml')?s:XM+s,{createFolders:false})});if(o.ext==='hwpx'&&z.file('mimetype'))z.file('mimetype',await z.file('mimetype').async('string'),{compression:'STORE',createFolders:false});
  return z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:MIME[o.ext]})}
 /* 화면에 원래 표 모양대로 보여 주기 */
-function html(o,r,cut){const {V,more}=place(o,r,cut),want=new Set(o.fields.flatMap(f=>f.cols?f.rows.flat().filter(blank).map(c=>c.id):[(f.cell||f.p).id]));const box=(id,t)=>'<span class="ow" contenteditable="plaintext-only" role="textbox" data-ow="'+id+'">'+esc(t||'').replace(/\n/g,'<br>')+'</span>';
+function html(o,r,cut){const {V,more}=place(o,r,cut),want=new Set(o.fields.flatMap(f=>f.cols?f.rows.flat().filter(c=>f.force||blank(c)).map(c=>c.id):[(f.cell||f.p).id]));const box=(id,t)=>'<span class="ow" contenteditable="plaintext-only" role="textbox" data-ow="'+id+'">'+esc(t||'').replace(/\n/g,'<br>')+'</span>';
  return o.items.map(it=>{if(it.t==='p')return it.text?'<p class="d-p">'+esc(it.text)+(it.id!==undefined&&want.has(it.id)?' '+box(it.id,V[it.id]):'')+'</p>':'';
   const R={};it.cells.forEach(c=>(R[c.r]=R[c.r]||[]).push(c));const ex=more.filter(([i])=>o.fields[i].tbl===it);
-  return '<table class="d-table owt">'+Object.keys(R).map(Number).sort((a,b)=>a-b).map(k=>'<tr>'+R[k].sort((a,b)=>a.c-b.c).map(c=>'<td'+(c.cs>1?' colspan="'+c.cs+'"':'')+(c.rs>1?' rowspan="'+c.rs+'"':'')+(want.has(c.id)?' class="owv"':'')+'>'+(want.has(c.id)?box(c.id,V[c.id]):esc(c.text).replace(/\n/g,'<br>'))+'</td>').join('')+'</tr>'+ex.filter(([i])=>o.fields[i].rows[o.fields[i].rows.length-1][0].r===k).map(([,L])=>L.map(x=>'<tr>'+x.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')).join('')).join('')+'</table>'}).join('')}
+  return '<table class="d-table owt">'+Object.keys(R).map(Number).sort((a,b)=>a-b).map(k=>'<tr>'+R[k].sort((a,b)=>a.c-b.c).map(c=>'<td'+(c.cs>1?' colspan="'+c.cs+'"':'')+(c.rs>1?' rowspan="'+c.rs+'"':'')+(want.has(c.id)?' class="owv"':'')+'>'+(want.has(c.id)?box(c.id,V[c.id]===undefined&&o.map?c.text:V[c.id]):esc(c.text).replace(/\n/g,'<br>'))+'</td>').join('')+'</tr>'+ex.filter(([i])=>o.fields[i].rows[o.fields[i].rows.length-1][0].r===k).map(([,L])=>L.map(x=>'<tr>'+x.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')).join('')).join('')+'</table>'}).join('')}
 return {open,fill,html}})();
