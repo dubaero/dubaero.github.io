@@ -92,7 +92,7 @@ const guideP=k=>k.gd?k.gd(k):'너는 '+ORG+'의 '+k.n+' 담당자이고, 공모�
 const judge=k=>k.jd?k.jd(k):'너는 "'+k.host+'" 심사위원이야. 방금 쓴 '+k.form.t+'를 아래 기준으로 '+(k.noscore?'살펴봐':'채점해')+' 줘.\n\n[심사 기준]\n'+k.crit.map(c=>'- '+c[0]+(k.noscore?'':' ('+c[1]+'점)')+': '+c[2]).join('\n')+'\n\n[보여 줄 것]\n1. 기준마다 '+(k.noscore?'잘된 점과 모자란 점':'점수와 그렇게 준 까닭')+'을 표로 정리\n2. 가장 약한 곳 3가지와 바로 바꿔 넣을 문장\n3. 자료에 근거가 없는 문장과 숫자 찾기\n4. 고친 내용을 넣은 완성본을 [항목 이름]별로 다시 보여 주기\n\n자료에 없는 숫자나 이야기는 만들지 마.'+(k.noscore?'\n이 기준은 연습용으로 정리한 점검표야. 공고에 심사 기준이 있으면 그 기준을 먼저 따라 줘.':'');
 const pname=k=>ORG+' '+k.n;
 const files=k=>[[(k.own?'읽은 항목_':k.pj?'빈 서식(AI에 넣는 파일)_':'빈 서식_')+k.form.t,()=>blank(k)]].concat(k.src.map((s,i)=>[(s[3]?'공고내용':'가상자료')+(i+1)+'_'+s[0],()=>srcB(s)]));
-window.ktK=i=>{S[PJ()?'kp':'kt']=i;S.kv='f';keep()};window.ktV=v=>{S.kv=v;save();RIGHT()};
+window.ktK=i=>{S[PJ()?'kp':'kt']=i;S.kv=PJ()?'g':'f';keep()};window.ktV=v=>{S.kv=v;save();RIGHT()};
 window.ktGet=(i,h)=>{if(h&&!i&&kt().file&&!kt().own)return ktFile(kt().file);const q=i&&kt().src[i-1];if(h&&q&&q[4])return ktFile(q[4]);const f=files(kt())[i],n=DOCN;DOCN=f[0];saveFile(fn(f[0])+(h?'.hwpx':'.docx'),(h?hwpx:docx)(f[1]()),null);DOCN=n};
 window.ktOrig=(k,i)=>ktFile(i<0?k.file:k.docs[i]);window.ktFile=async f=>{try{const r=await fetch(f.u);if(!r.ok)throw 0;saveFile(f.n,await r.blob(),null)}catch(e){toast('파일을 받지 못했어요. 잠시 뒤 다시 눌러 주세요')}};window.ktOr=i=>ktOrig(KT[ki()],i);
 async function zip(L,n){const z=new JSZip(),o=DOCN;for(const k of L)for(const f of k.file?[k.file].concat(k.docs):[]){try{const r=await fetch(f.u);if(r.ok)z.file((L.length>1?fn(k.n)+'/':'')+'실제 서식과 공고/'+f.n,await r.blob())}catch(e){}}for(const k of L){const d=L.length>1?fn(k.n)+'/':'';files(k).forEach((f,i)=>{DOCN=f[0];if(k.own&&!i)return;z.file(d+'워드/'+fn(f[0])+'.docx',docx(f[1]()));if(!(i?k.src[i-1][4]:k.file))z.file(d+'한글/'+fn(f[0])+'.hwpx',hwpx(f[1]()))});for(const s of k.src)if(s[4]){const r=await fetch(s[4].u);if(!r.ok)throw 0;z.file(d+'한글/'+s[4].n,await r.blob())}z.file(d+'프롬프트.txt','\ufeff'+(k.pj?'[프로젝트 이름]\n'+pname(k)+'\n\n[프로젝트 지침]\n'+guideP(k)+'\n\n\n[첫 대화]\n'+ask(k)+'\n\n\n['+(k.jn||'심사위원 점검')+']\n'+judge(k):ask(k)).replace(/\n/g,'\r\n'))}DOCN=o;dlSave(await z.generateAsync({type:'blob'}),n+'.zip');toast('받았어요 · 압축을 풀고 파일을 AI에 넣으세요')}
@@ -132,17 +132,19 @@ function kitRight(){const k=kt(),v=S.kv??'f',c=gjSg(sk(k));const tab=(x,t)=>'<bu
  DOCB=s?srcB(s):formB(k,v==='r'?x:'',c);DOCN=s?(s[3]?'공고내용_':'가상자료_')+s[0]:(v==='r'&&x?'':'빈 서식_')+k.form.t;
  return top+'<div class="bar gjbar"><span class="t">'+esc(s?s[0]:k.form.t)+'</span>'+(s&&s[4]?'<button type="button" class="btn p" onclick="ktGet('+(v+1)+',1)">진짜 서식 받기 (한글)</button><button type="button" class="btn" onclick="ktGet('+(v+1)+')">워드</button>':dlBtns())+'</div>'+(s?'':gjSgH(sk(k)))+(k.pj&&!s?'<p class="gjnote">'+(OR[ki()]==='w'?'실제 서식을 불러오는 중이에요.':k.wz?'센터 웹진의 장 구성 그대로예요. 표지 1장, 활동 11장, 일정 1장, 연락처 1장으로 모두 14장입니다.':'실제 서식의 칸을 그대로 읽어 온 화면이에요. 낼 때는 왼쪽 1번 「빈 서식」의 한글 원본에 옮겨 붙이세요.')+'</p>':'')+(v==='r'&&!x?'<p class="gjnote">왼쪽 '+(k.pj?4:3)+'번에 AI가 써 준 글을 붙여 넣으면 이 서식에 채워져요.</p>':'')+'<div class="out docv" style="white-space:normal"><div class="dpaper">'+blocksHTML(DOCB,true)+'</div></div>'}
 const kv=t=>()=>{S[PJ()?'kp':'kt']=ki();if(typeof S.kv==='number'&&!kt().src[S.kv]||!PJ()&&'gj'.includes(S.kv||'f'))S.kv='f';setTimeout(()=>window.ktMsg(),0);return view(t,kitLeft(),kitRight)};
-VIEWS.kit=kv('프로젝트 · 웹진, 사업계획서, 공모');VIEWS.docf=kv('보고서 서식');
+VIEWS.kit=kv('공모·웹진 실습');VIEWS.docf=kv('보고서 서식');
 {const vr=v2reset;v2reset=function(){if(VIEW==='kit'||VIEW==='docf')Object.keys(OW).forEach(k=>delete OW[k]);return vr.apply(this,arguments)}}
 RSTV.kit=1;RSTKEYS.kit=['kp','kv','kx'];RSTV.docf=1;RSTKEYS.docf=['kt','kv','kx'];
 
 /* 예전 프로젝트·도구 주소로 와도 새 화면으로 */
+/* 프로젝트는 지침·첨부자료·첫 대화·원본 서식이 있는 화면으로 연다 */
+window.pjGo=k=>{save();location.href='proj/?v=35#'+k};
 const goO=go,OLD=[["S.kt=0",'docf'],["S.kt=1",'docf'],["S.kt=2",'docf'],['','notice'],['','gong'],["",'wk']];
-go=function(v){if(v==='project'){const d=S.doc||0,o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk')return wkGo(2);save();v=o[1]}return goO(v)};
+go=function(v){if(v==='project'){const d=S.doc||0;if(d<2||d===3)return pjGo(['dw-plan','dw-result','','pr'][d]);const o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk')return wkGo(2);save();v=o[1]}return goO(v)};
 
 /* ================= 첫 화면: 모양은 그대로, 줄 순서만 정리 ================= */
-const df=(t,i)=>[t,'S.kt='+i+";S.kv='f';save();go('docf')",''],pj=n=>{const i=KT.findIndex(k=>k.pj&&k.n===n);return [n,'S.kp='+i+";S.kv='f';save();go('kit')",'프로젝트']};
-HL.splice(0,HL.length,...KT.filter(k=>k.pj).map(k=>pj(k.n)),df('사업계획서',0),df('결과보고서',1),['상담 보고서',"t16Go(4)",''],['회의록·후속 업무 정리',"wkGo(11)",''],
+const df=(t,i)=>[t,'S.kt='+i+";S.kv='f';save();go('docf')",''],pj=(n,k)=>[n,"pjGo('"+k+"')",'프로젝트'];
+HL.splice(0,HL.length,pj('사업계획서','dw-plan'),pj('결과보고서','dw-result'),pj('카드뉴스','dw-card'),pj('활동 후기·홍보 글','dw-blog'),pj('포스터·전단지','dw-flyer'),pj('이미지·홍보물','dw-all'),df('사업계획서 서식',0),df('결과보고서 서식',1),['상담 보고서',"t16Go(4)",''],['회의록·후속 업무 정리',"wkGo(11)",''],
  ['공문',"go('gong')",''],['업무일지',"wkGo(2)",''],['자원봉사 활동계획서',"S.dk=0;save();go('diary')",''],['자원봉사 활동일지',"S.dk=1;save();go('diary')",''],['담당 업무별 서식',"go('duty')",''],['업무별 서식 16가지',"go('tools')",''],
  ['홍보물·카드뉴스·영상',"go('notice')",''],['활동 후기·움짤·영상',"go('review')",''],['블로그·인스타·홈페이지 글',"S.pr=1;save();go('promo')",''],['사진·카드뉴스 생성기',"go('photo')",''],['맞춤형 프롬프트 생성',"go('gen')",'']);
 

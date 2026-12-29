@@ -1,7 +1,7 @@
 /* 2026.12.29 첫 화면 맨 위 '오늘의 실습', AI 활용법 아래 영상 앱 바로가기, 위쪽 공간과 스크롤 줄이기 */
 (function(){
 'use strict';
-const TD=[['프로젝트','웹진·사업계획서',"S.kp=GJK.findIndex(k=>k.n==='웹진 만들기');S.kv='f';save();go('kit')"],['이미지','인스타 그림 1장',"tdP(0,'f',2)"],['카드뉴스','공지로 4장',"tdP(0,'f',1)"],['홍보물','포스터 1장',"tdP(0,'f',0)"],['블로그 후기','활동 사진으로',"tdP(2,'h',0)"],['재미있는 영상','만든 그림으로',"tdP(3,'y',0)"]];
+const TD=[['프로젝트','사업계획서·결과보고서',"pjGo('dw-plan')"],['이미지','인스타 그림 1장',"tdP(0,'f',2)"],['카드뉴스','공지로 4장',"tdP(0,'f',1)"],['홍보물','포스터 1장',"tdP(0,'f',0)"],['블로그 후기','활동 사진으로',"tdP(2,'h',0)"],['재미있는 영상','만든 그림으로',"tdP(3,'y',0)"]];
 window.tdP=(m,k,v)=>{S.ps=Object.assign(S.ps||{},{m,[k]:v});save();go('poster')};
 const AV=[['플로우','그림을 넣어 영상 만들기','https://flow.google.com/','#1a73e8','플'],['뮤즈','메타 AI 비서 · 영상 부탁하기','https://muse.ai/','#6C3BD1','뮤'],['피클','피클 AI 비서에게 부탁하기','https://pickle.com/','#2E8B3D','피']];
 const out=HL.filter(h=>/^오늘의 실습|^센터 공지 홍보|^월별 웹진|^갤러리 사진|^만든 그림/.test(h[0]));out.forEach(h=>HL.splice(HL.indexOf(h),1));
@@ -39,4 +39,4 @@ new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.getElement
 lv=VIEW;render();
 })();
 
-(function(){const h=HL.find(x=>x[0].startsWith('업무별 서식 16'));if(h){h[0]='운영지침 서식 60종';h[1]="t16Go(13)";HL.splice(HL.indexOf(h)+1,0,['업무 도구 16가지',"t16Go('사업 결과보고서')",''])}if(VIEW==='home')render()})();
+(function(){const h=HL.find(x=>x[0].startsWith('업무별 서식 16'));if(h){h[0]='업무 도구 16가지';h[1]="t16Go('사업 결과보고서')"}if(VIEW==='home')render()})();
