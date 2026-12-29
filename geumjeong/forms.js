@@ -104,7 +104,6 @@ const guideP=k=>k.gd?k.gd(k):'너는 '+ORG+'의 '+k.n+' 담당자이고, 공모�
 const judge=k=>k.jd?k.jd(k):'너는 "'+k.host+'" 심사위원이야. 방금 쓴 '+k.form.t+'를 아래 기준으로 '+(k.noscore?'살펴봐':'채점해')+' 줘.\n\n[심사 기준]\n'+k.crit.map(c=>'- '+c[0]+(k.noscore?'':' ('+c[1]+'점)')+': '+c[2]).join('\n')+'\n\n[보여 줄 것]\n1. 기준마다 '+(k.noscore?'잘된 점과 모자란 점':'점수와 그렇게 준 까닭')+'을 표로 정리\n2. 가장 약한 곳 3가지와 바로 바꿔 넣을 문장\n3. 자료에 근거가 없는 문장과 숫자 찾기\n4. 고친 내용을 넣은 완성본을 [항목 이름]별로 다시 보여 주기\n\n자료에 없는 숫자나 이야기는 만들지 마.'+(k.noscore?'\n이 기준은 연습용으로 정리한 점검표야. 공고에 심사 기준이 있으면 그 기준을 먼저 따라 줘.':'');
 const GM=k=>!!(k.pj&&!k.wz&&S.gm),gen=k=>guideP(k)+'\n\n'+ask(k).replace('이 프로젝트의 지침을 지켜서 ','위의 내용을 지켜서 ');
 window.ktGm=n=>{S.gm=n;S.kv=n?'n':'g';keep()};
-const gmB=(n,l)=>'<div class="gmtop"><button type="button" onclick="ktGm('+n+')">'+l+'</button></div>';
 const pname=k=>ORG+' '+k.n;
 const files=k=>[[(k.own?'읽은 항목_':k.pj?'빈 서식(AI에 넣는 파일)_':'빈 서식_')+k.form.t,()=>blank(k)]].concat(k.src.map((s,i)=>[(s[3]===1?'운영지침':s[3]?'공고내용':'가상자료')+(i+1)+'_'+s[0],()=>srcB(s)]));
 window.ktK=i=>{S[PJ()?'kp':'kt']=i;S.kv=PJ()?GM(KT[i])?'n':'g':'f';keep()};window.ktV=v=>{S.kv=v;save();RIGHT()};
@@ -138,9 +137,10 @@ function kitLeft(){const i=ki(),k=kt(),st=(n,t,h)=>'<div class="kts"><div class=
  +st(k.pj?5:3,'이것만은 확인하기','<ul>'+k.ok.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>')+(k.pj?'':FI)
  +(k.pj?'':'<details class="kts"><summary>자주 쓰는 서류라면 ChatGPT 프로젝트로 만들어 두기</summary><ol><li>ChatGPT 왼쪽 메뉴에서 프로젝트 → 새 프로젝트</li><li>이름은 「'+k.n+'」</li><li>프로젝트 설정 → 지침에 붙여 넣기 <button type="button" onclick="ktGd()">지침 복사</button></li><li>빈 서식과 자료를 파일로 추가하고 새 대화 시작</li></ol></details><details class="kts"><summary>지침과 서식은 어디서 찾나요?</summary><ol>'+[['행정안전부 「2026 자원봉사센터 운영지침」','https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000059&nttId=122864'],['한국중앙자원봉사센터 「운영지침 업무서식」 60종','https://www.v1365.or.kr/board/policy-data/read/6430'],['한국중앙자원봉사센터 「1365 관리자 실무 가이드와 업무 서식」','https://www.v1365.or.kr/board/policy-data/read/6443'],['부산광역시자원봉사센터 자료실','https://www.busan1365.kr/bbs/board.php?bo_table=archive&wr_id=116'],['금정구자원봉사센터 자료실','https://www.gj1365.or.kr/bbs/board.php?bo_table=library']].map(x=>'<li><a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a></li>').join('')+'</ol></details>')}
 function kitRight(){const k=kt(),v=S.kv??'f',c=gjSg(sk(k));const tab=(x,t)=>'<button type="button" role="tab" aria-selected="'+(v===x)+'" class="'+(v===x?'on':'')+'" onclick="ktV('+(typeof x==='number'?x:"'"+x+"'")+')">'+esc(t)+'</button>';
- const top='<div class="ktt" role="tablist">'+tab('f',k.own?'우리 서식':k.wz?'원고 칸':k.pj?'실제 서식':'빈 서식')+k.src.map((s,i)=>tab(i,s[0])).join('')+(GM(k)?tab('n','프롬프트')+tab('j','심사위원 점검'):k.pj?tab('g','프로젝트 지침')+tab('p','첫 대화')+tab('j',k.jn||'심사위원 점검'):tab('p','프롬프트'))+tab('r','채운 서식')+'</div>';
- if(k.pj&&(v==='g'||v==='j')){DOCB=[];return top+(v==='g'&&!k.wz?gmB(1,'프로젝트 말고 일반 프롬프트로 한 번에 생성하기'):'')+outBox(v==='g'?'프로젝트 지침 칸에 붙여 넣기':'글이 나온 뒤 같은 대화에 붙여 넣기',v==='g'?guideP(k):judge(k))}
- if(v==='n'){DOCB=[];return top+gmB(0,'프로젝트 지침으로 돌아가기')+outBox('파일을 첨부하고 붙여 넣기',gen(k))}
+ const gmt=(n,x,t)=>'<button type="button" role="tab" aria-selected="'+(v===x)+'" class="'+(v===x?'on':'')+'" onclick="ktGm('+n+')">'+t+'</button>';
+ const top='<div class="ktt" role="tablist">'+tab('f',k.own?'우리 서식':k.wz?'원고 칸':k.pj?'실제 서식':'빈 서식')+k.src.map((s,i)=>tab(i,s[0])).join('')+(k.pj&&!k.wz?'<span class="ktgm">'+gmt(0,'g','프로젝트 지침')+gmt(1,'n','일반 프롬프트')+'</span>'+(GM(k)?'':tab('p','첫 대화'))+tab('j','심사위원 점검'):k.pj?tab('g','프로젝트 지침')+tab('p','첫 대화')+tab('j',k.jn||'심사위원 점검'):tab('p','프롬프트'))+tab('r','채운 서식')+'</div>';
+ if(k.pj&&(v==='g'||v==='j')){DOCB=[];return top+outBox(v==='g'?'프로젝트 지침 칸에 붙여 넣기':'글이 나온 뒤 같은 대화에 붙여 넣기',v==='g'?guideP(k):judge(k))}
+ if(v==='n'){DOCB=[];return top+outBox('파일을 첨부하고 붙여 넣기',gen(k))}
  if(v==='p'){DOCB=[];return top+outBox(k.pj?'프로젝트 안 새 대화에 붙여 넣기':k.n+' 프롬프트',ask(k))}
  const s=k.src[v],x=(S.kx||{})[ki()]||'';
  const ow=k.own||orig(k);
@@ -155,7 +155,7 @@ RSTV.kit=1;RSTKEYS.kit=['kp','kv','kx'];RSTV.docf=1;RSTKEYS.docf=['kt','kv','kx'
 
 /* 예전 프로젝트·도구 주소로 와도 새 화면으로 */
 /* 프로젝트는 지침·첨부자료·첫 대화·원본 서식이 있는 화면으로 연다 */
-window.pjGo=k=>{save();location.href='proj/?v=40#'+k};
+window.pjGo=k=>{save();location.href='proj/?v=41#'+k};
 const goO=go,OLD=[["S.kt=0",'docf'],["S.kt=1",'docf'],["S.kt=2",'docf'],['','notice'],['','gong'],["",'wk']];
 go=function(v){if(v==='project'){const d=S.doc||0;if(d<2||d===3)return pjGo(['dw-plan','dw-result','','pr'][d]);const o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk'){S.dk=1;save();return goO('diary')}save();v=o[1]}return goO(v)};
 
@@ -166,7 +166,7 @@ HL.splice(0,HL.length,pj('사업계획서','dw-plan'),pj('결과보고서','dw-r
  ['홍보물·카드뉴스·영상',"go('notice')",''],['활동 후기·움짤·영상',"go('review')",''],['블로그·인스타·홈페이지 글',"S.pr=1;save();go('promo')",''],['사진·카드뉴스 생성기',"go('photo')",''],['맞춤형 프롬프트 생성',"go('gen')",'']);
 
 const css=document.createElement('style');css.textContent=`
-.gmtop{display:flex;justify-content:flex-end;padding:8px 12px 0}#app .gmtop button{border:1px solid #D9622B;background:#FFF1E4;color:#A5420F;border-radius:9px;min-height:38px;padding:6px 14px;font-size:15.5px;word-break:keep-all}
+
 .ktby{margin:0 0 6px;font-size:14.5px;color:#5b5558}.kts li button{margin-left:6px;min-height:30px!important;padding:2px 10px!important}.kto{margin-top:12px;padding:12px;border:1.5px dashed #7FC29B;border-radius:10px;background:#F8FCF9}.kto b{font-size:16px;color:#1D5636}.kto .ktb button.on{background:#EAF6EF}.kto .ktb button.off{color:#7a7478;border-color:#d5d5d5;text-decoration:line-through}.ktu{display:inline-flex;align-items:center;cursor:pointer;background:#237A4B;color:#fff;border-radius:8px;min-height:40px;padding:4px 16px;font-size:15.5px;font-weight:800;position:relative}.ktu input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.ktu:focus-within{outline:3px solid #f0a868}
 .owt td{word-break:keep-all;overflow-wrap:anywhere}.owv{background:#EAF6EF}.ow{display:block;min-height:1.5em;min-width:2em;outline-offset:2px}p .ow{display:inline-block;background:#EAF6EF;min-width:8em}
 .gjs .lb{width:74px;border:1px solid #d5dbe0;border-radius:7px;padding:5px 7px;font:inherit;font-size:14px;text-align:center;background:#fff;color:#302A2C}.gjs .sp{width:1px;height:20px;background:#cfe3d6;margin:0 4px}
@@ -177,7 +177,7 @@ const css=document.createElement('style');css.textContent=`
 .kts button{border:1px solid #7FC29B;background:#fff;color:#1D663E;border-radius:8px;min-height:36px;padding:4px 12px;font-size:15px;font-weight:700}.kts .ktp{background:#237A4B;color:#fff;border-color:#237A4B;margin-top:10px;min-height:44px;padding:4px 20px;font-size:16px}
 .ktf>div{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid #e8efe9}.ktf>div:first-child{border-top:0}.ktf span{flex:1;min-width:0;display:grid}.ktf small{font-size:14px;color:#5b5558}.ktb{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 #ktx{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #c9d6cd;border-radius:9px;padding:10px;font:inherit;font-size:15.5px;resize:vertical;background:#fff;color:#302A2C}
-.ktt{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid #e0ece4}.ktt button{border:1px solid #cfe3d6;background:#fff;border-radius:8px;padding:6px 11px;font-size:14.5px;font-weight:700;color:#302A2C}.ktt button.on{background:#237A4B;border-color:#237A4B;color:#fff}
+.ktgm{display:inline-flex;gap:6px}.ktgm button{white-space:nowrap}.ktt{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid #e0ece4}.ktt button{border:1px solid #cfe3d6;background:#fff;border-radius:8px;padding:6px 11px;font-size:14.5px;font-weight:700;color:#302A2C}.ktt button.on{background:#237A4B;border-color:#237A4B;color:#fff}
 @media(max-width:900px){.ktf>div{flex-wrap:wrap}.ktf span{flex-basis:100%}.gjs .lb{width:64px}}`;
 document.head.appendChild(css);
 if(/^#(gong|kit|docf|tools)$/.test(location.hash))VIEW=location.hash.slice(1);render();
