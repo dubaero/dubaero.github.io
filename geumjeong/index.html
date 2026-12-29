@@ -833,7 +833,7 @@ const sv=(n,w)=>`<svg viewBox="0 0 24 24" ${w?`width="${w}" height="${w}"`:''} f
 const HL=[
 ['사업계획서',"S.doc=0;go('project')",'프로젝트'],['결과보고서',"S.doc=1;go('project')",'프로젝트'],['성과보고서',"S.doc=2;go('project')",'프로젝트'],['공문',"S.doc=4;go('project')",'프로젝트'],['운영일지(업무일지)',"S.doc=5;go('project')",'프로젝트'],['홍보물(포스터·카드뉴스)',"S.doc=3;go('project')",'프로젝트'],
 ['회의록·후속 업무 정리',"S.tc=0;S.tt=2;go('tools')",'프로젝트'],
-['자원봉사 활동계획서',"S.pl=0;go('plan')",''],['자원봉사 활동일지',"S.pl=1;go('plan')",''],['블로그·인스타·홈페이지 글',"S.pr=1;go('promo')",''],['맞춤형 프롬프트 생성',"go('gen')",''],['사진·카드뉴스 생성기',"go('photo')",''],
+['자원봉사 활동계획서',"S.pl=0;go('plan')",''],['자원봉사 활동일지',"S.pl=1;go('plan')",''],['블로그·인스타·홈페이지 글',"S.pr=1;go('promo')",''],['맞춤형 프롬프트 생성',"go('gen')",''],['신청 안내·카드뉴스·영상',"go('notice')",''],['활동 후기·움짤·영상',"go('review')",''],['사진·카드뉴스 생성기',"go('photo')",''],
 ['업무별 도구 16가지',"S.tc=0;go('tools')",'']];
 const HQ=[['msg','mail','문자·소통','봉사자 문자'],['promo','mega','홍보·안내','소식·SNS·포스터'],['donor','heart','후원 관리','감사·사용 안내'],['plan','doc','계획·일지','활동계획→일지'],['month','cal','이달의 추천','월별 프로그램 5'],['room','spark','프롬프트 디자인실','업무·일상 프롬프트'],['vent','fire','빡침 번역기','공감→순화 문구'],['mind','leaf','마음챙김','나를 위한 5줄']];
 const HA=[['ChatGPT','이미지·GIF·편집·메모→서식','#10a37f','G'],['제미나이','인포그래픽·음악·영상·노트북','#4285f4','G'],['Claude','디자인·슬라이드·한글 서식','#d97757','C'],['Canva','AI 발표 자료·매직 레이어','#7d2ae8','C'],['활용 꿀팁','한글 파일 넣기·서식 스킬','#e2865a','팁'],['AI 설정 따라 하기','메모리·임시 채팅·학습 끄기','#294766','설'],['데스크톱 앱','웹과 차이·설치·활용','#b45a2c','PC']];
@@ -902,7 +902,7 @@ function blocksDocx(B){
   return B.map(b=>{
     if(b.t==="title") return wP(b.text,{bold:1,size:34,align:"center",spacing:200});
     if(b.t==="approval") return apprDocx(b.labels);
-    if(b.t==="sign") return wP(b.date,{align:"right",spacing:60})+wP(`작성자  ${b.name||"            "}  (서명)`,{align:"right",spacing:0});
+    if(b.t==="sign") return wP(b.date,{align:"right",spacing:60})+wP(`${b.role||"담당자"}  ${b.name||"            "}  (서명 또는 인)`,{align:"right",spacing:0});
     if(b.t==="center") return wP(b.text,{bold:b.bold,size:b.size||22,align:"center"});
     if(b.t==="line") return `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="333333"/></w:pBdr></w:pPr></w:p>`;
     if(b.t==="gap") return `<w:p/>`;
@@ -975,7 +975,7 @@ function dcell(t){return esc(String(t==null?'':t)).replace(/\n/g,'<br>').replace
 function blocksHTML(B,editable=false){  return B.map((b,bi)=>{
     if(b.t==="title") return `<h3 class="d-title">${esc(b.text)}</h3>`;
     if(b.t==="approval") return `<table class="d-appr"><tr><th rowspan="2" class="d-appr-h">결<br>재</th>${b.labels.map(l=>`<th>${esc(l)}</th>`).join("")}</tr><tr>${b.labels.map(()=>"<td></td>").join("")}</tr></table>`;
-    if(b.t==="sign") return `<div class="d-sign"><p>${esc(b.date)}</p><p>작성자 <span class="d-sign-n">${esc(b.name||"")}</span> (서명)</p></div>`;
+    if(b.t==="sign") return `<div class="d-sign"><p>${esc(b.date)}</p><p>${esc(b.role||"담당자")} <span class="d-sign-n">${esc(b.name||"")}</span> (서명 또는 인)</p></div>`;
     if(b.t==="center") return `<p class="d-center${b.bold?" b":""}" style="${b.size?`font-size:${b.size/20}em`:""}">${esc(b.text)}</p>`;
     if(b.t==="line") return `<hr class="d-line">`;
     if(b.t==="gap") return `<div class="d-gap"></div>`;
@@ -1035,7 +1035,7 @@ function hxSection(B){
   if(b.t==='title')return P(b.text,{al:1,cp:2});
   if(b.t==='approval'){const n=b.labels.length,ws=[1950].concat(Array(n).fill(4950));
    return tbl([[{text:'결\n재',label:1,small:1,rs:2,h:1300}] .concat(b.labels.map(l=>({text:l,label:1}))),b.labels.map((l,i)=>({text:'',_at:i+1}))],ws,2,true)+P('\u00a0',{al:11,cp:4})}
-  if(b.t==='sign')return P('\u00a0',{al:12,cp:4})+P(b.date,{al:3})+P(`작성자  ${b.name||'            '}  (서명)`,{al:9});
+  if(b.t==='sign')return P('\u00a0',{al:12,cp:4})+P(b.date,{al:3})+P(`${b.role||'담당자'}  ${b.name||'            '}  (서명 또는 인)`,{al:9});
   if(b.t==='center')return P(b.text,{al:10,cp:b.bold?1:0});
   if(b.t==='gap'||b.t==='line')return P('');
   if(b.t==='p')return P(b.text,{cp:b.bold?1:0});
@@ -1287,10 +1287,10 @@ const MOOD=['따뜻하게','밝고 경쾌하게','차분하게'];const LEN=['짧
 const WITH=['자원봉사자','봉사단체','지역 주민','협력기관','후원자'];
 function withTxt(){const a=(S.wi||[0]).map(i=>WITH[i]);return a.join('·')}
 function tags(){const p=P().replace(/[^가-힣A-Za-z0-9]/g,'');return `#금정구자원봉사센터 #${BN().replace(/[^가-힣A-Za-z]/g,'')} #${p} #자원봉사 #함께하는금정`}
-function actLine(){const a=V('act');if(!a)return `${withTxt()}와 함께 ${P()} 시간을 보냈어요.`;return /[.!?요다]$/.test(a)?a:a+'.'}
+function actLine(){const a=V('act');if(!a)return `${withTxt()}와 함께 ${P()} 시간을 보냈어요.`;return /[.!?]$/.test(a)?a:a+'.'}
 function feel(){return ['함께 웃고 이야기 나누며 마음까지 따뜻해지는 시간이었어요.','모두 신나게 웃고 박수 치며 즐거운 시간을 보냈답니다!','서로의 속도에 맞춰 천천히, 함께하는 시간을 보냈습니다.'][S.md??0]}
 function blog(){const p=P(),bn=BN(),more=V('more'),L=S.ln??1;
- let t=`[제목] ${p} | ${(V('act')||p+' 이야기').slice(0,26)}\n\n안녕하세요, ${ORG}입니다.\n${SEASON[MO]} 오늘은 ${M(p)} 현장의 따뜻한 이야기를 전해 드리려고 해요.\n\n■ 오늘의 활동\n${actLine()}\n${feel()}\n[사진: 활동 모습 1]\n\n■ 준비하며\n며칠 전부터 무엇을 하고 싶은지 봉사자분들과 함께 이야기 나누고, 필요한 것을 하나씩 챙겼어요. 준비하는 시간부터 이미 설레는 활동이 시작된 셈이었어요.\n[사진: 준비하는 모습]\n\n■ 이렇게 진행했어요\n먼저 모두 모여 오늘 할 일을 함께 확인했어요. 각자 맡을 역할을 나누고, 서로 도우며 차근차근 진행했어요. 서두르지 않고 서로 손을 맞추니 모두가 끝까지 즐겁게 참여할 수 있었어요.${more?'\n'+more:''}\n[사진: 진행하는 모습]`;
+ let t=`[제목] ${p} | ${V('act')&&V('act').length<=26?V('act'):p+' 이야기'}\n\n안녕하세요, ${ORG}입니다.\n${SEASON[MO]} 오늘은 ${M(p)} 현장의 따뜻한 이야기를 전해 드리려고 해요.\n\n■ 오늘의 활동\n${actLine()}\n${feel()}\n[사진: 활동 모습 1]\n\n■ 준비하며\n며칠 전부터 무엇을 하고 싶은지 봉사자분들과 함께 이야기 나누고, 필요한 것을 하나씩 챙겼어요. 준비하는 시간부터 이미 설레는 활동이 시작된 셈이었어요.\n[사진: 준비하는 모습]\n\n■ 이렇게 진행했어요\n먼저 모두 모여 오늘 할 일을 함께 확인했어요. 각자 맡을 역할을 나누고, 서로 도우며 차근차근 진행했어요. 서두르지 않고 서로 손을 맞추니 모두가 끝까지 즐겁게 참여할 수 있었어요.${more?'\n'+more:''}\n[사진: 진행하는 모습]`;
  if(L>0)t+=`\n\n■ 기억에 남는 순간\n[봉사자분들의 반응이나 기억에 남는 장면을 한두 줄 적어 주세요. 예: 처음엔 망설이던 ○○님이 마지막엔 다음에도 오겠다고 했어요.]\n[사진: 활동 모습 2]\n\n■ 봉사자분들의 한마디\n"[봉사자분이 한 말을 적어 주세요]"\n짧은 한마디였지만, 그 안에 오늘의 즐거움이 고스란히 담겨 있었어요. 이런 말을 들을 때마다 저희도 큰 힘을 얻어요.`;
  if(L>1)t+=`\n\n■ 활동을 마치며\n돌아오는 길, 봉사자분들은 오늘 있었던 일을 서로 이야기하며 한참을 웃었어요. 특별한 날이 아니어도 함께하는 작은 경험 하나하나가 모여 자신감과 즐거운 기억이 된다고 믿어요.\n\n■ 고마운 분들\n이번 활동은 늘 곁에서 마음을 보태 주시는 ${withTxt()}, 그리고 후원자님과 자원봉사자님 덕분에 가능했어요. 보내 주신 관심이 봉사자분들의 웃음으로 돌아왔다는 것을 꼭 전해 드리고 싶어요.`;
  t+=`\n\n앞으로도 ${bn}의 따뜻한 일상을 자주 나누겠습니다.\n늘 응원해 주셔서 감사합니다.\n\n${tags()}`;return t}
@@ -1313,7 +1313,7 @@ function promoText(){const s=S.pr??0,p=P(),bn=BN();
  return M2[s]}
 VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns=S.pr<=1;return view('홍보·안내',
  v2PromoLeft(),
- ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
+ ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자','약 2000자 이상'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm].map((t,i)=>appInlineDrafts.get('promo:'+S.pr+':'+i)??t);CUR=()=>prm.slice(0,-bl.length||undefined)+W4[0];
  return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" data-ai="gpt" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
  <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp app-result-edit" onclick="this.closest('.box').querySelector('[data-app-channel]').focus()">수정</button>${appRestoreButton('promo:'+S.pr+':'+i,appInlineDrafts.has('promo:'+S.pr+':'+i),true)}<button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-label="${n}" aria-multiline="true" data-app-channel="${i}" data-app-draft="promo:${S.pr}:${i}">${appInlineDrafts.has('promo:'+S.pr+':'+i)?esc(W4[i]):fmt(t)}</div></div>`).join('')}</div>`}
@@ -1967,10 +1967,10 @@ function desLines(){
 (function(){
 let _qn=0;
 const QR=(label,html,multi)=>`<div class="qrow">${window.qbar(++_qn,window.qLabel(label),!!multi)}${html}</div>`;
-const G_PURP=['참여자 모집','행사 안내','활동 후기','자원봉사 인식 개선','후원 요청','성과 알림'];
-const G_READ=['봉사자','봉사단체·수요처','지역 주민','후원자·기관','직원·봉사자'];
-const G_SEA=['상시','봄·새 학기','여름·방학','가을','겨울·연말','명절','식목일','연초 신규 모집'];
-const G_TONE=['따뜻하고 다정하게','밝고 신나게','차분하고 믿음직하게','쉽고 짧게(쉬운 글)'];
+const G_PURP=['참여자 모집','행사 안내','활동 후기','자원봉사 인식 개선','후원 요청','성과 알림','봉사자 감사','교육 안내','변경·휴관 안내','안전 안내','공모전·이벤트','봉사단체 소개'];
+const G_READ=['봉사자','봉사단체·수요처','지역 주민','후원자·기관','직원·봉사자','어르신','청소년·학부모','대학생','기업 담당자','캠프 활동가','외국인 주민'];
+const G_SEA=['상시','봄·새 학기','여름·방학','가을','겨울·연말','명절','식목일','연초 신규 모집','가정의 달','자원봉사자의 날','장마·무더위','김장철'];
+const G_TONE=['따뜻하고 다정하게','밝고 신나게','차분하고 믿음직하게','쉽고 짧게(쉬운 글)','감동 있게','재미있고 재치 있게','공식 문서처럼','어르신께 또박또박'];
 const G_STY=['따뜻한 수채화','귀여운 3D 캐릭터','깔끔한 안내형','동화책 그림','밝은 실사풍','감성 콜라주'];
 const G_SIZE=['정사각형 1:1(인스타)','세로 4:5(인스타 피드)','세로 A4','가로 16:9(PPT·현수막)','세로 9:16(스토리·릴스)'];
 const GEN=[
@@ -3057,7 +3057,7 @@ if(VIEW==='tools')render();
 
 <script src="/js/jszip.min.js"></script>
 <script>
-const DLG=["자주 쓰는 서식","센터 원본 서식","주요사업별 서식","실습 자료"],DLI=[[0,"사업계획서","워드","1_문화와참여/1_사업계획서.docx"],[0,"캠프 운영일지","워드","2_인프라및관리/4_캠프_운영일지.docx"],[0,"자원봉사 활동일지","워드","자원봉사_활동일지.docx"],[0,"결과보고서","워드","1_문화와참여/3_결과보고서.docx"],[0,"공문","워드","1_문화와참여/4_공문.docx"],[1,"2027년도 금정구자원봉사센터 사업계획","한글","센터원본서식/2027년도_금정구자원봉사센터_사업계획.hwp"],[1,"자원봉사 결과보고서","한글","센터원본서식/자원봉사_결과보고서.hwp"],[1,"자원봉사활동 계획서 (활동처·기관)","한글","센터원본서식/자원봉사활동_계획서_활동처및기관.hwp"],[2,"워크숍 계획서","워드","2_인프라및관리/1_워크숍_계획서.docx"],[2,"워크숍 진행일지","워드","2_인프라및관리/2_워크숍_진행일지.docx"],[2,"워크숍 결과보고서","워드","2_인프라및관리/3_워크숍_결과보고서.docx"],[2,"공문(인프라 및 관리)","워드","2_인프라및관리/5_공문.docx"],[2,"사업계획서","워드","3_특성화및전략사업/1_사업계획서.docx"],[2,"회차별 활동일지","워드","3_특성화및전략사업/2_회차별_활동일지.docx"],[2,"결과보고서","워드","3_특성화및전략사업/3_결과보고서.docx"],[2,"공문(특성화·전략사업)","워드","3_특성화및전략사업/4_공문.docx"],[2,"가맹점발굴 계획서","워드","4_인센티브제도/1_가맹점발굴_계획서.docx"],[2,"협약 업무일지","워드","4_인센티브제도/2_협약_업무일지.docx"],[2,"협약 결과보고서","워드","4_인센티브제도/3_협약_결과보고서.docx"],[2,"공문(인센티브 제도)","워드","4_인센티브제도/4_공문.docx"],[2,"인정배지 대상자확인표","워드","4_인센티브제도/5_인정배지_대상자확인표.docx"],[3,"김치나눔 현장메모","텍스트","실습자료/김치나눔_현장메모.txt"],[3,"평가 간담회 회의녹취","텍스트","실습자료/평가간담회_가상회의녹취.txt"],[3,"문화와 참여 손글씨 메모","사진","1_문화와참여/손글씨메모.png"],[3,"문화와 참여 요청문","텍스트","1_문화와참여/지시문.txt"],[3,"인프라 및 관리 손글씨 메모","사진","2_인프라및관리/손글씨메모.png"],[3,"인프라 및 관리 요청문","텍스트","2_인프라및관리/지시문.txt"],[3,"특성화·전략사업 손글씨 메모","사진","3_특성화및전략사업/손글씨메모.png"],[3,"특성화·전략사업 요청문","텍스트","3_특성화및전략사업/지시문.txt"],[3,"인센티브 제도 손글씨 메모","사진","4_인센티브제도/손글씨메모.png"],[3,"인센티브 제도 요청문","텍스트","4_인센티브제도/지시문.txt"]];
+const DLG=["자주 쓰는 서식","센터 원본 서식","주요사업별 서식","실습 자료"],DLI=[[0,"사업계획서","워드","1_문화와참여/1_사업계획서.docx"],[0,"캠프 운영일지","워드","2_인프라및관리/4_캠프_운영일지.docx"],[0,"자원봉사 활동일지 (센터 원본)","한글","센터원본서식/자원봉사_결과보고서.hwp"],[0,"결과보고서","워드","1_문화와참여/3_결과보고서.docx"],[0,"공문","워드","1_문화와참여/4_공문.docx"],[1,"2027년도 금정구자원봉사센터 사업계획","한글","센터원본서식/2027년도_금정구자원봉사센터_사업계획.hwp"],[1,"자원봉사 결과보고서","한글","센터원본서식/자원봉사_결과보고서.hwp"],[1,"자원봉사활동 계획서 (활동처·기관)","한글","센터원본서식/자원봉사활동_계획서_활동처및기관.hwp"],[2,"워크숍 계획서","워드","2_인프라및관리/1_워크숍_계획서.docx"],[2,"워크숍 진행일지","워드","2_인프라및관리/2_워크숍_진행일지.docx"],[2,"워크숍 결과보고서","워드","2_인프라및관리/3_워크숍_결과보고서.docx"],[2,"공문(인프라 및 관리)","워드","2_인프라및관리/5_공문.docx"],[2,"사업계획서","워드","3_특성화및전략사업/1_사업계획서.docx"],[2,"회차별 활동일지","워드","3_특성화및전략사업/2_회차별_활동일지.docx"],[2,"결과보고서","워드","3_특성화및전략사업/3_결과보고서.docx"],[2,"공문(특성화·전략사업)","워드","3_특성화및전략사업/4_공문.docx"],[2,"가맹점발굴 계획서","워드","4_인센티브제도/1_가맹점발굴_계획서.docx"],[2,"협약 업무일지","워드","4_인센티브제도/2_협약_업무일지.docx"],[2,"협약 결과보고서","워드","4_인센티브제도/3_협약_결과보고서.docx"],[2,"공문(인센티브 제도)","워드","4_인센티브제도/4_공문.docx"],[2,"인정배지 대상자확인표","워드","4_인센티브제도/5_인정배지_대상자확인표.docx"],[3,"김치나눔 현장메모","텍스트","실습자료/김치나눔_현장메모.txt"],[3,"평가 간담회 회의녹취","텍스트","실습자료/평가간담회_가상회의녹취.txt"],[3,"문화와 참여 손글씨 메모","사진","1_문화와참여/손글씨메모.png"],[3,"문화와 참여 요청문","텍스트","1_문화와참여/지시문.txt"],[3,"인프라 및 관리 손글씨 메모","사진","2_인프라및관리/손글씨메모.png"],[3,"인프라 및 관리 요청문","텍스트","2_인프라및관리/지시문.txt"],[3,"특성화·전략사업 손글씨 메모","사진","3_특성화및전략사업/손글씨메모.png"],[3,"특성화·전략사업 요청문","텍스트","3_특성화및전략사업/지시문.txt"],[3,"인센티브 제도 손글씨 메모","사진","4_인센티브제도/손글씨메모.png"],[3,"인센티브 제도 요청문","텍스트","4_인센티브제도/지시문.txt"]];
 let NAVN=0;const _goN=go;go=function(v){NAVN++;return _goN(v)};
 function goBack(){const same=document.referrer.startsWith(location.origin);if(NAVN>0||same)history.back();else go('home')}
 function dlTog(i){const a=S.dl||[];S.dl=a.includes(i)?a.filter(x=>x!==i):a.concat(i);save();render()}
@@ -3138,5 +3138,6 @@ header.top{background:#fff!important;border-bottom:1.5px solid #7FC29B!important
 #app .hp .hfoot{grid-template-columns:1fr!important;gap:10px!important;margin-top:4px;flex:none}
 #app .hp .hfoot .mk,#app .hp .hfoot .ghelp{min-height:58px;padding:8px 12px!important;border-width:1px!important;border-radius:10px;background:#F3FAF5!important}
 #app .hp #hq .q{min-height:0!important}
-</style><style id="gj-phone">.mk .ob{white-space:nowrap}@media(max-width:700px){.jstrip,.jstrip *{white-space:nowrap;font-size:11.5px!important}.jstrip{letter-spacing:-.6px}.jstrip i{margin:0 5px!important}.jstrip .hdl{padding-left:7px!important;padding-right:7px!important}}</style></body>
+</style><style id="gj-phone">.mk .ob{white-space:nowrap}@media(max-width:700px){.jstrip,.jstrip *{white-space:nowrap;font-size:11.5px!important}.jstrip{letter-spacing:-.6px}.jstrip i{margin:0 5px!important}.jstrip .hdl{padding-left:7px!important;padding-right:7px!important}}</style><script src="diary.js?v=1"></script><script src="duty.js?v=1"></script><script src="tabs.js?v=1"></script><script src="words.js?v=1"></script>
+<script src="review.js?v=1"></script><script src="notice.js?v=1"></script></body>
 </html>
