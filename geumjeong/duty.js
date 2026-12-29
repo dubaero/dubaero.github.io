@@ -95,49 +95,20 @@ const T=[
  m:[['지원 활동','건','6'],['지원 봉사자','명','80'],['상담','건','4']],
  o:[['원활한 활동','필요한 물품과 인력을 적기에 지원하여 활동의 원활한 진행을 도모함'],['사고 예방','위험 요소를 사전에 점검하여 안전사고를 예방함'],['활동 지속','고충을 상담하고 지원하여 봉사자의 활동 지속을 도모함']],
  x:[['물품 정리','사용한 물품을 정리하고 부족한 수량을 확인함'],['활동사진 정리','활동사진을 날짜별로 정리함'],['다음 활동 지원 준비','다음 활동에 필요한 지원 사항을 확인함']],l:['actlog','diary','review']}]}];
-const L={plan:['활동 계획서',"S.dk=0;go('diary')"],notice:['포스터·카드뉴스·전단지',"go('notice')"],promo:['홍보 글',"go('promo')"],review:['활동 후기·움짤·영상',"go('review')"],gen:['맞춤형 프롬프트',"go('gen')"],msg:['안내 문자',"go('msg')"],month:['이달의 추천',"go('month')"],camp:['캠프 운영일지',"S.dk=3;go('diary')"],workshop:['워크숍 진행일지',"S.dk=4;go('diary')"],deal:['협약 업무일지',"S.dk=6;go('diary')"],actplan:['활동 계획서',"S.dk=0;go('diary')"],actlog:['활동일지',"S.dk=1;go('diary')"],diary:['사업일지',"S.dk=2;go('diary')"]};
-const row=n=>HL.find(h=>h[0].startsWith(n));[['meet','회의록'],['gong','공문'],['result','결과보고서']].forEach(([k,n])=>{const r=row(n);if(r)L[k]=[n,r[1]]});
-const D=[['업무일지','그날 한 일'],['주간 업무보고','이번 주 실적과 다음 주 할 일'],['업무 계획서','앞으로 할 일과 기대 효과'],['업무 실적보고서','숫자와 성과 정리']];
-const NOTE=['특이사항 없음','일정 변경 있음','예산 추가 검토 필요','인력 지원 필요','협력 기관 회신 대기 중','민원 접수되어 확인 중'];
-const ASK=['해당 없음','홍보 협조 요청','차량 지원 요청','물품 구매 요청','장소 사용 협조 요청','타 팀 인력 협조 요청'];
-const s=()=>{const v=S.du=S.du||{t:0,w:0,d:0,z:{}};return v},W=()=>{const v=s();return (T[v.t]||T[0]).w[v.w]||T[0].w[0]},Z=()=>{const v=s(),k=v.t+'_'+v.w;return v.z[k]=v.z[k]||{c:{},x:{}}};
-const done=()=>{save();gjKeep()};
-window.duT=i=>{const v=s();v.t=i;v.w=0;done()};window.duW=i=>{s().w=i;done()};window.duD=i=>{s().d=i;done()};
-window.duC=(k,i)=>{const c=Z().c,a=c[k]||[];c[k]=a.includes(i)?a.filter(x=>x!==i):a.concat(i).sort((x,y)=>x-y);done()};
-window.duX=(k,v)=>{Z().x[k]=v;save();RIGHT()};
-window.duFill=()=>{const w=W(),z=Z(),d=s().d;z.c={t:[0,1,2],o:[0,1],x:[0,1],n:[0],a:[0]};z.x={date:['2027. 1. 20.(수)','2027. 1. 18.(월) ~ 1. 22.(금)','2027. 1. 4. ~ 2027. 3. 31.','2027. 1. 1. ~ 2027. 1. 31.'][d],who:'담당자A'};w.m.forEach((m,i)=>z.x['m'+i]=m[2]);done();toast('가상 예시를 넣었어요 · 숫자는 실제 값으로 고쳐 쓰세요')};
-const fut=t=>t.replace(/함$/,'할 예정임'),hope=t=>t.replace(/함$/,'할 것으로 기대함');
-function blocks(){const v=s(),w=W(),z=Z(),d=v.d,L1=(t,sp)=>({text:t,label:1,span:sp}),c=(t,sp)=>({text:t||'',span:sp}),tx=k=>(z.x[k]||'').trim(),
- pk=(k,A,f)=>(z.c[k]||[]).map(i=>A[i]&&'- '+(f||(q=>q))(Array.isArray(A[i])?A[i][1]:A[i])).filter(Boolean).concat(tx(k)?tx(k).split('\n').map(q=>'- '+q):[]).join('\n'),
- num=w.m.map((m,i)=>[m[0],tx('m'+i)?tx('m'+i)+(/[^\d.,\s]$/.test(tx('m'+i))?'':m[1]):'']),has=num.filter(n=>n[1]),
- res=[has.length&&'○ 주요 실적\n- '+has.map(n=>n[0]+' '+n[1]).join(' / '),pk('o',w.o)&&'○ 성과 및 변화\n'+pk('o',w.o)].filter(Boolean).join('\n');
- const o=[],g=sgc();if(g.n)o.push({t:'approval',labels:g.labels});
- o.push({t:'title',text:D[d][0]},{t:'table',w:[1.2,2,1.2,2],rows:[[L1('담당 업무'),c(w.n,3)],[L1('담당 부서'),c(T[v.t].n),L1('작성자'),c(tx('who'))],[L1(['업무 일자','보고 기간','추진 기간','실적 기간'][d]),c(tx('date'),3)]]});
- const goal=[L1('추진 목적'),c('- '+w.g)],tab=(R)=>({t:'table',w:[1.2,5.2],rows:R}),nt=[L1('특이사항'),c(pk('n',NOTE))],as=[L1('협조 요청'),c(pk('a',ASK))];
- const mt=h=>({t:'table',w:num.map(()=>1),rows:[num.map(n=>L1(n[0]+h)),num.map(n=>c(n[1]))]});
- if(d===0)o.push(tab([[L1('추진 성과'),c(res)],[L1('추진 내용'),c(pk('t',w.t))],nt,[L1('후속 조치'),c(pk('x',w.x,fut))],as]));
- if(d===1)o.push(tab([[L1('이번 주\n추진 성과'),c(res)],[L1('이번 주\n추진 내용'),c(pk('t',w.t))],[L1('다음 주\n추진 계획'),c(pk('x',w.x,fut))],nt,as]));
- if(d===2)o.push(tab([goal]),{t:'p',text:'추진 목표',bold:1},mt(' 목표'),tab([[L1('추진 계획'),c(pk('t',w.t,fut))],[L1('기대 효과'),c(pk('o',w.o,hope))],[L1('이후 계획'),c(pk('x',w.x,fut))],[L1('준비·확인할 점'),c(pk('n',NOTE))],as]));
- if(d===3)o.push({t:'p',text:'한눈에 보는 실적',bold:1},mt(''),tab([[L1('성과 및 변화'),c(pk('o',w.o))],goal,[L1('추진 내용'),c(pk('t',w.t))],nt,[L1('향후 계획'),c(pk('x',w.x,fut))]]));
- if(g.sign)o.push(gjSgB(tx('who')));return o}
-const card=(on,fn,b,t)=>'<button type="button" class="gja'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="'+fn+'"><b>'+esc(b)+'</b>'+(t?'<span>'+esc(t)+'</span>':'')+'</button>';
-function left(){const v=s(),w=W(),z=Z(),plan=v.d===2;
- const inp=(k,ph)=>'<input id="du_'+k+'" value="'+esc(z.x[k]||'')+'" placeholder="'+esc(ph)+'" oninput="duX(\''+k+'\',this.value)">';
- const r=(l,k,A,ph)=>'<div class="gjr"><label for="du_'+k+'">'+l+'</label><div>'+(A?'<div class="gjc">'+A.map((a,i)=>{const on=(z.c[k]||[]).includes(i);return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="duC(\''+k+'\','+i+')">'+esc(Array.isArray(a)?a[0]:a)+'</button>'}).join('')+'</div>':'')+inp(k,ph)+'</div></div>';
- return '<div class="gjpick"><div class="gl">어느 팀인가요?</div><div class="gjb">'+T.map((t,i)=>'<button type="button" class="'+(v.t===i?'on':'')+'" aria-pressed="'+(v.t===i)+'" onclick="duT('+i+')">'+t.n+'</button>').join('')+'</div>'
- +'<div class="gl">담당 업무</div><div class="gjg">'+T[v.t].w.map((x,i)=>card(v.w===i,'duW('+i+')',x.n,'')).join('')+'</div>'
- +'<div class="gl">서식 종류</div><div class="gjg kind">'+D.map((x,i)=>card(v.d===i,'duD('+i+')',x[0],x[1])).join('')+'</div></div>'
- +'<div class="gjf"><div class="gjfh"><b>고르면 옆 서식에 들어가요</b><button type="button" class="mfx-demo" onclick="duFill()">가상 예시 넣기</button></div>'
- +r(['업무 일자','보고 기간','추진 기간','실적 기간'][v.d],'date',null,'예: 2027. 1. 20.(수)')
- +'<div class="gjr"><label>'+(plan?'목표 숫자':'실적 숫자')+'</label><div class="dun">'+w.m.map((m,i)=>'<label>'+esc(m[0])+'<span>'+inp('m'+i,m[2])+esc(m[1])+'</span></label>').join('')+'</div></div>'
- +r(plan?'기대 효과':'성과','o',w.o,'직접 쓰기')+r(plan?'추진 계획':'한 일','t',w.t,'직접 쓰기')+r(plan?'이후 계획':'다음 할 일','x',w.x,'직접 쓰기')+r('특이사항','n',NOTE,'직접 쓰기')+(v.d===3?'':r('협조 요청','a',ASK,'직접 쓰기'))+r('작성자','who',null,'담당자 이름')+'</div>'
- +'<div class="gl">이 업무에 함께 쓰는 서식</div><div class="gjb">'+w.l.filter(k=>L[k]).map(k=>'<button type="button" onclick="'+L[k][1]+';save()">'+L[k][0]+'</button>').join('')+'</div>'
- +'<div class="note">팀과 담당 업무 이름은 센터 누리집 조직도를 따랐어요. 세부 문장은 예시이니 실제로 한 일과 확인한 성과만 고르세요.</div>'}
-function right(){const v=s();DOCB=blocks();DOCN=D[v.d][0]+'_'+W().n;
- return '<div class="bar gjbar"><span class="t">'+D[v.d][0]+'</span>'+dlBtns()+'</div>'+gjSgH('')+'<div class="gjs"><span>실습용 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span></div><div class="out docv" style="white-space:normal"><div class="dpaper">'+blocksHTML(DOCB)+'</div></div>'}
+/* 담당 업무마다 쓰는 원본 서식. 숫자=운영지침 업무서식 번호, w숫자=대표님 앱 실무서식, a글=대표님 앱 업무 도구, 그 밖=화면 이름 */
+const PG={plan:['자원봉사활동 계획서','센터 원본 서식',"S.dk=0;save();go('diary')"],log:['자원봉사 활동일지','센터 원본 서식',"S.dk=1;save();go('diary')"],gong:['공문','행정업무운영편람 형식',"go('gong')"],notice:['포스터·카드뉴스·영상','홍보물 만들기',"go('notice')"],promo:['블로그·인스타·홈페이지 글','홍보 글 만들기',"S.pr=1;save();go('promo')"],review:['활동 후기','후기와 움짤 만들기',"go('review')"],msg:['안내 문자','봉사자 문자',"go('msg')"]};
+const MAP=[[/총괄$/,['w2','w11','a평가 간담회 회의록',2,'gong']],[/예산 집행/,['w9','w10','a예산 집행 점검','회계 제27호','회계 제19호','회계 제22호']],[/센터사업 관리/,[12,13,'w7','w8',2,'a차년도 사업계획서']],[/사업기획/,[1,12,'w0','notice','promo','a보도자료']],[/안녕캠페인/,[12,'plan',13,'w4','notice','review']],[/특화 사업/,[1,12,'w1','a공모사업 검토','a협조 요청 공문']],[/V day/,[12,'w4','log',13,'notice','review']],[/캠프/,[4,'w2',2,13,'a평가 간담회 회의록','notice']],[/1365/,[6,'log','a봉사 실적 집계','a1365 실적 문의 답변','7-2']],[/활동처/,[3,5,'7-1','w13','a제출서류 검토']],[/가맹점/,['a협조 요청 공문','gong','w2','promo']],[/인정지원/,[6,'7-2','a봉사 실적 집계','a행사 소식과 감사글']],[/봉사자 교육/,[9,10,11,'w12','a만족도 조사 분석']],[/프로그램 개발/,[1,2,12,13,8,'w0']],[/봉사단/,[3,5,'plan','log',13,'a봉사자 모집 안내']],[/활동 지원/,['plan','log',4,8,13,'msg']]];
+const s=()=>S.du=S.du||{t:0,w:0},done=()=>{save();gjKeep()},W=()=>{const v=s();if(!T[v.t])v.t=0;if(!T[v.t].w[v.w])v.w=0;return T[v.t].w[v.w]};
+window.duT=i=>{const v=s();v.t=i;v.w=0;done()};window.duW=i=>{s().w=i;done()};
+const card=(on,fn,b,t)=>'<button type="button" class="gja'+(on?' on':'')+'" onclick="'+fn+'"><b>'+esc(b)+'</b>'+(t?'<span>'+esc(t)+'</span>':'')+'</button>';
+const list=n=>{const o=/캠프/.test(n)?MAP[7]:MAP.find((m,i)=>i&&m[0].test(n))||MAP[0];return o[1].map(k=>{if(PG[k])return PG[k];if(/^w\d/.test(k)){const i=+k.slice(1);return [((window.GJWK||{K:[]}).K[i]||{}).n,'실무 서식 14가지','wkGo('+i+')']}
+ if(/^a/.test(k))return [k.slice(1),'업무 도구 16가지',"t16Go('"+k.slice(1)+"')"];if(/^회계/.test(k)){const t=T16.find(x=>x[5].key===k);return [t[1],'운영지침 '+k,"t16Go('"+t[1]+"')"]}
+ const t=T16.find(x=>String(x[5].no)===String(k));return [t[1],'운영지침 업무 제'+k+'호',"t16Go('"+k+"')"]})};window.GJDL=()=>T.flatMap(t=>t.w.map(w=>[w.n,list(w.n)]));
+function left(){const v=s();W();return '<div class="gjpick"><div class="gl">어느 팀인가요?</div><div class="gjb">'+T.map((t,i)=>'<button type="button" class="'+(v.t===i?'on':'')+'" aria-pressed="'+(v.t===i)+'" onclick="duT('+i+')">'+t.n+'</button>').join('')+'</div><div class="gl">담당 업무</div><div class="gjg">'+T[v.t].w.map((x,i)=>card(v.w===i,'duW('+i+')',x.n,'')).join('')+'</div></div><div class="note">팀과 담당 업무 이름은 센터 누리집 조직도를 따랐어요.</div>'}
+function right(){const w=W();DOCB=[];return '<div class="bar gjbar"><span class="t">'+esc(w.n)+'</span></div><div class="gjs"><span>이 업무에 쓰는 원본 서식이에요. 누르면 바로 열려요.</span></div><div class="dul gjg">'+list(w.n).map(x=>card(0,esc(x[2]).replace(/&#39;/g,"'"),x[0],x[1])).join('')+'</div>'}
 VIEWS.duty=()=>{s();return view('담당 업무',left(),right)};RSTV.duty=1;RSTKEYS.duty=['du'];
 const at=HL.findIndex(h=>h[0].startsWith('운영일지'));HL.splice(at<0?4:at,0,['담당 업무별 서식',"go('duty')",'']);
 window.DUTY=T;
-const css=document.createElement('style');css.textContent='.gjg .gja:not(:has(span)){min-height:46px;align-content:center}.dun{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.gjr .dun label{padding:0;font-size:14px;font-weight:700}.dun span{display:flex;align-items:center;gap:5px;font-weight:500}.dun input{min-width:0}';document.head.appendChild(css);
+const css=document.createElement('style');css.textContent='.dul{padding:12px 14px;gap:8px!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}.view .dul.gjg:not(.l10):not(.ktg) .gja span{display:block}.dul .gja{min-height:58px!important;padding:9px 12px}.gjg .gja:not(:has(span)){min-height:46px;align-content:center}.dun{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.gjr .dun label{padding:0;font-size:14px;font-weight:700}.dun span{display:flex;align-items:center;gap:5px;font-weight:500}.dun input{min-width:0}';document.head.appendChild(css);
 if(VIEW==='home'||location.hash==='#duty'){if(location.hash==='#duty')VIEW='duty';render()}
 })();
