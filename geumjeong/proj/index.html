@@ -6018,7 +6018,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var L=document.createElement('div'),R=document.createElement('div');L.className='gh-l';R.className='gh-r';
   var kids=Array.prototype.slice.call(body.children),right=[];
   kids.forEach(function(k){var t=(k.querySelector('h3')||{}).textContent||'';
-   if(/지침/.test(t)&&!/읽는 법/.test(t)||/첫 대화|원본 서식에 채우기/.test(t))right.push(k);});
+   if(/지침/.test(t)&&!/읽는 법/.test(t)||/첫 대화|서식 채우기 프롬프트|원본 서식에 채우기/.test(t))right.push(k);});
   L.appendChild(din);
   kids.forEach(function(k){if(right.indexOf(k)<0)L.appendChild(k);});
   right.forEach(function(k){R.appendChild(k);});
@@ -6141,7 +6141,7 @@ main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:a
   if(typeof DWG!=='undefined'&&DWG==='pr'&&typeof dwRender==='function')dwRender();
 })();
 </script>
-<script src="formview.js?v=35"></script><script src="../project-help.js?v=37"></script>
+<script src="formview.js?v=35"></script><script src="../project-help.js?v=38"></script>
 
 <style id="giheung-guideline-ul-1202">
 /* 2026.12.02 안내·지침·주의 문구에 밑줄(화면 표시용) */

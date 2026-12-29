@@ -48,7 +48,7 @@ function plus(B,A){if(!A.length)return B;const L=scan(B),line=L.filter(i=>i.k===
  const rows=b.rows.slice();rows.splice(at,0,...A.map(a=>[{text:a.n,label:1,span:ls>1?ls:0},Object.defineProperty({span:cols-ls>1?cols-ls:0},'text',{get:()=>a.text,set:v=>{a.text=v;save()},enumerable:true})]));
  return B.map((x,i)=>i==bi?Object.assign({},b,{rows}):x)}
 const PHOTO=/^활동 ?사진/;
-const hasPh=B=>B.some(b=>b.t==='table'&&b.rows.some(r=>r.length===1&&r[0].label&&PHOTO.test(nm(r[0].text)))),canPh=B=>hasPh(B)||/결과보고서|일지|결과보고|실적 리스트/.test(KEY);
+const hasPh=B=>B.some(b=>b.t==='table'&&b.rows.some(r=>r.length===1&&r[0].label&&PHOTO.test(nm(r[0].text)))),canPh=B=>hasPh(B)||/결과보고서|일지/.test(KEY)&&!/업무일지/.test(KEY.replace(/s/g,''));/* 사진은 활동 일지와 결과보고서에만 */
 /* 사진 줄: 1장은 넓게, 2장부터 두 칸씩 */
 function pics(B,L){if(!L.length)return B;const rows=[];for(let i=0;i<L.length;i+=2)rows.push(L[i+1]?[cell(L[i]),cell(L[i+1])]:[Object.assign(cell(L[i]),{span:2})]);
  function cell(p){const o={img:p};Object.defineProperty(o,'text',{get:()=>p.t||'',set:v=>{p.t=v},enumerable:true});return o}
