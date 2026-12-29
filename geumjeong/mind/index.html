@@ -6205,7 +6205,7 @@ footer{background:#2E3B37!important}
 var t=document.getElementById('tophome');if(t)t.textContent='← 업무도우미 홈으로 이동';
 ['v-prompt','v-studio','v-gbiz','v-song','v-heart','v-vent'].forEach(function(id){var b=document.querySelector('#'+id+' .vback');if(b)b.textContent='← 홈';});
 var h=document.querySelector('#v-song .vbar h2');if(h)h.textContent='AI 작곡실';})();</script>
-<script src="zz.js?v=8"></script>
+<script src="zz.js?v=9"></script>
 <style id="praise-css">
 /* ===== 2026.11.30 🌟 나 잘했어요! 칭찬하기 — 칭찬 춤 캐릭터 ===== */
 #h2-tool .praise{margin:14px 0 4px;border:1px solid #F2DCC6;border-radius:16px;background:linear-gradient(180deg,#FFFBF4,#FFFDFA);overflow:hidden}
@@ -6722,5 +6722,34 @@ main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:a
   .gdesc b,.tipbox .tt{text-decoration:none}
 }
 </style>
-<style id="gj-green">html,body{background:#FFF8F0!important}header,.wrap{background:transparent!important}</style></body>
+<style id="gj-green">html,body{background:#FFF8F0!important}header,.wrap{background:transparent!important}</style>
+<style id="gj-even">/* 2026.12.30 글자 크기를 업무도우미의 다른 화면과 똑같이: 본문·단추 15, 소제목 15.5, 제목 16, 작은 설명 13.5 */
+html body :is(#v-vent,#v-heart) :is(p,span,b,small,a,label,button,input,textarea,select,pre,div,li,td,th,h4,h5,strong,em):not(svg *){font-size:15px!important;line-height:1.5!important}
+html body :is(#v-vent,#v-heart) :is(button,.opts button,.moods button,.pr-chips button,.pc-o button,.pc-tabs button,.aptabs button,.btn,.vback){font-weight:500!important}
+html body :is(#v-vent,#v-heart)>.vbar h2{font-size:16px!important;font-weight:600!important}
+html body :is(#v-vent,#v-heart) :is(label.l,h4,.pr-l,.gh2-l>div>b,.pc-g>b,.pr-hd b,.ap-h){font-size:15.5px!important;font-weight:600!important}
+html body :is(#v-vent,#v-heart) :is(.vsg-h,.pr-gt){font-size:14.5px!important;font-weight:600!important}
+html body :is(#v-vent,#v-heart) :is(small,.zzv small,.pr-note,.warn){font-size:13.5px!important;font-weight:400!important}
+html body :is(#v-vent,#v-heart) :is(.vemp p,.vmsg pre,.vemp2,.v3){font-weight:400!important}
+html body :is(#v-vent,#v-heart) .vemp :is(.vemp2,.v3){font-weight:500!important;white-space:normal!important;overflow:visible!important}
+html body #v-vent .vemp p.sam b{font-size:15.5px!important;font-weight:700!important}
+html body #v-vent .lvbtns .e{font-size:17px!important}
+html body #v-vent .vemp{padding:12px 14px!important}
+@media(min-width:900px){
+html body #v-vent #v2-tool .sgrid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important}
+html body #v-vent .lvbtns button{min-height:36px!important;height:36px!important;padding:2px 10px!important}
+html body #v-vent .vsg{display:grid!important;grid-template-columns:86px minmax(0,1fr)!important;align-items:start;margin:0 0 6px!important}
+html body #v-vent .vsg-h{padding-top:4px}
+html body #v-vent .opts.vsit{gap:4px!important;margin:0!important}
+html body #v-vent .opts.vsit button{padding:2px 9px!important;min-height:30px!important;margin:0!important;gap:4px!important}
+html body #v-vent .opts.vsit button::before{display:none!important}
+html body #v-vent #v2-ap{padding:6px 10px!important;margin:6px 0 4px!important}
+html body #v-vent #v2-ap button{padding:2px 9px!important;min-height:30px!important}
+html body #v-heart .htabs button{min-height:44px!important;height:44px!important}
+html body #v-heart .moods{gap:5px!important}
+html body #v-heart .moods button{padding:4px 12px!important;min-height:34px!important;margin:0!important}
+}
+.zz-hi{display:flex;flex-direction:column;align-items:center;gap:6px}.zz-hi svg{width:150px;height:170px}
+</style>
+</body>
 </html>

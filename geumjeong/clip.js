@@ -95,7 +95,7 @@ function right(){const c=x(),w=W(),a=AP[c.a],L=list();
 VIEWS.clip=()=>view(my(x())?x().a===2?'피클 업무 실습':'나만의 사진 영상':x().k?'재미있는 영상':'후기 영상',left(),right);RSTV.clip=1;RSTKEYS.clip=['clp','b','p','pname','name'];
 /* ---------- 첫 화면: 실습에 쓰는 것만 ---------- */
 window.wzGo=()=>{S.kp=GJK.findIndex(k=>k.n==='웹진 만들기');S.kv='g';save();go('kit')};
-window.csGo=()=>{S.kp=GJK.findIndex(k=>k.n==='우수사례 공모전');S.kv='g';save();go('kit')};
+window.csGo=()=>{S.kp=GJK.findIndex(k=>k.n==='우수사례 공모전');S.kv='r';save();go('kit')};
 const pj=(n,k)=>[n,"pjGo('"+k+"')",'프로젝트'];
 /* 강사님이 정한 순서: 공모전 다음에 실무서식 10가지, 웹진, 홈페이지 글, 카드뉴스. 계획서 두 가지는 맨 아래 */
 HL.splice(0,HL.length,['사업계획서',"S.gm=0;pjGo('dw-plan')",'프로젝트'],['결과보고서',"S.gm=0;pjGo('dw-result')",'프로젝트'],['우수사례 공모전 응모신청서','S.gm=0;csGo()','프로젝트'],

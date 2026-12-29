@@ -460,11 +460,7 @@
       ];
     } else {
       var cg = (S.cg || []).map(function (i) { return CHG[i]; }).filter(Boolean);
-      var rv = V('act');
-      var rTxt = xVal('rc') || ['참여자들이 처음부터 끝까지 즐거운 표정으로 활동에 참여하였다.', '참여자 대부분이 활동 흐름을 잘 따라오며 참여하였다.', '일부 참여자는 활동 중 어려움을 보여 담당자가 곁에서 단계를 나누어 지원하였다.'][S.rc ?? 0];
       if (xTxt('cg')) cg.push(xTxt('cg'));
-      var cTxt = {'서로 잘 도움':'봉사자들이 서로 도우며 맡은 일을 잘 마쳤다.','제시간에 마침':'계획한 시간 안에 활동을 마쳤다.','이웃이 기뻐함':'물품을 받은 이웃이 기뻐하였다.','처음 온 봉사자가 잘 적응함':'처음 온 봉사자도 잘 어울려 활동하였다.','다시 참여하겠다고 함':'다시 참여하겠다는 봉사자가 많았다.'};
-      var nTxt = {'같은 활동 이어 가기':'같은 활동을 이어 가도록 일정을 정한다.','봉사자 더 모집하기':'다음 활동에 함께할 봉사자를 더 모집한다.','물품·동선 보완하기':'물품 배치와 이동 동선을 보완하여 진행한다.','참여 단체와 결과 공유':'활동 결과를 참여 단체와 공유한다.'};
       rows = [
         ['활동명', M(p) + ' (' + k + ')'],
         ['사업명', bn],
@@ -472,13 +468,13 @@
         ['장소', V('place') || ql],
         ['참여자', qt + ' · ' + qm + ' / ' + (V('people') || '[참여 인원]')],
         ['담당자·연락처', (V('staff') || '[담당자]') + ' ' + (V('tel') || '[전화번호]')],
-        ['활동 내용', V('act') || (k + ' 활동')],
-        ['활동 목표', g + ' — ' + K.goal],
-        ['진행 내용', stepTxt(k, 1)],
-        ['참여 모습', rTxt + ' ' + cg.map(function (c) { return cTxt[c] ? M(cTxt[c]) : ''; }).join(' ') + (rv ? '\n특히 ' + M(rv.replace(/[.。]$/, '')) + '.' : '')],
-        ['평가', k + ' 활동은 "' + g + '" 목표에 맞게 진행되었으며, ' + ((S.rc ?? 0) === 2 ? '개별 지원 방법을 보완할 필요가 있다.' : '참여자의 긍정적인 반응을 확인하였다.') + (qe.length ? '\n· 평가 방법: ' + qe.join(', ') : '')],
-        ['특이사항', '[건강·안전·정서 변화가 있으면 기록, 없으면 "특이사항 없음"]'],
-        ['다음 활동 계획', M(xVal('nx') || nTxt[NEXT[S.nx ?? 0]] || '')]
+        ['활동 내용', GJLOG.act(p, k, window.GJREP && GJREP[p], V('act'))],
+        ['활동 목표', GJLOG.goal(g, k)],
+        ['진행 내용', GJLOG.steps(k, K.steps)],
+        ['참여 모습', GJLOG.part(S.rc ?? 0, xVal('rc'), cg, '', M)],
+        ['평가', GJLOG.ev(k, g, S.rc ?? 0, qe)],
+        ['특이사항', GJLOG.note],
+        ['다음 활동 계획', GJLOG.next(NEXT[S.nx ?? 0], xVal('nx'))]
       ];
     }
 
@@ -534,7 +530,7 @@
         '</div></div>';
     }
 
-    return tabs + bar + panel + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + blocksHTML(DOCB) + '</div></div>';
+    return tabs + bar + panel + '<div class="out docv" style="white-space:normal"><div class="dpaper">' + blocksHTML(DOCB,true) + '</div></div>';
   }
 
   /* ---------------- 문자·소통 왼쪽 ---------------- */

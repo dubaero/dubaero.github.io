@@ -101,15 +101,21 @@ var LIST=[{"n": "기본 숨 고르기", "f": "breath", "d": "코로 4초 들이�
 function vent(){var box=document.querySelector('#v2-tool .breath');if(!box||box.dataset.zz)return;box.dataset.zz=1;var cur=0,run=0;
  box.innerHTML='<div class="zzv"><div class="zzv-f" id="zzv-f"></div><span class="zzv-t" id="zzv-t">준비</span><b id="zzv-n"></b><small id="zzv-d"></small><div class="zzv-b"><button type="button" id="zzv-go">따라 하기 (3번)</button><button type="button" id="zzv-nx">다른 쉬기 ›</button></div></div>';
  function g(i){return document.getElementById(i)}
- function set(i){cur=i;run++;var b=LIST[i];g('zzv-f').innerHTML=zz(b.f,b.p.some(function(x){return x[2]==='act'})?'loop':'');g('zzv-n').textContent='쉼표 씨와 '+b.n;g('zzv-d').textContent=b.d;g('zzv-t').textContent='준비';}
+ function set(i){cur=i;run++;var b=LIST[i];g('zzv-f').innerHTML=zz(b.f,'loop');g('zzv-n').textContent='쉼표 씨와 '+b.n;g('zzv-d').textContent=b.d;g('zzv-t').textContent='준비';}
  g('zzv-nx').onclick=function(){set((cur+1)%LIST.length)};
- g('zzv-go').onclick=function(){run++;var my=run,b=LIST[cur],i=0,k=0,s=g('zzv-f').querySelector('svg'),t=g('zzv-t');s.classList.add('zz-on');
-  function nx(){if(my!==run)return;if(k>=3){s.removeAttribute('data-ph');t.textContent='잘했어요!';return;}var p=b.p[i],left=p[1];s.style.setProperty('--d',p[1]+'s');s.setAttribute('data-ph',p[2]);t.textContent=p[0]+' '+left;
+ g('zzv-go').onclick=function(){run++;var my=run,b=LIST[cur],i=0,k=0,t=g('zzv-t'),s;g('zzv-f').innerHTML=zz(b.f,b.p.some(function(x){return x[2]==='act'})?'loop':'');s=g('zzv-f').querySelector('svg');s.classList.add('zz-on');
+  function nx(){if(my!==run)return;if(k>=3){g('zzv-f').innerHTML=zz(b.f,'loop');t.textContent='잘했어요!';return;}var p=b.p[i],left=p[1];s.style.setProperty('--d',p[1]+'s');s.setAttribute('data-ph',p[2]);t.textContent=p[0]+' '+left;
    var iv=setInterval(function(){if(my!==run){clearInterval(iv);return}left--;if(left>0)t.textContent=p[0]+' '+left;else clearInterval(iv)},1000);
    setTimeout(function(){i++;if(i>=b.p.length){i=0;k++}nx()},p[1]*1000)}
   nx()};
  set(0);}
 vent();
+
+/* 비어 있던 자리에도 쫄라맨이 나온다: 마음 지킴이·칭찬 */
+function hi(){var a=document.querySelector('#h2-tool .hph'),b=document.getElementById('pr-empty');
+ if(a&&!a.querySelector('.zz'))a.innerHTML='<div class="zz-hi">'+zz('hug','loop')+'<span>오늘 있었던 일을 적거나 마음을 하나 고르면<br>여기에 나를 위한 위로가 떠요.</span></div>';
+ if(b&&!b.querySelector('.zz')&&!b.dataset.zz){b.dataset.zz=1;b.innerHTML='<div class="zz-hi">'+zz('praise','loop')+'<span>오늘 잘한 일을 고르거나 적으면<br>여기에 칭찬이 나타나요.</span></div>'}}
+hi();document.addEventListener('DOMContentLoaded',hi);window.addEventListener('load',function(){setTimeout(hi,100)});document.addEventListener('click',function(){setTimeout(hi,60)});
 
 document.head.insertAdjacentHTML('beforeend','<style id="zz-css">'
 +'.zz{overflow:visible}.zz *{transform-box:fill-box;transform-origin:center}.zz .zz-body,.zz .zz-head{transform-box:view-box}'
