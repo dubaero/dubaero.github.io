@@ -39,13 +39,13 @@ window.aiGo=async(app,pic)=>{const q=read();if(app==='copy'){copyTxt(q);return}
  if(/01[016789][- .]?\d{3,4}[- .]?\d{4}|\d{6}-[1-8]\d{6}/.test(q)){toast('휴대폰 번호나 주민번호는 지운 뒤 눌러 주세요');return}
  openAI(app,q);const p=copyTxt(q);await p;toast((app==='gpt'?'챗GPT를 열었어요':'제미나이에 붙여넣기 하세요')+(pic?' · 활동 사진을 첨부해 주세요':''))};
 /* 영상 앱: 요청문을 복사하고 연다 */
-const VA=[['뮤즈','https://muse.ai/'],['구글 플로우','https://flow.google.com/'],['비두','https://www.vidu.com/'],['피카','https://pika.art/']];
+const VA=[['뮤즈','https://muse.ai/'],['구글 플로우','https://flow.google.com/'],['피클','https://pickle.com/'],['버드','https://bird.naver.com/']];
 window.aiVid=async(i,pic)=>{const p=copyTxt(read());window.open(VA[i][1],'_blank','noopener');await p;toast(VA[i][0]+'에 붙여넣기 하세요'+(pic?' · 활동 사진도 넣어 주세요':''))};
 window.rvCopy=i=>copyTxt(document.querySelectorAll('.rvtx [contenteditable]')[i].innerText);
 window.aiPost=i=>{const b=document.querySelectorAll('.rvtx .box')[i];openAI('gpt','너는 '+ORG+' 홍보 담당자야. 아래 '+b.dataset.n+' 글을 더 따뜻하고 읽고 싶게 다듬어 줘. 날짜·장소·숫자·연락처는 바꾸지 말고, 없는 내용은 지어내지 마. 설명 없이 완성된 글만 보여 줘.\n\n'+b.querySelector('[contenteditable]').innerText)};
 const br=s=>esc(s).replace(/\n/g,'<br>');
 window.aiPane=(title,q,L,pic,vid)=>'<div class="bar"><span class="t">'+title+'</span>'+(vid===2?'':'<button class="btn" onclick="aiGo(\'gpt\','+(pic?1:0)+')">챗GPT로 만들기</button><button class="btn" onclick="aiGo(\'gemini\','+(pic?1:0)+')">제미나이로 만들기</button>')+'<button class="btn" onclick="aiGo(\'copy\')">복사</button></div><div class="out rvout">'
- +(vid?'<div class="aivid"><b>영상 앱에서 만들기</b><div>'+VA.map((x,i)=>'<button class="btn" onclick="aiVid('+i+','+(pic?1:0)+')">'+x[0]+'</button>').join('')+(vid===2?'<button class="btn" onclick="aiGo(\'gemini\','+(pic?1:0)+')">제미나이</button>':'')+'</div><span>누르면 요청문이 복사되고 앱이 열려요. '+(pic?'활동 사진을 넣고 ':'')+'붙여넣기 하세요.</span></div>':pic?'<div class="aipic">단추를 누르면 요청문이 넘어가요. 열린 창에 <b>활동 사진을 첨부</b>하고 보내세요.</div>':'')
+ +(vid?'<div class="aivid"><b>영상 앱에서 만들기</b><div>'+VA.map((x,i)=>'<button class="btn" onclick="aiVid('+i+','+(pic?1:0)+')">'+x[0]+'</button>').join('')+(vid===2?'<button class="btn" onclick="aiGo(\'gemini\','+(pic?1:0)+')">제미나이</button>':'')+'</div><span>누르면 요청문이 복사되고 앱이 열려요. '+(pic?'활동 사진을 넣고 ':'')+'붙여넣기 하세요.<br>피클·버드는 휴대폰 앱이에요. 휴대폰에서 이 화면을 열고 눌러 주세요.</span></div>':pic?'<div class="aipic">단추를 누르면 요청문이 넘어가요. 열린 창에 <b>활동 사진을 첨부</b>하고 보내세요.</div>':'')
  +'<div class="ntq"><b>자동으로 채운 요청문</b><div id="aiask" contenteditable="plaintext-only" role="textbox" aria-label="요청문">'+br(q)+'</div></div><div class="nth"><b>함께 올릴 SNS 글</b></div><div class="rvtx">'
  +L.map((x,i)=>'<div class="box" data-n="'+x[0]+'"><div class="bh"><b>'+x[0]+'</b><button class="sm sp" onclick="aiPost('+i+')">챗GPT로 다듬기</button><button class="sm" onclick="rvCopy('+i+')">복사</button></div><div class="bb" contenteditable="plaintext-only" role="textbox" aria-label="'+x[0]+' 글">'+br(x[1])+'</div></div>').join('')+'</div></div>';
 /* ---- 동작 ---- */
