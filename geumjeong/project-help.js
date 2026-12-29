@@ -315,7 +315,8 @@ document.head.insertAdjacentHTML('beforeend',"<style id=\"giheung-project-compac
     }
   };
   const st={gongmun:{biz:BIZ[0],kind:'협조 요청',memo:''},diary:{biz:BIZ[0],kind:'활동일지',memo:''}};
-  Object.keys(D).forEach(k=>{if(!DW_X.doc.some(x=>Array.isArray(x)&&x[0]===k))DW_X.doc.push([k,D[k].name]);});
+  /* 공문·운영일지는 업무 화면(#gong, #diary)에서 바로 만든다. 예전 주소로 오면 그쪽으로 보낸다. */
+  const moved={"#dw-gongmun":"#gong","#dw-diary":"#diary"}[location.hash];if(moved){location.replace("../"+moved);return;}
   const lines=t=>'<div class="ins">'+t.split(/\n+/).filter(Boolean).map(l=>row(esc(l))).join('')+'</div>';
   const formOf=k=>{const s=st[k];return 'files/'+(k==='gongmun'?DIR[s.biz]+'/'+D[k].form[s.biz]:D[k].kinds[s.kind].form);};
   function first(k){const s=st[k],t=D[k].kinds[s.kind];

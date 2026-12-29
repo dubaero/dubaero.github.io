@@ -119,7 +119,7 @@ function blocks(){const v=s(),w=W(),z=Z(),d=v.d,L1=(t,sp)=>({text:t,label:1,span
  if(d===1)o.push(tab([[L1('이번 주\n추진 성과'),c(res)],[L1('이번 주\n추진 내용'),c(pk('t',w.t))],[L1('다음 주\n추진 계획'),c(pk('x',w.x,fut))],nt,as]));
  if(d===2)o.push(tab([goal]),{t:'p',text:'추진 목표',bold:1},mt(' 목표'),tab([[L1('추진 계획'),c(pk('t',w.t,fut))],[L1('기대 효과'),c(pk('o',w.o,hope))],[L1('이후 계획'),c(pk('x',w.x,fut))],[L1('준비·확인할 점'),c(pk('n',NOTE))],as]));
  if(d===3)o.push({t:'p',text:'한눈에 보는 실적',bold:1},mt(''),tab([[L1('성과 및 변화'),c(pk('o',w.o))],goal,[L1('추진 내용'),c(pk('t',w.t))],nt,[L1('향후 계획'),c(pk('x',w.x,fut))]]));
- return o}
+ if(g.sign)o.push(gjSgB(tx('who')));return o}
 const card=(on,fn,b,t)=>'<button type="button" class="gja'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="'+fn+'"><b>'+esc(b)+'</b>'+(t?'<span>'+esc(t)+'</span>':'')+'</button>';
 function left(){const v=s(),w=W(),z=Z(),plan=v.d===2;
  const inp=(k,ph)=>'<input id="du_'+k+'" value="'+esc(z.x[k]||'')+'" placeholder="'+esc(ph)+'" oninput="duX(\''+k+'\',this.value)">';
@@ -133,8 +133,8 @@ function left(){const v=s(),w=W(),z=Z(),plan=v.d===2;
  +r(plan?'기대 효과':'성과','o',w.o,'직접 쓰기')+r(plan?'추진 계획':'한 일','t',w.t,'직접 쓰기')+r(plan?'이후 계획':'다음 할 일','x',w.x,'직접 쓰기')+r('특이사항','n',NOTE,'직접 쓰기')+(v.d===3?'':r('협조 요청','a',ASK,'직접 쓰기'))+r('작성자','who',null,'담당자 이름')+'</div>'
  +'<div class="gl">이 업무에 함께 쓰는 서식</div><div class="gjb">'+w.l.filter(k=>L[k]).map(k=>'<button type="button" onclick="'+L[k][1]+';save()">'+L[k][0]+'</button>').join('')+'</div>'
  +'<div class="note">팀과 담당 업무 이름은 센터 누리집 조직도를 따랐어요. 세부 문장은 예시이니 실제로 한 일과 확인한 성과만 고르세요.</div>'}
-function right(){const v=s();DOCB=blocks();DOCN=D[v.d][0]+'_'+W().n;const c=sgc();
- return '<div class="bar gjbar"><span class="t">'+D[v.d][0]+'</span>'+dlBtns()+'</div><div class="gjs"><span>결재란</span>'+[0,2,3,4].map(n=>'<button type="button" class="'+(c.n===n?'on':'')+'" onclick="sgN('+n+')">'+(n?n+'칸':'없음')+'</button>').join('')+'<span class="r">실습용 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span></div><div class="out docv" style="white-space:normal"><div class="dpaper">'+blocksHTML(DOCB)+'</div></div>'}
+function right(){const v=s();DOCB=blocks();DOCN=D[v.d][0]+'_'+W().n;
+ return '<div class="bar gjbar"><span class="t">'+D[v.d][0]+'</span>'+dlBtns()+'</div>'+gjSgH('')+'<div class="gjs"><span>실습용 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span></div><div class="out docv" style="white-space:normal"><div class="dpaper">'+blocksHTML(DOCB)+'</div></div>'}
 VIEWS.duty=()=>{s();return view('담당 업무',left(),right)};RSTV.duty=1;RSTKEYS.duty=['du'];
 const at=HL.findIndex(h=>h[0].startsWith('운영일지'));HL.splice(at<0?4:at,0,['담당 업무별 서식',"go('duty')",'']);
 window.DUTY=T;
