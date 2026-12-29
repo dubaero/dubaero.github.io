@@ -7,9 +7,9 @@ const fx=()=>{S.fx=S.fx||{};return S.fx[KEY]=S.fx[KEY]||{h:[],a:[]}};
 const wide=rows=>Math.max(...tblAt(rows).flat().map(c=>c._at+(c.span||1)));
 /* 표에서 항목 찾기. 결과: {n:이름, bi, k:'pair'|'rows'|'col', r, c, to} */
 function scan(B){const L=[],seen={};const add=(n,o)=>{n=nm(n);if(!n)return;seen[n]=(seen[n]||0)+1;L.push(Object.assign(o,{n:seen[n]>1?n+' ('+seen[n]+')':n}))};
- B.forEach((b,bi)=>{if(b.t==='p'){const m=/^\s+[가-하]\. ([^:]{1,14}): /.exec(b.text);if(m)add(m[1],{bi,k:'line'});return}
+ B.forEach((b,bi)=>{if(b.t==='p'){const m=/^\s+[가-하]\. ([^:]{1,14}): /.exec(b.text);if(m)add(m[1],{bi,k:'line'});else if(b.bold&&B[bi+1]&&(B[bi+1].t==='table'||B[bi+1].t==='p'&&!B[bi+1].bold))add(b.text,{bi,k:'sec'});return}
   if(b.t!=='table')return;const R=b.rows,flat=R.every(r=>r.length===R[0].length&&r.every(c=>!c.span&&!(c.rs>1)));
-  if(flat&&R.length>1&&R[0].length>2&&R[0].every(c=>c.label)&&!R.slice(1).some(r=>r.slice(1).some(c=>c.label))){R[0].forEach((c,i)=>add(c.text,{bi,k:'col',c:i}));return}
+  if(flat&&R.length>1&&R[0].length>1&&R[0].every(c=>c.label)&&!R.slice(1).some(r=>r.slice(1).some(c=>c.label))){R[0].forEach((c,i)=>add(c.text,{bi,k:'col',c:i}));return}
   for(let r=0;r<R.length;r++){const row=R[r];
    if(row.length===1&&row[0].label&&R[r+1]&&R[r+1].length===1&&!R[r+1][0].label){add(row[0].text,{bi,k:'rows',r,to:r+1});r++;continue}
    const own=row.filter(c=>!c.label);if(own.length===1&&!row.some(c=>c.label&&!(c.rs>1))){const m=/^(잘된 점|개선할 점|다음 활동을 위한 준비사항)(\n|$)/.exec(own[0].text||'');if(m)add(m[1],{bi,k:'rows',r,to:r})}
@@ -20,7 +20,7 @@ function scan(B){const L=[],seen={};const add=(n,o)=>{n=nm(n);if(!n)return;seen[
  return L}
 function cut(B,hid){const L=scan(B),kill=L.filter(i=>hid.includes(i.n));if(!kill.length)return B;
  const out=B.map(b=>b.t==='table'?Object.assign({},b,{rows:b.rows.map(r=>r.map(c=>Object.assign(Object.create(null),{_c:c,label:c.label,span:c.span,rs:c.rs})))}):b);
- const drop={};kill.forEach(i=>{const b=out[i.bi];if(i.k==='line'){out[i.bi]=null;return}
+ const drop={};kill.forEach(i=>{const b=out[i.bi];if(!b)return;if(i.k==='line'){out[i.bi]=null;return}if(i.k==='sec'){out[i.bi]=out[i.bi+1]=null;return}
   if(i.k==='col'){(b._x=b._x||[]).push(i.c);return}
   const D=drop[i.bi]=drop[i.bi]||new Set();
   if(i.k==='rows'){for(let r=i.r;r<=i.to;r++)D.add(r);return}
@@ -55,7 +55,7 @@ function pics(B,L){if(!L.length)return B;const rows=[];for(let i=0;i<L.length;i+
  let done=0;const o=B.map(b=>{if(done||b.t!=='table'||wide(b.rows)!==1)return b;const i=b.rows.findIndex(r=>r[0].label&&PHOTO.test(nm(r[0].text)));if(i<0||!b.rows[i+1])return b;done=1;
   const two=r=>r.map(c=>{const n={label:c.label,span:2};Object.defineProperty(n,'text',{get:()=>c.text,set:v=>{c.text=v},enumerable:true});return n});
   return {t:'table',w:[1,1],rows:[...b.rows.slice(0,i+1).map(two),...rows,...b.rows.slice(i+2).map(two)]}});
- if(!done){let at=o.findIndex(b=>b.t==='sign');if(at<0)at=o.length;o.splice(at,0,{t:'table',w:[1,1],rows:[[{text:'활동 사진',label:1,span:2}],...rows]})}
+ const hd=o.findIndex(b=>b.t==='p'&&b.bold&&PHOTO.test(nm(b.text)));if(!done&&hd>=0)o.splice(hd+1,0,{t:'table',w:[1,1],rows});else if(!done){let at=o.findIndex(b=>b.t==='sign');if(at<0)at=o.length;o.splice(at,0,{t:'table',w:[1,1],rows:[[{text:'활동 사진',label:1,span:2}],...rows]})}
  return brk(o)}
 /* 사진이 앞쪽에 다 들어가지 않으면 사진 표를 새 쪽에서 시작한다 (A4 한 쪽을 810으로 어림) */
 function brk(o){const i=o.findIndex(b=>b.t==='table'&&b.rows.some(r=>r.some(c=>c.img)));if(i<1)return o;let y=0;

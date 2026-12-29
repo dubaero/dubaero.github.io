@@ -54,7 +54,7 @@ window.wzGo=()=>{S.kp=GJK.findIndex(k=>k.n==='웹진 만들기');S.kv='g';save()
 window.csGo=()=>{S.kp=GJK.findIndex(k=>k.n==='우수사례 공모전');S.kv='g';save();go('kit')};
 const pj=(n,k)=>[n,"pjGo('"+k+"')",'프로젝트'];
 HL.splice(0,HL.length,pj('사업계획서','dw-plan'),pj('결과보고서','dw-result'),['우수사례','csGo()','프로젝트'],pj('홍보물(포스터·카드뉴스)','dw-all'),
- ['프로그램 계획서',"t16Go(12)",''],['자원봉사 활동계획서',"S.dk=0;save();go('diary')",''],['자원봉사 활동일지',"S.pl=1;save();go('ilji')",''],['업무일지',"S.dk=3;save();go('diary')",''],['공문',"go('gong')",''],
+ ['프로그램 계획서',"t16Go(12)",''],['자원봉사 활동계획서',"S.dk=0;save();go('diary')",''],['자원봉사 활동일지',"S.pl=1;save();go('ilji')",''],['업무일지',"S.dk=7;save();go('diary')",''],['공문',"go('gong')",''],
  ['블로그·인스타·홈페이지 글','hgGo()',''],['활동 후기·움짤·영상',"go('review')",''],['맞춤 프롬프트 생성기',"go('gen')",''],['사진·카드뉴스 생성기',"go('photo')",''],['웹진 만들기','mkGo()','사진 넣기']);
 /* AI 활용법의 플로우·뮤즈·피클은 프롬프트 화면으로 먼저 간다 */
 const oh=VIEWS.home;VIEWS.home=()=>{let i=0;return oh().replace(/<a class="hav" href="[^"]*" target="_blank" rel="noopener">/g,()=>'<a class="hav" href="#clip" onclick="clGo('+i+++');return false">').replace(/<em>열기 ↗<\/em>/g,'<em>프롬프트 ›</em>')};
