@@ -16,12 +16,15 @@ var SVG={
  cv:'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="GID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C4CC"/><stop offset=".5" stop-color="#5A32FA"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="12" cy="12" r="11.5" fill="url(#GID)"/><text x="12" y="16.6" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="13" fill="#fff">C</text></svg>'
 };
 SVG.mu='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#6C3BD1"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">뮤</text></svg>';
+SVG.fl='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1A73E8"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">플</text></svg>';
 SVG.pk='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2E8B3D"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">피</text></svg>';
 /* 프롬프트를 가져가는 자리마다 쓰는 AI 다섯 개 단추. on(앱)=누를 때 할 일, w=만들기·다듬기·쓰기 */
 window.AI5=[['gpt','챗GPT'],['gemini','제미나이'],['claude','클로드'],['muse','뮤즈'],['pickle','피클']];
-window.ai5=function(on,w,c){return '<span class="ai5"><small>AI로 '+w+'</small>'+window.AI5.map(function(a){return '<button type="button" class="'+(c||'btn')+'" data-ai="'+a[0]+'" title="'+a[1]+'로 '+w+'" aria-label="'+a[1]+'로 '+w+'" onclick="'+on(a[0]).replace(/"/g,'&quot;')+'">'+a[1]+'</button>'}).join('')+'</span>'};
+/* 영상은 영상 만드는 앱만 */
+window.AIV=[['flow','플로우'],['muse','뮤즈'],['pickle','피클']];
+window.ai5=function(on,w,c,L){return '<span class="ai5"><small>AI로 '+w+'</small>'+(L||window.AI5).map(function(a){return '<button type="button" class="'+(c||'btn')+'" data-ai="'+a[0]+'" title="'+a[1]+'로 '+w+'" aria-label="'+a[1]+'로 '+w+'" onclick="'+on(a[0]).replace(/"/g,'&quot;')+'">'+a[1]+'</button>'}).join('')+'</span>'};
 var RX=[['gpt',/chat\s*gpt|챗\s*gpt/i],['gem',/제미나이|gemini/i],['cl',/claude|클로드/i],['cv',/canva|캔바/i]];
-var ALIAS={chatgpt:'gpt',gemini:'gem',gem:'gem',gpt:'gpt',claude:'cl','cl':'cl',canva:'cv',cv:'cv',muse:'mu',pickle:'pk',cla:'cl'};
+var ALIAS={chatgpt:'gpt',gemini:'gem',gem:'gem',gpt:'gpt',claude:'cl','cl':'cl',canva:'cv',cv:'cv',muse:'mu',pickle:'pk',flow:'fl',cla:'cl'};
 var CAND='button,a[href],[role="tab"],[role="button"]';
 
 var UID=0;
@@ -78,6 +81,7 @@ var css=''
 +'.aib[data-aib="cv"]{--ab:#7D2AE8;--abg:#F6F0FF;--abg2:#EADDFF;--abg3:#DCCBFF;--atx:#5B21B6}'
 +'.aib[data-aib="mu"]{--ab:#6C3BD1;--abg:#F5F0FF;--abg2:#E9DEFF;--abg3:#DCCBFF;--atx:#4C2499}'
 +'.aib[data-aib="pk"]{--ab:#2E8B3D;--abg:#EFF9F0;--abg2:#DCF2DF;--abg3:#C8E9CD;--atx:#1E5F2A}'
++'.aib[data-aib="fl"]{--ab:#1A73E8;--abg:#EEF5FF;--abg2:#DCEAFE;--abg3:#C7DDFC;--atx:#174EA6}'
 +'.ai5{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px}.ai5 small{font-size:14px;font-weight:700;color:#4a5560;margin-right:2px;white-space:nowrap}.ai5 button{white-space:nowrap}'
 +P+'.aib{background:var(--abg)!important;border-color:var(--ab)!important;color:var(--atx)!important;'
  +'box-shadow:inset 0 0 0 1px var(--ab)!important;transition:background .15s ease,border-color .15s ease,color .15s ease}'
