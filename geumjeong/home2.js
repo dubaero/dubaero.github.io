@@ -3,7 +3,7 @@
 'use strict';
 const TD=[['메모로 서식 채우기','결과보고서·회의록·계획서·일지',"lmGo()"],['블로그 후기 쓰기','활동 사진으로',"tdP(2,'h',4)"],['웹진 만들기','사진만 넣으면 바로',"mkGo()"],['홍보물 만들기','이미지·카드뉴스·포스터',"tdP(0,'f',1)"],['재미있는 영상 만들기','플로우·뮤즈·피클',"clFun()"]];
 window.tdP=(m,k,v)=>{S.ps=Object.assign(S.ps||{},{m,[k]:v});save();go('poster')};
-const AV=[['플로우','그림을 넣어 영상 만들기','https://flow.google.com/','#1a73e8','플'],['뮤즈','메타 AI 비서 · 영상 부탁하기','https://muse.ai/','#6C3BD1','뮤'],['피클','피클 AI 비서에게 부탁하기','https://pickle.com/','#2E8B3D','피']];
+const AV=[['플로우','후기 사진으로 영상 만들기','https://flow.google.com/','#1a73e8','플'],['뮤즈','메타 AI 비서 · 영상 부탁하기','https://muse.ai/','#6C3BD1','뮤'],['피클','피클 AI 비서에게 부탁하기','https://pickle.com/','#2E8B3D','피']];
 const out=HL.filter(h=>/^오늘의 실습|^센터 공지 홍보|^월별 웹진|^갤러리 사진|^만든 그림/.test(h[0]));out.forEach(h=>HL.splice(HL.indexOf(h),1));
 const oh=VIEWS.home;VIEWS.home=()=>oh().replace('<div class="cols">',()=>'<section class="tdy"><button type="button" class="tdm" onclick="go(\'today\')"><b>오늘의 실습 5가지</b><span>차례대로 하기 ›</span></button><div>'+TD.map(t=>'<button type="button" onclick="'+t[2].replace(/"/g,'&quot;')+'"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>').join('')+'</div></section><div class="cols">')
  .replace(/(<div class="hai">[\s\S]*?)<\/div>\s*<\/section>/,(m,a)=>a+AV.map(v=>'<a class="hav" href="'+v[2]+'" target="_blank" rel="noopener"><i style="background:'+v[3]+'">'+v[4]+'</i><b>'+v[0]+'</b><span>'+v[1]+'</span><em>열기 ↗</em></a>').join('')+'</div></section>');
