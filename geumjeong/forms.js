@@ -138,7 +138,7 @@ RSTV.kit=1;RSTKEYS.kit=['kp','kv','kx'];RSTV.docf=1;RSTKEYS.docf=['kt','kv','kx'
 
 /* 예전 프로젝트·도구 주소로 와도 새 화면으로 */
 /* 프로젝트는 지침·첨부자료·첫 대화·원본 서식이 있는 화면으로 연다 */
-window.pjGo=k=>{save();location.href='proj/?v=35#'+k};
+window.pjGo=k=>{save();location.href='proj/?v=36#'+k};
 const goO=go,OLD=[["S.kt=0",'docf'],["S.kt=1",'docf'],["S.kt=2",'docf'],['','notice'],['','gong'],["",'wk']];
 go=function(v){if(v==='project'){const d=S.doc||0;if(d<2||d===3)return pjGo(['dw-plan','dw-result','','pr'][d]);const o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk'){S.dk=1;save();return goO('diary')}save();v=o[1]}return goO(v)};
 

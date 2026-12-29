@@ -1,0 +1,12 @@
+/* 2026.12.29 글씨 굵기와 크기를 한곳에서 정한다. 본문 400, 버튼과 고르는 칸 500, 제목 600.
+   고르거나 눌러도 굵기와 크기가 바뀌지 않는다. 서식 종이(.dpaper)와 그림은 원본 그대로 둔다.
+   앞의 :not(#a#b#c#d)는 다른 규칙보다 늘 먼저 적용되게 하는 장치다. */
+html:not(#a#b#c#d) body :where(:not(.dpaper,.dpaper *,.pfp *,svg,svg *)){font-weight:400!important}
+html:not(#a#b#c#d) body :where(b,strong,h1,h2,h3,h4,th,.gl,.gjh,.tabt,.bar .t,.brand,.bh,.qh,.nth,.d-title,.pfl):where(:not(.dpaper *,.pfp *)){font-weight:600!important}
+html:not(#a#b#c#d) body :where(button,a,label,summary,select,.nm,.tg,.no,.dot,.chn,.lb,.tag,.n,.khl,.stp,mark):where(:not(.dpaper *,.pfp *)),
+html:not(#a#b#c#d) body :where(button,a,label,summary,.khl,mark) :where(b,strong,span,em,i,u,small){font-weight:500!important}
+html:not(#a#b#c#d) body :where(.jban h1,.jban h1 *){font-weight:700!important}
+/* 크기: 크게 쌓인 것만 줄인다 */
+html:not(#a#b#c#d) body :where(#hl .nm){font-size:16px!important}
+html:not(#a#b#c#d) body :where(.tdy b,.hai b,#hq b,.hav b,.view button,.view button b,.view label,.view summary,#mkv button,.vback,.tophome,.pfr b){font-size:15px!important}
+html:not(#a#b#c#d) body :where(.bar .t,.view .hd h1,.view .hd h2,.view .hd b,.vbar h2,.brand,.mkvt b,.aivid>b,.flh>b,.ktsh b,.ntq>b,.nth b,.mch b,.qb b,.jdlc h3){font-size:16px!important}
