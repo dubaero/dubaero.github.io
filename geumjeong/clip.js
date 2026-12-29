@@ -16,7 +16,7 @@ const one=(o,c,w)=>'첨부한 사진 1장을 시작 장면으로 "'+w.n+'" 후�
 const many=(c,w)=>{const L=w.c.slice(0,c.n-1),T=c.n*3+4;return[
  ['한 편으로 이어 만들기','사진 '+c.n+'장 · 약 '+T+'초','첨부한 활동 사진 '+c.n+'장으로 "'+w.n+'" 후기 영상 한 편을 만들어 줘.\n\n[만드는 방법]\n- 크기: '+SZ[c.z][1]+', 길이 약 '+T+'초\n- 사진 1장을 3초씩, 천천히 움직이며 부드럽게 넘어가기'+tail(c)+'\n\n[자막]\n- 처음: '+w.h+(L.length?'\n- 가운데: '+L.join(' → '):'')+'\n- 끝: '+w.e+' / '+ORG+KEEP+'\n- 자막은 한 글자도 바꾸지 마. 한글이 깨지면 자막 없이 만들어 줘.\n- 한 번에 만들 수 없으면 사진 1장씩 따로 만들어 줘.'],
  ['짧고 신나게 넘기기','사진 '+c.n+'장 · 약 '+(c.n*2+2)+'초','첨부한 활동 사진 '+c.n+'장으로 "'+w.n+'" 짧은 홍보 영상을 만들어 줘.\n\n[만드는 방법]\n- 크기: '+SZ[c.z][1]+', 길이 약 '+(c.n*2+2)+'초\n- 음악 박자에 맞춰 사진이 톡톡 경쾌하게 넘어가기\n- 분위기: 밝고 경쾌하게, 환한 빛'+(c.e?'\n- 꾸밈: '+SE[c.e][1]:'')+'\n- 소리: 신나는 배경 음악만, 말소리는 넣지 마\n\n[자막]\n- 처음: '+w.h+'\n- 끝: '+w.e+' / '+ORG+KEEP+'\n- 자막은 한 글자도 바꾸지 마. 한글이 깨지면 자막 없이 만들어 줘.']]};
-const list=()=>{const c=x(),w=W();if(c.k)return(c.a?[funs(c,w)]:[]).concat(FUN.map(q=>[q[0],q[1]+' · 사진 1장 · 8초',fun(q,c,w)])).map(p=>[p[0],p[1],p[2]+(window.GJDM?GJDM():'')]);const o=ONE.map(q=>[q[0],q[1]+' · 사진 1장 · 8초',one(q,c,w)]);return(c.a?many(c,w).concat(o):o).map(p=>[p[0],p[1],p[2]+(window.GJDM?GJDM():'')])};
+const list=()=>{const c=x(),w=W();if(my(c))return ME[c.a];if(c.k)return(c.a?[funs(c,w)]:[]).concat(FUN.map(q=>[q[0],q[1]+' · 사진 1장 · 8초',fun(q,c,w)])).map(p=>[p[0],p[1],p[2]+(window.GJDM?GJDM():'')]);const o=ONE.map(q=>[q[0],q[1]+' · 사진 1장 · 8초',one(q,c,w)]);return(c.a?many(c,w).concat(o):o).map(p=>[p[0],p[1],p[2]+(window.GJDM?GJDM():'')])};
 /* 재미있는 영상: 실제 후기 사진은 그대로 두고, 사진 둘레를 재미있게 꾸민다 [이름, 설명, 처음, 가운데, 마지막] */
 const FUN=[['동물 봉사단 등장','아이도 어른도 좋아해요','후기 사진이 화면에 가득 보인다','앞치마를 두른 만화 고양이, 강아지, 부엉이가 사진 아래쪽에서 쏙쏙 올라와 박수를 치고, 고양이는 꾸벅 졸다가 깜짝 놀라 깬다','동물들이 봉사자들을 향해 엄지를 척 든다'],
 ['춤추는 물건들','짧은 쇼츠에 좋아요','후기 사진이 통통 튀며 나타난다','사진 둘레에서 만화로 그린 장갑, 앞치마, 상자가 박자에 맞춰 깡충깡충 춤춘다','물건들이 사진 둘레에 하트 모양으로 모인다'],
@@ -33,21 +33,37 @@ const fun=(o,c,w)=>'첨부한 실제 후기 사진 1장으로 "'+w.n+'" 재미�
 /* 사진 여러 장을 재미있게 한 편으로: 뮤즈·피클 */
 const funs=(c,w)=>{const L=w.c.slice(0,c.n-1),T=c.n*2+4;return['사진 여러 장을 재미있게','사진 '+c.n+'장 · 약 '+T+'초','첨부한 실제 후기 사진 '+c.n+'장으로 "'+w.n+'" 재미있는 영상 한 편을 만들어 줘.\n\n[만드는 방법]\n- 크기: '+SZ[c.z][1]+', 길이 약 '+T+'초\n- 사진 1장을 2초씩, 박자에 맞춰 통통 튀며 나타나기\n- 사진이 바뀔 때마다 만화 별, 하트, 꽃가루가 팡 터지기\n- 만화 고양이가 가끔 사진 옆에서 빼꼼 고개 내밀기'+snd(c)+'\n\n[자막]\n- 처음: '+w.h+(L.length?'\n- 가운데: '+L.join(' → '):'')+'\n- 끝: '+w.e+' / '+ORG+FK+'\n- 자막은 한 글자도 바꾸지 마.\n- 한 번에 만들 수 없으면 사진 1장씩 따로 만들어 줘.']};
 const HOW=[['플로우를 열고 구글 계정으로 로그인한 뒤 새 프로젝트를 만드세요.','입력창에서 <b>동영상 → 프레임</b>을 고르고 화면 비율을 맞추세요.','<b>시작 프레임</b>에 후기 사진 1장을 넣으세요.','프롬프트를 <b>붙여넣기</b> 하고 <b>생성</b>을 누르세요.','다음 사진도 똑같이 만들어 이어 붙이세요.'],['뮤즈를 열고 로그인하세요.','후기 사진을 대화창에 넣으세요.','프롬프트를 <b>붙여넣기</b> 하고 보내세요.','마음에 안 드는 곳은 말로 고쳐 달라고 하세요.'],['피클은 휴대폰 앱이에요. 휴대폰에서 이 화면을 여세요.','아래 단추로 프롬프트를 복사하고 피클을 여세요.','후기 사진을 넣고 프롬프트를 <b>붙여넣기</b> 하세요.','마음에 안 드는 곳은 말로 고쳐 달라고 하세요.']];
+/* 나만의 사진으로: 강사님이 준 릴스 프롬프트 10개를 플로우 5개, 뮤즈 5개로 나눔. 플로우는 한 번에 8초라 길이만 8초로 맞춤 [이름, 넣을 사진, 프롬프트] */
+const ME=[[
+['2026년의 나와 2027년의 나 악수','내 사진 1장 · 8초','첨부 사진 속 내 얼굴, 머리 모양, 옷을 양쪽 모두 똑같이 유지한 실사 세로 9:16, 8초 영상을 만들어 주세요. 왼쪽은 폭풍우와 은색 2026, 오른쪽은 황금빛 노을과 2027입니다. 똑같은 두 명의 내가 가운데서 악수하고, 왼쪽의 나는 가방 들고 빗속으로 가고 오른쪽의 나는 불꽃 아래서 웃습니다. 글자는 2026과 2027만 넣어 주세요.'],
+['끝없이 줌아웃되는 사진','내 사진 1장 · 8초','첨부 사진 속 내 얼굴과 옷을 그대로 유지한 실사 세로 9:16, 8초 영상을 만들어 주세요. 내 얼굴 클로즈업에서 카메라가 끝없이 뒤로 빠지며 방, 거리, 도시, 하늘까지 넓어집니다. 마지막에는 작은 내가 손을 흔듭니다. 얼굴이 바뀌지 않게 해 주세요.'],
+['스노우볼 속 우리','함께 찍은 사진 1장 · 8초','첨부 사진 속 사람들의 얼굴과 옷을 그대로 유지한 실사 세로 9:16, 8초 영상을 만들어 주세요. 우리가 예쁜 스노우볼 안에 들어가 웃으며 손 흔들고, 눈송이가 천천히 떨어집니다. 스노우볼 밖 배경은 초록 벨벳이고 조명이 반짝입니다. 사람 수와 얼굴을 바꾸지 마세요.'],
+['옛 가족사진이 살아 움직이기','가족사진 1장 · 8초','첨부 가족사진 속 모든 사람의 얼굴, 옷, 서 있는 순서를 그대로 유지한 실사 세로 9:16, 8초 영상을 만들어 주세요. 사진 속 가족이 천천히 웃으며 서로를 보고 손을 흔들고, 따뜻한 빛이 번집니다. 사람 수를 늘리거나 줄이지 말고 누구도 다른 얼굴로 바꾸지 마세요.'],
+['꽃가루 글로우업 변신','내 사진 1장 · 8초','첨부 사진 속 내 얼굴과 머리 모양을 그대로 유지한 실사 세로 9:16, 8초 영상을 만들어 주세요. 평범한 방에서 손뼉을 치자 꽃가루가 터지고 조명과 배경이 화려한 파티장으로 바뀝니다. 나는 웃으며 두 팔을 벌립니다. 얼굴은 첨부 사진과 같은 사람으로 유지해 주세요.']
+],[
+['네온 걸그룹 댄스','내 사진 1장 · 12초','첨부 사진 속 내 얼굴, 머리 모양, 옷을 그대로 유지한 실사 세로 9:16, 12초 영상을 만들어 주세요. 네온 조명 무대에서 걸그룹 칼군무처럼 팔을 크게 흔들고 몸을 돌리며 춤춥니다. 카메라는 앞에서 따라가고 마지막에 손하트를 만듭니다. 얼굴이 다른 사람으로 바뀌지 않게 해 주세요. 글자는 넣지 마세요.'],
+['연예인 밴에서 내리기','내 사진 1장 · 10초','첨부 사진 속 내 얼굴, 머리 모양, 옷을 그대로 유지한 실사 세로 9:16, 10초 영상을 만들어 주세요. 밤거리 검은 밴 문이 열리고 내가 천천히 내려와 카메라 플래시를 받으며 걸어옵니다. 양옆 경호원이 길을 비켜 주고 카메라는 뒤로 물러납니다. 얼굴은 첨부 사진과 같은 사람으로 유지해 주세요.'],
+['반려동물 댄스','반려동물 사진 1장 · 10초','첨부 사진 속 반려동물의 얼굴, 털 색, 무늬를 그대로 유지한 실사 세로 9:16, 10초 영상을 만들어 주세요. 반려동물이 뒷다리로 서서 앞발을 흔들며 춤추고, 크리스마스 트리와 벽난로가 뒤에서 반짝입니다. 다른 동물로 바꾸지 마세요.'],
+['종이공예 아이 캐릭터','아이 사진 1장 · 10초','첨부 사진 속 아이의 얼굴 특징, 머리 모양, 옷 색을 그대로 살린 종이공예 스톱모션 세로 9:16, 10초 영상을 만들어 주세요. 종이로 만든 아이 캐릭터가 통통 뛰며 별과 하트를 뿌리고 손을 흔듭니다. 다른 아이 얼굴로 바꾸지 마세요.'],
+['패션쇼 런웨이','내 사진 1장 · 10초','첨부 사진 속 내 얼굴, 머리 모양, 옷을 그대로 유지한 실사 세로 9:16, 10초 영상을 만들어 주세요. 패션쇼 런웨이를 자신 있게 걸어오고 관객이 박수치며 카메라 플래시가 터집니다. 마지막에 멈춰 서서 미소 짓습니다. 얼굴이 유명인이나 다른 사람으로 바뀌지 않게 해 주세요.']
+]];
+const my=c=>!!(c.k&&c.me&&c.a<2);
+window.clMe=v=>{const c=x();c.me=v;if(v&&c.a>1)c.a=1;save();gjKeep()};
 const br=s=>esc(s).replace(/\n/g,'<br>'),q=i=>document.querySelectorAll('.clq')[i].innerText.replace(/\n{3,}/g,'\n\n').trim();
 window.clFun=()=>{x().k=1;save();go('clip')};window.clRv=()=>{x().k=0;save();go('clip')};
-window.clGo=a=>{x().a=a;save();go('clip')};
-window.clS=(k,v)=>{x()[k]=v;save();gjKeep()};
+window.clGo=a=>{x().a=a;x().me=0;save();go('clip')};
+window.clS=(k,v)=>{x()[k]=v;if(k==='a'&&v>1)x().me=0;save();gjKeep()};
 window.clOpen=async(i,open)=>{const t=q(i),a=AP[x().a];if(/01[016789][- .]?\d{3,4}[- .]?\d{4}|\d{6}-[1-8]\d{6}/.test(t)){toast('휴대폰 번호나 주민번호는 지운 뒤 눌러 주세요');return}const p=copyTxt(t);if(open)window.open(a[1],'_blank','noopener');await p;toast(open?a[0]+(x().a===2?'을':'를')+' 열었어요 · '+'사진을 넣고 '+'붙여넣기 하세요':'복사했어요 · '+a[0]+'에 붙여넣기 하세요')};
 window.clSub=()=>copyTxt(document.getElementById('clsub').innerText.trim());
 function left(){const c=x(),tab=(k,L)=>'<div class="gjb">'+L.map(([v,t])=>'<button type="button" class="'+(c[k]===v?'on':'')+'" aria-pressed="'+(c[k]===v)+'" onclick="clS(\''+k+'\','+v+')">'+t+'</button>').join('')+'</div>',ix=L=>L.map((t,i)=>[i,t[0]]);
  const TOP='<div class="rvp"><div class="gjb" data-di="1">'+[[1,'재미있는 영상'],[0,'잔잔한 후기 영상']].map(([v,t])=>'<button type="button" class="'+(c.k===v?'on':'')+'" aria-pressed="'+(c.k===v)+'" onclick="clS(\'k\','+v+')">'+t+'</button>').join('')+'</div>';
- return TOP+'<div class="gl">1. 어느 앱에서 만들까요?</div><div class="gjg" data-di="1">'+AP.map((a,i)=>'<button type="button" class="gja'+(c.a===i?' on':'')+'" aria-pressed="'+(c.a===i)+'" onclick="clS(\'a\','+i+')"><b>'+a[0]+'</b><span>'+a[2]+'</span></button>').join('')+'</div><div class="gl">2. 어떤 활동인가요?</div>'+gjCards()
- +(c.k?'<div class="gl">3. 화면 모양</div>'+tab('z',SZ.map((t,i)=>[i,t[0]+' <small>'+t[2]+'</small>']).slice(0,c.a?3:2))+(c.a?'<div class="gl">넣을 사진 수</div>'+tab('n',[3,4,6,8,12].map(n=>[n,n+'장'])):'')+'<div class="gl">4. 소리</div>'+tab('b',ix(BG))+'<div class="note">사진에 나온 분의 동의를 받은 뒤 쓰세요. 아이가 나온 사진은 만들어지지 않을 수 있어요.</div></div>':'<div class="gl">3. 화면 모양</div>'+tab('z',SZ.map((t,i)=>[i,t[0]+' <small>'+t[2]+'</small>']).slice(0,c.a?3:2))+(c.a?'<div class="gl">넣을 사진 수</div>'+tab('n',[3,4,6,8,12].map(n=>[n,n+'장'])):'')+'<div class="gl">4. 분위기</div>'+tab('m',ix(MD))+'<div class="gl">화면 꾸밈</div>'+tab('e',ix(SE))
- +'<div class="note">사진에 나온 분의 동의를 받은 뒤 쓰세요. 아이가 나온 사진은 만들어지지 않을 수 있어요.</div></div>')}
+ return TOP+'<div class="gl">1. 어느 앱에서 만들까요?</div><div class="gjg" data-di="1">'+AP.map((a,i)=>'<button type="button" class="gja'+(c.a===i?' on':'')+'" aria-pressed="'+(c.a===i)+'" onclick="clS(\'a\','+i+')"><b>'+a[0]+'</b><span>'+a[2]+'</span></button>').join('')+'</div><div class="gl">2. 어떤 활동인가요?</div>'+(c.k?'<div class="gjb" data-di="1">'+[[0,'우리 사업 활동'],[1,'나만의 사진으로 재미있는 영상 만들기']].map(([v,t])=>'<button type="button" class="'+(+my(c)===v?'on':'')+'" aria-pressed="'+(+my(c)===v)+'" onclick="clMe('+v+')">'+t+'</button>').join('')+'</div>':'')
+ +(my(c)?'<div class="note">'+AP[c.a][0]+' 프롬프트 5가지예요. '+AP[1-c.a][0]+'를 누르면 다른 5가지가 나와요. 다른 사람이나 아이가 나온 사진은 동의를 받은 뒤 쓰세요. 아이가 나온 사진은 만들어지지 않을 수 있어요.</div></div>':gjCards()+(c.k?'<div class="gl">3. 화면 모양</div>'+tab('z',SZ.map((t,i)=>[i,t[0]+' <small>'+t[2]+'</small>']).slice(0,c.a?3:2))+(c.a?'<div class="gl">넣을 사진 수</div>'+tab('n',[3,4,6,8,12].map(n=>[n,n+'장'])):'')+'<div class="gl">4. 소리</div>'+tab('b',ix(BG))+'<div class="note">사진에 나온 분의 동의를 받은 뒤 쓰세요. 아이가 나온 사진은 만들어지지 않을 수 있어요.</div></div>':'<div class="gl">3. 화면 모양</div>'+tab('z',SZ.map((t,i)=>[i,t[0]+' <small>'+t[2]+'</small>']).slice(0,c.a?3:2))+(c.a?'<div class="gl">넣을 사진 수</div>'+tab('n',[3,4,6,8,12].map(n=>[n,n+'장'])):'')+'<div class="gl">4. 분위기</div>'+tab('m',ix(MD))+'<div class="gl">화면 꾸밈</div>'+tab('e',ix(SE))
+ +'<div class="note">사진에 나온 분의 동의를 받은 뒤 쓰세요. 아이가 나온 사진은 만들어지지 않을 수 있어요.</div></div>'))}
 function right(){const c=x(),w=W(),a=AP[c.a],L=list();
- return'<div class="bar"><span class="t">'+a[0]+(c.k?' 재미있는 영상 프롬프트 ':' 후기 영상 프롬프트 ')+L.length+'가지</span></div><div class="out rvout"><div class="aivid"><b>이 순서대로 하세요</b><ol>'+HOW[c.a].map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'
+ return'<div class="bar"><span class="t">'+a[0]+(my(c)?' 나만의 사진 영상 프롬프트 ':c.k?' 재미있는 영상 프롬프트 ':' 후기 영상 프롬프트 ')+L.length+'가지</span></div><div class="out rvout"><div class="aivid"><b>이 순서대로 하세요</b><ol>'+(my(c)?HOW[c.a].slice(0,4).map(t=>t.replace('후기 사진','내 사진').replace('화면 비율을 맞추세요','화면 비율을 <b>세로(9:16)</b>로 맞추세요')):HOW[c.a]).map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'
  +L.map((p,i)=>'<div class="ntq"><div class="flh"><b>'+(i+1)+'. '+p[0]+' <small>'+p[1]+'</small></b><span class="clb"><button class="btn" onclick="clOpen('+i+',0)">복사</button><button class="btn p" onclick="clOpen('+i+',1)">복사하고 '+a[0]+' 열기</button></span></div><div class="clq" contenteditable="plaintext-only" role="textbox" aria-label="'+p[0]+' 프롬프트">'+br(p[2])+'</div></div>').join('')
- +'<div class="box"><div class="bh"><b>영상에 넣을 자막</b><button class="sm sp" onclick="clSub()">복사</button></div><div class="bb" id="clsub" contenteditable="plaintext-only" role="textbox" aria-label="자막">'+br([w.h,...w.c,w.e].join('\n'))+'</div></div></div>'}
+ +(my(c)?'':'<div class="box"><div class="bh"><b>영상에 넣을 자막</b><button class="sm sp" onclick="clSub()">복사</button></div><div class="bb" id="clsub" contenteditable="plaintext-only" role="textbox" aria-label="자막">'+br([w.h,...w.c,w.e].join('\n'))+'</div></div>')+'</div>'}
 VIEWS.clip=()=>view(x().k?'재미있는 영상':'후기 영상',left(),right);RSTV.clip=1;RSTKEYS.clip=['clp','b','p','pname','name'];
 /* ---------- 첫 화면: 실습에 쓰는 것만 ---------- */
 window.wzGo=()=>{S.kp=GJK.findIndex(k=>k.n==='웹진 만들기');S.kv='g';save();go('kit')};
