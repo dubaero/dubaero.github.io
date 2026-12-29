@@ -70,7 +70,7 @@ function left(){const x=s(),g=X.s(),tb=n=>{const i=Y.findIndex(y=>y.n===n);retur
  +'<div class="gl">4. 어떤 느낌으로 할까요?</div>'+row('l',L,'예: 레고 블록 느낌, 옛날 영화 포스터 느낌',1)
  +'<details class="pmd"'+(x.op?' open':'')+' ontoggle="pmD(this.open)"><summary>색과 글씨도 고르기</summary><b>색</b>'+row('co',CO,'예: 보라색과 흰색',1)+'<b>제목 글씨</b>'+row('fo',FO,'예: 풍선처럼 부푼 글씨',1)+'</details>'
  +'<label class="pmc"><input type="checkbox" '+(x.my||x.k===7?'checked ':'')+(x.k===7?'disabled ':'')+'onchange="pmY(this.checked)">내 활동사진도 함께 넣어서 만들기</label></div>'}
-function right(){const k=kind();return '<div class="bar pmb"><span class="t">'+esc(k[0])+' 프롬프트</span><button class="btn p" onclick="pmA(\'gpt\')">챗GPT로 만들기</button><button class="btn" onclick="pmA(\'gemini\')">제미나이로 만들기</button><button class="btn" onclick="pmA(\'muse\')">뮤즈로 만들기</button><button class="btn" onclick="pmA(\'copy\')">복사</button></div><div class="out mkr"><div id="pmq" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="프롬프트">'+esc(req())+'</div>'
+function right(){const k=kind();return '<div class="bar pmb"><span class="t">'+esc(k[0])+' 프롬프트</span>'+ai5(a=>"pmA('"+a+"')",'만들기')+'<button class="btn" onclick="pmA(\'copy\')">복사</button></div><div class="out mkr"><div id="pmq" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="프롬프트">'+esc(req())+'</div>'
  +(s().my||s().k===7?'<p class="pmn">AI가 열리면 활동사진을 먼저 올린 뒤 보내세요. 얼굴이 나온 분의 허락을 받은 사진만 쓰세요.</p>':'')+'<p class="pmn">완성된 이미지는 글자와 날짜를 꼭 확인하세요. AI가 만든 사람 사진을 실제 활동사진으로 소개하지 마세요.</p>'
  +'<section class="pmk"><div class="pmkh"><b>바로 만든 이미지 2장</b><small>급할 때 쓰는 간단한 이미지예요</small><label class="btn">사진 넣기<input type="file" accept="image/*" multiple onchange="gnAdd(this)"></label></div>'+X.quick(['po','im'])+'</section></div>'}
 /* ---------- 동작 ---------- */
@@ -82,7 +82,7 @@ const rc=j=>{const c=X.say(),n=s().n;return [c[0][(j+n)%c[0].length],c[1][(j+n)%
 window.pmMm=()=>{s().mm=!s().mm;keep()};window.pmMt=v=>{s().mt=v;save()};window.pmMx=()=>{s().mt=GAMEMO.MX[0][1];keep()};
 window.pmMg=()=>{const x=s(),T=String(x.mt||'').trim();if(!T){toast('회의 메모를 먼저 넣어 주세요');return}const v=GAMEMO.pars(T),g=X.s(),i=Y.findIndex(y=>y.k>=0&&T.includes(y.n));g.y=i;g.k=i>=0?Y[i].k:0;g.th=i>=0?Y[i].th??-1:-1;g.sh={};delete v.n;g.v=Object.assign({q:TEL},v);x.own=i<0?1:0;x.mm=false;keep();const no=[['t','제목'],['d','일시'],['p','장소']].filter(a=>!v[a[0]]).map(a=>a[1]);toast(no.length?no.join('·')+'은(는) 메모에 없어요. 직접 적어 주세요':'메모 내용으로 채웠어요')};
 window.pmD=o=>{s().op=o?1:0;save()};window.pmY=v=>{s().my=v;save();later()};
-window.pmA=a=>{const t=$('pmq').innerText.trim();if(a==='copy')copyTxt(t);else if(a==='muse'){copyTxt(t);window.open('https://muse.ai/','_blank','noopener');toast('프롬프트를 복사했어요. 뮤즈에 붙여 넣으세요')}else openAI(a,t)};
+window.pmA=a=>{const t=$('pmq').innerText.trim();if(a==='copy')copyTxt(t);else openAI(a,t)};
 /* 이미지의 글자를 누르면 입력 칸으로 간다 */
 const _f=window.gnFoc;window.gnFoc=function(){if(VIEW!=='gongji')return _f.apply(this,arguments);const e=$('gl_pm');if(e){e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}};
 VIEWS.gongji=()=>{s();return view('홍보물 만들기',left(),right)};RSTKEYS.gongji=['gn','pm'];window.GJPM={K,L,req,s,EXV};

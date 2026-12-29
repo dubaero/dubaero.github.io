@@ -42,7 +42,7 @@ window.wkM=v=>{st().m=v;save();if(st().v!=='d')RIGHT()};window.wkA=a=>a==='copy'
 window.wkF=()=>{S.ow=null;st();keep();toast('연습 내용으로 다시 채웠어요')};window.wkE=()=>{st().t=['','',''];keep()};
 function left(){return '<div class="gjpick" hidden></div><div class="gjf"><div class="gjfh"><b>적으면 옆 서류가 바뀌어요</b><button type="button" class="mfx-demo" onclick="wkF()">연습 내용 넣기</button><button type="button" class="mfx-demo" onclick="wkE()">모두 비우기</button></div>'
  +gjLines('own','적을 내용',F.map((f,i)=>[f[0],st().t[i],f[1]||'첫 칸에 들어갈 내용']),(i,v)=>{st().t[i]=v;save();RIGHT()})+'</div>'
- +'<div class="kts wkm"><div class="ktsh"><b>AI에 함께 보낼 메모</b></div><textarea aria-label="회의 메모" rows="8" oninput="wkM(this.value)">'+esc(memo())+'</textarea><div class="ktb"><button type="button" class="ktp" onclick="wkA(\'gpt\')">챗GPT로 쓰기</button><button type="button" onclick="wkA(\'gemini\')">제미나이로 쓰기</button><button type="button" onclick="wkA(\'copy\')">요청문 복사</button></div></div>'
+ +'<div class="kts wkm"><div class="ktsh"><b>AI에 함께 보낼 메모</b></div><textarea aria-label="회의 메모" rows="8" oninput="wkM(this.value)">'+esc(memo())+'</textarea><div class="ktb">'+ai5(a=>"wkA('"+a+"')",'쓰기','')+'<button type="button" onclick="wkA(\'copy\')">요청문 복사</button></div></div>'
  +'<div class="note">사업계획서, 결과보고서처럼 운영지침에 서식이 있는 서류는 그 서식을 쓰세요. <button type="button" class="wkl" onclick="t16Go(12)">운영지침 서식 60종 열기</button></div>'}
 function right(){const v=st().v,tab=(k,t)=>'<button type="button" role="tab" class="'+(v===k?'on':'')+'" aria-selected="'+(v===k)+'" onclick="wkV(\''+k+'\')">'+t+'</button>',top='<div class="ktt" role="tablist">'+tab('d','완성 서류')+tab('p','AI 요청문')+'</div>',n=name()||'서류';
  if(v==='p'){DOCB=[];return top+outBox(n+' 요청문',ask())}

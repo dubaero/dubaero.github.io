@@ -77,6 +77,7 @@ const br=s=>esc(s).replace(/\n/g,'<br>'),q=i=>document.querySelectorAll('.clq')[
 window.clFun=()=>{x().k=1;x().me=0;save();go('clip')};window.clRv=()=>{x().k=0;x().me=0;save();go('clip')};
 window.clGo=a=>{x().a=a;x().me=0;save();go('clip')};
 window.clS=(k,v)=>{x()[k]=v;if(k==='k')x().me=0;save();gjKeep()};
+window.clAI=(i,a)=>{const t=q(i);if(/01[016789][- .]?\d{3,4}[- .]?\d{4}|\d{6}-[1-8]\d{6}/.test(t)){toast('휴대폰 번호나 주민번호는 지운 뒤 눌러 주세요');return}openAI(a,t)};
 window.clOpen=async(i,open)=>{const t=q(i),a=AP[x().a];if(/01[016789][- .]?\d{3,4}[- .]?\d{4}|\d{6}-[1-8]\d{6}/.test(t)){toast('휴대폰 번호나 주민번호는 지운 뒤 눌러 주세요');return}const p=copyTxt(t);if(open)window.open(a[1],'_blank','noopener');await p;toast(open?a[0]+(x().a===2?'을':'를')+' 열었어요 · '+(my(x())&&x().a===2?'':'사진을 넣고 ')+'붙여넣기 하세요':'복사했어요 · '+a[0]+'에 붙여넣기 하세요')};
 window.clSub=()=>copyTxt(document.getElementById('clsub').innerText.trim());
 function left(){const c=x(),tab=(k,L)=>'<div class="gjb">'+L.map(([v,t])=>'<button type="button" class="'+(c[k]===v?'on':'')+'" aria-pressed="'+(c[k]===v)+'" onclick="clS(\''+k+'\','+v+')">'+t+'</button>').join('')+'</div>',ix=L=>L.map((t,i)=>[i,t[0]]);
@@ -86,16 +87,17 @@ function left(){const c=x(),tab=(k,L)=>'<div class="gjb">'+L.map(([v,t])=>'<butt
  +'<div class="note">사진에 나온 분의 동의를 받은 뒤 쓰세요. 아이가 나온 사진은 만들어지지 않을 수 있어요.</div></div>'))}
 function right(){const c=x(),w=W(),a=AP[c.a],L=list();
  return'<div class="bar"><span class="t">'+a[0]+(my(c)?c.a===2?' 업무 비서 실습 ':c.a===1?' · 튀어나와 인사하는 핫한 릴스 프롬프트 ':' 나만의 사진 영상 프롬프트 ':c.k?' 재미있는 영상 프롬프트 ':' 후기 영상 프롬프트 ')+L.length+'가지</span></div><div class="out rvout"><div class="aivid"><b>이 순서대로 하세요</b><ol>'+(my(c)&&c.a===2?HP:my(c)?HOW[c.a].slice(0,4).map(t=>t.replace('후기 사진','내 사진').replace('화면 비율을 맞추세요','화면 비율을 <b>세로(9:16)</b>로 맞추세요')):HOW[c.a]).map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'
- +L.map((p,i)=>'<div class="ntq"><div class="flh"><b>'+(i+1)+'. '+p[0]+' <small>'+p[1]+'</small></b><span class="clb"><button class="btn" onclick="clOpen('+i+',0)">복사</button><button class="btn p" onclick="clOpen('+i+',1)">복사하고 '+a[0]+' 열기</button></span></div><div class="clq" contenteditable="plaintext-only" role="textbox" aria-label="'+p[0]+' 프롬프트">'+br(p[2])+'</div></div>').join('')
+ +L.map((p,i)=>'<div class="ntq"><div class="flh"><b>'+(i+1)+'. '+p[0]+' <small>'+p[1]+'</small></b><span class="clb"><button class="btn" onclick="clOpen('+i+',0)">복사</button>'+(c.a?'':'<button class="btn p" onclick="clOpen('+i+',1)">플로우</button>')+ai5(a=>'clAI('+i+",'"+a+"')",'만들기')+'</span></div><div class="clq" contenteditable="plaintext-only" role="textbox" aria-label="'+p[0]+' 프롬프트">'+br(p[2])+'</div></div>').join('')
  +(my(c)?'':'<div class="box"><div class="bh"><b>영상에 넣을 자막</b><button class="sm sp" onclick="clSub()">복사</button></div><div class="bb" id="clsub" contenteditable="plaintext-only" role="textbox" aria-label="자막">'+br([w.h,...w.c,w.e].join('\n'))+'</div></div>')+'</div>'}
 VIEWS.clip=()=>view(my(x())?x().a===2?'피클 업무 실습':'나만의 사진 영상':x().k?'재미있는 영상':'후기 영상',left(),right);RSTV.clip=1;RSTKEYS.clip=['clp','b','p','pname','name'];
 /* ---------- 첫 화면: 실습에 쓰는 것만 ---------- */
 window.wzGo=()=>{S.kp=GJK.findIndex(k=>k.n==='웹진 만들기');S.kv='g';save();go('kit')};
 window.csGo=()=>{S.kp=GJK.findIndex(k=>k.n==='우수사례 공모전');S.kv='g';save();go('kit')};
 const pj=(n,k)=>[n,"pjGo('"+k+"')",'프로젝트'];
-HL.splice(0,HL.length,['사업계획서',"S.gm=0;pjGo('dw-plan')",'프로젝트'],['결과보고서',"S.gm=0;pjGo('dw-result')",'프로젝트'],['우수사례','S.gm=0;csGo()','프로젝트'],pj('홍보물(포스터·카드뉴스)','dw-all'),
- ['프로그램 계획서',"t16Go(12)",''],['자원봉사 활동계획서',"S.dk=0;save();go('diary')",''],['자원봉사 활동일지',"S.pl=1;save();go('ilji')",''],['업무일지',"S.dk=7;save();go('diary')",''],['공문',"go('gong')",''],
- ['블로그·인스타·홈페이지 글','hgGo()',''],['실무서식 작성','rwGo()',''],['맞춤 프롬프트 생성기',"go('gen')",''],['사진·카드뉴스 생성기',"go('photo')",''],['웹진 만들기','mkGo()','']);
+/* 강사님이 정한 순서: 공모전 다음에 실무서식 10가지, 웹진, 홈페이지 글, 카드뉴스. 계획서 두 가지는 맨 아래 */
+HL.splice(0,HL.length,['사업계획서',"S.gm=0;pjGo('dw-plan')",'프로젝트'],['결과보고서',"S.gm=0;pjGo('dw-result')",'프로젝트'],['우수사례 공모전 응모신청서','S.gm=0;csGo()','프로젝트'],
+ ['실무서식 작성 10가지','rwGo()',''],['웹진 만들기','mkGo()',''],['블로그·인스타·홈페이지 글','hgGo()',''],['사진·카드뉴스 생성기',"go('photo')",''],pj('홍보물(포스터·카드뉴스)','dw-all'),
+ ['자원봉사 활동일지',"S.pl=1;save();go('ilji')",''],['업무일지',"S.dk=7;save();go('diary')",''],['공문',"go('gong')",''],['맞춤 프롬프트 생성기',"go('gen')",''],['프로그램 계획서',"t16Go(12)",''],['자원봉사 활동계획서',"S.dk=0;save();go('diary')",'']);
 /* AI 활용법의 플로우·뮤즈·피클은 프롬프트 화면으로 먼저 간다 */
 const oh=VIEWS.home;VIEWS.home=()=>{let i=0;return oh().replace(/<a class="hav" href="[^"]*" target="_blank" rel="noopener">/g,()=>'<a class="hav" href="#clip" onclick="clGo('+i+++');return false">').replace(/<em>열기 ↗<\/em>/g,'<em>프롬프트 ›</em>')};
 const css=document.createElement('style');css.textContent='@media(min-width:901px){html body #app .hp .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr)!important;align-items:stretch!important}html body #app .hp .col{display:flex!important;flex-direction:column}html body #app .hp #hl{grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;grid-template-rows:none!important;grid-auto-rows:minmax(36px,1fr)!important;flex:1 1 auto!important;align-content:stretch!important}html body #app .hp #hl li{padding:2px 0!important}html body #app .hp .hai{flex:1 1 auto!important;grid-auto-rows:minmax(42px,1fr)!important}html body #app .hp #hq.qg{flex:1 1 auto!important;grid-auto-rows:minmax(52px,1fr)!important}}.flh{flex-wrap:wrap;gap:6px}.flh small{font-weight:500;font-size:14px;color:#5b5558}.clb{display:flex;gap:6px;margin-left:auto}html body #app .view .gjb button.clme{background:#E8752A!important;border:2px solid #E8752A!important;color:#fff!important;font-weight:700}html body #app .view .gjb button.clme.on{background:#C9530F!important;border-color:#C9530F!important;box-shadow:0 0 0 3px #FFD2AE!important}.clq{white-space:normal;line-height:1.6}';document.head.appendChild(css);

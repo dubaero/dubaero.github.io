@@ -196,7 +196,7 @@ function left(){const x=st(),k=kk(),F0=short();
  +'<p class="rwh">긴 글과 표는 <b>서식에서 눌러 바로 고치세요.</b> 채워진 글은 연습용 예시예요.</p><div id="rwc">'+chk()+'</div>'
  +['a','b'].filter(n=>k[n]).map(n=>'<div class="rwn"><span>'+esc(k[n][0])+' 표</span>'+b(0,"rwR('"+n+"',1)",'줄 추가')+b(0,"rwR('"+n+"',-1)",'줄 빼기')+'</div>').join('')
  +'<div class="rwt">'+(X()?b(0,'rwZ(0)','예시로 다시 채우기'):'')+b(0,'rwZ(1)','모두 비우기')+'</div>'
- +'<details class="rwm"><summary>AI로 더 다듬기</summary><div class="rwt">'+b(0,"rwA('gpt')",'챗GPT로 다듬기')+b(0,"rwA('gemini')",'제미나이로 다듬기')+b(0,"rwA('copy')",'요청문 복사')+'</div><textarea id="rwp" rows="3" aria-label="AI가 써 준 글" placeholder="AI가 써 준 글을 모두 복사해 붙여 넣으세요"></textarea><div class="rwt">'+b(0,'rwP()','서식에 채우기','rwo')+'</div></details></div>'}
+ +'<details class="rwm"><summary>AI로 더 다듬기</summary><div class="rwt">'+ai5(a=>"rwA('"+a+"')",'다듬기','')+b(0,"rwA('copy')",'요청문 복사')+'</div><textarea id="rwp" rows="3" aria-label="AI가 써 준 글" placeholder="AI가 써 준 글을 모두 복사해 붙여 넣으세요"></textarea><div class="rwt">'+b(0,'rwP()','서식에 채우기','rwo')+'</div></details></div>'}
 /* 오른쪽에서 고치면 합계를 다시 세고 왼쪽 칸도 맞춘다 */
 const again=()=>{const P=document.querySelector('.rwd');if(!P||VIEW!=='real')return;DOCB.forEach((b,i)=>{if(b._calc){b.text=b._calc();if(P.children[i])P.children[i].textContent=b.text}else if(b.t==='table')b.rows.forEach((r,ri)=>r.forEach((c,ci)=>{if(c._calc){c.text=c._calc();const e=P.querySelector('[data-app-row="'+i+':'+ri+':'+ci+'"]');if(e)e.textContent=c.text}}))});
  const l=document.getElementById('gl_rw');if(l)l.value=short().map(q=>val(q[1]).replace(/\s*\n\s*/g,' ')).join('\n');const c=document.getElementById('rwc');if(c)c.innerHTML=chk()};

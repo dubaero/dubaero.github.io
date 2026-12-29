@@ -1142,7 +1142,7 @@ return {html:html,bind:bind};})();
         <!-- 가사 바로 밑에 배치된 원스톱 복사 및 제미나이 직행 버튼 -->
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
           <button type="button" class="btn fill large" id="sw-act-cp" style="font-size:15.2px;padding:11px 22px">📋 완성 명령어 복사하기</button>
-          <button type="button" class="btn large" id="sw-act-gem" style="font-size:14.7px;padding:11px 20px">✨ 제미나이로 바로 열기</button>
+          <span class="aisg"></span>
           <button type="button" class="btn mini" id="sw-act-retry">↺ 가사가 바뀌었을 때 다시 요청 문장 복사</button><button type="button" class="btn mini" id="sw-act-cover">↺ 표지 글자가 틀렸을 때 다시 요청 문장 복사</button>
           <button type="button" class="btn mini sw-prev" data-to="4">‹ 제목 다시 고르기</button>
           <button type="button" class="btn mini sw-prev" data-to="1" style="margin-left:auto">↺ 처음부터 다시</button>
@@ -1156,7 +1156,7 @@ return {html:html,bind:bind};})();
         <h4 class="sg-h">따라 하기 3단계 (초간단!)</h4>
         <ol class="song-steps">
           <li>위에서 <b>질문 3개를 클릭</b>하고 가사·스타일·보컬을 확인한 뒤 <b>[완성 명령어 복사하기]</b>를 눌러요.</li>
-          <li><b>[제미나이로 바로 열기]</b>를 누르고 입력창 <b>[+] → 음악 만들기</b>를 켠 뒤 붙여 넣어요.</li>
+          <li><b>[제미나이]</b>를 누르고 입력창 <b>[+] → 음악 만들기</b>를 켠 뒤 붙여 넣어요.</li>
           <li>노래와 앨범 표지가 한 번에 나와요.</li>
         </ol>
         <h4 class="sg-h">음악 설정은 이렇게</h4>
@@ -1178,7 +1178,7 @@ return {html:html,bind:bind};})();
         <div class="sp-h">
           <h4>작사가 프롬프트 <small>실시간 조립본</small></h4>
           <button type="button" class="btn mini" id="song-cp">프롬프트 복사</button>
-          <button type="button" class="btn mini fill" id="song-gem">제미나이로 열기</button>
+          <span class="aisg"></span>
         </div>
         <pre class="aig-p" id="song-p" style="max-height:480px"></pre>
         <div style="text-align:right;margin-top:4px">
@@ -4071,6 +4071,11 @@ var SONG_P="너는 금정구자원봉사센터 종사자를 위한 전문 작사
     };
   }
 
+  /* 작곡실: AI 다섯 개 */
+  var SG=[['gpt','챗GPT'],['gem','제미나이','https://gemini.google.com/app'],['cla','클로드','https://claude.ai/new'],['muse','뮤즈','https://muse.ai/'],['pickle','피클','https://pickle.com/']];
+  [].forEach.call(document.querySelectorAll('.aisg'),function(x){x.style.cssText='display:inline-flex;flex-wrap:wrap;gap:5px';x.innerHTML=SG.map(function(a){return '<button type="button" class="btn mini" data-ai="'+a[0]+'" data-sg="'+a[0]+'">'+a[1]+'</button>'}).join('')});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-sg]');if(!b)return;var p=SW.showRaw?RAW_P:buildPrompt(),a=SG.filter(function(x){return x[0]===b.dataset.sg})[0];if(a[2])openAt(a[2],p,a[1]);else{copy(p,'프롬프트를 복사했어요.');openGPT(p)}});
+
   setTimeout(render, 0);
 })();
 
@@ -4576,7 +4581,7 @@ img{filter:contrast(1.12) saturate(1.18)}
   var card=t.querySelector('.sw-card'),sg=t.querySelector('.sgrid'),right=sg&&sg.querySelector('.sright');if(!card||!right)return;
   var g=document.createElement('div');g.className='fitgrid';var L=document.createElement('div');
   L.appendChild(card);var m=document.createElement('div');m.className='songmini';m.style.display='none';
-  m.innerHTML='<b>따라 하기</b><ol><li>번호를 눌러 대상·제목 고르고 가사 확인</li><li><b>제미나이로 열기</b> → 입력창 [+] → 음악 만들기에 붙여 넣기</li><li>장르는 제미나이에서 바로 고르기 (어려우면 "맞춤")</li></ol>';
+  m.innerHTML='<b>따라 하기</b><ol><li>번호를 눌러 대상·제목 고르고 가사 확인</li><li><b>제미나이</b> → 입력창 [+] → 음악 만들기에 붙여 넣기</li><li>장르는 제미나이에서 바로 고르기 (어려우면 "맞춤")</li></ol>';
   L.appendChild(m);g.appendChild(L);g.appendChild(right);sg.parentNode.insertBefore(g,sg);sg.remove();t.classList.add('fitbox-song');})();
  /* 마음 지킴이: 왼쪽 입력 / 오른쪽 위로 */
  (function(){var t=$q('#h2-tool');if(!t||t.querySelector('.hcols'))return;
@@ -4729,7 +4734,7 @@ var _of=openForm;openForm=function(){var r=_of.apply(this,arguments);PEX=false;E
 </style>
 <script id="st-js">
 (function(){
-var ST={step:0,o:{cloth:0,bg:0,face:0,season:2,scene:'',fd:-1,fdIn:'',fpT:'',fpIn:''}};
+var ST={step:0,o:{vk:0,aw:0,awIn:'',vidIn:'',cloth:0,bg:0,face:0,season:2,scene:'',fd:-1,fdIn:'',fpT:'',fpIn:''}};
 try{var sv=JSON.parse(localStorage.getItem('st-fam-v1')||'null');if(sv&&sv.o)ST.o=Object.assign(ST.o,sv.o)}catch(e){}
 function save(){try{localStorage.setItem('st-fam-v1',JSON.stringify({o:ST.o}))}catch(e){}}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -4743,7 +4748,9 @@ var SEASON=[
  {n:'겨울',ex:'핀란드 오로라 설원 / 오스트리아 할슈타트 설경 / 뉴욕 크리스마스 거리 / 삿포로 눈 축제 / 평창 설원 / 서울 덕수궁 돌담길 눈 / 부산 해운대 겨울 바다 야경',avoid:'너무 얇은 여름옷',fit:'따뜻하고 세련된 겨울 코트·니트 패션'}];
 var TITLE=['3년 차 선임','팀장','실장','원장','사장님(대표)','프리랜서 전문가'];
 var DREAM=['배운 기술로 단골손님이 생긴 일터를 지키고 있어요','후배를 가르치는 든든한 선임이 되었어요','다시 시작한 일로 가족에게 자랑스러운 사람이 되었어요','내 이름을 건 가게를 열었어요','AI를 잘 다루는 일잘러로 인정받고 있어요','자격증을 따서 원하던 일을 하고 있어요'];
-var STEPS=['증명사진','가장 나다운 지금의 나','10년 후 나의 모습','응원 엽서'];
+var STEPS=['증명사진','가장 나다운 지금의 나','10년 후 나의 모습','응원 엽서','올해의 나 시상식','2026·2027 나의 영상'];
+var VK=['2026년의 나와 2027년의 나 악수','활동 사진으로 후기 영상'];
+var AWARD=['끝까지 해냈상','묵묵히 빛났상','다시 일어섰상'];
 var FD=['센터장이 되어 직원들과 회의를 이끄는 모습','가족상담 전문가로 무대에서 강연하는 모습','내 집 마련 후 가족과 집들이하는 모습','가족과 해외여행을 떠난 모습','내 이름으로 낸 책을 들고 있는 작가의 모습','대학원 졸업식에서 학위모를 쓴 모습','전원주택 마당에서 텃밭을 가꾸는 모습','내 카페·공방을 연 사장님의 모습','마라톤을 완주한 건강한 모습','후배들에게 존경받는 멘토로 상을 받는 모습'];
 var FP=['센터장실 창가','대학 강당 무대','내 집 거실','파리 에펠탑 앞','스위스 알프스 호숫가','제주 바닷가','전주 한옥마을','전원주택 마당','크루즈 갑판','시상식 무대'];
 var FPM=[['센터장실 창가','회의실','센터 개소식 행사장','센터 앞 현판'],['대학 강당 무대','전국 워크숍 단상','방송 스튜디오'],['햇살 드는 거실','정원 있는 마당','바다 보이는 테라스','새집 현관 앞'],['파리 에펠탑','스위스 알프스','그리스 산토리니','뉴욕 센트럴파크','교토 단풍길'],['서점 사인회','북카페','출판 기념회'],['캠퍼스 잔디밭','졸업식장','도서관 앞'],['텃밭','장독대 마당','시골집 툇마루'],['가게 앞 간판','카운터','작업대'],['결승선','해변 러닝 코스','시상대'],['시상식 무대','기념 촬영 포토월']];
@@ -4781,17 +4788,25 @@ function prompt(html){var o=ST.o,s=ST.step,L=[];
   '- 인물과 배경이 자연스럽게 어우러지게. 그 장소가 가장 아름다운 시간과 빛을 네가 골라 시네마틱한 조명과 깊이 있는 색감으로.',
   '- 자신감 있고 우아한 자세와 은은한 미소. 증명사진처럼 정면에 똑바로 선 자세는 피해 줘.',
   '- 하단에 작게 "10년 후, '+yr+'"을 넣고, 세로(2:3)로 질문 없이 바로 만들어 줘.']}
+ if(s===4)return ['내 사진 업로드','첨부한 인물 사진 한 장을 얼굴 기준으로 사용해 줘. 눈매와 눈 사이 간격, 코와 입 모양, 얼굴 윤곽, 나이와 피부 결을 자연스럽게 유지해 줘. 과도한 보정이나 얼굴형 변경 없이 표정과 헤어스타일, 포즈만 장면에 맞게 바꿔 줘.','',
+  '내가 나에게 상을 주는 유쾌한 시상식을 16:9 가로형 실사 영화 포스터로 만들어 줘. 한 공간에 같은 인물이 세 역할로 등장해. 무대에서는 우아한 올림머리와 네이비 스팽글 드레스 차림으로 황금 별 트로피를 높이 들고 감격하며 활짝 웃어. 왼쪽 객석의 나는 단발머리에 블랙 재킷을 입고 몸을 앞으로 기울여 박수를 쳐. 오른쪽의 나는 긴 포니테일과 빨간 재킷 차림으로 휴대폰을 가로로 들고 무대 위 나를 촬영해. 버건디 벨벳 커튼, 별 조명과 금빛 꽃가루를 살려 줘. 왼쪽 위 월계수 사이에 금색 명조체로 첫 줄 “올해의 나 시상식”, 둘째 줄 “'+w((o.awIn||'').trim()||AWARD[o.aw||0])+'”만 넣어 줘. 로고나 워터마크는 넣지 마.'].join('\n');
+ if(s===5&&!o.vk)return '첨부 사진 속 내 얼굴, 머리 모양, 옷을 양쪽 모두 똑같이 유지한 실사 세로 9:16, 8초 영상을 만들어 주세요. 왼쪽은 폭풍우와 은색 2026, 오른쪽은 황금빛 노을과 2027입니다. 똑같은 두 명의 내가 가운데서 악수하고, 왼쪽의 나는 가방 들고 빗속으로 가고 오른쪽의 나는 불꽃 아래서 웃습니다. 글자는 2026과 2027만 넣어 주세요.';
+ if(s===5)return ['첨부한 사진 1장을 시작 장면으로 "'+w((o.vidIn||'').trim()||'둘리와 공실이')+'" 후기 영상을 만들어 줘.','','[만드는 방법]','- 크기: 세로(9:16), 길이 8초','- 움직임: 카메라가 왼쪽에서 오른쪽으로 부드럽게 지나가며 함께한 사람들을 차례로 보여 주기','- 분위기: 따뜻하고 정겹게, 부드러운 햇살','- 소리: 잔잔한 배경 음악만, 말소리는 넣지 마','','[꼭 지킬 것]','- 사람의 얼굴·몸·옷·자세와 장소는 사진 그대로 두고, 화면만 움직여 줘.','- 사진에 없는 사람이나 물건은 더하지 마.'].join('\n');
  if(s<=2)L.unshift('내 사진이 이미 첨부되어 있으면 그 사진으로 바로 만들어 줘. 아직 없다면 “내 사진을 첨부해 주세요.”라고 한 번만 말하고 사진을 받은 뒤 시작해 줘.');
  return L.join('\n')}
 function chips(arr,key,multi){var o=ST.o;return '<div class="st-chips">'+arr.map(function(x,i){var on=multi?!!o[key][i]:o[key]===i;return '<button type="button" data-stc="'+key+'" data-i="'+i+'"'+(on?' class="on"':'')+'>'+esc(x)+'</button>'}).join('')+'</div>'}
 function left(){var o=ST.o,s=ST.step;
  if(s===0)return '<div class="st-q q1"><em>1</em>옷</div>'+chips(CLOTH,'cloth')+'<div class="st-q q2"><em>2</em>배경색</div>'+chips(BG,'bg')+'<div class="st-q q3"><em>3</em>표정</div>'+chips(FACE,'face');
  if(s===1)return '<div class="st-q q1"><em>1</em>계절</div>'+chips(SEASON.map(function(x){return x.n}),'season')+'<div class="st-q q2"><em>2</em>지금의 나를 가장 빛나게 할 풍경 <small>비워 두면 AI가 골라요</small></div><div class="st-chips">'+SEASON[o.season].ex.split(' / ').map(function(x){return '<button type="button" data-stscene="'+esc(x)+'"'+(o.scene.trim()===x?' class="on"':'')+'>'+esc(x)+'</button>'}).join('')+'</div><input class="st-in" data-sti="scene" value="'+esc(o.scene)+'" placeholder="직접 쓰기 (예: 우리 동네 단골 카페 창가)">';
+ if(s===4)return '<div class="st-q q1"><em>1</em>내가 나에게 줄 상 이름</div>'+chips(AWARD,'aw')+'<input class="st-in" data-sti="awIn" value="'+esc(o.awIn||'')+'" placeholder="직접 쓰기 (예: 봉사왕이 되었상)">';
+ if(s===5)return '<div class="st-q q1"><em>1</em>어떤 영상을 만들까요?</div>'+chips(VK,'vk')+(!o.vk?'':'<div class="st-q q2"><em>2</em>활동 이름</div><input class="st-in" data-sti="vidIn" value="'+esc(o.vidIn||'')+'" placeholder="직접 쓰기 (예: 둘리와 공실이)">');
  return '<div class="st-q q1"><em>1</em>10년 후 꿈을 이룬 나는? <small>하나 고르거나 직접 쓰기</small></div>'+chips(FD,'fd')+'<input class="st-in" data-sti="fdIn" value="'+esc(o.fdIn)+'" placeholder="직접 쓰기 (예: 우리 센터 프로그램이 전국 우수사례로 뽑혀 발표하는 모습)">'+
  '<div class="st-q q2"><em>2</em>배경 <small>꿈에 맞는 예시 · 비워 두면 AI가 골라요</small></div><div class="st-chips">'+fpList().map(function(t){return '<button type="button" data-stbg="'+esc(t)+'"'+(o.fpT===t&&!o.fpIn.trim()?' class="on"':'')+'>'+esc(t)+'</button>'}).join('')+'</div><input class="st-in" data-sti="fpIn" value="'+esc(o.fpIn)+'" placeholder="직접 쓰기 (예: 고향 바닷가 마을)">'}
 var INFO=[['내 얼굴이 잘 나온 셀카 1장','없어요 (왼쪽에서 고르기)','직원 소개·프로필·명함 사진으로 쓸 수 있어요'],
  ['1단계에서 만든 증명사진','지금의 나를 가장 빛나게 할 풍경','단풍만이 아니라 야경·노을·바다·설경도 좋아요 · 옷이 어색하면 "계절에 맞는 옷으로 다시"'],
- ['1단계에서 만든 증명사진','10년 후 꿈 · 배경','어색하면 "표정을 더 자연스럽게", "나이를 조금 더 젊게"처럼 한 줄만 보내요']];
+ ['1단계에서 만든 증명사진','10년 후 꿈 · 배경','어색하면 "표정을 더 자연스럽게", "나이를 조금 더 젊게"처럼 한 줄만 보내요'],null,
+ ['내 얼굴이 잘 나온 사진 1장','상 이름','올 한 해 애쓴 나에게 주는 상이에요 · 글자가 틀리면 "글자만 다시"라고 보내요'],
+ ['내 사진이나 활동 사진 1장','없어요 (왼쪽에서 고르기)','움직이는 영상은 뮤즈·플로우·제미나이에서 만들어요']];
 function card4(){return '<div class="st-box st-card4"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="8" y="14" width="144" height="86" rx="8" fill="#fffaf2" stroke="#C96A2B" stroke-width="3"/><path d="M80 18v78" stroke="#e8cdb6" stroke-width="2"/><rect x="16" y="24" width="56" height="64" rx="4" fill="#ffd9b8"/><circle cx="44" cy="46" r="10" fill="#fff3c4"/><path d="M18 84l18-20 14 12 20-22v38H18z" fill="#f3a46b"/><rect x="118" y="22" width="24" height="28" rx="2" fill="#ffe2cf" stroke="#C96A2B"/><path d="M88 34h22M88 46h26M88 58h24M88 70h20" stroke="#9a8a7c" stroke-width="3" stroke-linecap="round"/><path d="M128 4c-8 0-8 12 0 10 8 2 8-10 0-10z" fill="#f59ab5"/></svg><div><b style="font-size:21px">10년 후의 내가 지금의 나에게 보내는 엽서</b><p style="margin:6px 0 10px;color:#4e5e56">1~3단계로 그린 10년 후의 꿈을 응원 엽서로 마무리해요. "마음 쉼터 → 나를 응원하는 엽서"에서 10년 후 꿈과 지금까지 잘 해 온 나를 고르면 돼요.</p><div class="st-acts"><button type="button" class="h" data-stgo="heart">응원 엽서 만들러 가기 →</button></div></div></div>'}
 function body(){var s=ST.step;
  var head='<div class="st-steps">'+STEPS.map(function(n,i){return '<button type="button" data-sts="'+i+'"'+(i===s?' class="on"':'')+'><i>'+(i+1)+'</i>'+esc(n)+'</button>'}).join('')+'</div>';
@@ -4799,17 +4814,17 @@ function body(){var s=ST.step;
  var I=INFO[s];
  return head+'<div class="st-info"><span><b>사진 첨부</b>'+esc(I[0])+'</span><span><b>채울 빈칸</b>'+esc(I[1])+'</span><span><b>도움말</b>'+esc(I[2])+'</span></div>'+
  '<div class="st-grid"><div class="st-box" id="st-left">'+left()+'</div><div class="st-box"><p class="st-flow">① 사진 넣기 → ② 프롬프트 붙여넣기 → ③ 초록 글씨 확인 → ④ 보내기</p>'+
- '<div class="st-acts sttop"><button type="button" class="p" data-sto="gpt">ChatGPT 열기</button><button type="button" class="s" data-sto="gem">제미나이 열기 (복사)</button><button type="button" class="s" data-sto="cp">복사만</button>'+'</div><div class="st-pv" id="st-pv">'+prompt(true)+'</div>'+
- '<ul class="st-help"><li>ChatGPT는 프롬프트가 자동으로 들어가요. 사진만 올리면 돼요. 제미나이는 사진을 넣고 붙여넣기(길게 누르기 → 붙여넣기) 해요.</li><li>얼굴 사진이 걱정되면 "AI 맞춤 설정 가이드"의 임시 채팅·학습 끄기를 먼저 확인해요.</li><li>무료 계정은 하루 그림 수가 적어요. 안 나오면 다른 앱이나 내일 다시 해요.</li></ul></div></div>'}
+ '<div class="st-acts sttop">'+[['gpt','챗GPT'],['gem','제미나이'],['cla','클로드'],['muse','뮤즈'],['pickle','피클']].map(function(a){return '<button type="button" class="s" data-ai="'+a[0]+'" data-sto="'+a[0]+'">'+a[1]+'</button>'}).join('')+(s===5?'<button type="button" class="s" data-sto="flow">플로우</button>':'')+'<button type="button" class="s" data-sto="cp">복사만</button>'+'</div><div class="st-pv" id="st-pv">'+prompt(true)+'</div>'+
+ '<ul class="st-help"><li>챗GPT는 프롬프트가 자동으로 들어가요. 사진만 올리면 돼요. 다른 AI는 사진을 넣고 붙여넣기(길게 누르기 → 붙여넣기) 해요.</li><li>얼굴 사진이 걱정되면 "AI 맞춤 설정 가이드"의 임시 채팅·학습 끄기를 먼저 확인해요.</li><li>무료 계정은 하루 그림 수가 적어요. 안 나오면 다른 앱이나 내일 다시 해요.</li></ul></div></div>'}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}}
 function toast(m){if(typeof showToast==='function')showToast(m)}
 function refresh(full){var r=document.getElementById('st-root');if(!r)return;if(full){r.innerHTML=body();return}var pv=document.getElementById('st-pv');if(pv)pv.innerHTML=prompt(true)}
 function bind(){var r=document.getElementById('st-root');if(!r||r._b)return;r._b=1;
  r.addEventListener('click',function(e){var b=e.target.closest('[data-sts]');if(b){ST.step=+b.dataset.sts;refresh(1);return}
-  b=e.target.closest('[data-stc]');if(b){var k=b.dataset.stc,i=+b.dataset.i;if(k==='fd'){ST.o.fd=ST.o.fd===i?-1:i;ST.o.fdIn='';ST.o.fpT=''}else{ST.o[k]=i}save();refresh(1);return}
+  b=e.target.closest('[data-stc]');if(b){var k=b.dataset.stc,i=+b.dataset.i;if(k==='fd'){ST.o.fd=ST.o.fd===i?-1:i;ST.o.fdIn='';ST.o.fpT=''}else{ST.o[k]=i;if(k==='aw')ST.o.awIn=''}save();refresh(1);return}
   b=e.target.closest('[data-stbg]');if(b){var v2=b.dataset.stbg;ST.o.fpT=(ST.o.fpT===v2?'':v2);ST.o.fpIn='';save();refresh(1);return}
   b=e.target.closest('[data-stscene]');if(b){var v=b.dataset.stscene;ST.o.scene=(ST.o.scene.trim()===v?'':v);save();refresh(1);return}
-    b=e.target.closest('[data-sto]');if(b){var p=prompt(false);copy(p);var m=b.dataset.sto;if(m==='gpt'){var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null;toast('ChatGPT에 프롬프트가 들어갔어요. 사진을 올려 주세요.')}else if(m==='gem'){window.open('https://gemini.google.com/app','_blank','noopener');toast('프롬프트를 복사했어요. 사진을 넣고 붙여넣기 하세요.')}else toast('프롬프트를 복사했어요.');return}
+    b=e.target.closest('[data-sto]');if(b){var p=prompt(false);copy(p);var m=b.dataset.sto;if(m==='gpt'){var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null;toast('ChatGPT에 프롬프트가 들어갔어요. 사진을 올려 주세요.')}else if(m!=='cp'){window.open({gem:'https://gemini.google.com/app',cla:'https://claude.ai/new',muse:'https://muse.ai/',pickle:'https://pickle.com/',flow:'https://flow.google.com/'}[m],'_blank','noopener');toast('프롬프트를 복사했어요. 사진을 넣고 붙여넣기 하세요.')}else toast('프롬프트를 복사했어요.');return}
   b=e.target.closest('[data-stgo]');if(b){if(typeof go==='function'){go(b.dataset.stgo);setTimeout(function(){var t=[].slice.call(document.querySelectorAll('#v-heart button')).filter(function(x){return /응원하는 엽서/.test(x.textContent)})[0];if(t)t.click()},150)}return}});
  r.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.sti){ST.o[t.dataset.sti]=t.value;save();refresh(0)}});
  r.addEventListener('change',function(e){var t=e.target;if(t.dataset&&(t.dataset.sti==='fdIn'||t.dataset.sti==='fpIn'))refresh(1)})}
@@ -5153,6 +5168,9 @@ function cp(t,m){var ok=function(){T(m||'복사했어요. AI 창에 붙여 넣�
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb();
  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){T('길게 눌러 직접 복사해 주세요.')}a.remove()}}
 function gpt(p){var w=window.open('https://chatgpt.com/?q='+encodeURIComponent(p),'_blank');if(w)w.opener=null}
+var AIN={gpt:'챗GPT',gem:'제미나이',cla:'클로드',muse:'뮤즈',pickle:'피클'},AIU={cla:'https://claude.ai/new',muse:'https://muse.ai/',pickle:'https://pickle.com/'};
+function ai3(a,p){cp(p,'프롬프트를 복사했어요. '+AIN[a]+'에 붙여 넣으세요.');window.open(AIU[a],'_blank','noopener')}
+function aiB(k){return Object.keys(AIN).map(function(a){return '<button type="button" class="jx-b" data-ai="'+a+'" data-'+k+'="'+a+'">'+AIN[a]+'</button>'}).join('')}
 function gem(p,m){cp(p,m||'프롬프트를 복사했어요. 제미나이 입력창에 붙여 넣으세요.');var w=window.open('https://gemini.google.com/app','_blank');if(w)w.opener=null}
 function rnd(a,not){var c=a.filter(function(x){return x!==not});return c[Math.floor(Math.random()*c.length)]||a[0]}
 function q(s){return document.querySelector('#fam-prompt-host '+s)}
@@ -5302,7 +5320,7 @@ function heartView(){
   '<div class="jx-row" style="margin-top:8px"><label><span class="jx-l" style="margin-top:0">③ 엽서에 부를 내 이름</span><input class="jx-in" id="jx-pc-to" placeholder="예: 김민지 → 민지" value="'+E(H.to)+'"></label><label><span class="jx-l" style="margin-top:0">우표 소인 날짜</span><input class="jx-in" id="jx-pc-date" placeholder="예: 2026.11.20" value="'+E(H.date)+'"></label></div>'+
   '<p class="jx-note" style="margin-top:8px">평소 쓰던 ChatGPT나 제미나이가 그동안 나눈 대화를 기억해서, 나만 아는 이야기로 인정·위로·응원의 선물 엽서를 만들어 줘요.</p>';
   right='<span class="jx-l">완성된 엽서 프롬프트 <small>고른 대로 바로 바뀌어요</small></span><div class="jx-pv" id="jx-pc-pv"></div>'+
-  '<div class="jx-acts"><button type="button" class="jx-b fill" data-h="gpt">ChatGPT로 선물 엽서 받기</button><button type="button" class="jx-b" data-h="gem">제미나이로 받기</button><button type="button" class="jx-b" data-h="cpp">복사</button></div>'+
+  '<div class="jx-acts">'+aiB('h')+'<button type="button" class="jx-b" data-h="cpp">복사</button></div>'+
   '<div class="jx-legend"><span><i class="lo">주황 밑줄</i> 내가 고른 내용</span><span><i class="lg">초록 밑줄</i> AI에게 주는 역할·그림 느낌</span></div>'+
   '<p class="jx-note">평소 쓰던 계정으로 로그인한 채로 여세요. 무료 계정은 하루에 만들 수 있는 그림 수가 적어서, 안 나오면 내일 다시 해 보세요.</p>';
  }
@@ -5323,7 +5341,7 @@ function heartBind(){var el=q('.jx');
   if(a==='rest')hRest(rnd(REST,H.rest));
   if(a==='cp5'&&cur5.length)cp(cur5.join('\n')+'\n쉼 하나: '+H.rest,'위로와 응원을 복사했어요.');
   if(a==='gpt'){var p=postP();cp(p,'프롬프트를 넣었어요. ChatGPT 입력창 맨 위에 이름과 날짜만 확인하고 보내세요.');gpt(p)}
-  if(a==='gem')gem(postP());
+  if(AIU[a])ai3(a,postP());if(a==='gem')gem(postP());
   if(a==='cpp')cp(postP())});
  after()}
 
@@ -5397,7 +5415,7 @@ function ventView(){var idx=0;
  '<div class="jx-hero" id="jx-v-emp"><div id="jx-v-fig"></div><div class="jx-five"><div class="jx-emp" id="jx-v-txt"></div></div></div>'+
  '<div class="jx-rest" id="jx-v-br"><div class="jxname"><div id="jx-v-bfig">'+fig('breath')+'</div><span class="nmtag">쉼표 씨</span></div><div class="jx-five" id="jx-v-btxt"></div></div>'+
   '<div class="jx-msg"><div class="jx-msg-h"><h4>순화된 문자 · <span id="jx-v-aph"></span></h4><button type="button" class="jx-b mini" data-v="mcp">문자 복사</button></div><pre id="jx-v-msg"></pre></div>'+
- '<div class="jx-acts"><button type="button" class="jx-b fill" data-v="gpt">ChatGPT로 더 다듬기</button><button type="button" class="jx-b" data-v="gem">제미나이로 더 다듬기</button><span class="jx-note" style="align-self:center"><span class="o" style="background:#ffe7cf;color:#a24d12;font-weight:800;text-decoration:underline">[ ] 주황 칸</span>은 내 상황으로 바꿔요</span></div>';
+ '<div class="jx-acts">'+aiB('v')+'<span class="jx-note" style="align-self:center"><span class="o" style="background:#ffe7cf;color:#a24d12;font-weight:800;text-decoration:underline">[ ] 주황 칸</span>은 내 상황으로 바꿔요</span></div>';
  return shell('빡침 번역기','같이 빡쳐 주고, 숨 고르고, 순화된 문자로 바꿔 드려요.','',left,right)}
 var bRun=false;
 function vRest(t){var h=q('#jx-v-bfig'),bt=q('#jx-v-btxt');if(!h||bRun)return;if(t){V.rest=t;h.innerHTML=fig(restPose(t));bt.innerHTML='<h4 style="color:#1d5a40;margin:0 0 4px">쉼표 씨 따라 하기 · 그림 보고 같이 해 보세요</h4><p class="jx-note" style="font-size:15.5px;color:#22352d;font-weight:600">'+E(t)+'</p><div class="jx-acts" style="margin-top:6px"><button type="button" class="jx-b mini fill" data-v="breath">숨 고르기 (4·4·6초)</button><button type="button" class="jx-b mini" data-v="rest">다른 것 ›</button></div>';return}
@@ -5416,7 +5434,7 @@ function ventBind(){said=null;bRun=false;vRest();vEmp(true);vMsg();var el=q('.jx
   if(a==='rest'){vRest(rnd(REST,V.rest));return}
   if(a==='mcp')cp(vText(),'문자를 복사했어요. [ ] 칸을 채워서 보내세요.');
   if(a==='gpt'){var p=vPrompt();cp(p,'프롬프트를 넣었어요.');gpt(p)}
-  if(a==='gem')gem(vPrompt());
+  if(AIU[a])ai3(a,vPrompt());if(a==='gem')gem(vPrompt());
   if(a==='breath'){if(bRun)return;bRun=true;var holder=q('#jx-v-bfig'),bt=q('#jx-v-btxt');holder.innerHTML=fig('breath',0,1);var f=holder.querySelector('svg');f.classList.add('go');try{q('#jx-v-br').scrollIntoView({block:'nearest',behavior:'auto'})}catch(e){}
    var ph=[['들이쉬기','코로 천천히, 배를 풍선처럼',4],['멈추기','배를 부풀린 채로 잠깐',4],['내쉬기','입으로 후~ 길게',6]],i=0,n=0;
    (function nx(){if(!document.body.contains(holder)){bRun=false;return}
@@ -5673,7 +5691,7 @@ function promptView(){
  (TASKS[P.k].fridge?'':'<span class="jx-l">더 알려 줄 것 <small>비워 둬도 돼요 · 개인정보는 빼 주세요</small></span><div class="jx-tools">'+micBtn('jx-p-in')+'<button type="button" class="jx-b mini" data-p="clr">지우기</button></div><textarea class="jx-ta" id="jx-p-in" placeholder="'+E(TASKS[P.k].ph)+'">'+E(P.text)+'</textarea>');
  var FR=!!TASKS[P.k].fridge;
  var right=FR?'<span class="jx-l" style="margin:0">추천 메뉴 <small>＋를 누르면 레시피가 나와요</small></span><div class="fr-list" id="jx-fr">'+fHtml()+'</div>':'<span class="jx-l" style="margin:0">완성된 프롬프트 <small>고른 대로 바로 바뀌어요</small></span><div class="jx-pv" id="jx-p-pv"></div>'+
- (FR?'':'<div class="jx-acts"><button type="button" class="jx-b fill" data-p="gpt">ChatGPT에서 열기</button><button type="button" class="jx-b" data-p="gem">제미나이에서 열기</button><button type="button" class="jx-b" data-p="cp">복사</button></div>');
+ (FR?'':'<div class="jx-acts">'+aiB('p')+'<button type="button" class="jx-b" data-p="cp">복사</button></div>');
  return shell('프롬프트 디자인실','일상에서 하고 싶은 것을 고르고 터치만 하면, 오른쪽에 AI가 찰떡같이 알아듣는 프롬프트가 완성돼요.','',left,right)}
 function promptBind(){var pv=q('#jx-p-pv'),ta=q('#jx-p-in'),el=q('.jx'),fl=q('#jx-fr');function up(){if(fl){fl.innerHTML=fHtml();return}if(pv)pv.innerHTML=pHtml()}up();
  if(ta)ta.addEventListener('input',function(){P.text=ta.value;up()});
@@ -5690,7 +5708,7 @@ function promptBind(){var pv=q('#jx-p-pv'),ta=q('#jx-p-in'),el=q('.jx'),fl=q('#j
   if(a2==='clr'&&ta){ta.value='';P.text='';up()}
   if(a2==='cp')cp(pText());
   if(a2==='gpt'){var p=pText();cp(p,'프롬프트를 넣었어요.');gpt(p)}
-  if(a2==='gem')gem(pText())});
+  if(AIU[a2])ai3(a2,pText());if(a2==='gem')gem(pText())});
  after()}
 
 /* =====================================================================
@@ -5734,7 +5752,7 @@ function songView(){var st=G.step,body='';
  var right='<div class="jx-sinfo" id="jx-s-info"></div>'+
  '<div class="jx-lyr" id="jx-s-lyr"><div><b>1절</b><textarea id="jx-s-l1" rows="1" aria-label="1절 가사">'+E(l[0])+'</textarea></div><div><b>2절</b><textarea id="jx-s-l2" rows="1" aria-label="2절 가사">'+E(l[1])+'</textarea></div></div>'+
  '<span class="jx-l" style="margin:0">가져갈 프롬프트 <small>가사는 위에서 바로 고쳐도 돼요</small></span><div class="jx-pv small" id="jx-s-pv"></div>'+
- '<div class="jx-acts"><button type="button" class="jx-b fill" data-s="gem">제미나이에서 노래 만들기</button><button type="button" class="jx-b" data-s="gpt">ChatGPT로 가져가기</button><button type="button" class="jx-b" data-s="cp">복사</button></div>';
+ '<div class="jx-acts">'+aiB('s')+'<button type="button" class="jx-b" data-s="cp">복사</button></div>';
  return shell('나만의 노래 만들기','이름·대상·제목을 차례로 고르면 1절·2절 가사가 바로 완성돼요.','',left,right)}
 function songBind(){var el=q('.jx'),l1=q('#jx-s-l1'),l2=q('#jx-s-l2');el.querySelector('.jx-col').classList.add('flexcol');
  function grow(){[l1,l2].forEach(function(t){t.style.height='auto'});var h=Math.max(l1.scrollHeight,l2.scrollHeight);l1.style.height=h+'px';l2.style.height=h+'px'}
@@ -5755,7 +5773,7 @@ function songBind(){var el=q('.jx'),l1=q('#jx-s-l1'),l2=q('#jx-s-l2');el.querySe
   if(a==='next'){go(G.step+1);return}
   if(a==='prev'){go(G.step-1);return}
   if(a==='reset'){S.sg=sgDef();G=S.sg;render();T('처음부터 새로 시작해요.');return}
-  if(a==='gem')gem(sgPrompt(),'프롬프트를 복사했어요. 제미나이에서 붙여 넣고, 음악 만들기에서 장르를 골라 보세요.');
+  if(AIU[a])ai3(a,sgPrompt());if(a==='gem')gem(sgPrompt(),'프롬프트를 복사했어요. 제미나이에서 붙여 넣고, 음악 만들기에서 장르를 골라 보세요.');
   if(a==='gpt'){var p=sgPrompt();cp(p,'프롬프트를 넣었어요.');gpt(p)}
   if(a==='cp')cp(sgPrompt())});
  after()}
@@ -6695,7 +6713,7 @@ main.wrap,header.top .wrap,footer .wrap{max-width:1440px!important;margin-left:a
 /* 맨 위 '← 업무도우미 홈으로 이동' 버튼도 조금 더 크게 */
 @media (min-width:641px){header.top #tophome,header.top .tophome{font-size:16.5px!important;font-weight:800!important;padding:11px 24px!important;border-radius:999px!important;box-shadow:0 2px 7px rgba(14,64,40,.22)!important}}
 </style>
-<script src="../ai-brand.js?v=1"></script>
+<script src="../ai-brand.js?v=3"></script>
 
 <style id="giheung-guideline-ul-1202">
 /* 2026.12.02 안내·지침·주의 문구에 밑줄(화면 표시용) */

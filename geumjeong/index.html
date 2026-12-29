@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>금정구자원봉사센터 AI 업무도우미</title>
 
-<script src="enter-input.js?v=5"></script>
+<script src="enter-input.js?v=6"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="type.css?v=1">
 <style>
 :root{--w:#e2865a;--w2:#b45a2c;--wl:#FFFFFF;--wm:#dfe3e7;--g:#294766;--g2:#294766;--gl:#FFFFFF;--gm:#f6d2bb;--ink:#302A2C;--sub:#645D60;--line:#e4e7eb;--bg:#FFFFFF;--red:#d93a2b;--or:#fff3e6;--orT:#b0601a}
@@ -725,12 +725,13 @@ const fmt=s=>{let t=esc(String(s==null?'':s));
 const plain=s=>String(s).replace(/[⟦⟧]/g,'');
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 async function copyTxt(t){t=plain(t);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('복사했어요')}
-function openAI(app,t){t=plain(t);const q=encodeURIComponent(t);const LIM=14000;
+const JO=w=>{const c=(String(w).replace(/<[^>]*>/g,'').match(/[가-힣](?=[^가-힣]*$)/)||[''])[0];return !c||(c.charCodeAt(0)-44032)%28?'을':'를'};
+function openAI(app,t){t=plain(t);if(app==='chatgpt')app='gpt';if(app==='muse'||app==='pickle'){copyTxt(t);window.open(app==='muse'?'https://muse.ai/':'https://pickle.com/','_blank','noopener');toast('복사했어요 · '+(app==='muse'?'뮤즈':'피클')+'에 붙여넣기');return}const q=encodeURIComponent(t);const LIM=14000;
  if(app==='gpt'){if(q.length<LIM){window.open('https://chatgpt.com/?q='+q,'_blank');return}copyTxt(t);window.open('https://chatgpt.com/','_blank');toast('프롬프트가 길어 복사했어요 · 붙여넣기 하세요');return}
  if(app==='claude'){if(q.length<LIM){window.open('https://claude.ai/new?q='+q,'_blank');return}copyTxt(t);window.open('https://claude.ai/new','_blank');toast('프롬프트가 길어 복사했어요 · 붙여넣기 하세요');return}
  copyTxt(t);window.open('https://gemini.google.com/app','_blank');toast('복사했어요 · 제미나이에 붙여넣기')}
 let CUR='';
-function aiBar(title,getter){CUR=()=>tight(getter());return `<div class="bar"><span class="t">${title}</span><button class="btn p" onclick="copyTxt(CUR())">복사</button><button class="btn" onclick="openAI('gpt',CUR())">ChatGPT</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button><button class="btn" onclick="openAI('claude',CUR())">Claude</button></div>`}
+function aiBar(title,getter){CUR=()=>tight(getter());return `<div class="bar"><span class="t">${title}</span><button class="btn p" onclick="copyTxt(CUR())">복사</button>${ai5(a=>`openAI('${a}',CUR())`,'열기')}</div>`}
 /* ---- UI helpers ---- */
 function chips(key,opts,big){return `<div class="chips">${opts.map((o,i)=>`<button class="chip${big?' big':''}${(S[key]??0)==i?' on':''}" onclick="setS('${key}',${i})">${esc(o)}</button>`).join('')}</div>`}
 function mchips(key,opts){const a=S[key]||[];return `<div class="chips">${opts.map((o,i)=>`<button class="chip${a.includes(i)?' on':''}" onclick="togS('${key}',${i})">${esc(o)}</button>`).join('')}</div>`}
@@ -787,7 +788,7 @@ const RSTKEYS={
  month:['mm','mt','mtg','mk','people','place','mo','mlg'],
  vent:['vg','vs','vl','vap','vh','vin'],
  memo:['mf','mi','date','mextra'],
- gen:['gt','gp','gr','gs','gn','sy','sz','genArt','genBg','genDec','name','date','place','people','apply','tel','act','pbud','pname','graphicFacts','cardFacts'],
+ gen:['gt','gp','gr','gs','gtn','sy','sz','genArt','genBg','genDec','name','date','place','people','apply','tel','act','pbud','pname','graphicFacts','cardFacts'],
  room:[]
 };
 function v2reset(){
@@ -1311,9 +1312,9 @@ function kakao(){const p=P();return `[${ORG} 소식]\n\n${SEASON[MO]} ${p} 소�
 function home(){const p=P();return `[제목] ${BN()} ${p} 활동 이야기\n\n${ORG}는 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()}와 함께 ${M(p)} 활동을 진행했습니다.\n\n${actLine()} ${feel()}${V('more')?' '+V('more'):''}\n\n활동을 준비하며 봉사자분들이 직접 하고 싶은 것을 고르고 역할을 나누었고, 서로 도우며 끝까지 함께했습니다. 처음에는 낯설어하던 분들도 시간이 지날수록 먼저 이야기를 건네며 밝은 표정으로 참여해 주셨습니다.\n\n이번 활동이 참여자분들께 [자신감·즐거운 추억·새로운 경험]으로 남기를 바랍니다. 함께해 주신 모든 분께 감사드리며, 앞으로도 지역사회와 함께하는 프로그램으로 찾아뵙겠습니다.\n\n[사진 설명: 사진 속 활동 모습을 한 줄로]\n※ 사진은 본인 동의를 받아 게시합니다.\n문의: ${V('staff')||'[담당자]'} ${V('tel')||'[전화번호]'}`}
 function promoText(){const s=S.pr??0,p=P(),bn=BN();
  const info=`행사명: ${F('name')}\n일시: ${F('date')}\n장소: ${F('place')}\n대상·인원: ${F('people')}\n모집 기간: ${F('recruit')}\n신청 방법: ${F('apply')}\n문의: ${F('staff')} ${F('tel')}`;
- const img=(kind,extra)=>`너는 자원봉사센터 ${M('홍보 디자인 전문가')}야.\n${M(bn)} · ${M(p)} ${M(kind)}을(를) 만들어 줘.\n${info}\n[필수]\n- 위 정보는 ${M('크고 또렷하게')}, 모르는 칸은 [확인 필요]\n- 큰 글씨·고대비·쉬운 말, 색은 2~3가지\n- 봉사자와 이웃을 ${M('주인공')}으로\n- ${M('서로 다른 시안 2개')} 먼저 보여 주고 고른 것으로 완성${extra?'\n'+extra:''}`;
- const M2={2:home(),3:`[보도자료] ${ORG}, ${M(p)} 운영\n\n${ORG}(관장 [관장명])은 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()} 등이 참여한 가운데 ${p}을(를) 진행했다고 밝혔다.\n\n이번 프로그램은 ${V('act')||'[활동 내용]'}으로 구성됐으며, 참여자들은 [참여 소감]을 전했다.\n\n센터 관계자는 "[관계자 한마디]"라며 "앞으로도 지역사회와 함께하겠다"고 말했다.\n\n문의: ${F('staff')} ${F('tel')}\n※ 사진: 촬영 동의 받은 사진만 첨부`,
- 4:`[${bn} 안내문]\n\n${greet(1)}\n${M(p)}을(를) 아래와 같이 안내드립니다.\n\n${info}\n\n${V('more')||'[참고 사항]'}\n\n${ORG}장`,
+ const img=(kind,extra)=>`너는 자원봉사센터 ${M('홍보 디자인 전문가')}야.\n${M(bn)} · ${M(p)} ${M(kind)}${JO(kind)} 만들어 줘.\n${info}\n[필수]\n- 위 정보는 ${M('크고 또렷하게')}, 모르는 칸은 [확인 필요]\n- 큰 글씨·고대비·쉬운 말, 색은 2~3가지\n- 봉사자와 이웃을 ${M('주인공')}으로\n- ${M('서로 다른 시안 2개')} 먼저 보여 주고 고른 것으로 완성${extra?'\n'+extra:''}`;
+ const M2={2:home(),3:`[보도자료] ${ORG}, ${M(p)} 운영\n\n${ORG}(관장 [관장명])은 ${V('date')||'[일시]'} ${V('place')||'[장소]'}에서 ${withTxt()} 등이 참여한 가운데 ${p}${JO(p)} 진행했다고 밝혔다.\n\n이번 프로그램은 ${V('act')||'[활동 내용]'}으로 구성됐으며, 참여자들은 [참여 소감]을 전했다.\n\n센터 관계자는 "[관계자 한마디]"라며 "앞으로도 지역사회와 함께하겠다"고 말했다.\n\n문의: ${F('staff')} ${F('tel')}\n※ 사진: 촬영 동의 받은 사진만 첨부`,
+ 4:`[${bn} 안내문]\n\n${greet(1)}\n${M(p)}${JO(p)} 아래와 같이 안내드립니다.\n\n${info}\n\n${V('more')||'[참고 사항]'}\n\n${ORG}장`,
  5:`[쉬운 글 안내문]\n\n${p}에 와요.\n\n📅 언제: ${F('date')}\n📍 어디서: ${F('place')}\n🎒 가져와요: ${F('prep')}\n☎ 궁금하면: ${F('tel')}\n\n같이 해요!\n\n※ AI로 그림과 함께 만들기: "한 문장에 한 내용, 쉬운 낱말, 그림 함께, 큰 글씨"로 요청하세요`,
  6:`[모집] ${M(bn)} ${M(p)} 참여자를 모집합니다\n\n${info}\n\n${V('more')||'[프로그램 소개 한두 줄]'}\n\n많은 관심과 참여 부탁드립니다.\n${ORG}`};
  if(s===0||s===1)return null;
@@ -1327,7 +1328,7 @@ VIEWS.promo=()=>{S.pr=S.pr??1;S.md=S.md??0;S.ln=S.ln??1;S.wi=S.wi||[0];const sns
  v2PromoLeft(),
  ()=>{if(S.pr<=1){const bl=blog(),ig=insta(),kk=kakao(),hm=home();const prm=`너는 ${ORG} 홍보 담당자야. 아래 블로그 초안을 ${M(MOOD[S.md])}, ${M(['약 500자','약 1000자','약 1500자','약 2000자 이상'][S.ln])}로 자연스럽게 다듬어 줘. [ ] 칸은 그대로 두고 사진 자리 표시 유지.\n\n`+bl;
  W4=[bl,ig,kk,hm].map((t,i)=>appInlineDrafts.get('promo:'+S.pr+':'+i)??t);CUR=()=>prm.slice(0,-bl.length||undefined)+W4[0];
- return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span><button class="btn" data-ai="gpt" onclick="openAI('gpt',CUR())">블로그 AI로 다듬기</button><button class="btn" onclick="openAI('gemini',CUR())">제미나이</button></div>
+ return `<div class="bar"><span class="t">${PROMOS[S.pr]} · 채널별 원고</span>${ai5(a=>`openAI('${a}',CUR())`,'다듬기')}</div>
  <div class="grid4">${[['네이버 블로그',bl],['인스타그램',ig],['카카오톡 채널',kk],['홈페이지 게시글',hm]].map(([n,t],i)=>`<div class="box ch${i}"><div class="bh"><span class="chn">${n}</span><button class="sm sp app-result-edit" onclick="this.closest('.box').querySelector('[data-app-channel]').focus()">수정</button>${appRestoreButton('promo:'+S.pr+':'+i,appInlineDrafts.has('promo:'+S.pr+':'+i),true)}<button class="sm sp" onclick="copyTxt(W4[${i}])">복사</button></div><div class="bb app-inline-result" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-label="${n}" aria-multiline="true" data-app-channel="${i}" data-app-draft="promo:${S.pr}:${i}">${appInlineDrafts.has('promo:'+S.pr+':'+i)?esc(W4[i]):fmt(t)}</div></div>`).join('')}</div>`}
  const t=promoText();return outBox(PROMOS[S.pr],t)})};
 let W4=[];
@@ -1361,7 +1362,7 @@ VIEWS.gen=()=>{S.gt=S.gt??0;S.sy=S.sy??0;S.sz=S.sz??0;S.ch=S.ch??0;const txt=S.g
  if(S.gt===9){const ch=['네이버 블로그','인스타그램','홈페이지','카카오톡 채널'][S.ch];t=`너는 ${ORG} 홍보 담당자야. ${M(ch)}에 올릴 글을 써 줘.\n[내용] 사업: ${M(bn)} / 프로그램: ${M(p)} / 함께한 사람: ${withTxt()} / 한 일: ${V('act')||'[한 일]'} / 일시: ${F('date')} / 장소: ${F('place')}\n[조건] 분위기 ${M(MOOD[S.md??0])}, ${ch==='네이버 블로그'?'소제목 4~6개·사진 자리 [사진] 표시·1000자':ch==='인스타그램'?'짧은 문단·해시태그 8개':ch==='홈페이지'?'공지문 형식(제목·개요·내용·문의)':'200자 안내 + 블로그 링크 자리'}\n[금지] 지어낸 숫자·이름, 동정·시혜적 표현`}
  else if(S.gt===8)t=`${M(bn)} ${M(p)} 홍보용 8초 영상을 만들어 줘.\n- 장면: 봉사자들이 즐겁게 참여하는 모습, ${M(STY[S.sy])} 느낌\n- 밝은 낮, 천천히 다가가는 카메라, 따뜻한 배경음\n- 실제 인물 얼굴 대신 일러스트 느낌\n- 마지막 장면에 "${V('name')||bn}" 글자`;
  else if(S.gt===5)t=`${M(bn)} ${M(p)}를 상징하는 귀여운 캐릭터 이모티콘 6개 세트를 ${M(STY[S.sy])}로 만들어 줘.\n감정: 안녕·고마워·최고·화이팅·축하·사랑해\n흰 배경, 깔끔한 외곽선, 글자는 짧고 크게`;
- else t=`너는 센터 ${M('홍보 디자인 전문가')}야.\n${M(bn)} · ${M(p)} ${M(g)}을(를) ${M(STY[S.sy])} 스타일, ${M(SIZE[S.sz])} 크기로 만들어 줘.\n[정보] 행사명: ${F('name')} / 일시: ${F('date')} / 장소: ${F('place')} / 대상: ${F('people')} / 신청: ${F('apply')} / 문의: ${F('tel')}\n[필수] 정보는 크고 또렷하게, 모르는 칸 [확인 필요] · 큰 글씨·고대비·쉬운 말 · 봉사자를 ${M('주인공')}으로 · ${M('시안 2개')} 먼저${S.gt===1?'\n[구성] 4장: 표지 → 내용 2장 → 신청 방법':S.gt===4?'\n[구성] 숫자는 내가 준 것만, 아이콘+짧은 문장':S.gt===6?'\n[구성] A4 2쪽: 이달 활동 사진 자리 4개 + 짧은 소식 3개':''}`;
+ else t=`너는 센터 ${M('홍보 디자인 전문가')}야.\n${M(bn)} · ${M(p)} ${M(g)}${JO(g)} ${M(STY[S.sy])} 스타일, ${M(SIZE[S.sz])} 크기로 만들어 줘.\n[정보] 행사명: ${F('name')} / 일시: ${F('date')} / 장소: ${F('place')} / 대상: ${F('people')} / 신청: ${F('apply')} / 문의: ${F('tel')}\n[필수] 정보는 크고 또렷하게, 모르는 칸 [확인 필요] · 큰 글씨·고대비·쉬운 말 · 봉사자를 ${M('주인공')}으로 · ${M('시안 2개')} 먼저${S.gt===1?'\n[구성] 4장: 표지 → 내용 2장 → 신청 방법':S.gt===4?'\n[구성] 숫자는 내가 준 것만, 아이콘+짧은 문장':S.gt===6?'\n[구성] A4 2쪽: 이달 활동 사진 자리 4개 + 짧은 소식 3개':''}`;
  return outBox(g+' 프롬프트',t)})};
 
 const DTASKS=[
@@ -2081,20 +2082,20 @@ function shortPromotion(G,i,purpose,n){
 }
 function normalizeCardCount(){if(!S.cardPages14){if(S.go3_0!==undefined)S.go3_0=3;S.cardPages14=1;save();}if(!Number.isInteger(S.go3_0)||S.go3_0<0||S.go3_0>3)S.go3_0=0;}
 VIEWS.gen=()=>{_qn=0;normalizeCardCount();S.gt=S.gt??0;if(S.gt>=GEN.length)S.gt=0;const G=GEN[S.gt],i=S.gt;
- S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gn=S.gn??0;S.sy=S.sy??0;S.sz=S.sz??0;
+ S.gp=S.gp??0;S.gr=S.gr??0;S.gs=S.gs??0;S.gtn=S.gtn??0;S.sy=S.sy??0;S.sz=S.sz??0;
  const left=QR('만들 것',v2chips('gt',GEN.map(x=>x.t)))+(desImageKind(G)?desPanel(G_STY):'')+(G.desc?`<div class="gdesc">${G.desc}</div>`:'')+bizPick()
   +QR('목적',v2chips('gp',G_PURP))+QR('읽는 사람',v2chips('gr',G_READ))+QR('시기',v2chips('gs',G_SEA))
   +G.opt.map((o,j)=>QR(o[0],i===3&&j===0?chips('go3_0',o[1]):v2chips('go'+i+'_'+j,o[1],{multi:(G.multi||[]).includes(j),label:o[0]}),(G.multi||[]).includes(j))).join('')
-  +(G.sty&&!desImageKind(G)?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gn',G_TONE))
+  +(G.sty&&!desImageKind(G)?QR('그림 느낌',v2chips('sy',G_STY)):'')+(G.size?QR('크기',v2chips('sz',G_SIZE)):'')+QR('말투',v2chips('gtn',G_TONE))
   +v2table('gen',G.f.map(f=>[f[1],f[0]]),{title:'내가 아는 정보',sub:fastKinds.includes(G.t)?'홍보물에 들어갈 정보를 꼭 적어 주세요.':'모르면 비워 두세요'});
  return view('맞춤형 프롬프트 생성',left,()=>{
   const bn=BN(),p=P(),opts=G.opt.map((o,j)=>{const k='go'+i+'_'+j,mu=(G.multi||[]).includes(j);const v=mu?(S[k]||[]).map(x=>o[1][x]).filter(Boolean).join(', ')||'[AI가 제안]':o[1][S[k]??0];return '- '+o[0]+': '+M(v)});
-  if(G.sty&&!(desImageKind(G)&&S.genArt))opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gn]));
+  if(G.sty&&!(desImageKind(G)&&S.genArt))opts.push('- 그림 느낌: '+M(G_STY[S.sy]));if(G.size)opts.push('- 크기: '+M(G_SIZE[S.sz]));opts.push('- 말투: '+M(G_TONE[S.gtn]));
   if(desImageKind(G))opts.push(...desLines());
   const info=G.f.map(f=>f[1]+': '+F(f[0],f[1])).join(' / ');
   const quick=shortPromotion(G,i,G_PURP[S.gp],S.go3_0+1);
   const t=`너는 ${M(G.role)}야.
-[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(G.t)}을(를) 만든다.
+[목표] ${ORG} ${M(bn)} · ${M(p)}의 ${M(G.t)}${JO(G.t)} 만든다.
 - 목적: ${M(G_PURP[S.gp])} / 읽는 사람: ${M(G_READ[S.gr])} / 시기: ${M(G_SEA[S.gs])}
 [내가 고른 조건]
 ${opts.join('\n')}
@@ -2688,7 +2689,7 @@ if(cur){const k=APPS.findIndex(a=>a.n===(cur==='AI 설정 따라 하기'?'AI 맞
 /* 홈 바로가기: 전북 도구 가져오기 */
 SV.camera='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
 SV.note='<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>';
-const NEWQ=[['studio','camera','나만의 사진관','증명사진·10년 후 나'],['gbiz','mic','제미나이 비서','말하고 비추는 라이브'],['song','note','AI 작곡실','우리 자원봉사센터 노래']];
+const NEWQ=[['studio','camera','나만의 사진관','증명사진·올해의 나 시상식'],['gbiz','mic','제미나이 비서','말하고 비추는 라이브'],['song','note','AI 작곡실','우리 자원봉사센터 노래']];
 HQ.forEach(q=>{if(q[0]==='mind'){q[2]='마음 쉼터';q[3]='마음 지킴이·응원 엽서'}});
 NEWQ.forEach(q=>{if(!HQ.some(x=>x[0]===q[0]))HQ.push(q)});
 const MINDV=['studio','gbiz','song'];const _go=go;
@@ -2873,7 +2874,7 @@ body #hq.qg{flex:1 1 auto!important;align-content:stretch!important;grid-auto-ro
 #app .view.pv #R .out .h{color:#294766}
 @media (max-width:900px){#app .view.pv{grid-template-columns:1fr}}
 </style>
-<script src="ai-brand.js?v=1"></script>
+<script src="ai-brand.js?v=3"></script>
 <script>/* 2026.11.30 기흥 v2 9번: 사진·카드뉴스 생성기 — 실제 활동 사진을 첨부해 카드뉴스·포스터를 만드는 프롬프트
    맞춤형 프롬프트 생성과 같은 부품(qbar 질문 띠 · v2chips 칩 · + 직접 입력 · v2table 엔터 입력 · outBox 복사/AI 버튼)을 그대로 씁니다. */
 (function(){
@@ -3143,6 +3144,6 @@ header.top{background:#fff!important;border-bottom:1.5px solid #7FC29B!important
 #app .hp .hfoot{grid-template-columns:1fr!important;gap:10px!important;margin-top:4px;flex:none}
 #app .hp .hfoot .mk,#app .hp .hfoot .ghelp{min-height:58px;padding:8px 12px!important;border-width:1px!important;border-radius:10px;background:#F3FAF5!important}
 #app .hp #hq .q{min-height:0!important}
-</style><style id="gj-phone">.mk .ob{white-space:nowrap}@media(max-width:700px){.jstrip,.jstrip *{white-space:nowrap;font-size:11.5px!important}.jstrip{letter-spacing:-.6px}.jstrip i{margin:0 5px!important}.jstrip .hdl{padding-left:7px!important;padding-right:7px!important}}</style><script src="lines.js?v=21"></script><script src="diary.js?v=39"></script><script src="duty.js?v=36"></script><script src="story.js?v=1"></script><script src="tabs.js?v=23"></script><script src="words.js?v=21"></script>
-<script src="review.js?v=20"></script><script src="notice.js?v=20"></script><script src="kits.js?v=20"></script><script src="contest.js?v=20"></script><script src="official.js?v=20"></script><script src="pjdata.js?v=21"></script><script src="busan.js?v=20"></script><script src="project.js?v=35"></script><script src="webzine.js?v=37"></script><script src="guide60.js?v=34"></script><script src="tools16.js?v=36"></script><script src="own.js?v=20"></script><script src="forms.js?v=42"></script><script src="today.js?v=42"></script><script src="poster.js?v=37"></script><script src="work14.js?v=36"></script><script src="direct.js?v=35"></script><script src="home2.js?v=42"></script><script src="themes.js?v=3"></script><script src="audience.js?v=1"></script><script src="maker.js?v=7"></script><script src="video.js?v=2"></script><script src="clip.js?v=14"></script><script src="webfix.js?v=1"></script><script src="gongji.js?v=4"></script><script src="newyear.js?v=2"></script><script src="gnai.js?v=2"></script><script src="msg3.js?v=1"></script><script src="promo2.js?v=1"></script><script src="promo3.js?v=1"></script><script src="real10.js?v=2"></script><script src="formkit.js?v=6"></script></body>
+</style><style id="gj-phone">.mk .ob{white-space:nowrap}@media(max-width:700px){.jstrip,.jstrip *{white-space:nowrap;font-size:11.5px!important}.jstrip{letter-spacing:-.6px}.jstrip i{margin:0 5px!important}.jstrip .hdl{padding-left:7px!important;padding-right:7px!important}}</style><script src="lines.js?v=21"></script><script src="diary.js?v=39"></script><script src="duty.js?v=36"></script><script src="story.js?v=1"></script><script src="tabs.js?v=24"></script><script src="words.js?v=21"></script>
+<script src="review.js?v=21"></script><script src="notice.js?v=20"></script><script src="kits.js?v=21"></script><script src="contest.js?v=20"></script><script src="official.js?v=21"></script><script src="pjdata.js?v=21"></script><script src="busan.js?v=20"></script><script src="project.js?v=35"></script><script src="webzine.js?v=37"></script><script src="guide60.js?v=34"></script><script src="tools16.js?v=37"></script><script src="own.js?v=20"></script><script src="forms.js?v=48"></script><script src="today.js?v=43"></script><script src="poster.js?v=37"></script><script src="work14.js?v=37"></script><script src="direct.js?v=36"></script><script src="home2.js?v=42"></script><script src="themes.js?v=3"></script><script src="audience.js?v=1"></script><script src="maker.js?v=7"></script><script src="video.js?v=2"></script><script src="clip.js?v=16"></script><script src="webfix.js?v=2"></script><script src="gongji.js?v=5"></script><script src="newyear.js?v=3"></script><script src="gnai.js?v=3"></script><script src="msg3.js?v=2"></script><script src="promo2.js?v=2"></script><script src="promo3.js?v=2"></script><script src="real10.js?v=3"></script><script src="formkit.js?v=6"></script></body>
 </html>
