@@ -160,29 +160,38 @@ function left(){const k=S.dk??0,D=K[k],z=st();
  +'</div><div class="note">'+(D.pl?'시간표는 고른 활동에 맞춰 자동으로 채워져요. 오른쪽 서식에서 바로 고칠 수 있어요.':D.off?'이름·생년월일·연락처·서명은 비워 두었어요. 인쇄한 뒤 봉사자가 직접 씁니다.':'성과는 실제로 확인한 것만 고르세요. 고르면 보고서 문장으로 들어가요. 실제와 다른 문장은 오른쪽에서 고치거나 지우세요. 봉사자와 이웃의 이름·전화번호는 적지 마세요.')+'</div>'}
 function times(){const m=/(\d{1,2}):(\d{2})/.exec(val({k:'time',o:K[0].f.find(f=>f.k==='time').o}));let c=m?+m[1]*60+ +m[2]:null;const hm=x=>String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
  return ((KIND[KN[S.kd??0]]||{}).steps||[]).map(s=>{const a=c==null?'':hm(c)+'~'+hm(c+s[1]);if(c!=null)c+=s[1];return [a,s[0]+': '+rep(s[2]),s[1]+'분']})}
+const AP=c=>c.n?[{t:'approval',labels:c.labels}]:[];
 function blocks(){const D=K[S.dk??0];
  if(D.pl){const L=(t,s)=>({text:t,label:1,span:s}),c=(t,s)=>({text:t||'',span:s}),g=k=>val(D.f.find(f=>f.k===k)),n=x=>parseInt(x)||0,z=st().t,sum=n(z.ad)+n(z.yo),T=times(),kd=KIND[KN[S.kd??0]]||{};
   const tm=T.length&&T[0][0]?T[0][0].split('~')[0]+' ~ '+T[T.length-1][0].split('~')[1]:'';
-  return [{t:'title',text:'자원봉사활동 계획서'},{t:'table',w:[1.5,2.4,1.2,2.4],rows:[
+  return AP(gjSg('plan')).concat([{t:'title',text:'자원봉사활동 계획서'},{t:'table',w:[1.5,2.4,1.2,2.4],rows:[
    [L('활동처(기관)명'),c(g('org')),L('대표자명'),c('')],[L('전화'),c(''),L('팩스'),c('')],[L('이메일'),c(''),L('홈페이지'),c('')],[L('주소'),c('',3)],
    [L('자원봉사 담당자'),c(g('who')),L('연락처'),c('')],[L('자원봉사 활동명'),c(P(),3)],[L('활동목적'),c([g('goal'),g('goal')?'':rep(kd.goal||'')].filter(Boolean).join('\n'),3)],[L('자원봉사 내용'),c(g('act'),3)],[L('자원봉사 일시'),c([g('date'),tm].filter(Boolean).join('  '),3)]]},
    {t:'p',text:'세부일정 (사전교육, 평가 포함)',bold:1},{t:'table',w:[1.4,4.6,1.5],rows:[['운영시간','봉사내용','비고'].map(x=>L(x))].concat(T.map(x=>x.map(y=>c(y))))},
    {t:'table',w:[1.5,2.4,1.2,2.4],rows:[[L('활동장소'),c(g('place'),3)],[L('참여인원'),c(sum?'총 '+sum+'명':''),L('구분'),c(sum?'성인 '+n(z.ad)+'명 / 청소년 '+n(z.yo)+'명':'')],[L('교육제공'),c(g('edu'),3)],[L('활동 관리'),c(g('mg'),3)],[L('기타사항'),c(g('etc'),3)]]},
    {t:'center',text:'상기 활동처(기관)는 자원봉사 활동 운영에 따른 실행계획을 금정구자원봉사센터에 알립니다.'},
-   {t:'sign',date:'      년     월     일',name:g('who')},{t:'center',text:'금정구자원봉사센터 귀중',bold:1}]}
+   ...(gjSg('plan').sign?[{t:'sign',date:'      년     월     일',name:g('who')}]:[]),{t:'center',text:'금정구자원봉사센터 귀중',bold:1}])}
  if(D.off){const z=st().t,n=Math.min(40,Math.max(1,parseInt(z.cnt)||15)),L=t=>({text:t,label:1}),c=t=>({text:t||''});
-  return [{t:'title',text:'자원봉사 활동일지'},
+  return AP(gjSg('log')).concat([{t:'title',text:'자원봉사 활동일지'},
    {t:'table',w:[2,3.2,1.5,2.3],rows:[[L('활동장소\n(단체명)'),c(z.place),L('연락처'),c('')],[L('봉사 담당자\n(활동 확인자)'),c('                    (인)'),L('확인처'),c('')]]},
    {t:'table',w:[.65,1.15,1.35,1.55,2.4,1.35,1.2,1.15],rows:[['연번','이름','생년월일','연락처','자원봉사 내용','활동일자','활동시간','서명\n(동의)'].map(L)].concat(Array.from({length:n},(_,i)=>[c(String(i+1)),c(''),c(''),c(''),c(z.act),c(z.date),c(z.time),c('')]))},
    {t:'p',text:'본인은 위 일지에 적은 개인정보를 1365자원봉사포털 봉사실적 관리에 쓰고, 활동 사진을 블로그·소식지 등에 쓰는 것에 동의합니다. (자필 서명과 활동사진 필수)'},
-   {t:'center',text:'금정구자원봉사센터 귀중',bold:1}]}
+   ...(gjSg('log').sign?[{t:'sign',role:'확인자',date:'      년     월     일',name:''}]:[]),{t:'center',text:'금정구자원봉사센터 귀중',bold:1}])}
  const rows=D.f.filter(f=>f.k!=='out').map(f=>[f.l,D.biz&&f.k==='act'?story(f):val(f)]);rows.splice(D.biz?0:1,0,...(D.biz?[['활동명',P()]]:[]),['추진 성과',result(S.dk)]);
  const c=sgc(),o=[];if(c.n)o.push({t:'approval',labels:c.labels});
- return o.concat([{t:'title',text:D.n},{t:'table',w:[1.2,4],rows:rows.map(r=>[{text:r[0],label:1},{text:r[1]}])}])}
-function right(){const D=K[S.dk??0];DOCB=blocks();DOCN=D.n+(D.off||D.biz||D.pl?'_'+P():'');const c=sgc();
- return '<div class="bar gjbar"><span class="t">'+D.n+'</span>'+dlBtns()+'</div><div class="gjs">'
+ return o.concat([{t:'title',text:D.n},{t:'table',w:[1.2,4],rows:rows.map(r=>[{text:r[0],label:1},{text:r[1]}])}],c.sign?[gjSgB()]:[])}
+/* 결재란·서명란 넣고 빼기 (모든 서식 공통). k: ''=실습 서식, plan·log=센터 서식, gong=공문 */
+const SG0={plan:[0,true],log:[0,false],gong:[3,false]};
+window.gjSg=k=>{if(!k)return sgc();S.sgx=S.sgx||{};return S.sgx[k]=S.sgx[k]||{n:SG0[k][0],labels:SGD[SG0[k][0]].slice(),sign:SG0[k][1]}};
+window.gjSgB=n=>{const d=new Date();return {t:'sign',role:'작성자',date:d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.',name:n||''}};
+window.gjSgN=(k,n)=>{const c=gjSg(k);c.n=n;c.labels=SGD[n].slice();save();RIGHT()};window.gjSgS=(k,b)=>{gjSg(k).sign=b;save();RIGHT()};window.gjSgL=(k,i,v)=>{gjSg(k).labels[i]=v.trim();save();RIGHT()};
+window.gjSgH=(k,more)=>{const c=gjSg(k),b=(on,f,t)=>'<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+!!on+'" onclick="'+f+'">'+t+'</button>';
+ return '<div class="gjs"><span>결재란</span>'+[0,2,3,4].map(n=>b(c.n===n,"gjSgN('"+k+"',"+n+")",n?n+'칸':'빼기')).join('')+c.labels.map((l,i)=>'<input class="lb" aria-label="결재 칸 '+(i+1)+' 이름" value="'+esc(l)+'" onchange="gjSgL(\''+k+'\','+i+',this.value)">').join('')+'<i class="sp"></i><span>서명란</span>'+b(c.sign,"gjSgS('"+k+"',true)",'넣기')+b(!c.sign,"gjSgS('"+k+"',false)",'빼기')+(more||'')+'</div>'};
+const sk=D=>D.off?'log':D.pl?'plan':'';
+function right(){const D=K[S.dk??0];DOCB=blocks();DOCN=D.n+(D.off||D.biz||D.pl?'_'+P():'');
+ return '<div class="bar gjbar"><span class="t">'+D.n+'</span>'+dlBtns()+'</div>'+gjSgH(sk(D))+'<div class="gjs">'
  +(D.off||D.pl?'<span>센터 자료실 원본 서식의 칸 순서예요.</span><button type="button" onclick="dlOne('+(D.pl?7:2)+')">센터 원본(한글) 받기</button>'
-  :'<span>결재란</span>'+[0,2,3,4].map(n=>'<button type="button" class="'+(c.n===n?'on':'')+'" onclick="sgN('+n+')">'+(n?n+'칸':'없음')+'</button>').join('')+'<span class="r">실습용 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span>')
+  :'<span>실습용 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span>')
  +'</div><div class="out docv" style="white-space:normal"><div class="dpaper'+(D.off?' gjoff':'')+'">'+blocksHTML(DOCB)+'</div></div>'}
 VIEWS.diary=()=>{S.dk=S.dk??0;return view('계획·일지',left(),right)};
 RSTV.diary=1;RSTKEYS.diary=['dk','dy','b','p','pname','name'];
