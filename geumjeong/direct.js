@@ -12,7 +12,7 @@ const getL=q=>q[0].value.split('\n')[q[1]]||'',setL=(q,v)=>{const L=q[0].value.s
 const KIND=/서식 종류|공문 종류|업무 고르기|어떤 문서를 만들까요|어떤 서류를 만들까요|함께 쓰는 서식|바로 해 보기/;
 const name=g=>{const r=g.closest('.gjr');if(r)return clean(r.querySelector('label'));let e=g;for(let k=0;k<4&&e;k++){let p=e.previousElementSibling;while(p){if(p.matches('.gl,.gjh,.gjfh,.qh,b,h3,h4'))return clean(p);const q=p.querySelector&&p.querySelector(':scope>.gl');if(q)return clean(q);p=p.previousElementSibling}e=e.parentElement;if(!e||e.matches('.bd,.view'))break}return ''};
 function run(){const P=document.querySelector('#app .view .pane');if(!P)return;
- P.querySelectorAll('.gjc,.gjb,.gjg,.tb,.chips').forEach(g=>{if(g.dataset.di||g.closest('.t16w,.l10a,.gjs,.wkg,.kts,.hpr'))return;g.dataset.di=1;const bs=[...g.children].filter(c=>c.tagName==='BUTTON');if(!bs.length||/직접 입력/.test(g.textContent)||bs.length===1&&!/^\+/.test(bs[0].textContent)&&/QR/.test(bs[0].textContent))return;
+ P.querySelectorAll('.gjc,.gjb,.gjg,.tb,.chips').forEach(g=>{if(g.dataset.di||g.closest('.t16w,.l10a,.gjs,.wkg,.kts,.hpr,.mkg'))return;g.dataset.di=1;const bs=[...g.children].filter(c=>c.tagName==='BUTTON');if(!bs.length||/직접 입력/.test(g.textContent)||bs.length===1&&!/^\+/.test(bs[0].textContent)&&/QR/.test(bs[0].textContent))return;
   if(g.closest('.tbg')||g.parentElement.querySelector(':scope>.mfx-cchip'))return;
   const l=name(g);if(/^우리 센터가 하는 활동/.test(l)||/^사업$/.test(l))return;const act=/이런 활동도/.test(l),kind=KIND.test(l)||VIEW==='duty',view=VIEW,b=document.createElement('button'),D=box(view),q=act||kind?null:line(l);let d=D[l]||{};
   if(act)d={o:S.gjo||0,x:S.gjo?S.pname:''};
