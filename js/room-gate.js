@@ -8,9 +8,10 @@
     '/family/':['27782676119a0706a707ff64a30386cdf9bdea6ef1033726fbd8b36a5a55caff'],
     '/giheung/':['f037893010a61f811555d791a220f2e0aa2b46125428c168b10d14b6abd27fca'],
     '/masan/':['58610cf8357f0868fdd4bee0a42894aadfa6b73a8a2aaac0e8a7459e9fdf3491','43cce5d2f89e9987210baf8b16ac6b75916c5d081c442d51637f7009cea2e8b5'],
-    '/masan-course/':['8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275']
+    '/masan-course/':['8a2821e1c52d87a61117195ee0a1db64fdc47e244ec0088b68b39fbe59aed275'],
+    '/geumjeong/':['22a2fa7d04248931a8853a7714b86546610afd01b2b1841890e979ba7ba6bcae']
   };
-  var NAMES={'/family/':'전북특별자치도 가족센터','/giheung/':'용인시기흥장애인복지관','/masan/':'마산여성새로일하기센터','/masan-course/':'마산여성인력개발센터'};
+  var NAMES={'/family/':'전북특별자치도 가족센터','/giheung/':'용인시기흥장애인복지관','/masan/':'마산여성새로일하기센터','/masan-course/':'마산여성인력개발센터','/geumjeong/':'금정구자원봉사센터'};
   var MASTER=['f3a5d86222eef5c5fb1378be55098057fbd6c7c399e43e1311773b4545ad2269','d2ff28beb6a7e88b09f21b6bb19d403182f66179a16187233c027c682c7d2f6f'];
   var OKD=90*24*60*60*1000, path=location.pathname, key=null;
   Object.keys(ROOMS).forEach(function(k){ if(path.indexOf(k)===0) key=k; });
