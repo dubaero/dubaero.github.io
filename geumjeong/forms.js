@@ -140,12 +140,12 @@ RSTV.kit=1;RSTKEYS.kit=['kp','kv','kx'];RSTV.docf=1;RSTKEYS.docf=['kt','kv','kx'
 /* 프로젝트는 지침·첨부자료·첫 대화·원본 서식이 있는 화면으로 연다 */
 window.pjGo=k=>{save();location.href='proj/?v=35#'+k};
 const goO=go,OLD=[["S.kt=0",'docf'],["S.kt=1",'docf'],["S.kt=2",'docf'],['','notice'],['','gong'],["",'wk']];
-go=function(v){if(v==='project'){const d=S.doc||0;if(d<2||d===3)return pjGo(['dw-plan','dw-result','','pr'][d]);const o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk')return wkGo(2);save();v=o[1]}return goO(v)};
+go=function(v){if(v==='project'){const d=S.doc||0;if(d<2||d===3)return pjGo(['dw-plan','dw-result','','pr'][d]);const o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk'){S.dk=1;save();return goO('diary')}save();v=o[1]}return goO(v)};
 
 /* ================= 첫 화면: 모양은 그대로, 줄 순서만 정리 ================= */
 const df=(t,i)=>[t,'S.kt='+i+";S.kv='f';save();go('docf')",''],pj=(n,k)=>[n,"pjGo('"+k+"')",'프로젝트'];
-HL.splice(0,HL.length,pj('사업계획서','dw-plan'),pj('결과보고서','dw-result'),pj('카드뉴스','dw-card'),pj('활동 후기·홍보 글','dw-blog'),pj('포스터·전단지','dw-flyer'),pj('이미지·홍보물','dw-all'),df('사업계획서 서식',0),df('결과보고서 서식',1),['상담 보고서',"t16Go(4)",''],['회의록·후속 업무 정리',"wkGo(11)",''],
- ['공문',"go('gong')",''],['업무일지',"wkGo(2)",''],['자원봉사 활동계획서',"S.dk=0;save();go('diary')",''],['자원봉사 활동일지',"S.dk=1;save();go('diary')",''],['담당 업무별 서식',"go('duty')",''],['업무별 서식 16가지',"go('tools')",''],
+HL.splice(0,HL.length,pj('사업계획서','dw-plan'),pj('결과보고서','dw-result'),pj('카드뉴스','dw-card'),pj('활동 후기·홍보 글','dw-blog'),pj('포스터·전단지','dw-flyer'),pj('이미지·홍보물','dw-all'),df('사업계획서 서식',0),df('결과보고서 서식',1),df('연간 계획서 서식',14),df('교육계획서 서식',6),df('상담 보고서 서식',12),['활동 계획서 서식',"S.dk=0;save();go('diary')",''],['자원봉사실적 리스트',"S.dk=1;save();go('diary')",''],['지출결의서 서식',"t16Go('지출결의서')",''],['운영지침 서식 60종',"t16Go(12)",''],['담당 업무별 서식',"go('duty')",''],
+ ['공문',"go('gong')",''],['업무별 서식 16가지',"go('tools')",''],
  ['홍보물·카드뉴스·영상',"go('notice')",''],['활동 후기·움짤·영상',"go('review')",''],['블로그·인스타·홈페이지 글',"S.pr=1;save();go('promo')",''],['사진·카드뉴스 생성기',"go('photo')",''],['맞춤형 프롬프트 생성',"go('gen')",'']);
 
 const css=document.createElement('style');css.textContent=`

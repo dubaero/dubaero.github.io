@@ -30,7 +30,7 @@ body:has(#app>.view .gjpick,#app>.view .ntw,#app>.view .rvp) .gfoot{display:none
 .view .gjg:not(.l10):not(.ktg) .gja{min-height:36px;align-content:center;padding:4px 9px}.view .gjg:not(.l10):not(.ktg) .gja span{display:none}.view .gjg{gap:4px}
 #app>.view>*{scroll-behavior:auto!important}
 .view .gjr{padding-top:3px;padding-bottom:3px}.ktt{padding:6px 10px}.view #R .bar{padding-top:5px;padding-bottom:5px}
-@media(max-width:900px){.tdy{grid-template-columns:1fr;margin:6px 0}.tdy>div{grid-template-columns:repeat(3,minmax(0,1fr))}.tdy button{padding:5px 7px;min-height:44px}.tdy button b{font-size:15px}.tdy>div button span{display:none}.view .hd button{white-space:nowrap;padding-left:10px!important;padding-right:10px!important}.view .hd h1,.view .hd h2,.view .hd b{font-size:17px!important;line-height:1.25!important}body:has(#app>.view) header .mark,body:has(#app>.view) header>*:first-child{min-width:0}html body #app .hp .jban{padding:12px 14px!important;min-height:0!important}html body #app .hp .jban h1{font-size:18px!important;line-height:1.35!important;margin:2px 0 8px!important;word-break:keep-all;letter-spacing:-.04em}}`;document.head.appendChild(css);
+@media(max-width:900px){#app>.view:has(.gjpick){grid-template-columns:minmax(0,1fr)!important}.tdy{grid-template-columns:1fr;margin:6px 0}.tdy>div{grid-template-columns:repeat(3,minmax(0,1fr))}.tdy button{padding:5px 7px;min-height:44px}.tdy button b{font-size:15px}.tdy>div button span{display:none}.view .hd button{white-space:nowrap;padding-left:10px!important;padding-right:10px!important}.view .hd h1,.view .hd h2,.view .hd b{font-size:17px!important;line-height:1.25!important}body:has(#app>.view) header .mark,body:has(#app>.view) header>*:first-child{min-width:0}html body #app .hp .jban{padding:12px 14px!important;min-height:0!important}html body #app .hp .jban h1{font-size:18px!important;line-height:1.35!important;margin:2px 0 8px!important;word-break:keep-all;letter-spacing:-.04em}}`;document.head.appendChild(css);
 /* 위에서부터 화면이 시작하는 자리 재기 */
 const fit=()=>{const v=document.querySelector('#app>.view');if(v)document.documentElement.style.setProperty('--gjt',Math.round(v.getBoundingClientRect().top+scrollY)+'px');const h=document.getElementById('hl');if(h)h.style.setProperty('--hr',Math.ceil(h.children.length/2))};
 /* 누를 때마다 화면을 다시 그려도 보던 자리를 지킨다 */
@@ -39,4 +39,4 @@ new MutationObserver(()=>requestAnimationFrame(fit)).observe(document.getElement
 lv=VIEW;render();
 })();
 
-(function(){const h=HL.find(x=>x[0].startsWith('업무별 서식 16'));if(h){h[0]='업무 도구 16가지';h[1]="t16Go('사업 결과보고서')"}if(VIEW==='home')render()})();
+(function(){const h=HL.find(x=>x[0].startsWith('업무별 서식 16'));if(h){h[0]='모집·소식·문자 글 쓰기';h[1]="t16Go('봉사자 모집 안내')"}if(VIEW==='home')render()})();

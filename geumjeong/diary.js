@@ -106,10 +106,10 @@ const F=(l,k,ph,o,s)=>({l,k,ph,o,s});
 const AFTER=['물품 추가 확보 예정','참여자에게 결과 공유 예정','활동사진 정리 예정','다음 일정 협의 예정','활동 내용 홍보 예정','봉사시간 등록 예정','감사 인사 전달 예정','개선 사항 반영 예정'],NOTE=['특이사항 없음','일부 참여자 지각함','물품 일부 부족함','부상자 발생함','참여 인원 변동 있음','날씨로 일정 조정함','장소 협소함','신규 참여자 있음'];
 const LIKE=['참여 만족도 높음','감사 의견 확인함','재참여 희망 의견 확인함','활동 시간 연장 의견 있음','활동 내용 유익함','협력 분위기 좋음','주변에 권하고 싶음','쉬는 시간 필요 의견'];
 const K=[
-{n:'자원봉사활동 계획서',d:'센터 원본 서식 · 활동하기 전에',pl:1,f:[F('활동처(기관)명','org','○○복지관'),F('대표자명','ceo','대표자 이름'),F('전화','tel','기관 대표전화'),F('팩스','fax','없으면 비워 두기'),F('이메일','mail','기관 이메일'),F('홈페이지','web','없으면 비워 두기'),F('주소','adr','부산광역시 금정구'),F('자원봉사 담당자','who','담당자 이름'),F('연락처','wt','담당자 연락처'),F('활동목적','goal','왜 하는 활동인지',['이웃 생활 지원','돌봄 공백 완화','환경 보호 실천','마을 안전 강화','세대 간 교류 확대','봉사자 재능나눔 활성화','사회적 고립 예방','신규 봉사자 발굴','지역 협력 강화','재난 대응력 향상']),F('자원봉사 내용','act','봉사자가 할 일'),F('자원봉사 일시','date','2027. 1. 20.(수)'),F('운영시간 (시작 시각)','time','14:00',['09:30','10:00','13:00','14:00','15:00'],1),F('활동장소','place','○○복지관 강당'),F('참여인원 (성인)','ad','10'),F('참여인원 (청소년)','yo','5'),F('교육제공','edu','교육 내용',['안전 교육','활동 방법 안내','이웃을 대하는 태도','개인정보 지키기','안전 장비 쓰는 법','응급 상황 대처','봉사시간 등록 방법']),F('활동 관리','mg','담당자와 맡은 일',['출석·봉사시간 확인','안전 관리','물품 준비','활동사진 기록','역할 배정','비상 연락망 관리','만족도 확인']),F('기타사항','etc','더 알릴 내용',['물품 센터 지원 희망','차량 필요','우천 시 날짜 변경'])],
- s:{org:'○○복지관',ceo:'대표자A',tel:'[기관 전화]',fax:'없음',mail:'[기관 이메일]',web:'없음',adr:'부산광역시 금정구',wt:'[담당자 연락처]',who:'담당자A',date:'2027. 1. 20.(수)',place:'○○복지관 강당',ad:'10',yo:'5'},c:{goal:[0,5],time:[3],edu:[0,1],mg:[0,1,3],etc:[]}},
-{n:'자원봉사 활동일지',d:'센터 원본 서식 · 봉사시간 인정용',off:1,f:[F('활동장소 (단체명)','place','○○경로당'),F('연락처','tel','활동장소 연락처'),F('봉사 담당자 (활동 확인자)','who','담당자 이름'),F('확인처','chk','확인한 기관'),F('자원봉사 내용','act','실제로 한 일을 자세히'),F('활동일자','date','2026. 12. 30.(수)'),F('활동시간','time','14:00 ~ 16:00'),F('봉사자 수 (줄 수)','cnt','15')],
- s:{place:'금정구자원봉사센터',tel:'051-512-2461',who:'담당자A',chk:'금정구자원봉사센터',date:'2027. 1. 20.(수)',time:'14:00 ~ 16:00',cnt:'8'}},
+{n:'자원봉사 활동 계획서',d:'운영지침 업무 제7-1호',pl:1,f:[F('작성일','day','2026. 12. 30.'),F('기관 주요 사업 소개','intro','기관이 하는 일'),F('담당자 성명','who','담당자 이름'),F('담당자 연락처','wt','기관 대표전화'),F('일시','date','2027. 1. 20.(수)'),F('시작 시각','time','14:00',['09:30','10:00','13:00','14:00','15:00'],1),F('장소','place','○○복지관 강당'),F('프로그램 주요내용','goal','왜 하는 활동인지',['이웃 생활 지원','돌봄 공백 완화','환경 보호 실천','마을 안전 강화','세대 간 교류 확대','봉사자 재능나눔 활성화','사회적 고립 예방','신규 봉사자 발굴','지역 협력 강화','재난 대응력 향상']),F('필요 인원','ppl','15명'),F('활동 시간','hrs','비우면 일정에서 계산'),F('자원봉사 주요내용','act','봉사자가 할 일'),F('오리엔테이션','edu','활동 전에 알려 줄 것',['안전 교육','활동 방법 안내','이웃을 대하는 태도','개인정보 지키기','안전 장비 쓰는 법','응급 상황 대처','봉사시간 등록 방법']),F('자격요건','q','봉사자에게 필요한 것',['누구나','성인','청소년 이상','사전교육 참여자','관련 재능이 있는 분']),F('기타','etc','더 알릴 내용',['물품 센터 지원 희망','차량 필요','우천 시 날짜 변경'])],
+ s:{day:'2026. 12. 30.',intro:'이용자 상담과 생활 지원, 이웃 나눔 사업을 운영함',who:'담당자A',wt:'[담당자 연락처]',date:'2027. 1. 20.(수)',place:'○○복지관 강당',ppl:'15명'},c:{goal:[0,5],time:[3],edu:[0,1],q:[1],etc:[]}},
+{n:'자원봉사실적 리스트',d:'운영지침 업무 제6호',off:1,f:[F('활동기관‧장소','place','○○경로당'),F('활동일자','date','2026. 12. 30.'),F('봉사내용','act','실제로 한 일'),F('활동시간','time','14:00 ~ 16:00'),F('봉사자 수 (줄 수)','cnt','12')],
+ s:{place:'금정구자원봉사센터 강의실',date:'2027. 1. 20.',time:'14:00 ~ 16:00',cnt:'8'}},
 {n:'활동 결과보고서(사업일지)',d:'중앙 서식 · 활동 하나를 마치고',biz:1,ce:1,f:[F('일시','date','12월 30일 14:00~16:00'),F('장소','place','금정구자원봉사센터'),F('참여 인원','cnt','봉사자 15명'),F('활동 내용','act','오늘 한 일',['활동 안내','역할 분담','물품 제작','포장','전달','현장 정리','인사·소개','안부 확인','캠페인·홍보','환경정화','재능나눔','소감 공유']),F('나눔 물품과 전달처','give','무엇을 몇 개, 어디에'),F('봉사시간','hour','1인당 2시간'),F('참여자 반응','re','기억에 남는 말',LIKE),F('특이사항','note','있었던 일',NOTE),F('후속 조치','next','할 일과 기한',AFTER),F('작성자','who','담당자 이름')],
  s:{date:'2027. 1. 20.(수) 14:00~16:00',place:'금정구자원봉사센터 강의실',give:'30개, 지역 이웃',hour:'1인당 2시간',who:'담당자A'}},
 {n:'캠프 운영일지',d:'캠프지기가 하루를 마치고',f:[F('캠프명','camp','캠프 이름',['부곡4동','부산가톨릭대학교','봉디미','Campus D','섯골미로','머드레 다올'],1),F('날짜와 운영시간','date','12월 30일 10:00~16:00'),F('근무 캠프지기 수','cnt','2명'),F('상담 건수와 내용','talk','3건',['1365 가입 지원','봉사 신청 안내','봉사시간 확인','단체 봉사 문의 응대','재능나눔 상담','도움 요청 접수','보험·혜택 안내']),F('봉사자 모집과 배치','match','누구를 어디에 몇 명',['신규 봉사자 모집함','활동처 연계함','해당 없음']),F('오늘의 활동과 실적','act','활동 이름과 인원'),F('홍보 활동','pr','안내지 20장',['안내지 배부함','현장 홍보 진행함','온라인 홍보글 게시함','해당 없음','포스터 부착함','단체 방문 홍보함','행사 연계 홍보함']),F('특이사항','note','있었던 일',['특이사항 없음','기기 고장 발생함','물품 일부 부족함','민원 접수됨']),F('센터에 요청할 것','ask','필요한 것',['안내지 추가 지원 요청','물품 지원 요청','기기 수리 요청','요청사항 없음']),F('작성자','who','캠프지기 이름')],
@@ -157,31 +157,19 @@ function result(k){const z=st(),g=x=>(z.t[x]||'').trim(),who=g('cnt'),by=who?(/�
  return [A.length&&'○ 추진 실적\n'+A.map(y=>'- '+y).join('\n'),s.length&&'○ 성과 및 변화\n'+s.map(y=>'- '+y).join('\n')].filter(Boolean).join('\n')}
 const OK=()=>{if(!(S.dk===0||S.dk===1))S.dk=0};
 function left(){const k=S.dk??0,D=K[k],z=st();
- return '<div class="gjpick"><div class="gl">서식 종류</div><div class="gjg kind">'+K.slice(0,2).map((x,i)=>'<button type="button" class="gja'+(i===k?' on':'')+'" aria-pressed="'+(i===k)+'" onclick="gjKind('+i+')"><b>'+x.n+'</b><span>'+x.d+'</span></button>').join('')+[['활동 결과보고서','운영지침 업무 제13호','t16Go(13)'],['업무일지','실무 서식 14가지','wkGo(2)']].map(x=>'<button type="button" class="gja" onclick="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></button>').join('')+'</div></div>'
+ return '<div class="gjpick"><div class="gl">서식 종류</div><div class="gjg kind">'+K.slice(0,2).map((x,i)=>'<button type="button" class="gja'+(i===k?' on':'')+'" aria-pressed="'+(i===k)+'" onclick="gjKind('+i+')"><b>'+x.n+'</b><span>'+x.d+'</span></button>').join('')+[['활동 결과보고서','운영지침 업무 제13호','t16Go(13)'],['프로그램 실행계획서','운영지침 업무 제12호','t16Go(12)']].map(x=>'<button type="button" class="gja" onclick="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></button>').join('')+'</div></div>'
  +(D.off||D.biz||D.pl?bizPick():'')
  +'<div class="gjf"><div class="gjfh"><b>고르고 적으면 옆 서식에 들어가요</b><button type="button" class="mfx-demo" onclick="gjFill()">가상 예시 넣기</button></div>'
  +gjLines('dy'+k,'적을 내용',D.f.map(f=>[f.l.replace(/ \(순서대로\)/,''),z.t[f.k],f.ph]),(i,v)=>gjT(D.f[i].k,v))
  +D.f.filter(f=>f.o).sort((a,b)=>(b.k==='out')-(a.k==='out')).map(f=>'<div class="gjr"><label>'+esc(f.l)+'</label><div>'+(f.o?'<div class="gjc">'+f.o.map((o,i)=>{const on=(z.c[f.k]||[]).includes(i);return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="gjC(\''+f.k+'\','+i+','+(f.s?1:0)+')">'+esc(o)+'</button>'}).join('')+'</div>':'')+'</div></div>').join('')
- +'</div><div class="note">'+(D.pl?'시간표는 고른 활동에 맞춰 자동으로 채워져요. 오른쪽 서식에서 바로 고칠 수 있어요.':D.off?'이름·생년월일·연락처·서명은 비워 두었어요. 인쇄한 뒤 봉사자가 직접 씁니다.':'성과는 실제로 확인한 것만 고르세요. 고르면 보고서 문장으로 들어가요. 실제와 다른 문장은 오른쪽에서 고치거나 지우세요. 봉사자와 이웃의 이름·전화번호는 적지 마세요.')+'</div>'}
+ +'</div><div class="note">'+(D.pl?'세부일정은 고른 활동에 맞춰 자동으로 채워져요. 오른쪽 서식에서 바로 고칠 수 있어요.':D.off?'성명·생년월일·연락처·동의 칸은 비워 두었어요. 인쇄한 뒤 봉사자가 직접 씁니다.':'성과는 실제로 확인한 것만 고르세요. 고르면 보고서 문장으로 들어가요. 실제와 다른 문장은 오른쪽에서 고치거나 지우세요. 봉사자와 이웃의 이름·전화번호는 적지 마세요.')+'</div>'}
 function times(){const m=/(\d{1,2}):(\d{2})/.exec(val({k:'time',o:K[0].f.find(f=>f.k==='time').o}));let c=m?+m[1]*60+ +m[2]:null;const hm=x=>String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
  return ((KIND[KN[S.kd??0]]||{}).steps||[]).map(s=>{const a=c==null?'':hm(c)+'~'+hm(c+s[1]);if(c!=null)c+=s[1];return [a,s[0]+': '+rep(s[2]),s[1]+'분']})}
 const AP=c=>c.n?[{t:'approval',labels:c.labels}]:[];
-function blocks(){const D=K[S.dk??0];
- if(D.pl){const L=(t,s)=>({text:t,label:1,span:s}),c=(t,s)=>({text:t||'',span:s}),g=k=>val(D.f.find(f=>f.k===k)),n=x=>parseInt(x)||0,z=st().t,sum=n(z.ad)+n(z.yo),T=times(),kd=KIND[KN[S.kd??0]]||{};
-  const tm=T.length&&T[0][0]?T[0][0].split('~')[0]+' ~ '+T[T.length-1][0].split('~')[1]:'';
-  return AP(gjSg('plan')).concat([{t:'title',text:'자원봉사활동 계획서'},{t:'table',w:[1.5,2.4,1.2,2.4],rows:[
-   [L('활동처(기관)명'),c(g('org')),L('대표자명'),c(g('ceo'))],[L('전화'),c(g('tel')),L('팩스'),c(g('fax'))],[L('이메일'),c(g('mail')),L('홈페이지'),c(g('web'))],[L('주소'),c(g('adr'),3)],
-   [L('자원봉사 담당자'),c(g('who')),L('연락처'),c(g('wt'))],[L('자원봉사 활동명'),c(P(),3)],[L('활동목적'),c([g('goal'),g('goal')?'':rep(kd.goal||'')].filter(Boolean).join('\n'),3)],[L('자원봉사 내용'),c(g('act'),3)],[L('자원봉사 일시'),c([g('date'),tm].filter(Boolean).join('  '),3)]]},
-   {t:'p',text:'세부일정 (사전교육, 평가 포함)',bold:1},{t:'table',w:[1.4,4.6,1.5],rows:[['운영시간','봉사내용','비고'].map(x=>L(x))].concat(T.map(x=>x.map(y=>c(y))))},
-   {t:'table',w:[1.5,2.4,1.2,2.4],rows:[[L('활동장소'),c(g('place'),3)],[L('참여인원'),c(sum?'총 '+sum+'명':''),L('구분'),c(sum?'성인 '+n(z.ad)+'명 / 청소년 '+n(z.yo)+'명':'')],[L('교육제공'),c(g('edu'),3)],[L('활동 관리'),c(g('mg'),3)],[L('기타사항'),c(g('etc'),3)]]},
-   {t:'center',text:'상기 활동처(기관)는 자원봉사 활동 운영에 따른 실행계획을 금정구자원봉사센터에 알립니다.'},
-   ...(gjSg('plan').sign?[{t:'sign',date:'      년     월     일',name:g('who')}]:[]),{t:'center',text:'금정구자원봉사센터 귀중',bold:1}])}
- if(D.off){const z=st().t,n=Math.min(40,Math.max(1,parseInt(z.cnt)||15)),L=t=>({text:t,label:1}),c=t=>({text:t||''});
-  return AP(gjSg('log')).concat([{t:'title',text:'자원봉사 활동일지'},
-   {t:'table',w:[2,3.2,1.5,2.3],rows:[[L('활동장소\n(단체명)'),c(z.place),L('연락처'),c(z.tel)],[L('봉사 담당자\n(활동 확인자)'),c((z.who||'')+'                    (인)'),L('확인처'),c(z.chk)]]},
-   {t:'table',w:[.65,1.15,1.35,1.55,2.4,1.35,1.2,1.15],rows:[['연번','이름','생년월일','연락처','자원봉사 내용','활동일자','활동시간','서명\n(동의)'].map(L)].concat(Array.from({length:n},(_,i)=>[c(String(i+1)),c(''),c(''),c(''),c(z.act),c(z.date),c(z.time),c('')]))},
-   {t:'p',text:'본인은 위 일지에 적은 개인정보를 1365자원봉사포털 봉사실적 관리에 쓰고, 활동 사진을 블로그·소식지 등에 쓰는 것에 동의합니다. (자필 서명과 활동사진 필수)'},
-   ...(gjSg('log').sign?[{t:'sign',role:'확인자',date:'      년     월     일',name:''}]:[]),{t:'center',text:'금정구자원봉사센터 귀중',bold:1}])}
+function blocks(){const D=K[S.dk??0];if(!window.GJF71)return [];
+ if(D.pl){const g=k=>val(D.f.find(f=>f.k===k)),T=times(),z=st(),kd=KIND[KN[S.kd??0]]||{},tm=T.length&&T[0][0]?T[0][0].split('~')[0]+' ~ '+T[T.length-1][0].split('~')[1]:'',pk=k=>(z.c[k]||[]).map(i=>D.f.find(f=>f.k===k).o[i]).concat(z.t[k]||[]).join(', '),nl=x=>x&&x.includes('\n')?'\n'+x:x;
+  return AP(gjSg('p71')).concat(GJF71({day:g('day'),intro:g('intro'),who:g('who'),tel:g('wt'),prog:P(),date:[g('date'),tm].filter(Boolean).join('  '),place:g('place'),main:nl(g('goal')||rep(kd.goal||'')),ppl:g('ppl'),hrs:g('hrs')||(m=>m?[m>59?Math.floor(m/60)+'시간':'',m%60?m%60+'분':''].filter(Boolean).join(' '):'')(T.reduce((a,x)=>a+(parseInt(x[2])||0),0)),work:g('act'),plan:T.map(x=>'  '+(x[0]?x[0]+'  ':'')+x[1]+' ('+x[2]+')').concat(pk('edu')?['  오리엔테이션 내용: '+pk('edu')]:[]).join('\n'),q:pk('q'),etc:g('etc')}),gjSg('p71').sign?[gjSgB(g('who'))]:[])}
+ if(D.off){const z=st().t;return AP(gjSg('l6')).concat(GJF6(z),gjSg('l6').sign?[gjSgB()]:[])}
  if(D.ce){const q=n=>{const f=D.f.find(f=>f.k===n);return f?val(f):''},dt=/^(.*?)\s*(\d{1,2}:\d{2}.*)$/.exec(st().t.date||''),k2=S.dk===2,bl=x=>x&&!/^[-○]/.test(x)?'- '+x:x,day=new Date(),V={'작성자':q('who'),'활동일자':dt?dt[1]:q('date'),'활동시간':[dt?dt[2]:'',q('hour')&&'봉사시간 '+q('hour')].filter(Boolean).join('\n'),'프로그램명':P()+(q('no')?' '+q('no'):''),'수요처명':k2?q('give'):q('place'),'자원봉사 참여자수':q('cnt'),'작성일':day.getFullYear()+'. '+(day.getMonth()+1)+'. '+day.getDate()+'.',
   '활동내용':[q('place')&&'○ 장소: '+q('place'),story(D.f.find(f=>f.k==='act')),q('make')&&'○ 만든 물품: '+q('make'),q('tool')&&'○ 재료와 도구: '+q('tool')].filter(Boolean).join('\n'),
   '잘된 점':[result(S.dk),q('re')&&'○ 참여자 반응\n'+bl(q('re'))].filter(Boolean).join('\n'),'개선할 점':bl(q('note')),'다음 활동을 위한 준비사항':[bl(q('next')),(EXPECT[(ACT[P()]||[])[2]])&&q('act')&&'○ 앞으로 기대되는 점\n- '+EXPECT[ACT[P()][2]]].filter(Boolean).join('\n')};
@@ -190,25 +178,24 @@ function blocks(){const D=K[S.dk??0];
  const fu={3:'상담과 봉사 연계를 꾸준히 이어 가면 처음 참여하는 주민이 늘고, 도움이 필요한 이웃을 더 일찍 살필 수 있을 것으로 기대함',4:'참석자가 배운 내용을 각 현장에 적용하고 결과를 나누면 활동 방법이 개선되고 캠프 간 협력도 넓어질 것으로 기대함',6:'혜택을 이용한 봉사자의 의견을 모아 협약을 다듬으면 봉사자 예우와 참여 동기를 함께 높일 수 있을 것으로 기대함'}[S.dk];if(fu&&Object.values(st().c).some(a=>a&&a.length))rows.splice(rows.length-1,0,['앞으로 기대되는 점','- '+fu]);
  const c=sgc(),o=[];if(c.n)o.push({t:'approval',labels:c.labels});
  return o.concat([{t:'title',text:D.n},{t:'table',w:[1.2,4],rows:rows.map(r=>[{text:r[0],label:1},{text:r[1]}])}],c.sign?[gjSgB()]:[])}
-/* 결재란·서명란 넣고 빼기 (모든 서식 공통). k: ''=실습 서식, plan·log=센터 서식, gong=공문 */
-const SG0={off:[0,false],plan:[0,true],log:[0,false],gong:[3,false]};
+/* 결재란·서명란 넣고 빼기 (모든 서식 공통). k: ''=실습 서식, p71·l6=운영지침 서식, gong=공문 */
+const SG0={off:[0,false],p71:[0,false],l6:[0,false],gong:[3,false]};
 window.gjSg=k=>{if(!k)return sgc();S.sgx=S.sgx||{};return S.sgx[k]=S.sgx[k]||{n:SG0[k][0],labels:SGD[SG0[k][0]].slice(),sign:SG0[k][1]}};
 window.gjSgB=n=>{const d=new Date();return {t:'sign',role:'작성자',date:d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.',name:n||''}};
 window.gjSgN=(k,n)=>{const c=gjSg(k);c.n=n;c.labels=SGD[n].slice();save();RIGHT()};window.gjSgS=(k,b)=>{gjSg(k).sign=b;save();RIGHT()};window.gjSgL=(k,i,v)=>{gjSg(k).labels[i]=v.trim();save();RIGHT()};
 window.gjSgH=(k,more)=>{const c=gjSg(k),b=(on,f,t)=>'<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+!!on+'" onclick="'+f+'">'+t+'</button>';
  return '<div class="gjs"><span>결재란</span>'+[0,2,3,4].map(n=>b(c.n===n,"gjSgN('"+k+"',"+n+")",n?n+'칸':'빼기')).join('')+c.labels.map((l,i)=>'<input class="lb" aria-label="결재 칸 '+(i+1)+' 이름" value="'+esc(l)+'" onchange="gjSgL(\''+k+'\','+i+',this.value)">').join('')+'<i class="sp"></i><span>서명란</span>'+b(c.sign,"gjSgS('"+k+"',true)",'넣기')+b(!c.sign,"gjSgS('"+k+"',false)",'빼기')+(more||'')+'</div>'};
-const sk=D=>D.off?'log':D.pl?'plan':D.ce?'off':'';
+const sk=D=>D.off?'l6':D.pl?'p71':D.ce?'off':'';
 function right(){const D=K[S.dk??0];DOCB=blocks();DOCN=D.n+(D.off||D.biz||D.pl?'_'+P():'');
  return '<div class="bar gjbar"><span class="t">'+D.n+'</span>'+dlBtns()+'</div>'+gjSgH(sk(D))+'<div class="gjs">'
- +(D.off||D.pl?'<span>센터 자료실 원본 서식의 칸 순서예요.</span><button type="button" onclick="dlOne('+(D.pl?7:2)+')">센터 원본(한글) 받기</button>'
+ +(D.off||D.pl?'<span>운영지침 원본의 칸 그대로예요 · 2026 업무서식 업무 제'+(D.pl?'7-1':'6')+'호</span><button type="button" onclick="ktFile({u:\'forms/center2026.hwp\',n:\'2026 자원봉사센터 운영지침 업무서식(60종).hwp\'})">원본 한글 파일 받기</button>'
   :D.ce?'<span>중앙 서식 그대로예요(2026 운영지침 업무서식, 업무 제13호).</span><button type="button" onclick="ktOrig(GJK[1],-1)">중앙 원본(한글) 받기</button>'
   :'<span>중앙 업무서식에 없어 실습용으로 만든 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span>')
  +'</div><div class="out docv" style="white-space:normal"><div class="dpaper'+(D.off?' gjoff':'')+'">'+blocksHTML(DOCB)+'</div></div>'}
-VIEWS.diary=()=>{OK();return view('계획·일지',left(),right)};
+VIEWS.diary=()=>{OK();return view('활동 계획·실적',left(),right)};
 RSTV.diary=1;RSTKEYS.diary=['dk','dy','b','p','pname','name'];
 /* 계획·일지: 세부 활동은 카드로, 활동일지 탭은 운영일지로 */
 VIEWS.plan=()=>{S.dk=S.pl?1:0;VIEW='diary';history.replaceState(null,'','#diary');return VIEWS.diary()};
-HL.forEach(x=>{if(x[0].startsWith('운영일지')){x[1]="wkGo(2)";x[2]=''}if(x[0]==='자원봉사 활동일지')x[1]="S.dk=1;save();go('diary')";if(x[0]==='자원봉사 활동계획서')x[1]="S.dk=0;save();go('diary')"});
 const oldHome=VIEWS.home;VIEWS.home=()=>oldHome().replace(/onclick="go\('plan'\)"/g,()=>'onclick="S.dk=0;save();go(\'diary\')"');
 const css=document.createElement('style');css.textContent=`
 .view:has(.gjpick){grid-template-columns:minmax(0,44%) minmax(0,1fr)}.gjpick{margin:0 0 6px}.gjpick .gl{margin:4px 0 3px;padding:3px 9px}.gjb{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.gjb button{border:1px solid #d9d3c8;background:#fff;border-radius:10px;padding:5px 10px;font-size:15.5px;font-weight:700;color:#302A2C}.gjb button.on{background:#237A4B;border-color:#237A4B;color:#fff}
