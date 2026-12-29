@@ -51,7 +51,7 @@ function gongBlocks(){const s=gm(),g=G[s.k],z=gz(),x=s.x,a=P(),c=gjSg('gong'),v=
 const sg=n=>window.gjSgB(n);
 /* 글 줄도 화면에서 바로 고치기 */
 const paper=B=>B.map((b,i)=>b.t==='p'?'<p class="d-p gmp'+(b.bold?' b':'')+'" contenteditable="plaintext-only" data-gjp="'+i+'"'+(i?'':' data-app-row')+'>'+esc(b.text)+'</p>':blocksHTML([b])).join('');
-document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.gjp;if(i!==undefined&&DOCB[+i]){DOCB[+i].text=e.target.innerText;appShowRestore('document')}});
+window.GJPAPER=paper;document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.gjp;if(i!==undefined&&DOCB[+i]){DOCB[+i].text=e.target.innerText;appShowRestore('document')}});
 window.gmAI=()=>openAI('gpt','너는 '+ORG+' 공문 담당자야. 아래 공문 초안을 받는 기관이 한 번에 이해하도록 다듬어 줘. 형식과 순서, 날짜·숫자·연락처는 그대로 두고, 없는 내용은 만들지 마. [입력]으로 된 칸은 그대로 남겨 줘.\n\n'+DOCB.filter(b=>b.text).map(b=>b.text).join('\n'));
 VIEWS.gong=()=>{gm();return view('공문',gongLeft(),()=>{DOCB=gongBlocks();DOCN='공문_'+G[gm().k].n+'_'+P();
  return '<div class="bar gjbar"><span class="t">'+G[gm().k].n+' 공문</span>'+dlBtns().replace('onclick="document.querySelector(\'#R [data-app-row]\')?.focus()"','onclick="document.querySelector(\'#R .gmp.b\').focus()"')+'</div>'+gjSgH('gong','<button type="button" onclick="gmAI()">챗GPT로 다듬기</button>')
@@ -94,9 +94,9 @@ const judge=k=>k.jd?k.jd(k):'너는 "'+k.host+'" 심사위원이야. 방금 쓴 
 const pname=k=>ORG+' '+k.n;
 const files=k=>[[(k.own?'읽은 항목_':k.pj?'빈 서식(AI에 넣는 파일)_':'빈 서식_')+k.form.t,()=>blank(k)]].concat(k.src.map((s,i)=>[(s[3]?'공고내용':'가상자료')+(i+1)+'_'+s[0],()=>srcB(s)]));
 window.ktK=i=>{S[PJ()?'kp':'kt']=i;S.kv=PJ()?'g':'f';keep()};window.ktV=v=>{S.kv=v;save();RIGHT()};
-window.ktGet=(i,h)=>{if(h&&!i&&kt().file&&!kt().own)return ktFile(kt().file);const q=i&&kt().src[i-1];if(h&&q&&q[4])return ktFile(q[4]);const f=files(kt())[i],n=DOCN;DOCN=f[0];saveFile(fn(f[0])+(h?'.hwpx':'.docx'),(h?hwpx:docx)(f[1]()),null);DOCN=n};
+window.ktGet=(i,h)=>{if(h&&!i&&kt().file&&!kt().own)return ktFile(kt().file);const q=i&&kt().src[i-1];if(h&&q&&q[4]&&q[4].u)return ktFile(q[4]);const f=files(kt())[i],n=DOCN;DOCN=f[0];saveFile(fn(f[0])+(h?'.hwpx':'.docx'),(h?hwpx:docx)(f[1]()),null);DOCN=n};
 window.ktOrig=(k,i)=>ktFile(i<0?k.file:k.docs[i]);window.ktFile=async f=>{try{const r=await fetch(f.u);if(!r.ok)throw 0;saveFile(f.n,await r.blob(),null)}catch(e){toast('파일을 받지 못했어요. 잠시 뒤 다시 눌러 주세요')}};window.ktOr=i=>ktOrig(KT[ki()],i);
-async function zip(L,n){const z=new JSZip(),o=DOCN;for(const k of L)for(const f of k.file?[k.file].concat(k.docs):[]){try{const r=await fetch(f.u);if(r.ok)z.file((L.length>1?fn(k.n)+'/':'')+'실제 서식과 공고/'+f.n,await r.blob())}catch(e){}}for(const k of L){const d=L.length>1?fn(k.n)+'/':'';files(k).forEach((f,i)=>{DOCN=f[0];if(k.own&&!i)return;z.file(d+'워드/'+fn(f[0])+'.docx',docx(f[1]()));if(!(i?k.src[i-1][4]:k.file))z.file(d+'한글/'+fn(f[0])+'.hwpx',hwpx(f[1]()))});for(const s of k.src)if(s[4]){const r=await fetch(s[4].u);if(!r.ok)throw 0;z.file(d+'한글/'+s[4].n,await r.blob())}z.file(d+'프롬프트.txt','\ufeff'+(k.pj?'[프로젝트 이름]\n'+pname(k)+'\n\n[프로젝트 지침]\n'+guideP(k)+'\n\n\n[첫 대화]\n'+ask(k)+'\n\n\n['+(k.jn||'심사위원 점검')+']\n'+judge(k):ask(k)).replace(/\n/g,'\r\n'))}DOCN=o;dlSave(await z.generateAsync({type:'blob'}),n+'.zip');toast('받았어요 · 압축을 풀고 파일을 AI에 넣으세요')}
+async function zip(L,n){const z=new JSZip(),o=DOCN;for(const k of L)for(const f of k.file?[k.file].concat(k.docs):[]){try{const r=await fetch(f.u);if(r.ok)z.file((L.length>1?fn(k.n)+'/':'')+'실제 서식과 공고/'+f.n,await r.blob())}catch(e){}}for(const k of L){const d=L.length>1?fn(k.n)+'/':'';files(k).forEach((f,i)=>{DOCN=f[0];if(k.own&&!i)return;z.file(d+'워드/'+fn(f[0])+'.docx',docx(f[1]()));if(!(i?k.src[i-1][4]&&k.src[i-1][4].u:k.file))z.file(d+'한글/'+fn(f[0])+'.hwpx',hwpx(f[1]()))});for(const s of k.src)if(s[4]&&s[4].u){const r=await fetch(s[4].u);if(!r.ok)throw 0;z.file(d+'한글/'+s[4].n,await r.blob())}z.file(d+'프롬프트.txt','\ufeff'+(k.pj?'[프로젝트 이름]\n'+pname(k)+'\n\n[프로젝트 지침]\n'+guideP(k)+'\n\n\n[첫 대화]\n'+ask(k)+'\n\n\n['+(k.jn||'심사위원 점검')+']\n'+judge(k):ask(k)).replace(/\n/g,'\r\n'))}DOCN=o;dlSave(await z.generateAsync({type:'blob'}),n+'.zip');toast('받았어요 · 압축을 풀고 파일을 AI에 넣으세요')}
 window.ktZip=()=>zip([kt()],(PJ()?'프로젝트_':'실습파일_')+fn(kt().n)).catch(()=>toast('파일을 받지 못했어요. 잠시 뒤 다시 눌러 주세요'));
 window.ktCp=w=>{const k=kt();copyTxt(w==='n'?pname(k):w==='g'?guideP(k):w==='j'?judge(k):ask(k))};window.ktPjOpen=()=>window.open('https://chatgpt.com/','_blank','noopener');
 window.ktAI=a=>{const t=ask(kt());if(a==='copy')copyTxt(t);else openAI(a,t)};
@@ -133,13 +133,13 @@ function kitRight(){const k=kt(),v=S.kv??'f',c=gjSg(sk(k));const tab=(x,t)=>'<bu
  DOCB=s?srcB(s):formB(k,v==='r'?x:'',c);DOCN=s?(s[3]?'공고내용_':'가상자료_')+s[0]:(v==='r'&&x?'':'빈 서식_')+k.form.t;
  return top+'<div class="bar gjbar"><span class="t">'+esc(s?s[0]:k.form.t)+'</span>'+(s&&s[4]?'<button type="button" class="btn p" onclick="ktGet('+(v+1)+',1)">진짜 서식 받기 (한글)</button><button type="button" class="btn" onclick="ktGet('+(v+1)+')">워드</button>':dlBtns())+'</div>'+(s?'':gjSgH(sk(k)))+(k.pj&&!s?'<p class="gjnote">'+(OR[ki()]==='w'?'실제 서식을 불러오는 중이에요.':k.wz?'센터 웹진의 장 구성 그대로예요. 표지 1장, 활동 11장, 일정 1장, 연락처 1장으로 모두 14장입니다.':'실제 서식의 칸을 그대로 읽어 온 화면이에요. 낼 때는 왼쪽 1번 「빈 서식」의 한글 원본에 옮겨 붙이세요.')+'</p>':'')+(v==='r'&&!x?'<p class="gjnote">왼쪽 '+(k.pj?4:3)+'번에 AI가 써 준 글을 붙여 넣으면 이 서식에 채워져요.</p>':'')+'<div class="out docv" style="white-space:normal"><div class="dpaper">'+blocksHTML(DOCB,true)+'</div></div>'}
 const kv=t=>()=>{S[PJ()?'kp':'kt']=ki();if(typeof S.kv==='number'&&!kt().src[S.kv]||!PJ()&&'gj'.includes(S.kv||'f'))S.kv='f';setTimeout(()=>window.ktMsg(),0);return view(t,kitLeft(),kitRight)};
-VIEWS.kit=kv('공모·웹진 실습');VIEWS.docf=kv('보고서 서식');
+VIEWS.kit=()=>kv((KT[S.kp]||{}).n==='웹진 만들기'?'웹진 실습':'우수사례 프로젝트')();VIEWS.docf=kv('보고서 서식');
 {const vr=v2reset;v2reset=function(){if(VIEW==='kit'||VIEW==='docf')Object.keys(OW).forEach(k=>delete OW[k]);return vr.apply(this,arguments)}}
 RSTV.kit=1;RSTKEYS.kit=['kp','kv','kx'];RSTV.docf=1;RSTKEYS.docf=['kt','kv','kx'];
 
 /* 예전 프로젝트·도구 주소로 와도 새 화면으로 */
 /* 프로젝트는 지침·첨부자료·첫 대화·원본 서식이 있는 화면으로 연다 */
-window.pjGo=k=>{save();location.href='proj/?v=36#'+k};
+window.pjGo=k=>{save();location.href='proj/?v=37#'+k};
 const goO=go,OLD=[["S.kt=0",'docf'],["S.kt=1",'docf'],["S.kt=2",'docf'],['','notice'],['','gong'],["",'wk']];
 go=function(v){if(v==='project'){const d=S.doc||0;if(d<2||d===3)return pjGo(['dw-plan','dw-result','','pr'][d]);const o=OLD[d]||OLD[0];if(o[1]==='docf')S.kt=d;if(o[1]==='wk'){S.dk=1;save();return goO('diary')}save();v=o[1]}return goO(v)};
 

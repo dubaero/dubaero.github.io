@@ -156,9 +156,9 @@ function result(k){const z=st(),g=x=>(z.t[x]||'').trim(),who=g('cnt'),by=who?(/�
  if(k===6&&g('place'))A.push(g('place')+' 측과 '+(g('sale')?'할인율 '+g('sale')+' 등 ':'')+'협약 사항을 협의함');
  const s=(z.c.out||[]).map(i=>OUT[k][i]&&OUT[k][i][1]).filter(Boolean),x=rep(g('out'));if(x)s.push(x);
  return [A.length&&'○ 추진 실적\n'+A.map(y=>'- '+y).join('\n'),s.length&&'○ 성과 및 변화\n'+s.map(y=>'- '+y).join('\n')].filter(Boolean).join('\n')}
-const OK=()=>{if(!(S.dk===0||S.dk===1))S.dk=0};
+const WK=[3,4,6],OK=()=>{if(![0,1].concat(WK).includes(S.dk))S.dk=0};
 function left(){const k=S.dk??0,D=K[k],z=st();
- return '<div class="gjpick"><div class="gl">서식 종류</div><div class="gjg kind">'+K.slice(0,2).map((x,i)=>'<button type="button" class="gja'+(i===k?' on':'')+'" aria-pressed="'+(i===k)+'" onclick="gjKind('+i+')"><b>'+x.n+'</b><span>'+x.d+'</span></button>').join('')+[['활동 결과보고서','운영지침 업무 제13호','t16Go(13)'],['프로그램 실행계획서','운영지침 업무 제12호','t16Go(12)']].map(x=>'<button type="button" class="gja" onclick="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></button>').join('')+'</div></div>'
+ return '<div class="gjpick"><div class="gl">서식 종류</div><div class="gjg kind">'+(WK.includes(k)?WK:[0,1]).map(i=>[K[i],i]).map(([x,i])=>'<button type="button" class="gja'+(i===k?' on':'')+'" aria-pressed="'+(i===k)+'" onclick="gjKind('+i+')"><b>'+x.n+'</b><span>'+x.d+'</span></button>').join('')+(WK.includes(k)?[]:[['활동 결과보고서','운영지침 업무 제13호','t16Go(13)'],['프로그램 실행계획서','운영지침 업무 제12호','t16Go(12)']]).map(x=>'<button type="button" class="gja" onclick="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></button>').join('')+'</div></div>'
  +(D.off||D.biz||D.pl?bizPick():'')
  +'<div class="gjf"><div class="gjfh"><b>고르고 적으면 옆 서식에 들어가요</b><button type="button" class="mfx-demo" onclick="gjFill()">가상 예시 넣기</button></div>'
  +gjLines('dy'+k,'적을 내용',D.f.map(f=>[f.l.replace(/ \(순서대로\)/,''),z.t[f.k],f.ph]),(i,v)=>gjT(D.f[i].k,v))
@@ -193,7 +193,10 @@ function right(){const D=K[S.dk??0];DOCB=blocks();DOCN=D.n+(D.off||D.biz||D.pl?'
   :D.ce?'<span>중앙 서식 그대로예요(2026 운영지침 업무서식, 업무 제13호).</span><button type="button" onclick="ktOrig(GJK[1],-1)">중앙 원본(한글) 받기</button>'
   :'<span>중앙 업무서식에 없어 실습용으로 만든 서식이에요. 센터 서식이 있으면 그 서식을 먼저 쓰세요.</span>')
  +'</div><div class="out docv" style="white-space:normal"><div class="dpaper'+(D.off?' gjoff':'')+'">'+blocksHTML(DOCB)+'</div></div>'}
-VIEWS.diary=()=>{OK();return view('활동 계획·실적',left(),right)};
+VIEWS.diary=()=>{OK();return view(WK.includes(S.dk)?'업무일지':'활동 계획·실적',left(),right)};
+/* 활동일지: 처음부터 있던 화면 그대로 */
+VIEWS.ilji=()=>{if(S.pl===0){S.pl=1;S.dk=0;save();VIEW='diary';history.replaceState(null,'','#diary');return VIEWS.diary()}return view('자원봉사 활동일지',v2PlanLeft(1),()=>v2PlanRight(1))};
+RSTV.ilji=1;RSTKEYS.ilji=['b','p','pname','name','xt'];
 RSTV.diary=1;RSTKEYS.diary=['dk','dy','b','p','pname','name'];
 /* 계획·일지: 세부 활동은 카드로, 활동일지 탭은 운영일지로 */
 VIEWS.plan=()=>{S.dk=S.pl?1:0;VIEW='diary';history.replaceState(null,'','#diary');return VIEWS.diary()};
