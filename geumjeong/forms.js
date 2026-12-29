@@ -66,6 +66,7 @@ function parse(k,t){const F=k.form.f,key=s=>s.replace(/[\s*#\[\]:【】]/g,''),m
   const io=raw.replace(/\*\*/g,'').match(/^\[?([^\]:]{2,12})\]?\s*[:：]\s+(.+)$/),h2=io&&m[key(io[1])];if(h2&&!r[h2]){r[h2]=[io[2]];cur=h2;return}
   if(cur)r[cur].push(raw.replace(/\*\*/g,''))});return r}
 const cut=(l,n)=>{let c=(l.includes('|')?l.replace(/^\|/,'').replace(/\|\s*$/,'').split('|'):l.split('\t')).map(x=>x.trim());while(c.length<n)c.push('');if(c.length>n)c=c.slice(0,n-1).concat(c.slice(n-1).join(' '));return c};
+window.GJPARSE=parse;window.GJCUT=cut;
 function formB(k,txt,c){const r=txt?parse(k,txt):{},B=[];let rows=[];const flush=()=>{if(rows.length)B.push({t:'table',w:[1.2,4.8],rows});rows=[]};
  if(c.n)B.push({t:'approval',labels:c.labels});
  if(k.form.lay&&!k.own){const R=(n,w,m)=>{const f=k.form.f.find(x=>x[0]===n&&Array.isArray(x)),T=(r[n]||[]).filter(l=>!/^[\s|:\-–]+$/.test(l)).map(l=>cut(l,w)).filter(x=>!f||x.join('')!==f[1].join(''));while(T.length<m)T.push(Array(w).fill(''));return T};B.push(...k.form.lay(n=>(r[n]||[]).join('\n'),R));if(c.sign)B.push(sg());return B}
