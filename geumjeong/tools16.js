@@ -1,10 +1,10 @@
-/* 2026.12.30 운영지침 업무서식 60종 + 대표님 앱 업무 도구 16가지. 서식의 칸 이름·순서·문구는 원본 그대로, 고르는 탭도 그 칸 이름 그대로 */
+/* 2026.12.30 운영지침 업무서식 60종. 서식이 필요 없는 안내 글 5가지만 따로 둔다. 서식의 칸 이름·순서·문구는 원본 그대로, 고르는 탭도 그 칸 이름 그대로 */
 (function(){
 'use strict';
 /* 칸 f(서식의 칸 이름, 예시 글, ['짧은 말=칸에 들어갈 문장'], 예시로 고를 번호) / 표 {n,c:열,e:예시} */
 const f=(l,x,o,i)=>({l,x:x||'',o:o||[],i:i||[]}),n=v=>parseFloat(String(v||'').replace(/[^\d.-]/g,''))||0,w=v=>v.toLocaleString('ko-KR');
 const nk=s=>String(s||'').replace(/\s+/g,''),pr=s=>{const a=String(s).replace(/\n/g,' ').trim().split(/\s+/);return a.every(x=>x.length===1)?a.join(''):a.join(' ')};
-const CAT=['사업','단체·실적','교육','코디네이터','회계','복무·교류','업무 도구 16'];
+const CAT=['사업','단체·실적','교육','코디네이터','회계','복무·교류','안내 글 쓰기'];
 const PLACE=['센터 강의실','금정구청 대강당','벡스코'],WHO=['금정구 주민','신규 봉사자','청소년 봉사자','봉사단체 회원'];
 const B=[
 /* ---- 사업 ---- */
@@ -121,7 +121,8 @@ const ttl=k=>{const s=RAW[k].find(x=>!isT(x)&&x.trim()&&!/^[*(※]/.test(x.trim(
 const NAME={'별표 1':'경력환산기준','별표 2':'표준근로계약서','복무 제4호':'출석통지서','복무 제5호':'서면진술서','복무 제6호':'징계의결서','복무 제7호':'징계처분 사유설명서','교류 제1호':'인사교류 신청서','회계 제1호':'예산요구서 (세입)','회계 제2호':'예산요구서 (세출)'};
 const T=B.map(b=>[b[0],b[2],b[3],b[4],b[5],{no:b[1],key:keyOf(b[1])}]);
 Object.keys(RAW).filter(k=>!/^업무/.test(k)).forEach(k=>T.push([/^회계/.test(k)?4:5,NAME[k]||ttl(k).replace(/\s*\(출납원용\)/,'')||k,k,autoF(k),undefined,{key:k}]));
-A.forEach(a=>T.push([6,a[0],'',a[1],a[2],{app:1}]));
+/* 운영지침 서식이 있는 문서는 서식으로만 쓴다. 여기에는 글만 쓰는 일 5가지 */
+A.filter(a=>['봉사자 모집 안내','행사 소식과 감사글','활동 전 안내 문자','1365 실적 문의 답변','보도자료'].includes(a[0])).forEach(a=>T.push([6,a[0],'',a[1],a[2],{app:1}]));
 
 const cur=()=>{if(!T[S.wt])S.wt=T.findIndex(t=>t[5].no===13);return T[S.wt]};
 const z=()=>{S.wf=S.wf||{};const k=S.wt;return S.wf[k]=S.wf[k]||{t:{},c:{},g:{}}},keep=()=>{save();gjKeep()};
@@ -132,7 +133,7 @@ window.t16X=(i,v)=>{z().t[i]=v;save();RIGHT()};window.t16G=(i,r,c,v)=>{grid(i)[r
 window.t16R=(i,d)=>{const g=grid(i);if(d>0)g.push(cur()[3][i].c.map(()=>''));else if(g.length>1)g.pop();keep()};
 window.t16F=()=>{const q=z();q.t={};q.c={};q.g={};cur()[3].forEach((F,i)=>{if(F.c)q.g[i]=F.e.map(r=>r.slice());else{q.t[i]=F.x;q.c[i]=F.i.slice()}});keep();toast(cur()[3].some(F=>F.c||F.x||F.i.length)?'가상 예시를 넣었어요 · 그대로 고쳐 쓰세요':'이 서식은 예시가 없어요. 칸에 직접 적어 주세요')};
 /* 이름(셀 이름)으로 원하는 서식을 바로 열기 */
-window.t16Go=no=>{S.wt=T.findIndex(t=>String(t[5].no)===String(no)||t[1]===no);S.wc=T[S.wt][0];save();if(VIEW==='tools')gjKeep();else go('tools')};
+window.t16Go=no=>{S.wt=T.findIndex(t=>String(t[5].no)===String(no)||t[1]===no);if(S.wt<0)S.wt=2;S.wc=T[S.wt][0];save();if(VIEW==='tools')gjKeep();else go('tools')};
 const val=i=>{const F=cur()[3][i],q=z(),c=(q.c[i]||[]).map(j=>F.o[j]).filter(Boolean),long=F.o.some(o=>o.includes('=')),E=window.GJD16||{},app=cur()[5].app&&/소식|문자|문의|모집|공문|보도/.test(cur()[1]),x=(q.t[i]||'').trim();if(!long)return c.concat(x||[]).join(', ');const L=c.map(o=>{const p=o.split('=');return p.slice(1).join('=')+(!app&&E[p[0]]?'. '+E[p[0]]:'')});if(!x)return L.length>1?L.map(l=>'- '+l).join('\n'):L.join('');return L.length?[x].concat(L.map(l=>'- '+l)).join('\n'):x};
 const V=()=>{const m={};cur()[3].forEach((F,i)=>{if(!F.c)m[nk(F.l)]=val(i)});return l=>m[nk(l)]||''},G=l=>{const i=cur()[3].findIndex(F=>F.n===l);return i<0?[]:grid(i).filter(r=>r.slice(F0(i)).join('').trim())},F0=i=>cur()[3][i].c[0]==='항목'?1:0;
 /* 원본의 칸을 그대로 그린다. v(칸 이름) = 채울 글 */
@@ -165,9 +166,18 @@ function blocks(){const t=cur(),i=t[5],v=V(),c=gjSg('off'),o=c.n?[{t:'approval',
  else{const B=draw(i.key,v);if(POST[i.no])POST[i.no](B,v);o.push(...B)}
  if(c.sign)o.push(gjSgB());return o}
 window.GJT60={T,blocks,RAW};
-const PR=()=>{const t=cur();return '너는 금정구자원봉사센터의 '+t[1]+' 담당자야. 아래는 '+(t[5].app?'우리가 쓰는 업무 양식':'「2026 자원봉사센터 운영지침」의 정해진 서식')+'이야. 칸 이름과 순서는 하나도 바꾸거나 더하지 말고, 칸 안의 글만 더 자연스럽고 정확하게 다듬어 줘. 날짜·숫자·이름은 바꾸지 말고, 없는 내용은 만들지 말고 [확인 필요]로 둬. 개인정보 칸은 빈칸으로 남겨 줘.\n\n'+blocks().filter(b=>/table|^p$|title/.test(b.t)).map(b=>b.t!=='table'?b.text:b.rows.map(r=>r.map(c=>c.text||'(빈칸)').join(r.length===2?': ':' | ')).filter((x,i,a)=>x.replace(/[(빈칸)|\s~\d월]/g,'')||a[i-1]!==x).join('\n')).join('\n').replace(/\u00a0+/g,' ')};
+/* 활동 계획서(업무 제7-1호)·자원봉사실적 리스트(업무 제6호): 원본 표를 그대로 두고 빈칸만 채운다 */
+const rawT=(k,put)=>{const o=[{t:'p',text:'[별첨서식 - '+k+']'}];let q=0;RAW[k].forEach(it=>{if(!isT(it)){o.push(q++?{t:'p',text:sp(it)}:{t:'title',text:it.trim()});return}o.push(put(it.map(r=>r.map(x=>({text:sp(x[0]),label:x[0].trim()&&!/^[-~]|:/.test(x[0].trim())?1:0,span:x[2]>1?x[2]:0,rs:x[3]>1?x[3]:0})))))});return o};
+const ln=(c,m)=>{c.text=c.text.split('\n').map(l=>{const k=l.replace(/^-\s*/,'').replace(/\s*[:(].*$/,'').trim(),v=m[k];return v?l+(k==='세부일정'?'\n':/:\s*$/.test(l)?' ':' : ')+v:l}).join('\n')};
+window.GJF71=v=>rawT('업무 제7-1호',R=>{if(v.day)R[0][0].text='작성일 : '+v.day;R[1][1].text=v.intro||'';ln(R[2][2],{'성명':v.who,'연락처':v.tel});R[3][1].text=v.prog||'';ln(R[4][1],{'일시':v.date,'장소':v.place,'주요내용':v.main});ln(R[5][1],{'필요 인원':v.ppl,'자원봉사자 활동 시간':v.hrs,'주요내용':v.work,'세부일정':v.plan,'자격요건':v.q});R[6][1].text=v.etc||'';return {t:'table',w:[1.1,1.3,4.6],rows:R}});
+window.GJF6=v=>rawT('업무 제6호',R=>{R[0][5].text=v.place||'';const n=Math.min(40,parseInt(v.cnt)||0);while(R.length<n+2)R.push(R[R.length-1].map(c=>Object.assign({},c)));for(let i=2;i<n+2;i++){R[i][2].text=v.date||'';R[i][3].text=v.act||'';if(v.time)R[i][4].text=v.time}return {t:'table',w:[1.1,1.3,1.4,2.2,1.5,.7,.7,1.1,.8],rows:R}});
+/* 빈 서식 하나씩 받기 */
+window.t16Blank=(i,h)=>{const a=S.wt,f=S.wf,g=S.sgx;S.wt=i;S.wf={};S.sgx={off:{n:0,labels:[],sign:false}};let B;try{B=blocks()}finally{S.wt=a;S.wf=f;S.sgx=g}const n=T[i][1]+' ('+T[i][5].key+')';
+ saveFile(n+(h?'.hwpx':'.docx'),h?new Blob([zipStore(hwpxEntries(B))],{type:MIME.hwpx}):new Blob([zipStore(Object.entries(docxFiles(blocksDocx(B))))],{type:MIME.docx}),null)};
+const od=VIEWS.down;VIEWS.down=()=>od().replace('<div class="jdlb">',()=>'<!--b--><div class="jdlb">').replace(/<\/div><!--b-->/,()=>CAT.slice(0,6).map((c,ci)=>'<div class="jdlc jb"><h3>운영지침 서식 · '+c+'</h3>'+T.map((x,i)=>x[0]!==ci?'':'<div class="jdlr"><span><b>'+esc(x[1])+'</b><small>'+x[5].key+'</small></span><button onclick="t16Blank('+i+',1)">한글</button><button onclick="t16Blank('+i+')">워드</button></div>').join('')+'</div>').join('')+'</div>');if(VIEW==='down')setTimeout(render,0);
+const PR=()=>{const t=cur();return '너는 금정구자원봉사센터의 '+t[1]+' 담당자야. 아래는 '+(t[5].app?'안내 글의 항목':'「2026 자원봉사센터 운영지침」의 정해진 서식')+'이야. 칸 이름과 순서는 하나도 바꾸거나 더하지 말고, 칸 안의 글만 더 자연스럽고 정확하게 다듬어 줘. 날짜·숫자·이름은 바꾸지 말고, 없는 내용은 만들지 말고 [확인 필요]로 둬. 개인정보 칸은 빈칸으로 남겨 줘.\n\n'+blocks().filter(b=>/table|^p$|title/.test(b.t)).map(b=>b.t!=='table'?b.text:b.rows.map(r=>r.map(c=>c.text||'(빈칸)').join(r.length===2?': ':' | ')).filter((x,i,a)=>x.replace(/[(빈칸)|\s~\d월]/g,'')||a[i-1]!==x).join('\n')).join('\n').replace(/\u00a0+/g,' ')};
 window.t16AI=a=>openAI(a,PR());window.GJT60.PR=PR;
-function fromH(){const t=cur(),i=t[5],b=(o,x)=>'<button type="button" onclick="'+o+'">'+x+'</button>';return '<div class="gjs t16o"><span>'+(i.app?'업무 도구 16가지 서식이에요 · 운영지침에 있는 서식은 아니에요':'운영지침 원본의 칸 그대로예요 · 2026 업무서식 '+i.key)+'</span>'+(i.app?'':b("ktFile({u:'forms/center2026.hwp',n:'2026 자원봉사센터 운영지침 업무서식(60종).hwp'})",'원본 한글 파일 받기'))+'</div>'}
+function fromH(){const t=cur(),i=t[5],b=(o,x)=>'<button type="button" onclick="'+o+'">'+x+'</button>';return '<div class="gjs t16o"><span>'+(i.app?'안내 글을 쓰는 곳이에요 · 정해진 서식이 없는 글이에요':'운영지침 원본의 칸 그대로예요 · 2026 업무서식 '+i.key)+'</span>'+(i.app?'':b("ktFile({u:'forms/center2026.hwp',n:'2026 자원봉사센터 운영지침 업무서식(60종).hwp'})",'원본 한글 파일 받기'))+'</div>'}
 function left(){const t=cur(),q=z(),e=esc;if(S.wc!==t[0])S.wc=t[0];
  return '<div class="gjpick"><div class="gl">서식 묶음</div><div class="tbg t16c">'+CAT.map((x,i)=>'<button type="button" class="'+(i===S.wc?'on':'')+'" aria-pressed="'+(i===S.wc)+'" onclick="t16Cat('+i+')">'+x+'</button>').join('')+'</div><div class="gl">업무 고르기</div><div class="gjg">'+T.map((x,i)=>x[0]!==S.wc?'':'<button type="button" class="gja'+(i===S.wt?' on':'')+'" aria-pressed="'+(i===S.wt)+'" onclick="t16T('+i+')"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')+'</div></div>'
  +(t[3].length?'<div class="gjf"><div class="gjfh"><b>서식의 칸 순서대로 고르고 적어요</b><button type="button" class="mfx-demo" onclick="t16F()">가상 예시 넣기</button></div>'
@@ -176,8 +186,8 @@ function left(){const t=cur(),q=z(),e=esc;if(S.wc!==t[0])S.wc=t[0];
   :'<div class="gjr"><label>'+e(F.l)+'</label><div><div class="gjc">'+F.o.map((o,j)=>{const on=(q.c[i]||[]).includes(j);return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="t16C('+i+','+j+')">'+e(o.split('=')[0])+'</button>'}).join('')+'</div></div></div>').join('')+'</div>':'<div class="note">'+(t[5].no==='7-2'?'이 확인서는 1365 자원봉사포털에서 발급돼요. 여기서는 원본 모양만 볼 수 있어요.':'오른쪽 서식의 빈칸을 눌러 바로 적으세요.')+'</div>')
  +(t[4]===undefined?'':'<div class="gjc" style="margin-top:10px">'+(t[4]==='gong'?'<button type="button" onclick="go(\'gong\')">공문 형식으로 만들기</button>':'<button type="button" onclick="S.kt='+t[4]+';S.kv=\'f\';save();go(\'docf\')">가상 자료를 AI에 넣어 실습하기</button>')+'</div>')
  +'<div class="note">예시는 연습용이에요. 실제로 확인한 내용으로 고쳐 쓰세요. 이름, 생년월일, 전화번호, 서명 칸은 인쇄한 뒤 직접 적으세요.</div>'}
-VIEWS.tools=()=>{cur();return view('운영지침·업무 서식',left(),()=>{DOCB=blocks();DOCN=cur()[1];
+VIEWS.tools=()=>{cur();return view('운영지침 서식',left(),()=>{DOCB=blocks();DOCN=cur()[1];
  return '<div class="bar gjbar"><span class="t">'+cur()[1]+'</span>'+dlBtns()+'</div>'+gjSgH('off','<button type="button" onclick="t16AI(\'gpt\')">챗GPT로 다듬기</button>')+fromH()+'<div class="out docv" style="white-space:normal"><div class="dpaper">'+blocksHTML(DOCB,true)+'</div></div>'})};
 RSTV.tools=1;RSTKEYS.tools=['wf','wt','wc'];window.T16=T;
-const css=document.createElement('style');css.textContent='.t16c{display:flex;flex-wrap:wrap;gap:5px}.t16c button{border:1px solid #d9d3c4;background:#fff;border-radius:9px;min-height:34px;padding:3px 11px;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;color:#302A2C}.t16c button.on{background:#237A4B;border-color:#237A4B;color:#fff}.t16o{background:#FFF6E9;border-top:1px solid #f2dcc0;border-bottom:1px solid #f2dcc0}.t16o span{font-weight:700;color:#7A3E0C}.t16w{grid-template-columns:minmax(0,1fr)!important}.t16w small{font-weight:500;font-size:14px;color:#5b5558}.t16s{overflow-x:auto}.t16s table{width:100%;border-collapse:collapse}.t16s th{font-size:14px;font-weight:700;color:#5b5558;text-align:left;padding:2px 4px;word-break:keep-all}.t16s td{padding:2px;min-width:58px}.t16s td:first-child{min-width:100px}.gjr .t16s input{padding:7px 8px}';document.head.appendChild(css);
+const css=document.createElement('style');css.textContent='.jdlg .jb,.jdlg .jdlb{order:-1}.jdlg .jdlb{order:-3}.jdlg .jdlc:first-child{order:-2}.jb .jdlr>span{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.t16c{display:flex;flex-wrap:wrap;gap:5px}.t16c button{border:1px solid #d9d3c4;background:#fff;border-radius:9px;min-height:34px;padding:3px 11px;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;color:#302A2C}.t16c button.on{background:#237A4B;border-color:#237A4B;color:#fff}.t16o{background:#FFF6E9;border-top:1px solid #f2dcc0;border-bottom:1px solid #f2dcc0}.t16o span{font-weight:700;color:#7A3E0C}.t16w{grid-template-columns:minmax(0,1fr)!important}.t16w small{font-weight:500;font-size:14px;color:#5b5558}.t16s{overflow-x:auto}.t16s table{width:100%;border-collapse:collapse}.t16s th{font-size:14px;font-weight:700;color:#5b5558;text-align:left;padding:2px 4px;word-break:keep-all}.t16s td{padding:2px;min-width:58px}.t16s td:first-child{min-width:100px}.gjr .t16s input{padding:7px 8px}';document.head.appendChild(css);
 })();
